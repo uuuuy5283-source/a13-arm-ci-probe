@@ -1,0 +1,20 @@
+## runner ubuntu-24.04-arm
+date=2026-12-14T14:15:53Z
+arch=aarch64
+kernel=7.0.0-1020-azure
+nproc=4
+mem_gb=15
+--- kvm ---
+ls: cannot access '/dev/kvm': No such file or directory
+kvm_readable=no
+kvm_writable=no
+cpu_virt=
+--- docker ---
+28.0.4
+--- binder in module tree ---
+binder_linux.ko.zst
+--- modprobe binder_linux ---
+binder_rc=0
+binder_linux          249856  0
+--- adb ---
+adb missing
