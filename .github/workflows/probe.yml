@@ -1,0 +1,125 @@
+name: probe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  facts:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: collect
+        run: |
+          set +e
+          OUT="results/facts-${{ matrix.os }}.txt"
+          mkdir -p results
+          {
+            echo "## runner ${{ matrix.os }}"
+            echo "date=$(date -u +%FT%TZ)"
+            echo "arch=$(uname -m)"
+            echo "kernel=$(uname -r)"
+            echo "nproc=$(nproc)"
+            echo "mem_gb=$(free -g | awk '/Mem:/{print $2}')"
+            echo "--- kvm ---"
+            ls -l /dev/kvm 2>&1
+            echo "kvm_readable=$([ -r /dev/kvm ] && echo yes || echo no)"
+            echo "kvm_writable=$([ -w /dev/kvm ] && echo yes || echo no)"
+            echo "cpu_virt=$(grep -m1 -oE 'vmx|svm' /proc/cpuinfo)"
+            echo "--- docker ---"
+            docker version --format '{{.Server.Version}}' 2>&1 | head -3
+            echo "--- binder in module tree ---"
+            ls /lib/modules/$(uname -r)/kernel/drivers/android/ 2>&1
+            echo "--- modprobe binder_linux ---"
+            sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" 2>&1
+            echo "binder_rc=$?"
+            lsmod | grep -E 'binder|ashmem' 2>&1
+            echo "--- adb ---"
+            which adb || echo "adb missing"
+          } > "$OUT" 2>&1
+          cat "$OUT"
+      - name: push results
+        if: always()
+        run: |
+          git config user.name "ci-probe"
+          git config user.email "ci-probe@users.noreply.github.com"
+          git add -A
+          git commit -m "facts ${{ matrix.os }}" || echo "no changes"
+          for i in 1 2 3 4 5; do
+            git push && break
+            sleep 5
+            git pull --rebase --autostash || true
+          done
+
+  redroid:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: kernel modules and adb
+        run: |
+          set +e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq linux-modules-extra-$(uname -r) android-tools-adb 2>&1 | tail -5
+          echo "--- module tree ---"
+          ls /lib/modules/$(uname -r)/kernel/drivers/android/ 2>&1
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"; echo "binder_rc=$?"
+          sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
+          lsmod | grep -E 'binder|ashmem'
+      - name: start redroid
+        run: |
+          set +e
+          mkdir -p /home/runner/redroid-data
+          sudo docker run -d --privileged --name redroid -p 5555:5555 \
+            -v /home/runner/redroid-data:/data \
+            redroid/redroid:13.0.0_64only-latest \
+            androidboot.redroid_gpu_mode=guest
+          echo "docker_run_rc=$?"
+          sleep 20
+          sudo docker ps -a
+          sudo docker logs redroid 2>&1 | tail -30
+      - name: connect and probe
+        run: |
+          set +e
+          mkdir -p results
+          OUT=results/redroid.txt
+          {
+            echo "## redroid probe $(date -u +%FT%TZ)"
+            adb connect localhost:5555
+            for i in $(seq 1 60); do
+              st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              echo "t=$((i*10))s boot_completed='$st'"
+              [ "$st" = "1" ] && break
+              sleep 10
+            done
+            echo "--- devices ---"
+            adb devices -l
+            echo "--- props ---"
+            adb -s localhost:5555 shell getprop ro.build.version.release
+            adb -s localhost:5555 shell getprop ro.product.cpu.abi
+            adb -s localhost:5555 shell getprop ro.build.version.sdk
+            adb -s localhost:5555 shell 'echo shell-ok; ls /system/bin | head -5'
+            echo "--- logcat tail ---"
+            adb -s localhost:5555 logcat -d 2>&1 | tail -20
+          } > "$OUT" 2>&1
+          cat "$OUT"
+      - name: push results
+        if: always()
+        run: |
+          git config user.name "ci-probe"
+          git config user.email "ci-probe@users.noreply.github.com"
+          git add -A
+          git commit -m "redroid results" || echo "no changes"
+          for i in 1 2 3 4 5; do
+            git push && break
+            sleep 5
+            git pull --rebase --autostash || true
+          done
