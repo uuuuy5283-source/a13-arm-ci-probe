@@ -205,30 +205,42 @@ log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
 
+# ---------------------------------------------------------------- diag: root
+log("########## DIAG ##########")
+log(shell("id").strip())
+log(shell("adb root").strip()[:200])
+time.sleep(2)
+
 # ---------------------------------------------------------------- A: share -> install
 log("########## A: share -> install ##########")
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.ApksInstall",
              "-e android.intent.extra.STREAM " + share_uri())
-time.sleep(5)
-shot("A1-chooser")
-r3 = chooser_to_installer("A2")
-log("A-VERDICT installer_screen=%s" % ("YES" if find(r3, r"install|تثبيت|Install|CANCEL|إلغاء") else "NO"))
-
-# back out of the installer
-shell("input keyevent 4")
-time.sleep(2)
-shell("input keyevent 4")
-time.sleep(2)
+time.sleep(8)
+shot("A1-after-share")
+log("A1-FOCUS " + current_focus().replace("\n", " "))
+log("A1-CACHE: " + shell("ls -l /data/data/%s/cache/apks_in 2>&1" % FMPKG).strip().replace("\n", " ; "))
+log("A1-ACTIVITIES: " + shell("dumpsys activity activities | grep -E 'mResumedActivity|ResumedActivity' | head -3").strip().replace("\n", " ; "))
+log("A1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in|PackageInstaller|install' | tail -25").strip().replace("\n", " ; ")[:2000])
+ra = dump("A1")
+show(ra, "A1")
 
 # ---------------------------------------------------------------- D: open apk -> install
 log("########## D: open apk -> install ##########")
-start_intent("android.intent.action.VIEW", "local.camerafiles.merged.ApksInstall")
-time.sleep(5)
-shot("D1-chooser")
-r3 = chooser_to_installer("D2")
-log("D-VERDICT installer_screen=%s" % ("YES" if find(r3, r"install|تثبيت|Install|CANCEL|إلغاء") else "NO"))
 shell("input keyevent 4")
 time.sleep(2)
+start_intent("android.intent.action.VIEW", "local.camerafiles.merged.ApksInstall")
+time.sleep(8)
+shot("D1-after-open")
+log("D1-FOCUS " + current_focus().replace("\n", " "))
+log("D1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in' | tail -20").strip().replace("\n", " ; ")[:1500])
+rd = dump("D1")
+show(rd, "D1")
+
+# control: can the shell open a package-archive view at all right now?
+log("D-CTRL: " + shell("am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d %s 2>&1" % share_uri()).strip()[:400])
+time.sleep(4)
+shot("D2-control")
+log("D2-FOCUS " + current_focus().replace("\n", " "))
 shell("input keyevent 4")
 time.sleep(2)
 
@@ -241,34 +253,33 @@ time.sleep(5)
 shot("B1-picker")
 rb = dump("B1")
 show(rb, "B1")
-log("B1-VERDICT picker=%s" % ("YES" if "documentsui" in current_focus().lower() else "NO"))
 tap_text(rb, r"^Movies$", "B2-movies", fallback=(203, 1001))
-shot("B2-movies-selected")
+shot("B2-movies")
 rb2 = dump("B2")
 show(rb2, "B2")
-tap_text(rb2, r"USE THIS FOLDER|استخدام هذا المجلد", "B3-use", fallback=(360, 1136))
+tap_text(rb2, r"USE THIS FOLDER", "B3-use", fallback=(360, 1136))
 time.sleep(3)
-shot("B3-after-use")
+shot("B3-permission")
 rb3 = dump("B3")
 show(rb3, "B3")
-if find(rb3, r"^ALLOW$|^السماح$"):
-    tap_text(rb3, r"^ALLOW$|^السماح$", "B3b-allow")
-    time.sleep(3)
-    shot("B3b-after-allow")
-    rb3 = dump("B3b")
-    show(rb3, "B3b")
-save("B4-text.txt", top_text(rb3))
-shot("B4-savein")
+tap(569, 736, "B3b-allow-fixed")
+time.sleep(3)
+shot("B4-after-allow")
 rb4 = dump("B4")
 show(rb4, "B4")
-tap_text(rb4, r"حفظ هنا|حفظ|Save", "B5-save", fallback=(360, 1100))
+log("B4-FOCUS " + current_focus().replace("\n", " "))
+hit = find(rb4, r"حفظ هنا|حفظ|Save")
+if hit:
+    tap(hit[0][0], hit[0][1], "B5-save")
+else:
+    tap(360, 1150, "B5-save-fallback")
 time.sleep(4)
 shot("B5-after-save")
 rb5 = dump("B5")
 show(rb5, "B5")
 log("B5-FOCUS " + current_focus().replace("\n", " "))
 log("Movies after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
-log("any fm46 anywhere: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
+log("any fm46: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
 
 # ---------------------------------------------------------------- C: multi-select
 log("########## C: multi-select ##########")
@@ -284,28 +295,23 @@ time.sleep(4)
 for i in range(8):
     rc1 = dump("C1-%d" % i)
     show(rc1, "C1-%d" % i)
-    if rc1 is not None and find(rc1, r"All files access|الوصول إلى جميع الملفات|switch_widget"):
+    if rc1 is None:
+        break
+    if find(rc1, r"switch_widget"):
         sw = find(rc1, r"switch_widget")
-        log("switch node %s" % (sw,))
-        if sw:
-            tap(sw[0][0], sw[0][1], "C1-switch")
-        else:
-            tap(660, 777, "C1-switch-fallback")
+        tap(sw[0][0], sw[0][1], "C1-switch")
         time.sleep(2)
         shot("C1-after-switch")
-        rc1 = dump("C1-after-switch")
-        show(rc1, "C1-after-switch")
-        # leave settings
         shell("input keyevent 4")
         time.sleep(3)
         break
-    if rc1 is not None and find(rc1, r"NEXT|التالي"):
+    if find(rc1, r"NEXT|التالي"):
         shot("C1-%d-onboard" % i)
         tap_text(rc1, r"NEXT|التالي", "C1-next-%d" % i)
         time.sleep(2)
         continue
     break
-time.sleep(2)
+time.sleep(3)
 shot("C2-home")
 rc2 = dump("C2")
 show(rc2, "C2")
@@ -317,7 +323,6 @@ if find(rc2, r"التطبيقات|تطبيقات|Apps"):
     rc3 = dump("C3")
     show(rc3, "C3")
     save("C3-text.txt", top_text(rc3))
-    # long-press two tiles if we got a grid
     if rc3 is not None:
         nodes = [c for n, b, c in items(rc3) if n.get("clickable") == "true" and c and c[1] > 300]
         log("clickable nodes: %d" % len(nodes))
