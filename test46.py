@@ -394,10 +394,11 @@ hit = find(rc, r"^\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\
 if hit:
     tap(hit[0][0], hit[0][1], "C1-filemanager")
     time.sleep(4)
+# get to a folder with more than one item: Main storage -> Download
 for i in range(4):
     rc = dump("C2-%d" % i)
     show(rc, "C2-%d" % i)
-    if find(rc, r"^Apps$"):
+    if find(rc, r"^Main storage$"):
         break
     home = find(rc, r"^Home$")
     if home:
@@ -405,8 +406,16 @@ for i in range(4):
     else:
         shell("input keyevent 4")
     time.sleep(3)
-shot("C2-home")
-save("C2-text.txt", top_text(rc))
+tap_text(rc, r"^Main storage$", "C3-storage", fallback=(138, 359))
+time.sleep(4)
+rc = dump("C3")
+show(rc, "C3")
+tap_text(rc, r"^Download$", "C4-download", fallback=(220, 638))
+time.sleep(4)
+shot("C4-download")
+rc = dump("C4")
+show(rc, "C4")
+save("C4-text.txt", top_text(rc))
 
 
 def fnodes(root):
@@ -415,37 +424,32 @@ def fnodes(root):
     return [c for n, b, c in items(root) if (n.get("resource-id") or "").endswith("/filename") and c]
 
 
-if find(rc, r"^Apps$"):
-    tap_text(rc, r"^Apps$", "C3-apps", fallback=(138, 843))
+rows = fnodes(rc)
+log("C4 rows in Download: %d" % len(rows))
+if rows:
+    x, y = rows[0]
+    log("LONGPRESS 0 %d,%d" % (x, y))
+    shell("input swipe %d %d %d %d 1200" % (x, y, x, y))
     time.sleep(3)
-    shot("C3-apps")
-    rc3 = dump("C3")
-    show(rc3, "C3")
-    save("C3-text.txt", top_text(rc3))
-    rows = fnodes(rc3)
-    log("C3 rows: %d" % len(rows))
-    if rows:
-        x, y = rows[0]
-        log("LONGPRESS 0 %d,%d" % (x, y))
-        shell("input swipe %d %d %d %d 1200" % (x, y, x, y))
+    shot("C5-select-1")
+    rc5 = dump("C5")
+    show(rc5, "C5")
+    save("C5-text.txt", top_text(rc5))
+    log("C5-TEXT " + top_text(rc5)[:400])
+    rows2 = fnodes(rc5)
+    log("C5 rows after first select: %d" % len(rows2))
+    if len(rows2) >= 2:
+        x2, y2 = rows2[1]
+        tap(x2, y2, "C6-second")
         time.sleep(3)
-        shot("C4-select-0")
-        rc4 = dump("C4-0")
-        show(rc4, "C4-0")
-        save("C4-0.txt", top_text(rc4))
-        log("C4-0-TEXT " + top_text(rc4)[:400])
-        rows2 = fnodes(rc4)
-        log("C4 rows after first select: %d" % len(rows2))
-        if len(rows2) >= 2:
-            x2, y2 = rows2[1]
-            tap(x2, y2, "C5-second")
-            time.sleep(3)
-            shot("C5-two-selected")
-            rc5 = dump("C5")
-            show(rc5, "C5")
-            save("C5-text.txt", top_text(rc5))
-            log("C5-TEXT " + top_text(rc5)[:400])
-            log("C5-FOCUS " + current_focus().replace("\n", " "))
+        shot("C6-select-2")
+        rc6 = dump("C6")
+        show(rc6, "C6")
+        save("C6-text.txt", top_text(rc6))
+        log("C6-TEXT " + top_text(rc6)[:400])
+        log("C6-FOCUS " + current_focus().replace("\n", " "))
+shell("input keyevent 4")
+time.sleep(1)
 
 # ---------------------------------------------------------------- B: share -> save
 log("########## B: share -> save ##########")
