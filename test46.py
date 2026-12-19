@@ -189,6 +189,41 @@ def chooser_to_installer(tag):
     return r3
 
 
+def ensure_onboarded():
+    """Launch the app and walk the first-run onboarding to the file manager home."""
+    shell("am start -n %s/local.camerafiles.merged.HubActivity" % FMPKG)
+    time.sleep(4)
+    r = dump("OB0")
+    show(r, "OB0")
+    tap_text(r, r"مدير الملفات", "OB1", fallback=(360, 321))
+    time.sleep(3)
+    for i in range(10):
+        r = dump("OB%d" % (i + 2))
+        show(r, "OB%d" % (i + 2))
+        if r is None:
+            break
+        if find(r, r"switch_widget"):
+            sw = find(r, r"switch_widget")
+            tap(sw[0][0], sw[0][1], "OB-switch")
+            time.sleep(2)
+            shot("OB-after-switch")
+            shell("input keyevent 4")
+            time.sleep(3)
+            continue
+        if find(r, r"NEXT|التالي"):
+            shot("OB-%d-onboard" % i)
+            tap_text(r, r"NEXT|التالي", "OB-next-%d" % i)
+            time.sleep(2)
+            continue
+        break
+    time.sleep(2)
+    shot("OB-home")
+    r = dump("OB-home")
+    show(r, "OB-home")
+    save("OB-home.txt", top_text(r))
+    return r
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -237,41 +272,6 @@ def tap_chooser(tag):
     save(tag + "-installer.txt", top_text(r3))
     log(tag + "-FOCUS " + current_focus().replace("\n", " "))
     return r3
-
-
-def ensure_onboarded():
-    """Launch the app and walk the first-run onboarding to the file manager home."""
-    shell("am start -n %s/local.camerafiles.merged.HubActivity" % FMPKG)
-    time.sleep(4)
-    r = dump("OB0")
-    show(r, "OB0")
-    tap_text(r, r"مدير الملفات", "OB1", fallback=(360, 321))
-    time.sleep(3)
-    for i in range(10):
-        r = dump("OB%d" % (i + 2))
-        show(r, "OB%d" % (i + 2))
-        if r is None:
-            break
-        if find(r, r"switch_widget"):
-            sw = find(r, r"switch_widget")
-            tap(sw[0][0], sw[0][1], "OB-switch")
-            time.sleep(2)
-            shot("OB-after-switch")
-            shell("input keyevent 4")
-            time.sleep(3)
-            continue
-        if find(r, r"NEXT|التالي"):
-            shot("OB-%d-onboard" % i)
-            tap_text(r, r"NEXT|التالي", "OB-next-%d" % i)
-            time.sleep(2)
-            continue
-        break
-    time.sleep(2)
-    shot("OB-home")
-    r = dump("OB-home")
-    show(r, "OB-home")
-    save("OB-home.txt", top_text(r))
-    return r
 
 
 # ---------------------------------------------------------------- diag: root
