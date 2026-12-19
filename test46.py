@@ -297,114 +297,80 @@ def open_apk_by_route(tag):
 
 
 def ala_suite():
-    """Drive the ala v2 vault app: calculator -> PIN -> vault, plus the codec probe."""
+    """Drive the ala v2 vault app: PIN setup -> vault, then relaunch and unlock."""
     ALA = "/tmp/apk/ala-v2-38-signed-53737179.apk"
     PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
     APKG = "top.niunaijun.blackboxa32.v2"
+    CALC = APKG + "/top.niunaijun.blackboxa.view.vault.CalculatorActivity"
+    PIN = "1234"
     log("########## ALA ##########")
-    log("ALA-install: " + run(["install", "-r", ALA]).strip()[-400:])
-    log("ALA-pkgs: " + shell("pm list packages | grep -i blackbox").strip().replace("\n", " ; ")[:300])
+    log("ALA-install: " + run(["install", "-r", ALA]).strip()[-300:])
     shell("logcat -c")
-    shell("am start -n %s/top.niunaijun.blackboxa.view.vault.CalculatorActivity" % APKG)
+    shell("pm clear %s" % APKG)
+    time.sleep(1)
+    shell("am start -n %s" % CALC)
     time.sleep(8)
-    shot("ALA1-calc")
+    shot("ALA1-first")
     r = dump("ALA1")
     show(r, "ALA1")
-    log("ALA1-FOCUS " + current_focus().replace("\n", " "))
-    save("ALA1-text.txt", top_text(r))
-    log("ALA1-TEXT " + top_text(r)[:600])
-    # PIN entry: try a 4 digit pin, then '='
-    for digit in ("1", "2", "3", "4"):
-        h = find(r, r"^" + digit + r"$") if r is not None else None
-        if h:
-            tap(h[0][0], h[0][1], "ALA-pin-" + digit)
-        else:
-            log("ALA-pin-%s missing" % digit)
-    time.sleep(1)
-    shot("ALA2-pin")
-    r2 = dump("ALA2")
-    show(r2, "ALA2")
-    log("ALA2-TEXT " + top_text(r2)[:600])
-    eq = find(r2, r"^=$") if r2 is not None else None
-    if eq:
-        tap(eq[0][0], eq[0][1], "ALA-eq")
-    else:
-        log("ALA-eq missing")
-    time.sleep(4)
-    shot("ALA3-after-eq")
-    r3 = dump("ALA3")
-    show(r3, "ALA3")
+    log("ALA1-TEXT " + top_text(r)[:500])
+    f1 = find(r, r"pin1")
+    if f1:
+        tap(f1[0][0], f1[0][1], "ALA-pin1")
+        shell("input text " + PIN)
+        time.sleep(1)
+    f2 = find(r, r"pin2")
+    if f2:
+        tap(f2[0][0], f2[0][1], "ALA-pin2")
+        shell("input text " + PIN)
+        time.sleep(1)
+    shot("ALA2-filled")
+    r = dump("ALA2")
+    show(r, "ALA2")
+    sv = find(r, r"^SAVE$")
+    if sv:
+        tap(sv[0][0], sv[0][1], "ALA-save")
+    time.sleep(7)
+    shot("ALA3-after-save")
+    r = dump("ALA3")
+    show(r, "ALA3")
     log("ALA3-FOCUS " + current_focus().replace("\n", " "))
-    log("ALA3-TEXT " + top_text(r3)[:700])
-    # confirm / second entry if asked
-    for attempt in range(3):
-        r3 = dump("ALA4-%d" % attempt)
-        show(r3, "ALA4-%d" % attempt)
-        log("ALA4-%d-TEXT %s" % (attempt, top_text(r3)[:600]))
-        if r3 is None:
+    log("ALA3-TEXT " + top_text(r)[:700])
+    # relaunch: should now ask for the PIN, then open the vault
+    shell("am force-stop %s" % APKG)
+    time.sleep(2)
+    shell("am start -n %s" % CALC)
+    time.sleep(7)
+    shot("ALA4-relaunch")
+    r = dump("ALA4")
+    show(r, "ALA4")
+    log("ALA4-FOCUS " + current_focus().replace("\n", " "))
+    log("ALA4-TEXT " + top_text(r)[:700])
+    for step in range(3):
+        f = find(r, r"pin1|PIN|password")
+        if not f:
             break
-        for digit in ("1", "2", "3", "4"):
-            h = find(r3, r"^" + digit + r"$")
-            if h:
-                tap(h[0][0], h[0][1], "ALA-pin2-" + digit)
-        eq = find(r3, r"^=$")
-        if eq:
-            tap(eq[0][0], eq[0][1], "ALA-eq2")
-        time.sleep(4)
-        shot("ALA5-vault-%d" % attempt)
-    log("ALA5-FOCUS " + current_focus().replace("\n", " "))
-    log("ALA5-TEXT " + top_text(dump("ALA5"))[:700])
+        tap(f[0][0], f[0][1], "ALA-unlock-%d" % step)
+        shell("input text " + PIN)
+        time.sleep(1)
+        ok = find(r, r"^SAVE$|^UNLOCK$|^OK$|^=|^OPEN$")
+        if ok:
+            tap(ok[0][0], ok[0][1], "ALA-unlock-ok-%d" % step)
+        time.sleep(6)
+        shot("ALA5-after-unlock-%d" % step)
+        r = dump("ALA5-%d" % step)
+        show(r, "ALA5-%d" % step)
+        log("ALA5-%d-FOCUS %s" % (step, current_focus().replace("\n", " ")))
+        log("ALA5-%d-TEXT %s" % (step, top_text(r)[:800]))
     if os.path.exists(PROBE):
-        log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-120:])
+        log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-100:])
     lc = shell("logcat -d -v time")
     save("ala-logcat.txt", lc)
     import re as _re
-    hits = [l for l in lc.splitlines() if _re.search(r"FATAL EXCEPTION|NoClassDefFoundError|commons.codec|blackboxa32.v2", l)]
+    hits = [l for l in lc.splitlines() if _re.search(r"FATAL EXCEPTION|NoClassDefFoundError|commons\.codec|blackboxa32\.v2", l)]
     log("ALA-LOG %d lines" % len(hits))
-    for l in hits[:40]:
-        log("ALAL " + l[:200])
-
-
-
-def save_mode_probe(tag="S"):
-    """What does the app's own SAVE_FILE mode look like, and what does the top-bar tick do?"""
-    log("########## %s: save-mode probe ##########" % tag)
-    back_until(r"local.camerafiles", 6, tag + "-pre")
-    shell("am force-stop %s" % FMPKG)
-    time.sleep(2)
-    log(shell("am start -a local.camerafiles.merged.SAVE_FILE -d %s -t application/vnd.android.package-archive -n %s/local.camerafiles.merged.activity.MainActivity 2>&1" % (share_uri(), FMPKG)).strip()[:250])
-    time.sleep(9)
-    r = dump(tag + "1")
-    show(r, tag + "1")
-    log(tag + "1-TEXT " + top_text(r)[:400])
-    h = find(r, r"^Main storage$")
-    if h:
-        tap(h[0][0], h[0][1], tag + "-storage")
-    time.sleep(4)
-    r = dump(tag + "2")
-    show(r, tag + "2")
-    h = find(r, r"^Download$")
-    if h:
-        tap(h[0][0], h[0][1], tag + "-download")
-    time.sleep(4)
-    shot(tag + "3-download")
-    r = dump(tag + "3")
-    show(r, tag + "3")
-    log(tag + "3-TEXT " + top_text(r)[:500])
-    log(tag + "-ls-before: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
-    tick = find(r, r"^\u2713$") or find(r, r"^\u2714$")
-    if tick:
-        tap(tick[0][0], tick[0][1], tag + "-tick")
-        time.sleep(5)
-        shot(tag + "4-after-tick")
-        r4 = dump(tag + "4")
-        show(r4, tag + "4")
-        log(tag + "4-TEXT " + top_text(r4)[:500])
-        log(tag + "4-FOCUS " + current_focus().replace("\n", " "))
-    else:
-        log(tag + "-no tick button in the bar")
-    log(tag + "-ls-after: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
-    log(tag + "-ls-movies: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:300])
+    for l in hits[:30]:
+        log("ALAL " + l[:190])
 
 
 # ---------------------------------------------------------------- setup
