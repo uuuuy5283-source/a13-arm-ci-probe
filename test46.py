@@ -201,23 +201,40 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
-log("INSTALLED: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
-log("APK-MD5-ON-DEVICE: " + shell("md5sum /sdcard/Download/fm46.apk 2>/dev/null").strip())
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
-# the user's phone already has all-files access; grant the same state before the flows
-log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMPKG).strip())
-log("appops: " + shell("appops set %s READ_EXTERNAL_STORAGE allow" % FMPKG).strip())
-log("appops: " + shell("appops set %s WRITE_EXTERNAL_STORAGE allow" % FMPKG).strip())
-log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
+
+
+def tap_chooser(tag):
+    r = dump(tag + "-ch")
+    show(r, tag + "-ch")
+    hit = find(r, r"^Package installer$") if r else None
+    if hit:
+        tap(hit[0][0], hit[0][1], tag + "-pkg")
+    else:
+        tap(218, 976, tag + "-pkg-fb")
+    time.sleep(2)
+    shot(tag + "-after-pkg")
+    r2 = dump(tag + "-ch2")
+    show(r2, tag + "-ch2")
+    j = find(r2, r"^Just once$") if r2 else None
+    if j:
+        tap(j[0][0], j[0][1], tag + "-once")
+    else:
+        tap(460, 1120, tag + "-once-fb")
+    time.sleep(5)
+    shot(tag + "-installer")
+    r3 = dump(tag + "-installer")
+    show(r3, tag + "-installer")
+    save(tag + "-installer.txt", top_text(r3))
+    log(tag + "-FOCUS " + current_focus().replace("\n", " "))
+    return r3
 
 # ---------------------------------------------------------------- diag: root
 log("########## DIAG ##########")
 log(shell("id").strip())
-log(run(["root"]).strip()[:200])
-time.sleep(3)
-log("uid after root: " + shell("id").strip())
+log(shell("adb root").strip()[:200])
 time.sleep(2)
 
 # ---------------------------------------------------------------- A: share -> install
@@ -228,11 +245,11 @@ time.sleep(8)
 shot("A1-after-share")
 log("A1-FOCUS " + current_focus().replace("\n", " "))
 log("A1-CACHE: " + shell("ls -l /data/data/%s/cache/apks_in 2>&1" % FMPKG).strip().replace("\n", " ; "))
-log("A1-CACHE2: " + shell("ls -l /data/data/%s/cache 2>&1 | head -20" % FMPKG).strip().replace("\n", " ; "))
 log("A1-ACTIVITIES: " + shell("dumpsys activity activities | grep -E 'mResumedActivity|ResumedActivity' | head -3").strip().replace("\n", " ; "))
-log("A1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in|PackageInstaller|FM47|direct:' | tail -25").strip().replace("\n", " ; ")[:2000])
+log("A1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in|PackageInstaller|install' | tail -25").strip().replace("\n", " ; ")[:2000])
 ra = dump("A1")
 show(ra, "A1")
+tap_chooser("A2")
 
 # ---------------------------------------------------------------- D: open apk -> install
 log("########## D: open apk -> install ##########")
@@ -245,6 +262,7 @@ log("D1-FOCUS " + current_focus().replace("\n", " "))
 log("D1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in' | tail -20").strip().replace("\n", " ; ")[:1500])
 rd = dump("D1")
 show(rd, "D1")
+tap_chooser("D2")
 
 # control: can the shell open a package-archive view at all right now?
 log("D-CTRL: " + shell("am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d %s 2>&1" % share_uri()).strip()[:400])
