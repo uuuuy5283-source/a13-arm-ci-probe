@@ -746,14 +746,14 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
-_fp = sorted(glob.glob("/tmp/apk/fm51.part.*"))
+_fp = sorted(glob.glob("/tmp/apk/fm52.part.*")) or sorted(glob.glob("/tmp/apk/fm51.part.*"))
 if _fp:
-    with open("/tmp/apk/fm51.apk", "wb") as _f:
+    with open("/tmp/apk/fm52.apk", "wb") as _f:
         for _x in _fp:
             _f.write(open(_x, "rb").read())
     import hashlib as _hh
-    log("F-md5: " + _hh.md5(open("/tmp/apk/fm51.apk", "rb").read()).hexdigest())
-    log("F-install: " + run(["install", "-r", "/tmp/apk/fm51.apk"]).strip()[-300:])
+    log("F-md5: " + _hh.md5(open("/tmp/apk/fm52.apk", "rb").read()).hexdigest())
+    log("F-install: " + run(["install", "-r", "/tmp/apk/fm52.apk"]).strip()[-300:])
     log("F-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMPKG).strip())
@@ -765,6 +765,7 @@ log("########## B: share -> file manager with save-here ##########")
 back_until(r"local.camerafiles", 6, "B-pre")
 shell("am force-stop %s" % FMPKG)
 time.sleep(2)
+shell("rm -f /sdcard/Movies/*")
 log("B-movies-before: " + shell("ls /sdcard/Movies").strip().replace("\n", " ; "))
 shell("logcat -c")
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
@@ -784,9 +785,9 @@ if hit:
     rb = dump("B1c")
     show(rb, "B1c")
     log("B1c-TEXT " + top_text(rb)[:600])
-    d = find(rb, r"^Download$")
+    d = find(rb, r"^Movies$") or find(rb, r"^Download$")
     if d:
-        tap(d[0][0], d[0][1], "B1-download")
+        tap(d[0][0], d[0][1], "B1-target-folder")
         time.sleep(4)
         shot("B2-in-download")
         rb = dump("B2")
