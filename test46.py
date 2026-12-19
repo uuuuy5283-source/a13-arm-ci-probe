@@ -107,14 +107,27 @@ def find(root, pat, clickable=False):
         return None
     rx = re.compile(pat, re.I)
     for n, b, c in items(root):
-        hay = " ".join([n.get("text", ""), n.get("content-desc", ""), n.get("resource-id", "")])
-        if not rx.search(hay):
+        t = (n.get("text", "") or "").strip()
+        d = (n.get("content-desc", "") or "").strip()
+        i = (n.get("resource-id", "") or "").strip()
+        if not (rx.search(t) or rx.search(d) or rx.search(i) or rx.search(" ".join([t, d, i]))):
             continue
         if clickable and n.get("clickable") != "true":
             continue
         if c:
-            return (c, (n.get("text", "") or n.get("content-desc", "")))
+            return (c, (t or d))
     return None
+
+
+def back_until(pat, tries=6, tag="back"):
+    """Press back until the focused window matches pat."""
+    for i in range(tries):
+        if re.search(pat, current_focus(), re.I):
+            return True
+        log("BACK %s %d" % (tag, i))
+        shell("input keyevent 4")
+        time.sleep(2)
+    return re.search(pat, current_focus(), re.I) is not None
 
 
 def tap(x, y, tag=""):
@@ -359,10 +372,81 @@ log("D2-FOCUS " + current_focus().replace("\n", " "))
 shell("input keyevent 4")
 time.sleep(2)
 
+# ---------------------------------------------------------------- C: multi-select
+log("########## C: multi-select ##########")
+back_until(r"local.camerafiles", 6, "C-pre")
+log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:200])
+time.sleep(4)
+shot("C0-hub")
+rc = dump("C0")
+show(rc, "C0")
+tap_text(rc, r"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a", "C1-filemanager", fallback=(360, 321))
+time.sleep(4)
+for i in range(8):
+    rc1 = dump("C1-%d" % i)
+    show(rc1, "C1-%d" % i)
+    if rc1 is None:
+        break
+    if find(rc1, r"switch_widget"):
+        sw = find(rc1, r"switch_widget")
+        tap(sw[0][0], sw[0][1], "C1-switch")
+        time.sleep(2)
+        shot("C1-after-switch")
+        shell("input keyevent 4")
+        time.sleep(3)
+        break
+    if find(rc1, r"NEXT|التالي"):
+        shot("C1-%d-onboard" % i)
+        tap_text(rc1, r"NEXT|التالي", "C1-next-%d" % i)
+        time.sleep(2)
+        continue
+    break
+time.sleep(3)
+shot("C2-home")
+rc2 = dump("C2")
+show(rc2, "C2")
+save("C2-text.txt", top_text(rc2))
+def fnodes(root):
+    if root is None:
+        return []
+    return [c for n, b, c in items(root) if (n.get("resource-id") or "").endswith("/filename") and c]
+
+
+if find(rc2, r"Apps"):
+    tap_text(rc2, r"Apps", "C3-apps", fallback=(138, 843))
+    time.sleep(3)
+    shot("C3-apps")
+    rc3 = dump("C3")
+    show(rc3, "C3")
+    save("C3-text.txt", top_text(rc3))
+    rows = fnodes(rc3)
+    log("C3 rows: %d" % len(rows))
+    if rows:
+        x, y = rows[0]
+        log("LONGPRESS 0 %d,%d" % (x, y))
+        shell("input swipe %d %d %d %d 1200" % (x, y, x, y))
+        time.sleep(3)
+        shot("C4-select-0")
+        rc4 = dump("C4-0")
+        show(rc4, "C4-0")
+        save("C4-0.txt", top_text(rc4))
+        log("C4-0-TEXT " + top_text(rc4)[:400])
+        rows2 = fnodes(rc4)
+        log("C4 rows after first select: %d" % len(rows2))
+        if len(rows2) >= 2:
+            x2, y2 = rows2[1]
+            tap(x2, y2, "C5-second")
+            time.sleep(3)
+            shot("C5-two-selected")
+            rc5 = dump("C5")
+            show(rc5, "C5")
+            save("C5-text.txt", top_text(rc5))
+            log("C5-TEXT " + top_text(rc5)[:400])
+            log("C5-FOCUS " + current_focus().replace("\n", " "))
+
 # ---------------------------------------------------------------- B: share -> save
 log("########## B: share -> save ##########")
-shell("input keyevent 4")
-time.sleep(2)
+back_until(r"local.camerafiles", 6, "B-pre")
 log("Movies before: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
              "--eu android.intent.extra.STREAM " + share_uri())
@@ -421,60 +505,6 @@ log("B5-FOCUS " + current_focus().replace("\n", " "))
 log("B5-TEXT " + top_text(rb5)[:600])
 log("Movies after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 log("any fm46: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
-
-# ---------------------------------------------------------------- C: multi-select
-log("########## C: multi-select ##########")
-shell("input keyevent 4")
-time.sleep(1)
-log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:200])
-time.sleep(4)
-shot("C0-hub")
-rc = dump("C0")
-show(rc, "C0")
-tap_text(rc, r"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a", "C1-filemanager", fallback=(360, 321))
-time.sleep(4)
-for i in range(8):
-    rc1 = dump("C1-%d" % i)
-    show(rc1, "C1-%d" % i)
-    if rc1 is None:
-        break
-    if find(rc1, r"switch_widget"):
-        sw = find(rc1, r"switch_widget")
-        tap(sw[0][0], sw[0][1], "C1-switch")
-        time.sleep(2)
-        shot("C1-after-switch")
-        shell("input keyevent 4")
-        time.sleep(3)
-        break
-    if find(rc1, r"NEXT|التالي"):
-        shot("C1-%d-onboard" % i)
-        tap_text(rc1, r"NEXT|التالي", "C1-next-%d" % i)
-        time.sleep(2)
-        continue
-    break
-time.sleep(3)
-shot("C2-home")
-rc2 = dump("C2")
-show(rc2, "C2")
-save("C2-text.txt", top_text(rc2))
-if find(rc2, r"Apps"):
-    tap_text(rc2, r"Apps", "C3-apps", fallback=(138, 843))
-    time.sleep(3)
-    shot("C3-apps")
-    rc3 = dump("C3")
-    show(rc3, "C3")
-    save("C3-text.txt", top_text(rc3))
-    if rc3 is not None:
-        nodes = [c for n, b, c in items(rc3) if n.get("clickable") == "true" and c and c[1] > 300]
-        log("clickable nodes: %d" % len(nodes))
-        for idx, (x, y) in enumerate(nodes[:2]):
-            log("LONGPRESS %d,%d" % (x, y))
-            shell("input swipe %d %d %d %d 1200" % (x, y, x, y))
-            time.sleep(2)
-            shot("C4-select-%d" % idx)
-        rc4 = dump("C4")
-        show(rc4, "C4")
-        save("C4-text.txt", top_text(rc4))
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
