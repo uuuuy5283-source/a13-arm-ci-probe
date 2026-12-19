@@ -296,104 +296,305 @@ def open_apk_by_route(tag):
 
 
 
+def long_press(x, y, ms=900, tag=""):
+    log("LONGPRESS %s %d,%d" % (tag, x, y))
+    shell("input swipe %d %d %d %d %d" % (x, y, x, y, ms))
+    time.sleep(2)
+
+
+def type_pin(pin):
+    for ch in pin:
+        shell("input keyevent KEYCODE_%s" % ch)
+        time.sleep(0.35)
+
+
+def pick_file(tag, name="codec-probe"):
+    """Walk the system file picker to the pushed probe apk."""
+    for i in range(4):
+        r = dump(tag + "-p%d" % i)
+        show(r, tag + "-p%d" % i)
+        h = find(r, name)
+        if h:
+            tap(h[0][0], h[0][1], tag + "-file")
+            return True
+        for pat in (r"^redroid", r"^Download$", r"^Main storage$", r"^Downloads$"):
+            h2 = find(r, pat)
+            if h2:
+                tap(h2[0][0], h2[0][1], tag + "-nav")
+                break
+        time.sleep(3)
+    return False
+
+
 def ala_suite():
-    """ala v2 vault: install, calculator, PIN setup, unlock, codec probe - per the runbook."""
-    ALA = "/tmp/apk/ala-v2-40-signed-fed754d0.apk"
-    if not os.path.exists(ALA):
-        ALA = "/tmp/apk/ala-v2-39-signed-a600e39e.apk"
-    if not os.path.exists(ALA):
-        ALA = "/tmp/apk/ala-v2-38-signed-53737179.apk"
+    """ala v2 vc41: 8 runbook items, per-item verdicts."""
+    ALA = "/tmp/apk/ala-v2-41-signed-80abbb80.apk"
+    for alt in ("/tmp/apk/ala-v2-40-signed-fed754d0.apk", "/tmp/apk/ala-v2-39-signed-a600e39e.apk"):
+        if not os.path.exists(ALA):
+            ALA = alt
     PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
     APKG = "top.niunaijun.blackboxa32.v2"
     CALC = APKG + "/top.niunaijun.blackboxa.view.vault.CalculatorActivity"
-    import random
     PIN = "".join(random.choice("0123456789") for _ in range(6))
-    log("########## ALA ##########")
+    log("########## ALA (vc41, 8 items) ##########")
     log("ALA-install: " + run(["install", "-r", ALA]).strip()[-300:])
     import hashlib as _h
     log("ALA-md5: " + _h.md5(open(ALA, "rb").read()).hexdigest())
+    log("ALA-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % APKG).strip().replace("\n", " ; "))
     if os.path.exists(PROBE):
-        log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-100:])
-    shell("logcat -c")
+        log("ALA-push: " + run(["push", PROBE, "/sdcard/Download/codec-probe.apk"]).strip()[-120:])
     shell("pm clear %s" % APKG)
+    shell("logcat -c")
     time.sleep(1)
     shell("am start -n %s" % CALC)
-    time.sleep(7)
-    shot("ALA1-open")
-    r = dump("ALA1")
-    show(r, "ALA1")
-    log("ALA1-TEXT " + top_text(r)[:500])
-    log("ALA1-PID " + shell("pidof %s" % APKG).strip())
-    # first run: PIN setup form - real key events (input text drops digits on this image)
-    def type_pin(pin):
-        for ch in pin:
-            shell("input keyevent KEYCODE_%s" % ch)
-            time.sleep(0.4)
+    time.sleep(8)
 
+    # ---------------- item 1: calculator opens, no crash, keypad order
+    log("ALA-ITEM1-start")
+    shot("A1-calc")
+    r = dump("A1")
+    show(r, "A1")
+    log("A1-TEXT " + top_text(r)[:700])
+    keys = ["C", "7", "8", "9", "4", "5", "6", "1", "2", "3", "0", "=", "+", "-", "x", "\u00d7", "\u00f7", "%"]
+    present = [k for k in keys if find(r, "^" + re.escape(k) + "$")]
+    log("A1-KEYS " + ",".join(present))
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-1.txt", lc)
+    fatal = [l for l in lc.splitlines() if "FATAL EXCEPTION" in l]
+    log("A1-FATAL %d" % len(fatal))
+    for l in fatal[:6]:
+        log("A1L " + l[:190])
+
+    # ---------------- item 2: PIN setup then unlock into the vault
+    log("ALA-ITEM2-start")
     for attempt in (1, 2):
-        r = dump("ALA1-try%d" % attempt)
+        r = dump("A2-setup%d" % attempt)
+        show(r, "A2-setup%d" % attempt)
+        log("A2-setup%d-TEXT %s" % (attempt, top_text(r)[:400]))
         f1 = find(r, r"pin1")
         f2 = find(r, r"pin2")
         if not f1 or not f2:
             break
-        tap(f1[0][0], f1[0][1], "ALA-pin1-%d" % attempt)
-        time.sleep(1)
+        tap(f1[0][0], f1[0][1], "A2-pin1-%d" % attempt)
         type_pin(PIN)
-        tap(f2[0][0], f2[0][1], "ALA-pin2-%d" % attempt)
-        time.sleep(1)
+        tap(f2[0][0], f2[0][1], "A2-pin2-%d" % attempt)
         type_pin(PIN)
         time.sleep(1)
-        r = dump("ALA1-filled%d" % attempt)
-        log("ALA1-filled%d-TEXT %s" % (attempt, top_text(r)[:400]))
+        r = dump("A2-filled%d" % attempt)
+        log("A2-filled%d-TEXT %s" % (attempt, top_text(r)[:300]))
         sv = find(r, r"^SAVE$")
         if sv:
-            tap(sv[0][0], sv[0][1], "ALA-save-%d" % attempt)
+            tap(sv[0][0], sv[0][1], "A2-save-%d" % attempt)
         time.sleep(7)
-        shot("ALA2-after-setup-%d" % attempt)
-        r = dump("ALA2-%d" % attempt)
-        show(r, "ALA2-%d" % attempt)
-        log("ALA2-%d-TEXT %s" % (attempt, top_text(r)[:500]))
-        if not find(r, r"Set vault PIN"):
+        r = dump("A2-after%d" % attempt)
+        show(r, "A2-after%d" % attempt)
+        log("A2-after%d-TEXT %s" % (attempt, top_text(r)[:400]))
+        if not find(r, r"pin1"):
             break
-    log("ALA-PIN: random 6 digits, not logged")
-    # relaunch and unlock with the keypad
-    shell("am force-stop %s" % APKG)
-    time.sleep(2)
+    log("A2-PIN random, not logged")
+    # unlock: PIN then =
     shell("am start -n %s" % CALC)
     time.sleep(7)
-    shot("ALA3-calc")
-    r = dump("ALA3")
-    show(r, "ALA3")
-    log("ALA3-TEXT " + top_text(r)[:600])
-    for i, d in enumerate(PIN):
-        h = find(r, r"^" + d + r"$")
-        if h:
-            tap(h[0][0], h[0][1], "ALA-key-%d" % i)
-        else:
-            log("ALA-key-%d missing" % i)
+    r = dump("A2-calc")
+    show(r, "A2-calc")
+    log("A2-calc-TEXT " + top_text(r)[:500])
+    type_pin(PIN)
     time.sleep(1)
+    r = dump("A2-typed")
+    log("A2-typed-TEXT " + top_text(r)[:300])
     eq = find(r, r"^=$")
     if eq:
-        tap(eq[0][0], eq[0][1], "ALA-eq")
+        tap(eq[0][0], eq[0][1], "A2-eq")
+    time.sleep(7)
+    shot("A2-vault")
+    r = dump("A2-vault")
+    show(r, "A2-vault")
+    log("A2-vault-TEXT " + top_text(r)[:800])
+    log("A2-FOCUS " + current_focus().replace("\n", " "))
+    log("A2-USER0 " + ("YES" if find(r, r"User 0") else "NO"))
+    log("A2-ITEM2-done")
+
+    # ---------------- item 3: import the codec probe and run it
+    log("ALA-ITEM3-start")
+    add = None
+    for pat in (r"^\+$", r"^ADD$", r"^Add$", r"Import", r"IMPORT", r"Install"):
+        add = find(r, pat)
+        if add:
+            log("A3-add-control " + pat)
+            break
+    if add:
+        tap(add[0][0], add[0][1], "A3-add")
+        time.sleep(4)
+        r = dump("A3-picker")
+        show(r, "A3-picker")
+        log("A3-picker-TEXT " + top_text(r)[:500])
+        pick_file("A3")
+        time.sleep(6)
+        shot("A3-after-import")
+        r = dump("A3-after-import")
+        show(r, "A3-after-import")
+        log("A3-after-import-TEXT " + top_text(r)[:600])
+    else:
+        log("A3: no add/import control found")
+    # launch the imported app
+    h = find(r, r"probe|codec")
+    if h:
+        tap(h[0][0], h[0][1], "A3-launch-probe")
+        time.sleep(9)
+        shot("A3-probe")
+        r = dump("A3-probe")
+        show(r, "A3-probe")
+        log("A3-probe-TEXT " + top_text(r)[:500])
+        log("A3-HEX " + ("FOUND" if find(r, r"FOUND") else ("MISSING" if find(r, r"MISSING") else "unknown")))
+    else:
+        log("A3: probe not in the list")
+
+    # ---------------- item 7: rename an app inside the vault
+    log("ALA-ITEM7-start")
+    shell("am start -n %s" % CALC)
     time.sleep(6)
-    shot("ALA4-after-pin")
-    r = dump("ALA4")
-    show(r, "ALA4")
-    log("ALA4-FOCUS " + current_focus().replace("\n", " "))
-    log("ALA4-TEXT " + top_text(r)[:800])
-    log("ALA4-PID " + shell("pidof %s" % APKG).strip())
-    # try to import the probe from the vault screen
-    for pat in (r"\+", r"ADD", r"Add", r"IMPORT", r"Import", r"install", r"APK"):
-        h = find(r, pat) if r is not None else None
-        if h:
-            log("ALA-import-candidate %s at %d,%d" % (pat, h[0][0], h[0][1]))
+    type_pin(PIN)
+    time.sleep(1)
+    r = dump("A7-calc")
+    eq = find(r, r"^=$")
+    if eq:
+        tap(eq[0][0], eq[0][1], "A7-eq")
+    time.sleep(7)
+    r = dump("A7-vault")
+    show(r, "A7-vault")
+    log("A7-vault-TEXT " + top_text(r)[:600])
+    row = find(r, r"probe|codec")
+    if row:
+        long_press(row[0][0], row[0][1], 1000, "A7-longpress")
+        r = dump("A7-menu")
+        show(r, "A7-menu")
+        log("A7-menu-TEXT " + top_text(r)[:500])
+        ren = find(r, r"Rename")
+        if ren:
+            tap(ren[0][0], ren[0][1], "A7-rename")
+            time.sleep(3)
+            r = dump("A7-dialog")
+            show(r, "A7-dialog")
+            log("A7-dialog-TEXT " + top_text(r)[:400])
+            box = find(r, r"EditText|name|Name")
+            if box:
+                tap(box[0][0], box[0][1], "A7-field")
+                shell("input keyevent KEYCODE_MOVE_END")
+                for _ in range(20):
+                    shell("input keyevent KEYCODE_DEL")
+                shell("input text MyProbe")
+                time.sleep(1)
+            sav = find(r, r"^Save$|^SAVE$|^OK$")
+            if sav:
+                tap(sav[0][0], sav[0][1], "A7-save")
+            time.sleep(4)
+            shot("A7-renamed")
+            r = dump("A7-renamed")
+            show(r, "A7-renamed")
+            log("A7-renamed-TEXT " + top_text(r)[:500])
+        else:
+            log("A7: no Rename item in the long-press menu")
+    else:
+        log("A7: no app row to long-press")
+
+    # ---------------- item 5/8: copy survives uninstalling the original
+    log("ALA-ITEM58-start")
+    log("A58-uninstall: " + shell("pm uninstall probe.codec").strip()[:120])
+    log("A58-installed: " + shell("pm list packages | grep -c probe.codec").strip())
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    type_pin(PIN)
+    time.sleep(1)
+    r = dump("A58-calc")
+    eq = find(r, r"^=$")
+    if eq:
+        tap(eq[0][0], eq[0][1], "A58-eq")
+    time.sleep(7)
+    r = dump("A58-vault")
+    show(r, "A58-vault")
+    log("A58-vault-TEXT " + top_text(r)[:600])
+    row = find(r, r"probe|codec|MyProbe")
+    if row:
+        tap(row[0][0], row[0][1], "A58-launch")
+        time.sleep(10)
+        shot("A58-launched")
+        r = dump("A58-launched")
+        show(r, "A58-launched")
+        log("A58-launched-TEXT " + top_text(r)[:500])
+        log("A58-FOCUS " + current_focus().replace("\n", " "))
+    else:
+        log("A58: app row gone from the list")
+
+    # ---------------- item 4: spaces, rename, persistence
+    log("ALA-ITEM4-start")
+    r = dump("A4-vault")
+    st = None
+    for pat in (r"Settings", r"SETTINGS", r"\u2699", r"More options"):
+        st = find(r, pat)
+        if st:
+            log("A4-settings-control " + pat)
+            break
+    if st:
+        tap(st[0][0], st[0][1], "A4-settings")
+        time.sleep(4)
+        r = dump("A4-settings")
+        show(r, "A4-settings")
+        log("A4-settings-TEXT " + top_text(r)[:600])
+        ns = find(r, r"New space|NEW SPACE|Add space|Create")
+        if ns:
+            tap(ns[0][0], ns[0][1], "A4-new-space")
+            time.sleep(5)
+            shot("A4-new-space")
+            r = dump("A4-after-new")
+            show(r, "A4-after-new")
+            log("A4-after-new-TEXT " + top_text(r)[:600])
+            ren = find(r, r"Rename")
+            if ren:
+                tap(ren[0][0], ren[0][1], "A4-rename")
+                time.sleep(3)
+                r = dump("A4-rename-dialog")
+                show(r, "A4-rename-dialog")
+                box = find(r, r"EditText")
+                if box:
+                    tap(box[0][0], box[0][1], "A4-field")
+                    shell("input text SpaceA")
+                sav = find(r, r"^Save$|^SAVE$|^OK$")
+                if sav:
+                    tap(sav[0][0], sav[0][1], "A4-save")
+                time.sleep(3)
+                shot("A4-renamed")
+                r = dump("A4-renamed")
+                show(r, "A4-renamed")
+                log("A4-renamed-TEXT " + top_text(r)[:600])
+            else:
+                log("A4: no Rename control on the spaces list")
+        else:
+            log("A4: no New space control")
+        # restart and check persistence
+        shell("am force-stop %s" % APKG)
+        time.sleep(2)
+        shell("am start -n %s" % CALC)
+        time.sleep(6)
+        type_pin(PIN)
+        time.sleep(1)
+        r = dump("A4-calc2")
+        eq = find(r, r"^=$")
+        if eq:
+            tap(eq[0][0], eq[0][1], "A4-eq2")
+        time.sleep(7)
+        shot("A4-after-restart")
+        r = dump("A4-after-restart")
+        show(r, "A4-after-restart")
+        log("A4-after-restart-TEXT " + top_text(r)[:800])
+    else:
+        log("A4: no settings control found")
     lc = shell("logcat -d -v time")
-    save("ala-logcat.txt", lc)
-    import re as _re
-    hits = [l for l in lc.splitlines() if _re.search(r"FATAL EXCEPTION|NoClassDefFoundError|commons\.codec|blackboxa32\.v2", l)]
+    save("ala-logcat-2.txt", lc)
+    hits = [l for l in lc.splitlines() if re.search(r"FATAL EXCEPTION|NoClassDefFoundError|commons\.codec|blackboxa32\.v2", l)]
     log("ALA-LOG %d lines" % len(hits))
     for l in hits[:25]:
         log("ALAL " + l[:190])
+    log("########## ALA done ##########")
 
 
 def save_mode_probe(tag="S"):
@@ -535,9 +736,9 @@ log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
 if os.path.exists("/tmp/apk/fm50c.part.0"):
     fm50_suite()
-if any(os.path.exists(p) for p in ("/tmp/apk/ala-v2-40-signed-fed754d0.apk", "/tmp/apk/ala-v2-39-signed-a600e39e.apk", "/tmp/apk/ala-v2-38-signed-53737179.apk")):
+if any(os.path.exists(p) for p in ("/tmp/apk/ala-v2-41-signed-80abbb80.apk", "/tmp/apk/ala-v2-40-signed-fed754d0.apk", "/tmp/apk/ala-v2-39-signed-a600e39e.apk")):
     ala_suite()
-    log("########## DONE (ala only) ##########")
+    log("########## DONE ##########")
     raise SystemExit(0)
 ensure_onboarded()
 
