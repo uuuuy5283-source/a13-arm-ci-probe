@@ -295,6 +295,118 @@ def open_apk_by_route(tag):
     return True
 
 
+
+def ala_suite():
+    """Drive the ala v2 vault app: calculator -> PIN -> vault, plus the codec probe."""
+    ALA = "/tmp/apk/ala-v2-38-signed-53737179.apk"
+    PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
+    APKG = "top.niunaijun.blackboxa32.v2"
+    log("########## ALA ##########")
+    log("ALA-install: " + run(["install", "-r", ALA]).strip()[-400:])
+    log("ALA-pkgs: " + shell("pm list packages | grep -i blackbox").strip().replace("\n", " ; ")[:300])
+    shell("logcat -c")
+    shell("am start -n %s/top.niunaijun.blackboxa.view.vault.CalculatorActivity" % APKG)
+    time.sleep(8)
+    shot("ALA1-calc")
+    r = dump("ALA1")
+    show(r, "ALA1")
+    log("ALA1-FOCUS " + current_focus().replace("\n", " "))
+    save("ALA1-text.txt", top_text(r))
+    log("ALA1-TEXT " + top_text(r)[:600])
+    # PIN entry: try a 4 digit pin, then '='
+    for digit in ("1", "2", "3", "4"):
+        h = find(r, r"^" + digit + r"$") if r is not None else None
+        if h:
+            tap(h[0][0], h[0][1], "ALA-pin-" + digit)
+        else:
+            log("ALA-pin-%s missing" % digit)
+    time.sleep(1)
+    shot("ALA2-pin")
+    r2 = dump("ALA2")
+    show(r2, "ALA2")
+    log("ALA2-TEXT " + top_text(r2)[:600])
+    eq = find(r2, r"^=$") if r2 is not None else None
+    if eq:
+        tap(eq[0][0], eq[0][1], "ALA-eq")
+    else:
+        log("ALA-eq missing")
+    time.sleep(4)
+    shot("ALA3-after-eq")
+    r3 = dump("ALA3")
+    show(r3, "ALA3")
+    log("ALA3-FOCUS " + current_focus().replace("\n", " "))
+    log("ALA3-TEXT " + top_text(r3)[:700])
+    # confirm / second entry if asked
+    for attempt in range(3):
+        r3 = dump("ALA4-%d" % attempt)
+        show(r3, "ALA4-%d" % attempt)
+        log("ALA4-%d-TEXT %s" % (attempt, top_text(r3)[:600]))
+        if r3 is None:
+            break
+        for digit in ("1", "2", "3", "4"):
+            h = find(r3, r"^" + digit + r"$")
+            if h:
+                tap(h[0][0], h[0][1], "ALA-pin2-" + digit)
+        eq = find(r3, r"^=$")
+        if eq:
+            tap(eq[0][0], eq[0][1], "ALA-eq2")
+        time.sleep(4)
+        shot("ALA5-vault-%d" % attempt)
+    log("ALA5-FOCUS " + current_focus().replace("\n", " "))
+    log("ALA5-TEXT " + top_text(dump("ALA5"))[:700])
+    if os.path.exists(PROBE):
+        log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-120:])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat.txt", lc)
+    import re as _re
+    hits = [l for l in lc.splitlines() if _re.search(r"FATAL EXCEPTION|NoClassDefFoundError|commons.codec|blackboxa32.v2", l)]
+    log("ALA-LOG %d lines" % len(hits))
+    for l in hits[:40]:
+        log("ALAL " + l[:200])
+
+
+
+def save_mode_probe(tag="S"):
+    """What does the app's own SAVE_FILE mode look like, and what does the top-bar tick do?"""
+    log("########## %s: save-mode probe ##########" % tag)
+    back_until(r"local.camerafiles", 6, tag + "-pre")
+    shell("am force-stop %s" % FMPKG)
+    time.sleep(2)
+    log(shell("am start -a local.camerafiles.merged.SAVE_FILE -d %s -t application/vnd.android.package-archive -n %s/local.camerafiles.merged.activity.MainActivity 2>&1" % (share_uri(), FMPKG)).strip()[:250])
+    time.sleep(9)
+    r = dump(tag + "1")
+    show(r, tag + "1")
+    log(tag + "1-TEXT " + top_text(r)[:400])
+    h = find(r, r"^Main storage$")
+    if h:
+        tap(h[0][0], h[0][1], tag + "-storage")
+    time.sleep(4)
+    r = dump(tag + "2")
+    show(r, tag + "2")
+    h = find(r, r"^Download$")
+    if h:
+        tap(h[0][0], h[0][1], tag + "-download")
+    time.sleep(4)
+    shot(tag + "3-download")
+    r = dump(tag + "3")
+    show(r, tag + "3")
+    log(tag + "3-TEXT " + top_text(r)[:500])
+    log(tag + "-ls-before: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
+    tick = find(r, r"^\u2713$") or find(r, r"^\u2714$")
+    if tick:
+        tap(tick[0][0], tick[0][1], tag + "-tick")
+        time.sleep(5)
+        shot(tag + "4-after-tick")
+        r4 = dump(tag + "4")
+        show(r4, tag + "4")
+        log(tag + "4-TEXT " + top_text(r4)[:500])
+        log(tag + "4-FOCUS " + current_focus().replace("\n", " "))
+    else:
+        log(tag + "-no tick button in the bar")
+    log(tag + "-ls-after: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
+    log(tag + "-ls-movies: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:300])
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -312,6 +424,11 @@ log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMP
 log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
+if os.path.exists("/tmp/apk/ala-v2-38-signed-53737179.apk"):
+    save_mode_probe("S")
+    ala_suite()
+    log("########## DONE (ala only) ##########")
+    raise SystemExit(0)
 ensure_onboarded()
 
 
