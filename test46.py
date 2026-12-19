@@ -208,7 +208,9 @@ shell("logcat -c")
 # ---------------------------------------------------------------- diag: root
 log("########## DIAG ##########")
 log(shell("id").strip())
-log(shell("adb root").strip()[:200])
+log(run(["root"]).strip()[:200])
+time.sleep(3)
+log("uid after root: " + shell("id").strip())
 time.sleep(2)
 
 # ---------------------------------------------------------------- A: share -> install
@@ -219,6 +221,7 @@ time.sleep(8)
 shot("A1-after-share")
 log("A1-FOCUS " + current_focus().replace("\n", " "))
 log("A1-CACHE: " + shell("ls -l /data/data/%s/cache/apks_in 2>&1" % FMPKG).strip().replace("\n", " ; "))
+log("A1-CACHE2: " + shell("ls -l /data/data/%s/cache 2>&1 | head -20" % FMPKG).strip().replace("\n", " ; "))
 log("A1-ACTIVITIES: " + shell("dumpsys activity activities | grep -E 'mResumedActivity|ResumedActivity' | head -3").strip().replace("\n", " ; "))
 log("A1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in|PackageInstaller|install' | tail -25").strip().replace("\n", " ; ")[:2000])
 ra = dump("A1")
