@@ -297,7 +297,7 @@ def open_apk_by_route(tag):
 
 
 def ala_suite():
-    """Drive the ala v2 vault app: PIN setup -> vault, then relaunch and unlock."""
+    """ala v2 vault: install, calculator, PIN setup, unlock, codec probe - per the runbook."""
     ALA = "/tmp/apk/ala-v2-38-signed-53737179.apk"
     PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
     APKG = "top.niunaijun.blackboxa32.v2"
@@ -305,71 +305,75 @@ def ala_suite():
     PIN = "1234"
     log("########## ALA ##########")
     log("ALA-install: " + run(["install", "-r", ALA]).strip()[-300:])
+    log("ALA-md5: " + shell("md5sum /tmp/apk/ala-v2-38-signed-53737179.apk 2>/dev/null").strip())
+    if os.path.exists(PROBE):
+        log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-100:])
     shell("logcat -c")
     shell("pm clear %s" % APKG)
     time.sleep(1)
     shell("am start -n %s" % CALC)
-    time.sleep(8)
-    shot("ALA1-first")
+    time.sleep(7)
+    shot("ALA1-open")
     r = dump("ALA1")
     show(r, "ALA1")
     log("ALA1-TEXT " + top_text(r)[:500])
+    log("ALA1-PID " + shell("pidof %s" % APKG).strip())
+    # first run: PIN setup form
     f1 = find(r, r"pin1")
     if f1:
         tap(f1[0][0], f1[0][1], "ALA-pin1")
         shell("input text " + PIN)
         time.sleep(1)
-    f2 = find(r, r"pin2")
-    if f2:
-        tap(f2[0][0], f2[0][1], "ALA-pin2")
-        shell("input text " + PIN)
-        time.sleep(1)
-    shot("ALA2-filled")
-    r = dump("ALA2")
-    show(r, "ALA2")
-    sv = find(r, r"^SAVE$")
-    if sv:
-        tap(sv[0][0], sv[0][1], "ALA-save")
-    time.sleep(7)
-    shot("ALA3-after-save")
-    r = dump("ALA3")
-    show(r, "ALA3")
-    log("ALA3-FOCUS " + current_focus().replace("\n", " "))
-    log("ALA3-TEXT " + top_text(r)[:700])
-    # relaunch: should now ask for the PIN, then open the vault
+        f2 = find(r, r"pin2")
+        if f2:
+            tap(f2[0][0], f2[0][1], "ALA-pin2")
+            shell("input text " + PIN)
+            time.sleep(1)
+        sv = find(r, r"^SAVE$")
+        if sv:
+            tap(sv[0][0], sv[0][1], "ALA-save")
+        time.sleep(6)
+        shot("ALA2-after-setup")
+        r = dump("ALA2")
+        show(r, "ALA2")
+        log("ALA2-TEXT " + top_text(r)[:500])
+    # relaunch and unlock with the keypad
     shell("am force-stop %s" % APKG)
     time.sleep(2)
     shell("am start -n %s" % CALC)
     time.sleep(7)
-    shot("ALA4-relaunch")
+    shot("ALA3-calc")
+    r = dump("ALA3")
+    show(r, "ALA3")
+    log("ALA3-TEXT " + top_text(r)[:600])
+    for d in ("1", "2", "3", "4"):
+        h = find(r, r"^" + d + r"$")
+        if h:
+            tap(h[0][0], h[0][1], "ALA-key-" + d)
+        else:
+            log("ALA-key-%s missing" % d)
+    time.sleep(1)
+    eq = find(r, r"^=$")
+    if eq:
+        tap(eq[0][0], eq[0][1], "ALA-eq")
+    time.sleep(6)
+    shot("ALA4-after-pin")
     r = dump("ALA4")
     show(r, "ALA4")
     log("ALA4-FOCUS " + current_focus().replace("\n", " "))
-    log("ALA4-TEXT " + top_text(r)[:700])
-    for step in range(3):
-        f = find(r, r"pin1|PIN|password")
-        if not f:
-            break
-        tap(f[0][0], f[0][1], "ALA-unlock-%d" % step)
-        shell("input text " + PIN)
-        time.sleep(1)
-        ok = find(r, r"^SAVE$|^UNLOCK$|^OK$|^=|^OPEN$")
-        if ok:
-            tap(ok[0][0], ok[0][1], "ALA-unlock-ok-%d" % step)
-        time.sleep(6)
-        shot("ALA5-after-unlock-%d" % step)
-        r = dump("ALA5-%d" % step)
-        show(r, "ALA5-%d" % step)
-        log("ALA5-%d-FOCUS %s" % (step, current_focus().replace("\n", " ")))
-        log("ALA5-%d-TEXT %s" % (step, top_text(r)[:800]))
-    if os.path.exists(PROBE):
-        log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-100:])
+    log("ALA4-TEXT " + top_text(r)[:800])
+    log("ALA4-PID " + shell("pidof %s" % APKG).strip())
+    # try to import the probe from the vault screen
+    for pat in (r"\+", r"ADD", r"Add", r"IMPORT", r"Import", r"install", r"APK"):
+        h = find(r, pat) if r is not None else None
+        if h:
+            log("ALA-import-candidate %s at %d,%d" % (pat, h[0][0], h[0][1]))
     lc = shell("logcat -d -v time")
     save("ala-logcat.txt", lc)
     import re as _re
     hits = [l for l in lc.splitlines() if _re.search(r"FATAL EXCEPTION|NoClassDefFoundError|commons\.codec|blackboxa32\.v2", l)]
     log("ALA-LOG %d lines" % len(hits))
-    for l in hits[:30]:
+    for l in hits[:25]:
         log("ALAL " + l[:190])
 
 
@@ -414,7 +418,7 @@ def save_mode_probe(tag="S"):
 def fm50_suite():
     """fm50: sharing a file must open the file manager in save mode with «حفظ هنا» in the bar."""
     log("########## M: fm50 save mode ##########")
-    parts = sorted(glob.glob("/tmp/apk/fm50b.part.*"))
+    parts = sorted(glob.glob("/tmp/apk/fm50c.part.*"))
     log("M-parts: %d" % len(parts))
     if not parts:
         log("M: no fm50 parts in the release")
@@ -480,12 +484,9 @@ log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMP
 log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
-if os.path.exists("/tmp/apk/fm50b.part.0"):
+if os.path.exists("/tmp/apk/fm50c.part.0"):
     fm50_suite()
-    log("########## DONE (fm50 only) ##########")
-    raise SystemExit(0)
 if os.path.exists("/tmp/apk/ala-v2-38-signed-53737179.apk"):
-    save_mode_probe("S")
     ala_suite()
     log("########## DONE (ala only) ##########")
     raise SystemExit(0)
