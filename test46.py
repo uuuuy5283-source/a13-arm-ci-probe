@@ -222,7 +222,7 @@ def tap_chooser(tag):
     if j:
         tap(j[0][0], j[0][1], tag + "-once")
     else:
-        tap(460, 1120, tag + "-once-fb")
+        log(tag + "-no Just once button; assuming the row tap launched the handler")
     time.sleep(5)
     shot(tag + "-installer")
     r3 = dump(tag + "-installer")
