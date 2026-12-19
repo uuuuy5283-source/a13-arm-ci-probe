@@ -746,14 +746,14 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
-_fp = sorted(glob.glob("/tmp/apk/fm52.part.*")) or sorted(glob.glob("/tmp/apk/fm51.part.*"))
+_fp = sorted(glob.glob("/tmp/apk/fm53.part.*")) or sorted(glob.glob("/tmp/apk/fm52.part.*"))
 if _fp:
-    with open("/tmp/apk/fm52.apk", "wb") as _f:
+    with open("/tmp/apk/fm53.apk", "wb") as _f:
         for _x in _fp:
             _f.write(open(_x, "rb").read())
     import hashlib as _hh
-    log("F-md5: " + _hh.md5(open("/tmp/apk/fm52.apk", "rb").read()).hexdigest())
-    log("F-install: " + run(["install", "-r", "/tmp/apk/fm52.apk"]).strip()[-300:])
+    log("F-md5: " + _hh.md5(open("/tmp/apk/fm53.apk", "rb").read()).hexdigest())
+    log("F-install: " + run(["install", "-r", "/tmp/apk/fm53.apk"]).strip()[-300:])
     log("F-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMPKG).strip())
@@ -818,6 +818,8 @@ log("B-SAVEHERE-LOG2 " + shell("logcat -d -s SaveHere:V | tail -6").strip().repl
 log("B-movies-after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:300])
 log("B-dl-after: " + shell("ls -l /sdcard/Download | grep -i fm46").strip().replace("\n", " ; ")[:300])
 log("B-any: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -10").strip().replace("\n", " ; ")[:400])
+log("########## DONE (quick save-flow run) ##########")
+raise SystemExit(0)
 
 
 
