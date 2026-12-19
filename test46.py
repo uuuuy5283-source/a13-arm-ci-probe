@@ -414,7 +414,7 @@ def save_mode_probe(tag="S"):
 def fm50_suite():
     """fm50: sharing a file must open the file manager in save mode with «حفظ هنا» in the bar."""
     log("########## M: fm50 save mode ##########")
-    parts = sorted(glob.glob("/tmp/apk/fm50.part.*"))
+    parts = sorted(glob.glob("/tmp/apk/fm50b.part.*"))
     log("M-parts: %d" % len(parts))
     if not parts:
         log("M: no fm50 parts in the release")
@@ -480,7 +480,7 @@ log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMP
 log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
-if os.path.exists("/tmp/apk/fm50.part.0"):
+if os.path.exists("/tmp/apk/fm50b.part.0"):
     fm50_suite()
     log("########## DONE (fm50 only) ##########")
     raise SystemExit(0)
