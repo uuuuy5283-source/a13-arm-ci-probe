@@ -171,6 +171,13 @@ def chooser_to_installer(tag):
 
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
+log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
+boot = shell("getprop sys.boot_completed").strip()
+log("boot_completed='" + boot + "'")
+if boot != "1":
+    log("DEVICE NOT AVAILABLE - the emulator did not come up on this runner")
+    log("########## DONE ##########")
+    raise SystemExit(0)
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
