@@ -377,9 +377,15 @@ def ala_suite():
             break
         tap(f1[0][0], f1[0][1], "A2-pin1-%d" % attempt)
         type_pin(PIN)
-        tap(f2[0][0], f2[0][1], "A2-pin2-%d" % attempt)
-        type_pin(PIN)
+        shell("input keyevent 4")
         time.sleep(1)
+        r = dump("A2-kb%d" % attempt)
+        f2 = find(r, r"pin2")
+        if f2:
+            tap(f2[0][0], f2[0][1], "A2-pin2-%d" % attempt)
+            type_pin(PIN)
+            shell("input keyevent 4")
+            time.sleep(1)
         r = dump("A2-filled%d" % attempt)
         log("A2-filled%d-TEXT %s" % (attempt, top_text(r)[:300]))
         sv = find(r, r"^SAVE$")
@@ -392,6 +398,11 @@ def ala_suite():
         if not find(r, r"pin1"):
             break
     log("A2-PIN random, not logged")
+    r = dump("A1b-calc")
+    show(r, "A1b-calc")
+    log("A1b-TEXT " + top_text(r)[:600])
+    present2 = [k for k in ["C", "7", "8", "9", "4", "5", "6", "1", "2", "3", "0", "=", "+", "-", "\u00d7", "\u00f7", "%"] if find(r, "^" + re.escape(k) + "$")]
+    log("A1b-KEYS " + ",".join(present2))
     # unlock: PIN then =
     shell("am start -n %s" % CALC)
     time.sleep(7)
@@ -399,6 +410,7 @@ def ala_suite():
     show(r, "A2-calc")
     log("A2-calc-TEXT " + top_text(r)[:500])
     type_pin(PIN)
+    shell("input keyevent 4")
     time.sleep(1)
     r = dump("A2-typed")
     log("A2-typed-TEXT " + top_text(r)[:300])
@@ -638,10 +650,10 @@ def save_mode_probe(tag="S"):
 def fm50_suite():
     """fm50: sharing a file must open the file manager with the save-here item in the top bar."""
     log("########## M: fm50 save-here flow ##########")
-    parts = sorted(glob.glob("/tmp/apk/fm50c.part.*"))
-    log("M-parts: %d" % len(parts))
+    parts = sorted(glob.glob("/tmp/apk/fm51.part.*")) or sorted(glob.glob("/tmp/apk/fm50c.part.*"))
+    log("M-parts: %d %s" % (len(parts), ",".join(os.path.basename(p) for p in parts)))
     if not parts:
-        log("M: no fm50 parts in the release")
+        log("M: no fm51/fm50c parts in the release")
         return
     with open("/tmp/apk/fm50.apk", "wb") as f:
         for p in parts:
