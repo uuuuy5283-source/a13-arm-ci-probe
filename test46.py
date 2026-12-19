@@ -204,6 +204,11 @@ log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
+# the user's phone already has all-files access; grant the same state before the flows
+log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMPKG).strip())
+log("appops: " + shell("appops set %s READ_EXTERNAL_STORAGE allow" % FMPKG).strip())
+log("appops: " + shell("appops set %s WRITE_EXTERNAL_STORAGE allow" % FMPKG).strip())
+log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 
 # ---------------------------------------------------------------- diag: root
 log("########## DIAG ##########")
