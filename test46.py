@@ -201,6 +201,8 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
+log("INSTALLED: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
+log("APK-MD5-ON-DEVICE: " + shell("md5sum /sdcard/Download/fm46.apk 2>/dev/null").strip())
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
@@ -228,7 +230,7 @@ log("A1-FOCUS " + current_focus().replace("\n", " "))
 log("A1-CACHE: " + shell("ls -l /data/data/%s/cache/apks_in 2>&1" % FMPKG).strip().replace("\n", " ; "))
 log("A1-CACHE2: " + shell("ls -l /data/data/%s/cache 2>&1 | head -20" % FMPKG).strip().replace("\n", " ; "))
 log("A1-ACTIVITIES: " + shell("dumpsys activity activities | grep -E 'mResumedActivity|ResumedActivity' | head -3").strip().replace("\n", " ; "))
-log("A1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in|PackageInstaller|install' | tail -25").strip().replace("\n", " ; ")[:2000])
+log("A1-LOGCAT: " + shell("logcat -d -v brief | grep -i -E 'ActivityNotFound|SecurityException|Permission Denial|FileProv|apks_in|PackageInstaller|FM47|direct:' | tail -25").strip().replace("\n", " ; ")[:2000])
 ra = dump("A1")
 show(ra, "A1")
 
