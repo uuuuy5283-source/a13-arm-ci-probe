@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Drive fm46 (vc 2105046) on redroid Android 13 over adb.
+"""Drive fm46 (vc 2105046) on redroid Android 13 over adb - pass 2.
 
-Exercises the four defects from the user's screen recording:
-  A  share -> «تثبيت التطبيق»  must open the system package installer
-  B  share -> «حفظ في مدير الملفات» must ask where, then save with the ✓
-  C  apps screen multi-select must keep two apps selected at once
-  D  opening an .apk (as the file manager does) must open the installer
-Saves screenshots + UI dumps + logcat into out/.
+Pass 1 showed the four flows but could not read two screens (uiautomator dump
+crashes on some windows). This pass adds system-level diagnostics for the
+installer flows, drives the save flow with coordinate taps, and captures the
+file manager screens for the multi-select flow.
 """
 import os, re, subprocess, time
 import xml.etree.ElementTree as ET
@@ -44,65 +42,65 @@ def save(name, text):
 
 def shot(tag):
     data = run(["exec-out", "screencap", "-p"], binary=True)
-    with open(os.path.join(OUT, "shot-%s.png" % tag), "wb") as f:
+    path = os.path.join(OUT, "shot-%s.png" % tag)
+    with open(path, "wb") as f:
         f.write(data)
     log("SHOT %s bytes=%d" % (tag, len(data)))
 
 
 def dump(tag):
-    shell("rm -f /sdcard/ui.xml")
-    shell("uiautomator dump /sdcard/ui.xml")
-    run(["pull", "/sdcard/ui.xml", os.path.join(OUT, "ui-%s.xml" % tag)])
+    xml = ""
+    for _ in range(3):
+        shell("rm -f /sdcard/ui.xml")
+        shell("uiautomator dump /sdcard/ui.xml")
+        xml = shell("cat /sdcard/ui.xml")
+        if xml.strip().startswith("<?xml"):
+            break
+        time.sleep(1)
+    if not xml.strip().startswith("<?xml"):
+        log("UI DUMP FAIL %s" % tag)
+        return None
     try:
-        return ET.parse(os.path.join(OUT, "ui-%s.xml" % tag)).getroot()
+        return ET.fromstring(xml)
     except Exception as e:
-        log("UI DUMP FAIL %s: %s" % (tag, e))
+        log("UI PARSE FAIL %s %s" % (tag, e))
         return None
 
 
 def items(root):
-    res = []
-    if root is None:
-        return res
     for n in root.iter("node"):
-        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
-        if not m:
-            continue
-        x1, y1, x2, y2 = map(int, m.groups())
-        res.append((n, (x1, y1, x2, y2), ((x1 + x2) // 2, (y1 + y2) // 2)))
-    return res
+        b = n.get("bounds", "")
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b)
+        c = None
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups())
+            c = ((x1 + x2) // 2, (y1 + y2) // 2)
+        yield n, b, c
 
 
-def show(root, tag, limit=80):
+def show(root, tag):
     log("---- UI %s ----" % tag)
     if root is None:
-        log("  (no dump)")
+        log(" (no dump)")
         return
-    k = 0
     for n, b, c in items(root):
-        t = n.get("text", "")
-        d = n.get("content-desc", "")
-        cl = n.get("class", "").split(".")[-1]
-        if not (t or d or n.get("clickable") == "true" or n.get("long-clickable") == "true"):
-            continue
-        log("  %s text=%r desc=%r id=%r click=%s long=%s bounds=%s" % (
-            cl, t, d, n.get("resource-id", ""), n.get("clickable"),
-            n.get("long-clickable"), b))
-        k += 1
-        if k >= limit:
-            break
+        t = (n.get("text", "") or "").strip()
+        d = (n.get("content-desc", "") or "").strip()
+        i = (n.get("resource-id", "") or "").strip()
+        if t or d:
+            log(" %s text='%s' desc='%s' id='%s' click=%s bounds=%s"
+                % (n.get("class", "").split(".")[-1], t[:60], d[:40], i, n.get("clickable"), b))
 
 
-def tap(x, y, tag=""):
-    log("TAP %s %d,%d" % (tag, x, y))
-    shell("input tap %d %d" % (x, y))
-    time.sleep(2)
-
-
-def longpress(x, y, ms=1200, tag=""):
-    log("LONGPRESS %s %d,%d %dms" % (tag, x, y, ms))
-    shell("input swipe %d %d %d %d %d" % (x, y, x, y, ms))
-    time.sleep(2)
+def top_text(root):
+    if root is None:
+        return ""
+    parts = []
+    for n, b, c in items(root):
+        t = (n.get("text", "") or n.get("content-desc", "")).strip()
+        if t:
+            parts.append(t)
+    return " | ".join(parts[:60])
 
 
 def find(root, pat, clickable=False):
@@ -115,19 +113,24 @@ def find(root, pat, clickable=False):
             continue
         if clickable and n.get("clickable") != "true":
             continue
-        return (c, n.get("text", "") or n.get("content-desc", ""))
+        if c:
+            return (c, (n.get("text", "") or n.get("content-desc", "")))
     return None
 
 
-def top_text(root):
-    if root is None:
-        return ""
-    parts = []
-    for n, b, c in items(root):
-        t = (n.get("text", "") or n.get("content-desc", "")).strip()
-        if t:
-            parts.append(t)
-    return " | ".join(parts[:40])
+def tap(x, y, tag=""):
+    log("TAP %s %d,%d" % (tag, x, y))
+    shell("input tap %d %d" % (x, y))
+    time.sleep(2)
+
+
+def tap_text(root, pat, tag):
+    hit = find(root, pat)
+    if not hit:
+        log("TAP-TEXT miss %s /%s" % (tag, pat))
+        return False
+    tap(hit[0][0], hit[0][1], "%s '%s'" % (tag, hit[1][:30]))
+    return True
 
 
 def share_uri():
@@ -149,147 +152,134 @@ def current_focus():
 log("########## SETUP ##########")
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
-log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-800:])
-log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-800:])  # second time = update path
+log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-600:])
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
-log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-300:])
-log(shell("ls -l /sdcard/Download").strip())
+log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-200:])
 shell("logcat -c")
+
+# ---------------------------------------------------------------- diagnostics
+log("########## DIAG: is there a package installer on this image? ##########")
+log(shell("pm list packages | grep -i -E 'installer|packageinstall'").strip())
+log("resolve VIEW package-archive:")
+log(shell("cmd package resolve-activity --brief -a android.intent.action.VIEW "
+          "-t application/vnd.android.package-archive 2>&1").strip()[:600])
+log("query-activities VIEW package-archive:")
+log(shell("cmd package query-activities --brief -a android.intent.action.VIEW "
+          "-t application/vnd.android.package-archive 2>&1").strip()[:600])
+log("shell VIEW of our content uri (control, no component):")
+log(shell("am start -a android.intent.action.VIEW -t application/vnd.android.package-archive "
+          "-d %s 2>&1" % share_uri()).strip()[:600])
+time.sleep(2)
+log("FOCUS " + current_focus())
+shot("X0-shell-view-apk")
+log("framework install via pm (control):")
+log(shell("pm install -r -d %s 2>&1" % APK).strip()[:400])
+log(shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -3" % FMPKG).strip())
 
 # ---------------------------------------------------------------- A: share -> install
 log("########## A: share -> install ##########")
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.ApksInstall",
              "-e android.intent.extra.STREAM " + share_uri())
-time.sleep(10)
+time.sleep(6)
 shot("A1-after-share-install")
 log("FOCUS " + current_focus())
 ra = dump("A1")
 show(ra, "A1")
 save("A1-text.txt", top_text(ra))
-log("A1-VERDICT installer=%s" % ("YES" if find(ra, r"تثبيت|Install|تحديث|Update|مثبّت|installer") else "NO"))
+foc = current_focus()
+log("A1-VERDICT installer=%s" % ("YES" if re.search(r"packageinstall", foc, re.I) else "NO"))
 
 # ---------------------------------------------------------------- D: open apk -> install
 log("########## D: open apk -> install ##########")
 shell("input keyevent 4")
 time.sleep(1)
 start_intent("android.intent.action.VIEW", "local.camerafiles.merged.ApksInstall")
-time.sleep(10)
+time.sleep(6)
 shot("D1-after-open-apk")
 log("FOCUS " + current_focus())
 rd = dump("D1")
 show(rd, "D1")
 save("D1-text.txt", top_text(rd))
-log("D1-VERDICT installer=%s" % ("YES" if find(rd, r"تثبيت|Install|تحديث|Update|مثبّت|installer") else "NO"))
+foc = current_focus()
+log("D1-VERDICT installer=%s" % ("YES" if re.search(r"packageinstall", foc, re.I) else "NO"))
 
 # ---------------------------------------------------------------- B: share -> save
 log("########## B: share -> save ##########")
 shell("input keyevent 4")
 time.sleep(1)
+log("Download before: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; "))
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
              "-e android.intent.extra.STREAM " + share_uri())
-time.sleep(9)
+time.sleep(4)
 shot("B1-savein-open")
 log("FOCUS " + current_focus())
 rb = dump("B1")
 show(rb, "B1")
 save("B1-text.txt", top_text(rb))
-
-# the folder picker should be up; pick Download then confirm
-hit = find(rb, r"Download|التنزيل|تنزيلات")
-if hit:
-    tap(hit[0][0], hit[0][1], tag="picker-download")
-    time.sleep(3)
-    rb2 = dump("B2")
-    show(rb2, "B2")
-    use = find(rb2, r"استخدام هذا المجلد|Use this folder|USE THIS FOLDER")
-    if use:
-        tap(use[0][0], use[0][1], tag="use-this-folder")
-        time.sleep(3)
-        rb3 = dump("B3")
-        show(rb3, "B3")
-        allow = find(rb3, r"السماح|Allow")
-        if allow:
-            tap(allow[0][0], allow[0][1], tag="allow")
-            time.sleep(3)
-    else:
-        log("NO 'use this folder' CONTROL")
-else:
-    log("NO Download entry in picker")
-
+log("B1-VERDICT picker=%s" % ("YES" if "documentsui" in current_focus().lower() else "NO"))
+# pick the Download folder in the system picker, then confirm
+if not tap_text(rb, r"^Download$", "B2"):
+    tap(477, 878, "B2 Download fallback")
+shot("B2-picked-download")
+rb2 = dump("B2")
+show(rb2, "B2")
+if not tap_text(rb2, r"USE THIS FOLDER|استخدام هذا المجلد", "B3"):
+    tap(360, 1177, "B3 use-this-folder fallback")
 time.sleep(2)
-shot("B4-savein-after-pick")
-log("FOCUS " + current_focus())
+shot("B3-after-use-folder")
+rb3 = dump("B3")
+show(rb3, "B3")
+# SAF confirmation dialog
+if tap_text(rb3, r"^ALLOW$|^السماح$|Allow", "B3b allow"):
+    time.sleep(2)
+    shot("B3b-after-allow")
+    rb3 = dump("B3b")
+    show(rb3, "B3b")
+save("B4-text.txt", top_text(rb3))
+shot("B4-back-in-savein")
 rb4 = dump("B4")
 show(rb4, "B4")
-save("B4-text.txt", top_text(rb4))
-
-sav = find(rb4, r"حفظ هنا|حفظ|Save")
-if sav:
-    log("SAVE BUTTON %r" % (sav[1],))
-    tap(sav[0][0], sav[0][1], tag="save-here")
-    time.sleep(6)
-    shot("B5-after-save")
-    rb5 = dump("B5")
-    show(rb5, "B5")
-    save("B5-text.txt", top_text(rb5))
-else:
-    log("NO SAVE BUTTON FOUND on the save screen")
-log("DOWNLOAD DIR AFTER SAVE:")
-log(shell("ls -l /sdcard/Download").strip())
+save("B5-text.txt", top_text(rb4))
+saved = tap_text(rb4, r"حفظ هنا|حفظ|Save|✔", "B5 save")
+time.sleep(3)
+shot("B5-after-save")
+rb5 = dump("B5")
+show(rb5, "B5")
+log("SAVE-TAPPED %s" % saved)
+log("Download after: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; "))
+log("any saved copy: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
 
 # ---------------------------------------------------------------- C: multi-select
 log("########## C: multi-select ##########")
 shell("input keyevent 4")
 time.sleep(1)
-shell("am force-stop %s" % FMPKG)
-time.sleep(1)
-act = shell("cmd package resolve-activity --brief %s" % FMPKG).strip().splitlines()[-1].strip()
-log("ACTIVITY %r" % act)
-shell("am start -W -n %s" % act)
-time.sleep(10)
+log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:300])
+time.sleep(4)
 shot("C0-home")
 rc = dump("C0")
 show(rc, "C0")
 save("C0-text.txt", top_text(rc))
-
-apps = find(rc, r"تطبيقات|Apps|app", clickable=True)
-if apps:
-    log("APPS CONTROL %r" % (apps[1],))
-    tap(apps[0][0], apps[0][1], tag="apps")
-    time.sleep(6)
-    shot("C1-apps")
-    rc1 = dump("C1")
-    show(rc1, "C1")
-    save("C1-text.txt", top_text(rc1))
-    # long press the first tile-ish clickable in the grid area
-    cand = [c for n, b, c in items(rc1)
-            if n.get("clickable") == "true" and c[1] > 250 and c[1] < 1400]
-    log("GRID CANDIDATES %d" % len(cand))
-    if len(cand) >= 3:
-        longpress(cand[0][0], cand[0][1], tag="tile1")
-        shot("C2-one-selected")
-        rc2 = dump("C2")
-        show(rc2, "C2")
-        save("C2-text.txt", top_text(rc2))
-        tap(cand[2][0], cand[2][1], tag="tile2")
-        time.sleep(2)
-        shot("C3-two-selected")
-        rc3 = dump("C3")
-        show(rc3, "C3")
-        save("C3-text.txt", top_text(rc3))
-        log("C3-VERDICT %s" % top_text(rc3)[:200])
-    else:
-        log("NOT ENOUGH GRID CANDIDATES")
-else:
-    log("NO APPS CONTROL ON HOME")
+if not tap_text(rc, r"مدير الملفات", "C1 file manager"):
+    tap(360, 321, "C1 file manager fallback")
+time.sleep(4)
+shot("C1-filemanager")
+rc1 = dump("C1")
+show(rc1, "C1")
+save("C1-text.txt", top_text(rc1))
+log("FOCUS " + current_focus())
+# try to reach an apps / selection screen: scroll the file manager home
+shell("input swipe 360 900 360 400 400")
+time.sleep(2)
+shot("C2-scrolled")
+rc2 = dump("C2")
+show(rc2, "C2")
+save("C2-text.txt", top_text(rc2))
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
 save("logcat.txt", lc)
-fatal = [l for l in lc.splitlines() if "FATAL EXCEPTION" in l or ("AndroidRuntime" in l and "E " in l)]
-save("fatal.txt", "\n".join(fatal[:200]))
+fatal = [l for l in lc.splitlines() if "FATAL EXCEPTION" in l]
 log("FATAL LINES: %d" % len(fatal))
-for l in fatal[:20]:
-    log("  " + l)
-log("PID at end: %r" % shell("pidof %s" % FMPKG).strip())
+for l in fatal[:5]:
+    log(" " + l)
 log("########## DONE ##########")
