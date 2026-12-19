@@ -308,7 +308,8 @@ def ala_suite():
     PIN = "".join(random.choice("0123456789") for _ in range(6))
     log("########## ALA ##########")
     log("ALA-install: " + run(["install", "-r", ALA]).strip()[-300:])
-    log("ALA-md5: " + shell("md5sum " + ALA).strip())
+    import hashlib as _h
+    log("ALA-md5: " + _h.md5(open(ALA, "rb").read()).hexdigest())
     if os.path.exists(PROBE):
         log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-100:])
     shell("logcat -c")
@@ -321,25 +322,38 @@ def ala_suite():
     show(r, "ALA1")
     log("ALA1-TEXT " + top_text(r)[:500])
     log("ALA1-PID " + shell("pidof %s" % APKG).strip())
-    # first run: PIN setup form
-    f1 = find(r, r"pin1")
-    if f1:
-        tap(f1[0][0], f1[0][1], "ALA-pin1")
-        shell("input text " + PIN)
-        time.sleep(1)
+    # first run: PIN setup form - real key events (input text drops digits on this image)
+    def type_pin(pin):
+        for ch in pin:
+            shell("input keyevent KEYCODE_%s" % ch)
+            time.sleep(0.4)
+
+    for attempt in (1, 2):
+        r = dump("ALA1-try%d" % attempt)
+        f1 = find(r, r"pin1")
         f2 = find(r, r"pin2")
-        if f2:
-            tap(f2[0][0], f2[0][1], "ALA-pin2")
-            shell("input text " + PIN)
-            time.sleep(1)
+        if not f1 or not f2:
+            break
+        tap(f1[0][0], f1[0][1], "ALA-pin1-%d" % attempt)
+        time.sleep(1)
+        type_pin(PIN)
+        tap(f2[0][0], f2[0][1], "ALA-pin2-%d" % attempt)
+        time.sleep(1)
+        type_pin(PIN)
+        time.sleep(1)
+        r = dump("ALA1-filled%d" % attempt)
+        log("ALA1-filled%d-TEXT %s" % (attempt, top_text(r)[:400]))
         sv = find(r, r"^SAVE$")
         if sv:
-            tap(sv[0][0], sv[0][1], "ALA-save")
-        time.sleep(6)
-        shot("ALA2-after-setup")
-        r = dump("ALA2")
-        show(r, "ALA2")
-        log("ALA2-TEXT " + top_text(r)[:500])
+            tap(sv[0][0], sv[0][1], "ALA-save-%d" % attempt)
+        time.sleep(7)
+        shot("ALA2-after-setup-%d" % attempt)
+        r = dump("ALA2-%d" % attempt)
+        show(r, "ALA2-%d" % attempt)
+        log("ALA2-%d-TEXT %s" % (attempt, top_text(r)[:500]))
+        if not find(r, r"Set vault PIN"):
+            break
+    log("ALA-PIN: random 6 digits, not logged")
     # relaunch and unlock with the keypad
     shell("am force-stop %s" % APKG)
     time.sleep(2)
@@ -349,12 +363,12 @@ def ala_suite():
     r = dump("ALA3")
     show(r, "ALA3")
     log("ALA3-TEXT " + top_text(r)[:600])
-    for d in ("1", "2", "3", "4"):
+    for i, d in enumerate(PIN):
         h = find(r, r"^" + d + r"$")
         if h:
-            tap(h[0][0], h[0][1], "ALA-key-" + d)
+            tap(h[0][0], h[0][1], "ALA-key-%d" % i)
         else:
-            log("ALA-key-%s missing" % d)
+            log("ALA-key-%d missing" % i)
     time.sleep(1)
     eq = find(r, r"^=$")
     if eq:
@@ -419,8 +433,8 @@ def save_mode_probe(tag="S"):
 
 
 def fm50_suite():
-    """fm50: sharing a file must open the file manager in save mode with «حفظ هنا» in the bar."""
-    log("########## M: fm50 save mode ##########")
+    """fm50: sharing a file must open the file manager with the save-here item in the top bar."""
+    log("########## M: fm50 save-here flow ##########")
     parts = sorted(glob.glob("/tmp/apk/fm50c.part.*"))
     log("M-parts: %d" % len(parts))
     if not parts:
@@ -429,45 +443,50 @@ def fm50_suite():
     with open("/tmp/apk/fm50.apk", "wb") as f:
         for p in parts:
             f.write(open(p, "rb").read())
-    log("M-md5: " + shell("md5sum /tmp/apk/fm50.apk").strip())
+    import hashlib
+    log("M-md5: " + hashlib.md5(open("/tmp/apk/fm50.apk", "rb").read()).hexdigest())
     log("M-install: " + run(["install", "-r", "/tmp/apk/fm50.apk"]).strip()[-300:])
     log("M-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
     shell("rm -f /sdcard/Movies/*")
     log("M-movies-before: " + shell("ls /sdcard/Movies").strip().replace("\n", " ; "))
+    shell("logcat -c")
     start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
                  "--eu android.intent.extra.STREAM " + share_uri())
-    time.sleep(9)
+    time.sleep(4)
+    log("M-FOCUS-early " + current_focus().replace("\n", " "))
+    log("M-SAVEHERE-LOG1 " + shell("logcat -d -s SaveHere:V | tail -6").strip().replace("\n", " || ")[:700])
+    time.sleep(5)
     shot("M1-after-share")
     r = dump("M1")
     show(r, "M1")
     log("M1-FOCUS " + current_focus().replace("\n", " "))
     log("M1-TEXT " + top_text(r)[:700])
-    h = find(r, r"^Main storage$")
-    if h:
-        tap(h[0][0], h[0][1], "M2-storage")
-    time.sleep(4)
-    r = dump("M2")
-    show(r, "M2")
-    log("M2-TEXT " + top_text(r)[:500])
-    h = find(r, r"^Movies$")
-    if h:
-        tap(h[0][0], h[0][1], "M3-movies")
-    time.sleep(4)
-    shot("M3-in-movies")
-    r = dump("M3")
-    show(r, "M3")
-    log("M3-TEXT " + top_text(r)[:700])
+    log("M1-picker=" + ("YES" if "documentsui" in current_focus() else "NO"))
     h = find(r, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
+    if not h:
+        mo = find(r, r"More options")
+        if mo:
+            tap(mo[0][0], mo[0][1], "M1b-overflow")
+            time.sleep(3)
+            r = dump("M1b")
+            show(r, "M1b")
+            log("M1b-TEXT " + top_text(r)[:600])
+            h = find(r, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
     if h:
-        tap(h[0][0], h[0][1], "M4-save-here")
+        tap(h[0][0], h[0][1], "M2-save-here")
+        time.sleep(5)
+        shot("M2-after-save-here")
+        r = dump("M2")
+        show(r, "M2")
+        log("M2-TEXT " + top_text(r)[:700])
     else:
-        log("M4: no save-here item in the bar")
-    time.sleep(6)
-    shot("M4-after-save")
-    r = dump("M4")
-    show(r, "M4")
-    log("M4-TEXT " + top_text(r)[:700])
+        log("M2: no save-here item anywhere")
+        shot("M2-no-item")
+    log("M-SAVEHERE-LOG2 " + shell("logcat -d -s SaveHere:V | tail -8").strip().replace("\n", " || ")[:900])
     log("M-movies-after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:400])
+    log("M-sdroot-after: " + shell("ls -l /sdcard | grep -i fm46").strip().replace("\n", " ; ")[:400])
+    log("M-dl-after: " + shell("ls -l /sdcard/Download | grep -i apk").strip().replace("\n", " ; ")[:400])
+    log("M-FOCUS-end " + current_focus().replace("\n", " "))
 
 
 # ---------------------------------------------------------------- setup
