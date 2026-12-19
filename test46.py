@@ -385,6 +385,8 @@ time.sleep(2)
 # ---------------------------------------------------------------- C: multi-select
 log("########## C: multi-select ##########")
 back_until(r"local.camerafiles", 6, "C-pre")
+shell("am force-stop %s" % FMPKG)
+time.sleep(2)
 log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:200])
 time.sleep(4)
 rc = dump("C0")
@@ -393,24 +395,24 @@ shot("C0-hub")
 hit = find(rc, r"^\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a$")
 if hit:
     tap(hit[0][0], hit[0][1], "C1-filemanager")
-    time.sleep(4)
-# get to a folder with more than one item: Main storage -> Download
-for i in range(4):
-    rc = dump("C2-%d" % i)
-    show(rc, "C2-%d" % i)
-    if find(rc, r"^Main storage$"):
-        break
-    home = find(rc, r"^Home$")
-    if home:
-        tap(home[0][0], home[0][1], "C2-home-%d" % i)
-    else:
-        shell("input keyevent 4")
-    time.sleep(3)
-tap_text(rc, r"^Main storage$", "C3-storage", fallback=(138, 359))
+else:
+    tap(360, 321, "C1-filemanager-fb")
+time.sleep(4)
+rc = dump("C2")
+show(rc, "C2")
+hit = find(rc, r"^Main storage$")
+if hit:
+    tap(hit[0][0], hit[0][1], "C2-storage")
+else:
+    tap(138, 359, "C2-storage-fb")
 time.sleep(4)
 rc = dump("C3")
 show(rc, "C3")
-tap_text(rc, r"^Download$", "C4-download", fallback=(220, 638))
+hit = find(rc, r"^Download$")
+if hit:
+    tap(hit[0][0], hit[0][1], "C3-download")
+else:
+    tap(220, 638, "C3-download-fb")
 time.sleep(4)
 shot("C4-download")
 rc = dump("C4")
@@ -551,6 +553,20 @@ if HAVE_FIX and HAVE_ORIG:
     log("I6-FOCUS " + current_focus().replace("\n", " "))
     r6 = dump("I6")
     show(r6, "I6")
+
+# ---------------------------------------------------------------- J: SAVE_FILE mode probe
+log("########## J: SAVE_FILE mode probe ##########")
+back_until(r"local.camerafiles", 6, "J-pre")
+shell("am force-stop %s" % FMPKG)
+time.sleep(2)
+log(shell("am start -a local.camerafiles.merged.SAVE_FILE -d %s -t application/vnd.android.package-archive -n %s/local.camerafiles.merged.activity.MainActivity 2>&1" % (share_uri(), FMPKG)).strip()[:300])
+time.sleep(9)
+shot("J1-save-mode")
+rj = dump("J1")
+show(rj, "J1")
+log("J1-FOCUS " + current_focus().replace("\n", " "))
+save("J1-text.txt", top_text(rj))
+log("J1-TEXT " + top_text(rj)[:600])
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
