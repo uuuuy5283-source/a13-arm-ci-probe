@@ -224,6 +224,43 @@ def ensure_onboarded():
     return r
 
 
+
+def open_apk_by_route(tag):
+    """Flow 4 by the real route: app home -> Download -> tap fm46.apk."""
+    shell("input keyevent 4")
+    time.sleep(2)
+    shell("am start -n %s/local.camerafiles.merged.HubActivity" % FMPKG)
+    time.sleep(4)
+    r = dump(tag + "-hub")
+    show(r, tag + "-hub")
+    tap_text(r, r"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a", tag + "-fm", fallback=(360, 321))
+    time.sleep(4)
+    r = dump(tag + "-home")
+    show(r, tag + "-home")
+    save(tag + "-home.txt", top_text(r))
+    hit = find(r, r"^(Download|Downloads|\u0627\u0644\u062a\u0646\u0632\u064a\u0644\u0627\u062a)$") if r else None
+    if not hit:
+        log(tag + "-ROUTE: no Download tile on the home screen")
+        return False
+    tap(hit[0][0], hit[0][1], tag + "-download")
+    time.sleep(4)
+    shot(tag + "-download")
+    r = dump(tag + "-dl")
+    show(r, tag + "-dl")
+    save(tag + "-dl.txt", top_text(r))
+    hit = find(r, r"fm46\.apk") if r else None
+    if not hit:
+        log(tag + "-ROUTE: fm46.apk not visible in Download")
+        return False
+    tap(hit[0][0], hit[0][1], tag + "-apk")
+    time.sleep(8)
+    shot(tag + "-after-open")
+    log(tag + "-FOCUS " + current_focus().replace("\n", " "))
+    r = dump(tag + "-res")
+    show(r, tag + "-res")
+    return True
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -296,6 +333,7 @@ tap_chooser("A2")
 
 # ---------------------------------------------------------------- D: open apk -> install
 log("########## D: open apk -> install ##########")
+log("D-ROUTE-OK " + str(open_apk_by_route("D")))
 shell("input keyevent 4")
 time.sleep(2)
 start_intent("android.intent.action.VIEW", "local.camerafiles.merged.ApksInstall")
