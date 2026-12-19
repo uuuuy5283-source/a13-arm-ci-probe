@@ -5,7 +5,7 @@ Pass 2 proved the share/open flows reach the system "Open with" chooser.
 This pass taps through the chooser into the real Package installer, completes
 the save flow into an allowed folder, and walks onboarding to the apps list.
 """
-import os, re, subprocess, time
+import glob, os, re, subprocess, time
 import xml.etree.ElementTree as ET
 
 DEV = os.environ.get("ANDROID_SERIAL", "localhost:5555")
@@ -271,7 +271,7 @@ def open_apk_by_route(tag):
     r = dump(tag + "-dl")
     show(r, tag + "-dl")
     save(tag + "-dl.txt", top_text(r))
-    hit = find(r, r"fm46\\.apk") if r is not None else None
+    hit = find(r, r"fm46\.apk") if r is not None else None
     if not hit:
         log(tag + "-ROUTE: fm46.apk not visible in Download")
         return False
@@ -377,35 +377,28 @@ log("########## C: multi-select ##########")
 back_until(r"local.camerafiles", 6, "C-pre")
 log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:200])
 time.sleep(4)
-shot("C0-hub")
 rc = dump("C0")
 show(rc, "C0")
-tap_text(rc, r"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a", "C1-filemanager", fallback=(360, 321))
-time.sleep(4)
-for i in range(8):
-    rc1 = dump("C1-%d" % i)
-    show(rc1, "C1-%d" % i)
-    if rc1 is None:
+shot("C0-hub")
+hit = find(rc, r"^\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a$")
+if hit:
+    tap(hit[0][0], hit[0][1], "C1-filemanager")
+    time.sleep(4)
+for i in range(4):
+    rc = dump("C2-%d" % i)
+    show(rc, "C2-%d" % i)
+    if find(rc, r"^Apps$"):
         break
-    if find(rc1, r"switch_widget"):
-        sw = find(rc1, r"switch_widget")
-        tap(sw[0][0], sw[0][1], "C1-switch")
-        time.sleep(2)
-        shot("C1-after-switch")
+    home = find(rc, r"^Home$")
+    if home:
+        tap(home[0][0], home[0][1], "C2-home-%d" % i)
+    else:
         shell("input keyevent 4")
-        time.sleep(3)
-        break
-    if find(rc1, r"NEXT|التالي"):
-        shot("C1-%d-onboard" % i)
-        tap_text(rc1, r"NEXT|التالي", "C1-next-%d" % i)
-        time.sleep(2)
-        continue
-    break
-time.sleep(3)
+    time.sleep(3)
 shot("C2-home")
-rc2 = dump("C2")
-show(rc2, "C2")
-save("C2-text.txt", top_text(rc2))
+save("C2-text.txt", top_text(rc))
+
+
 def fnodes(root):
     if root is None:
         return []
@@ -481,7 +474,7 @@ time.sleep(3)
 shot("B3-permission")
 rb3 = dump("B3")
 show(rb3, "B3")
-hit = find(rb3, r"Allow")
+hit = find(rb3, r"^ALLOW$")
 if hit:
     tap(hit[0][0], hit[0][1], "B3b-allow")
 else:
@@ -505,6 +498,45 @@ log("B5-FOCUS " + current_focus().replace("\n", " "))
 log("B5-TEXT " + top_text(rb5)[:600])
 log("Movies after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 log("any fm46: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
+
+# ---------------------------------------------------------------- I: install test
+log("########## I: install test (manus file) ##########")
+
+
+def cat_parts(prefix, out):
+    parts = sorted(glob.glob("/tmp/apk/%s.part.*" % prefix))
+    log("parts %s: %d" % (prefix, len(parts)))
+    if not parts:
+        return False
+    with open(out, "wb") as f:
+        for p in parts:
+            f.write(open(p, "rb").read())
+    return True
+
+
+HAVE_FIX = cat_parts("rel_fix", "/tmp/apk/fix.apk")
+HAVE_ORIG = cat_parts("rel_orig", "/tmp/apk/orig.apk")
+log("I-parts fix=%s orig=%s" % (HAVE_FIX, HAVE_ORIG))
+if not (HAVE_FIX and HAVE_ORIG):
+    log("I: skipped, release assets not present")
+if HAVE_FIX and HAVE_ORIG:
+    log("I-md5: " + shell("md5sum /tmp/apk/fix.apk /tmp/apk/orig.apk 2>&1").strip().replace("\n", " ; "))
+    shell("am force-stop %s" % FMPKG)
+    log("I-uninstall: " + shell("pm uninstall %s 2>&1" % FMPKG).strip()[:200])
+    log("I1-install ORIGINAL: " + run(["install", "/tmp/apk/orig.apk"]).strip()[-500:])
+    log("I1-present: " + shell("pm list packages %s 2>&1" % FMPKG).strip()[:120])
+    log("I2-install FIXED: " + run(["install", "/tmp/apk/fix.apk"]).strip()[-500:])
+    log("I2-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime' | head -4" % FMPKG).strip().replace("\n", " ; "))
+    log("I3-marker: " + shell("run-as %s sh -c 'echo keepme > files/marker.txt; cat files/marker.txt' 2>&1" % FMPKG).strip()[:200])
+    log("I4-reinstall -r (no -d): " + run(["install", "-r", "/tmp/apk/fix.apk"]).strip()[-500:])
+    log("I5-marker after: " + shell("run-as %s cat files/marker.txt 2>&1" % FMPKG).strip()[:160])
+    log("I5-state: " + shell("dumpsys package %s | grep -E 'versionCode|firstInstallTime|lastUpdateTime' | head -3" % FMPKG).strip().replace("\n", " ; "))
+    shell("am start -n %s/local.camerafiles.merged.HubActivity" % FMPKG)
+    time.sleep(8)
+    shot("I6-app-runs")
+    log("I6-FOCUS " + current_focus().replace("\n", " "))
+    r6 = dump("I6")
+    show(r6, "I6")
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
