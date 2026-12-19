@@ -1,0 +1,93 @@
+name: fm50-ci
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fm50-ci
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch apk from draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/apk
+          REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true)][0].id')
+          test -n "$REL" || { echo "NO DRAFT RELEASE"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/releases/$REL/assets" --jq '.[] | "\(.id) \(.name)"' > /tmp/assets.txt
+          cat /tmp/assets.txt
+          while read -r aid name; do
+            echo "get $name"
+            curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$aid" -o "/tmp/apk/$name"
+          done < /tmp/assets.txt
+          ls -l /tmp/apk
+          cat /tmp/apk/fm53.part.0 /tmp/apk/fm53.part.1 > /tmp/apk/fm46.apk
+          md5sum /tmp/apk/fm46.apk
+          test "$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)" = "c0237432bcd9946b7de800cbba4d32d5" || { echo "APK MISMATCH"; exit 1; }
+          echo "APK OK"
+      - name: adb and kernel modules
+        run: |
+          set +e
+          sudo apt-get update -qq
+          sudo apt-get install -y adb 2>&1 | tail -2
+          adb version | head -1
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"; echo "binder_rc=$?"
+          sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
+          lsmod | grep -E 'binder|ashmem'
+      - name: start redroid
+        run: |
+          set +e
+          mkdir -p /home/runner/redroid-data
+          sudo docker run -d --privileged --name redroid -p 5555:5555 \
+            -v /home/runner/redroid-data:/data \
+            redroid/redroid:13.0.0-latest \
+            androidboot.redroid_gpu_mode=guest
+          echo "docker_rc=$?"
+          sleep 20
+          sudo docker ps -a
+          sudo docker logs redroid 2>&1 | tail -15
+      - name: wait for boot
+        run: |
+          set +e
+          adb kill-server
+          adb start-server
+          for i in $(seq 1 60); do
+            adb connect localhost:5555 >/dev/null 2>&1
+            st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            echo "t=$((i*10))s boot='$st' devs=$(adb devices | tail -n +2 | tr '\n' ' ')"
+            [ "$st" = "1" ] && break
+            sleep 10
+          done
+          adb devices
+          echo "boot-step done"
+          exit 0
+      - name: run tests
+        run: |
+          set +e
+          mkdir -p out
+          python3 test46.py 2>&1 | tee out/run.txt
+      - name: push results
+        if: always()
+        run: |
+          set +e
+          git config user.name "ci-probe"
+          git config user.email "ci-probe@users.noreply.github.com"
+          git checkout -B main origin/main
+          git add -A
+          git commit -m "fm50 run results" || echo "no changes"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+            git fetch origin main
+            git reset --soft origin/main
+            git add -A
+            git commit -m "run results (retry $i)" || true
+          done
+          exit 0
