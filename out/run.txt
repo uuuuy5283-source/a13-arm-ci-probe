@@ -5,24 +5,32 @@ boot_completed='1'
 Performing Streamed Install
 Success
 
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 483.9 MB/s (31891594 bytes in 0.063s)
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 569.4 MB/s (31891594 bytes in 0.053s)
 ########## A: share -> install ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras) }
-SHOT A1-chooser bytes=628598
+SHOT A1-chooser bytes=628546
+A2-chooser-appeared=False
+SHOT A2-chooser bytes=638503
 ---- UI A2-chooser ----
-TAP A2-pick-installer fallback 250,844
-SHOT A2-after-pick bytes=638579
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:169: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  hit = find(r, r"^Package installer$") if r else None
+TAP A2-pick-installer-fallback 250,844
+SHOT A2-after-pick bytes=638837
 ---- UI A2-after-pick ----
-TAP A2-just-once fallback 461,1120
-SHOT A2-installer bytes=638579
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:178: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  j = find(r2, r"^Just once$|^مرة واحدة$") if r2 else None
+TAP A2-just-once-fallback 461,1120
+SHOT A2-installer bytes=638837
 ---- UI A2-installer ----
-A2-FOCUS mCurrentFocus=Window{4c3c2db u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}   mFocusedApp=ActivityRecord{c466e83 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
+A2-FOCUS mCurrentFocus=Window{6e720d u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}   mFocusedApp=ActivityRecord{6121075 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
 A-VERDICT installer_screen=NO
 ########## D: open apk -> install ##########
 INTENT am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall ()
 
-SHOT D1-chooser bytes=654486
+SHOT D1-chooser bytes=654633
+D2-chooser-appeared=False
+SHOT D2-chooser bytes=654345
 ---- UI D2-chooser ----
  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
  TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
@@ -30,27 +38,31 @@ SHOT D1-chooser bytes=654486
  TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
  TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
-TAP D2-pick-installer fallback 250,844
-SHOT D2-after-pick bytes=22533
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:169: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  hit = find(r, r"^Package installer$") if r else None
+TAP D2-pick-installer-fallback 250,844
+SHOT D2-after-pick bytes=22140
 ---- UI D2-after-pick ----
  Button text='Camera' desc='' id='' click=true bounds=[273,550][447,682]
-TAP D2-just-once fallback 461,1120
-SHOT D2-installer bytes=16308
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:178: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  j = find(r2, r"^Just once$|^مرة واحدة$") if r2 else None
+TAP D2-just-once-fallback 461,1120
+SHOT D2-installer bytes=16028
 ---- UI D2-installer ----
  Button text='Camera' desc='' id='' click=true bounds=[273,550][447,682]
-D2-FOCUS mCurrentFocus=Window{77e0068 u0 com.android.gallery3d/com.android.gallery3d.app.GalleryActivity}   mFocusedApp=ActivityRecord{9f90387 u0 com.android.gallery3d/.app.GalleryActivity} t9}
+D2-FOCUS mCurrentFocus=Window{fa1be0 u0 com.android.gallery3d/com.android.gallery3d.app.GalleryActivity}   mFocusedApp=ActivityRecord{2eeeffe u0 com.android.gallery3d/.app.GalleryActivity} t9}
 D-VERDICT installer_screen=NO
 ########## B: share -> save ##########
 Movies before: total 0
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-picker bytes=70690
+SHOT B1-picker bytes=70533
 UI DUMP FAIL B1
 ---- UI B1 ----
  (no dump)
 B1-VERDICT picker=YES
 TAP B2-movies fallback 203,1001
-SHOT B2-movies-selected bytes=36924
+SHOT B2-movies-selected bytes=36732
 ---- UI B2 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
  TextView text='Movies' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][466,240]
@@ -63,27 +75,20 @@ SHOT B2-movies-selected bytes=36924
  TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
 TAP B3-use 'USE THIS FOLDER' 360,1136
-SHOT B3-after-use bytes=69245
+SHOT B3-after-use bytes=69095
 ---- UI B3 ----
  TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
  TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
  Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
  Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
-TAP B3b-allow 'Allow مدير الملفات to access f' 360,525
-SHOT B3b-after-allow bytes=69245
----- UI B3b ----
- TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
- TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
- Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
- Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
-SHOT B4-savein bytes=69245
+SHOT B4-savein bytes=69095
 ---- UI B4 ----
  TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
  TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
  Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
  Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
 TAP B5-save fallback 360,1100
-SHOT B5-after-save bytes=36473
+SHOT B5-after-save bytes=37113
 ---- UI B5 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
  TextView text='Movies' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][466,240]
@@ -95,12 +100,12 @@ SHOT B5-after-save bytes=36473
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
  TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-B5-FOCUS mCurrentFocus=Window{a6e868b u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{a266b7f u0 com.android.documentsui/.picker.PickActivity} t10}
+B5-FOCUS mCurrentFocus=Window{90666ea u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{2002a2e u0 com.android.documentsui/.picker.PickActivity} t10}
 Movies after: total 0
 any fm46 anywhere: 
 ########## C: multi-select ##########
 Starting: Intent { cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity }
-SHOT C0-hub bytes=32316
+SHOT C0-hub bytes=32702
 ---- UI C0 ----
  TextView text='الكاميرا والملفات' desc='' id='' click=false bounds=[64,112][656,177]
  Button text='الكاميرا' desc='' id='' click=true bounds=[64,177][656,273]
@@ -112,13 +117,13 @@ TAP C1-filemanager 'مدير الملفات' 360,321
  TextView text='File Manager +' desc='' id='' click=false bounds=[226,468][622,596]
  TextView text='Privacy Policy' desc='' id='local.camerafiles.merged2.plus2:id/privacy_policy' click=true bounds=[228,636][492,749]
  Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step1_next' click=true bounds=[40,1044][680,1164]
-SHOT C1-0-onboard bytes=30316
+SHOT C1-0-onboard bytes=30732
 TAP C1-next-0 'NEXT' 360,1104
 ---- UI C1-1 ----
  TextView text='Access request' desc='' id='' click=false bounds=[154,364][566,445]
  TextView text='Allow access to manage all files on your device.' desc='' id='local.camerafiles.merged2.plus2:id/step2description' click=false bounds=[0,445][720,616]
  Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step2_next' click=true bounds=[40,1044][680,1164]
-SHOT C1-1-onboard bytes=38125
+SHOT C1-1-onboard bytes=38537
 TAP C1-next-1 'NEXT' 360,1104
 ---- UI C1-2 ----
  FrameLayout text='' desc='All files access' id='com.android.settings:id/collapsing_toolbar' click=false bounds=[0,0][720,406]
@@ -127,14 +132,17 @@ TAP C1-next-1 'NEXT' 360,1104
  TextView text='3.7.2-three-76' desc='' id='com.android.settings:id/entity_header_summary' click=false bounds=[273,625][446,663]
  TextView text='Allow access to manage all files' desc='' id='android:id/title' click=false bounds=[48,727][544,828]
  TextView text='Allow this app to read, modify and delete all files on this ' desc='' id='android:id/title' click=false bounds=[48,948][688,1133]
-SHOT C2-home bytes=72759
+switch node ((632, 777), '')
+TAP C1-switch 632,777
+SHOT C1-after-switch bytes=43934
+---- UI C1-after-switch ----
+ TextView text='Allow ‎‫مدير الملفات‬‎ to send you notifications?' desc='' id='com.android.permissioncontroller:id/permission_message' click=false bounds=[98,460][622,563]
+ Button text='ALLOW' desc='' id='com.android.permissioncontroller:id/permission_allow_button' click=true bounds=[98,615][622,727]
+ Button text='DON’T ALLOW' desc='' id='com.android.permissioncontroller:id/permission_deny_button' click=true bounds=[98,735][622,847]
+SHOT C2-home bytes=46661
 ---- UI C2 ----
- FrameLayout text='' desc='All files access' id='com.android.settings:id/collapsing_toolbar' click=false bounds=[0,0][720,406]
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='مدير الملفات' desc='' id='com.android.settings:id/entity_header_title' click=false bounds=[270,566][449,621]
- TextView text='3.7.2-three-76' desc='' id='com.android.settings:id/entity_header_summary' click=false bounds=[273,625][446,663]
- TextView text='Allow access to manage all files' desc='' id='android:id/title' click=false bounds=[48,727][544,828]
- TextView text='Allow this app to read, modify and delete all files on this ' desc='' id='android:id/title' click=false bounds=[48,948][688,1133]
-apps entry التطبيقات|تطبيقات|Apps|التطبيق|app -> ((360, 203), '')
+ TextView text='Access request' desc='' id='' click=false bounds=[154,322][566,403]
+ TextView text='Notifications permission is required to display file operati' desc='' id='local.camerafiles.merged2.plus2:id/step3description' click=false bounds=[0,403][720,616]
+ Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step3_next' click=true bounds=[40,1044][680,1164]
 FATAL LINES: 3
 ########## DONE ##########
