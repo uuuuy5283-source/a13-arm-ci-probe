@@ -149,23 +149,43 @@ def current_focus():
     return shell("dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -3").strip()
 
 
+def wait_focus(pat, secs=40):
+    """Poll the focused window until it matches pat; return True on match."""
+    for _ in range(secs // 2):
+        f = current_focus()
+        if re.search(pat, f, re.I):
+            return True
+        time.sleep(2)
+    return False
+
+
 def chooser_to_installer(tag):
     """In the Open with chooser: pick Package installer, then Just once."""
+    ok = wait_focus(r"ResolverActivity", 40)
+    log("%s-chooser-appeared=%s" % (tag, ok))
+    shot(tag + "-chooser")
     r = dump(tag + "-chooser")
     show(r, tag + "-chooser")
-    ok = tap_text(r, r"^Package installer$", tag + "-pick-installer", fallback=(250, 844))
-    time.sleep(1)
+    hit = find(r, r"^Package installer$") if r else None
+    if hit:
+        tap(hit[0][0], hit[0][1], tag + "-pick-installer")
+    else:
+        tap(250, 844, tag + "-pick-installer-fallback")
+    time.sleep(2)
     shot(tag + "-after-pick")
     r2 = dump(tag + "-after-pick")
     show(r2, tag + "-after-pick")
-    tap_text(r2, r"^Just once$|^مرة واحدة$", tag + "-just-once", fallback=(461, 1120))
-    time.sleep(4)
+    j = find(r2, r"^Just once$|^مرة واحدة$") if r2 else None
+    if j:
+        tap(j[0][0], j[0][1], tag + "-just-once")
+    else:
+        tap(461, 1120, tag + "-just-once-fallback")
+    time.sleep(5)
     shot(tag + "-installer")
     r3 = dump(tag + "-installer")
     show(r3, tag + "-installer")
     save(tag + "-installer-text.txt", top_text(r3))
-    foc = current_focus()
-    log("%s-FOCUS %s" % (tag, foc.replace("\n", " ")))
+    log("%s-FOCUS %s" % (tag, current_focus().replace("\n", " ")))
     return r3
 
 
@@ -231,8 +251,8 @@ time.sleep(3)
 shot("B3-after-use")
 rb3 = dump("B3")
 show(rb3, "B3")
-if find(rb3, r"ALLOW|السماح|^Allow$"):
-    tap_text(rb3, r"ALLOW|السماح|^Allow$", "B3b-allow")
+if find(rb3, r"^ALLOW$|^السماح$"):
+    tap_text(rb3, r"^ALLOW$|^السماح$", "B3b-allow")
     time.sleep(3)
     shot("B3b-after-allow")
     rb3 = dump("B3b")
@@ -261,23 +281,35 @@ rc = dump("C0")
 show(rc, "C0")
 tap_text(rc, r"مدير الملفات", "C1-filemanager", fallback=(360, 321))
 time.sleep(4)
-# onboarding: tap NEXT / التالي while it is there
-for i in range(6):
+for i in range(8):
     rc1 = dump("C1-%d" % i)
     show(rc1, "C1-%d" % i)
-    if not find(rc1, r"NEXT|التالي|SKIP|تخطي"):
+    if rc1 is not None and find(rc1, r"All files access|الوصول إلى جميع الملفات|switch_widget"):
+        sw = find(rc1, r"switch_widget")
+        log("switch node %s" % (sw,))
+        if sw:
+            tap(sw[0][0], sw[0][1], "C1-switch")
+        else:
+            tap(660, 777, "C1-switch-fallback")
+        time.sleep(2)
+        shot("C1-after-switch")
+        rc1 = dump("C1-after-switch")
+        show(rc1, "C1-after-switch")
+        # leave settings
+        shell("input keyevent 4")
+        time.sleep(3)
         break
-    shot("C1-%d-onboard" % i)
-    tap_text(rc1, r"NEXT|التالي|SKIP|تخطي", "C1-next-%d" % i)
-    time.sleep(2)
+    if rc1 is not None and find(rc1, r"NEXT|التالي"):
+        shot("C1-%d-onboard" % i)
+        tap_text(rc1, r"NEXT|التالي", "C1-next-%d" % i)
+        time.sleep(2)
+        continue
+    break
+time.sleep(2)
 shot("C2-home")
 rc2 = dump("C2")
 show(rc2, "C2")
 save("C2-text.txt", top_text(rc2))
-# look for an apps entry
-for pat in (r"التطبيقات|تطبيقات|Apps|التطبيق|app",):
-    hit = find(rc2, pat)
-    log("apps entry %s -> %s" % (pat, hit))
 if find(rc2, r"التطبيقات|تطبيقات|Apps"):
     tap_text(rc2, r"التطبيقات|تطبيقات|Apps", "C3-apps")
     time.sleep(3)
@@ -285,6 +317,18 @@ if find(rc2, r"التطبيقات|تطبيقات|Apps"):
     rc3 = dump("C3")
     show(rc3, "C3")
     save("C3-text.txt", top_text(rc3))
+    # long-press two tiles if we got a grid
+    if rc3 is not None:
+        nodes = [c for n, b, c in items(rc3) if n.get("clickable") == "true" and c and c[1] > 300]
+        log("clickable nodes: %d" % len(nodes))
+        for idx, (x, y) in enumerate(nodes[:2]):
+            log("LONGPRESS %d,%d" % (x, y))
+            shell("input swipe %d %d %d %d 1200" % (x, y, x, y))
+            time.sleep(2)
+            shot("C4-select-%d" % idx)
+        rc4 = dump("C4")
+        show(rc4, "C4")
+        save("C4-text.txt", top_text(rc4))
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
