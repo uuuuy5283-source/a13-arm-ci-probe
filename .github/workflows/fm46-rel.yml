@@ -33,10 +33,10 @@ jobs:
           md5sum /tmp/apk/probe.txt
           test "$(md5sum /tmp/apk/probe.txt | cut -d' ' -f1)" = "0425542b37dde6d83a98df0ba3063266" || { echo "PROBE MISMATCH"; exit 1; }
           echo "--- apk reassembly ---"
-          cat /tmp/apk/fm47.part.0 /tmp/apk/fm47.part.1 /tmp/apk/fm47.part.2 > /tmp/apk/fm46.apk
+          cat /tmp/apk/fm48.part.0 /tmp/apk/fm48.part.1 /tmp/apk/fm48.part.2 > /tmp/apk/fm46.apk
           ls -l /tmp/apk/fm46.apk
           md5sum /tmp/apk/fm46.apk
-          test "$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)" = "53068f82717669667fa28d78da8b8455" || { echo "APK MISMATCH"; exit 1; }
+          test "$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)" = "9529ddb84a783b4a633278a1463ac800" || { echo "APK MISMATCH"; exit 1; }
           echo "APK OK"
       - name: adb and kernel modules
         run: |
