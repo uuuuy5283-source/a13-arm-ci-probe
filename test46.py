@@ -281,6 +281,16 @@ def open_apk_by_route(tag):
     log(tag + "-FOCUS " + current_focus().replace("\n", " "))
     r = dump(tag + "-res")
     show(r, tag + "-res")
+    upd = find(r, r"^UPDATE$") if r is not None else None
+    if upd:
+        tap(upd[0][0], upd[0][1], tag + "-update")
+        time.sleep(8)
+        shot(tag + "-after-update")
+        log(tag + "-UPDATE-FOCUS " + current_focus().replace("\n", " "))
+        r = dump(tag + "-upd")
+        show(r, tag + "-upd")
+        tap_chooser(tag + "-upd-inst")
+        return True
     tap_chooser(tag + "-inst")
     return True
 
@@ -405,8 +415,8 @@ def fnodes(root):
     return [c for n, b, c in items(root) if (n.get("resource-id") or "").endswith("/filename") and c]
 
 
-if find(rc2, r"Apps"):
-    tap_text(rc2, r"Apps", "C3-apps", fallback=(138, 843))
+if find(rc, r"^Apps$"):
+    tap_text(rc, r"^Apps$", "C3-apps", fallback=(138, 843))
     time.sleep(3)
     shot("C3-apps")
     rc3 = dump("C3")
