@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Drive fm46 (vc 2105046) on redroid Android 13 over adb - pass 2.
+"""Drive fm46 (vc 2105046) on redroid Android 13 over adb - pass 3.
 
-Pass 1 showed the four flows but could not read two screens (uiautomator dump
-crashes on some windows). This pass adds system-level diagnostics for the
-installer flows, drives the save flow with coordinate taps, and captures the
-file manager screens for the multi-select flow.
+Pass 2 proved the share/open flows reach the system "Open with" chooser.
+This pass taps through the chooser into the real Package installer, completes
+the save flow into an allowed folder, and walks onboarding to the apps list.
 """
 import os, re, subprocess, time
 import xml.etree.ElementTree as ET
@@ -42,8 +41,7 @@ def save(name, text):
 
 def shot(tag):
     data = run(["exec-out", "screencap", "-p"], binary=True)
-    path = os.path.join(OUT, "shot-%s.png" % tag)
-    with open(path, "wb") as f:
+    with open(os.path.join(OUT, "shot-%s.png" % tag), "wb") as f:
         f.write(data)
     log("SHOT %s bytes=%d" % (tag, len(data)))
 
@@ -124,13 +122,16 @@ def tap(x, y, tag=""):
     time.sleep(2)
 
 
-def tap_text(root, pat, tag):
+def tap_text(root, pat, tag, fallback=None):
     hit = find(root, pat)
-    if not hit:
-        log("TAP-TEXT miss %s /%s" % (tag, pat))
-        return False
-    tap(hit[0][0], hit[0][1], "%s '%s'" % (tag, hit[1][:30]))
-    return True
+    if hit:
+        tap(hit[0][0], hit[0][1], "%s '%s'" % (tag, hit[1][:30]))
+        return True
+    if fallback:
+        tap(fallback[0], fallback[1], "%s fallback" % tag)
+        return True
+    log("TAP-TEXT miss %s /%s" % (tag, pat))
+    return False
 
 
 def share_uri():
@@ -141,145 +142,146 @@ def start_intent(action, comp, extra=()):
     cmd = ("am start -a %s -t application/vnd.android.package-archive -d %s -n %s/%s %s"
            % (action, share_uri(), FMPKG, comp, extra))
     log("INTENT " + cmd)
-    log(shell(cmd).strip()[:500])
+    log(shell(cmd).strip()[:400])
 
 
 def current_focus():
     return shell("dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -3").strip()
 
 
+def chooser_to_installer(tag):
+    """In the Open with chooser: pick Package installer, then Just once."""
+    r = dump(tag + "-chooser")
+    show(r, tag + "-chooser")
+    ok = tap_text(r, r"^Package installer$", tag + "-pick-installer", fallback=(250, 844))
+    time.sleep(1)
+    shot(tag + "-after-pick")
+    r2 = dump(tag + "-after-pick")
+    show(r2, tag + "-after-pick")
+    tap_text(r2, r"^Just once$|^مرة واحدة$", tag + "-just-once", fallback=(461, 1120))
+    time.sleep(4)
+    shot(tag + "-installer")
+    r3 = dump(tag + "-installer")
+    show(r3, tag + "-installer")
+    save(tag + "-installer-text.txt", top_text(r3))
+    foc = current_focus()
+    log("%s-FOCUS %s" % (tag, foc.replace("\n", " ")))
+    return r3
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
-log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-600:])
+log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
-log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-200:])
+log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
-
-# ---------------------------------------------------------------- diagnostics
-log("########## DIAG: is there a package installer on this image? ##########")
-log(shell("pm list packages | grep -i -E 'installer|packageinstall'").strip())
-log("resolve VIEW package-archive:")
-log(shell("cmd package resolve-activity --brief -a android.intent.action.VIEW "
-          "-t application/vnd.android.package-archive 2>&1").strip()[:600])
-log("query-activities VIEW package-archive:")
-log(shell("cmd package query-activities --brief -a android.intent.action.VIEW "
-          "-t application/vnd.android.package-archive 2>&1").strip()[:600])
-log("shell VIEW of our content uri (control, no component):")
-log(shell("am start -a android.intent.action.VIEW -t application/vnd.android.package-archive "
-          "-d %s 2>&1" % share_uri()).strip()[:600])
-time.sleep(2)
-log("FOCUS " + current_focus())
-shot("X0-shell-view-apk")
-log("framework install via pm (control):")
-log(shell("pm install -r -d %s 2>&1" % APK).strip()[:400])
-log(shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -3" % FMPKG).strip())
 
 # ---------------------------------------------------------------- A: share -> install
 log("########## A: share -> install ##########")
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.ApksInstall",
              "-e android.intent.extra.STREAM " + share_uri())
-time.sleep(6)
-shot("A1-after-share-install")
-log("FOCUS " + current_focus())
-ra = dump("A1")
-show(ra, "A1")
-save("A1-text.txt", top_text(ra))
-foc = current_focus()
-log("A1-VERDICT installer=%s" % ("YES" if re.search(r"packageinstall", foc, re.I) else "NO"))
+time.sleep(5)
+shot("A1-chooser")
+r3 = chooser_to_installer("A2")
+log("A-VERDICT installer_screen=%s" % ("YES" if find(r3, r"install|تثبيت|Install|CANCEL|إلغاء") else "NO"))
+
+# back out of the installer
+shell("input keyevent 4")
+time.sleep(2)
+shell("input keyevent 4")
+time.sleep(2)
 
 # ---------------------------------------------------------------- D: open apk -> install
 log("########## D: open apk -> install ##########")
-shell("input keyevent 4")
-time.sleep(1)
 start_intent("android.intent.action.VIEW", "local.camerafiles.merged.ApksInstall")
-time.sleep(6)
-shot("D1-after-open-apk")
-log("FOCUS " + current_focus())
-rd = dump("D1")
-show(rd, "D1")
-save("D1-text.txt", top_text(rd))
-foc = current_focus()
-log("D1-VERDICT installer=%s" % ("YES" if re.search(r"packageinstall", foc, re.I) else "NO"))
+time.sleep(5)
+shot("D1-chooser")
+r3 = chooser_to_installer("D2")
+log("D-VERDICT installer_screen=%s" % ("YES" if find(r3, r"install|تثبيت|Install|CANCEL|إلغاء") else "NO"))
+shell("input keyevent 4")
+time.sleep(2)
+shell("input keyevent 4")
+time.sleep(2)
 
 # ---------------------------------------------------------------- B: share -> save
 log("########## B: share -> save ##########")
-shell("input keyevent 4")
-time.sleep(1)
-log("Download before: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; "))
+log("Movies before: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
              "-e android.intent.extra.STREAM " + share_uri())
-time.sleep(4)
-shot("B1-savein-open")
-log("FOCUS " + current_focus())
+time.sleep(5)
+shot("B1-picker")
 rb = dump("B1")
 show(rb, "B1")
-save("B1-text.txt", top_text(rb))
 log("B1-VERDICT picker=%s" % ("YES" if "documentsui" in current_focus().lower() else "NO"))
-# pick the Download folder in the system picker, then confirm
-if not tap_text(rb, r"^Download$", "B2"):
-    tap(477, 878, "B2 Download fallback")
-shot("B2-picked-download")
+tap_text(rb, r"^Movies$", "B2-movies", fallback=(203, 1001))
+shot("B2-movies-selected")
 rb2 = dump("B2")
 show(rb2, "B2")
-if not tap_text(rb2, r"USE THIS FOLDER|استخدام هذا المجلد", "B3"):
-    tap(360, 1177, "B3 use-this-folder fallback")
-time.sleep(2)
-shot("B3-after-use-folder")
+tap_text(rb2, r"USE THIS FOLDER|استخدام هذا المجلد", "B3-use", fallback=(360, 1136))
+time.sleep(3)
+shot("B3-after-use")
 rb3 = dump("B3")
 show(rb3, "B3")
-# SAF confirmation dialog
-if tap_text(rb3, r"^ALLOW$|^السماح$|Allow", "B3b allow"):
-    time.sleep(2)
+if find(rb3, r"ALLOW|السماح|^Allow$"):
+    tap_text(rb3, r"ALLOW|السماح|^Allow$", "B3b-allow")
+    time.sleep(3)
     shot("B3b-after-allow")
     rb3 = dump("B3b")
     show(rb3, "B3b")
 save("B4-text.txt", top_text(rb3))
-shot("B4-back-in-savein")
+shot("B4-savein")
 rb4 = dump("B4")
 show(rb4, "B4")
-save("B5-text.txt", top_text(rb4))
-saved = tap_text(rb4, r"حفظ هنا|حفظ|Save|✔", "B5 save")
-time.sleep(3)
+tap_text(rb4, r"حفظ هنا|حفظ|Save", "B5-save", fallback=(360, 1100))
+time.sleep(4)
 shot("B5-after-save")
 rb5 = dump("B5")
 show(rb5, "B5")
-log("SAVE-TAPPED %s" % saved)
-log("Download after: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; "))
-log("any saved copy: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
+log("B5-FOCUS " + current_focus().replace("\n", " "))
+log("Movies after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
+log("any fm46 anywhere: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
 
 # ---------------------------------------------------------------- C: multi-select
 log("########## C: multi-select ##########")
 shell("input keyevent 4")
 time.sleep(1)
-log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:300])
+log(shell("am start -n %s/local.camerafiles.merged.HubActivity 2>&1" % FMPKG).strip()[:200])
 time.sleep(4)
-shot("C0-home")
+shot("C0-hub")
 rc = dump("C0")
 show(rc, "C0")
-save("C0-text.txt", top_text(rc))
-if not tap_text(rc, r"مدير الملفات", "C1 file manager"):
-    tap(360, 321, "C1 file manager fallback")
+tap_text(rc, r"مدير الملفات", "C1-filemanager", fallback=(360, 321))
 time.sleep(4)
-shot("C1-filemanager")
-rc1 = dump("C1")
-show(rc1, "C1")
-save("C1-text.txt", top_text(rc1))
-log("FOCUS " + current_focus())
-# try to reach an apps / selection screen: scroll the file manager home
-shell("input swipe 360 900 360 400 400")
-time.sleep(2)
-shot("C2-scrolled")
+# onboarding: tap NEXT / التالي while it is there
+for i in range(6):
+    rc1 = dump("C1-%d" % i)
+    show(rc1, "C1-%d" % i)
+    if not find(rc1, r"NEXT|التالي|SKIP|تخطي"):
+        break
+    shot("C1-%d-onboard" % i)
+    tap_text(rc1, r"NEXT|التالي|SKIP|تخطي", "C1-next-%d" % i)
+    time.sleep(2)
+shot("C2-home")
 rc2 = dump("C2")
 show(rc2, "C2")
 save("C2-text.txt", top_text(rc2))
+# look for an apps entry
+for pat in (r"التطبيقات|تطبيقات|Apps|التطبيق|app",):
+    hit = find(rc2, pat)
+    log("apps entry %s -> %s" % (pat, hit))
+if find(rc2, r"التطبيقات|تطبيقات|Apps"):
+    tap_text(rc2, r"التطبيقات|تطبيقات|Apps", "C3-apps")
+    time.sleep(3)
+    shot("C3-apps")
+    rc3 = dump("C3")
+    show(rc3, "C3")
+    save("C3-text.txt", top_text(rc3))
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
 save("logcat.txt", lc)
 fatal = [l for l in lc.splitlines() if "FATAL EXCEPTION" in l]
 log("FATAL LINES: %d" % len(fatal))
-for l in fatal[:5]:
-    log(" " + l)
 log("########## DONE ##########")
