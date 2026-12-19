@@ -373,6 +373,44 @@ def ala_suite():
         log("ALAL " + l[:190])
 
 
+def save_mode_probe(tag="S"):
+    """What does the app's own SAVE_FILE mode look like, and what does the top-bar tick do?"""
+    log("########## %s: save-mode probe ##########" % tag)
+    back_until(r"local.camerafiles", 6, tag + "-pre")
+    shell("am force-stop %s" % FMPKG)
+    time.sleep(2)
+    log(shell("am start -a local.camerafiles.merged.SAVE_FILE -d %s -t application/vnd.android.package-archive -n %s/local.camerafiles.merged.activity.MainActivity 2>&1" % (share_uri(), FMPKG)).strip()[:250])
+    time.sleep(9)
+    r = dump(tag + "1")
+    show(r, tag + "1")
+    h = find(r, r"^Main storage$")
+    if h:
+        tap(h[0][0], h[0][1], tag + "-storage")
+    time.sleep(4)
+    r = dump(tag + "2")
+    show(r, tag + "2")
+    h = find(r, r"^Download$")
+    if h:
+        tap(h[0][0], h[0][1], tag + "-download")
+    time.sleep(4)
+    shot(tag + "3-download")
+    r = dump(tag + "3")
+    show(r, tag + "3")
+    log(tag + "3-TEXT " + top_text(r)[:500])
+    log(tag + "-ls-before: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
+    tick = find(r, r"^\u2713$")
+    if tick:
+        tap(tick[0][0], tick[0][1], tag + "-tick")
+        time.sleep(5)
+        shot(tag + "4-after-tick")
+        r4 = dump(tag + "4")
+        show(r4, tag + "4")
+        log(tag + "4-TEXT " + top_text(r4)[:500])
+    else:
+        log(tag + "-no tick button in the bar")
+    log(tag + "-ls-after: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
