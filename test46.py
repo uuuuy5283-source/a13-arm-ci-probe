@@ -298,14 +298,16 @@ def open_apk_by_route(tag):
 
 def ala_suite():
     """ala v2 vault: install, calculator, PIN setup, unlock, codec probe - per the runbook."""
-    ALA = "/tmp/apk/ala-v2-38-signed-53737179.apk"
+    ALA = "/tmp/apk/ala-v2-39-signed-a600e39e.apk"
+    if not os.path.exists(ALA):
+        ALA = "/tmp/apk/ala-v2-38-signed-53737179.apk"
     PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
     APKG = "top.niunaijun.blackboxa32.v2"
     CALC = APKG + "/top.niunaijun.blackboxa.view.vault.CalculatorActivity"
     PIN = "1234"
     log("########## ALA ##########")
     log("ALA-install: " + run(["install", "-r", ALA]).strip()[-300:])
-    log("ALA-md5: " + shell("md5sum /tmp/apk/ala-v2-38-signed-53737179.apk 2>/dev/null").strip())
+    log("ALA-md5: " + shell("md5sum " + ALA).strip())
     if os.path.exists(PROBE):
         log("ALA-push: " + run(["push", PROBE, "/sdcard/codec-probe.apk"]).strip()[-100:])
     shell("logcat -c")
@@ -486,7 +488,7 @@ log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
 if os.path.exists("/tmp/apk/fm50c.part.0"):
     fm50_suite()
-if os.path.exists("/tmp/apk/ala-v2-38-signed-53737179.apk"):
+if os.path.exists("/tmp/apk/ala-v2-39-signed-a600e39e.apk") or os.path.exists("/tmp/apk/ala-v2-38-signed-53737179.apk"):
     ala_suite()
     log("########## DONE (ala only) ##########")
     raise SystemExit(0)
