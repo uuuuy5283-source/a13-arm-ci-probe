@@ -5,7 +5,7 @@ Pass 2 proved the share/open flows reach the system "Open with" chooser.
 This pass taps through the chooser into the real Package installer, completes
 the save flow into an allowed folder, and walks onboarding to the apps list.
 """
-import glob, os, re, subprocess, time
+import glob, os, random, re, subprocess, time
 import xml.etree.ElementTree as ET
 
 DEV = os.environ.get("ANDROID_SERIAL", "localhost:5555")
@@ -304,7 +304,8 @@ def ala_suite():
     PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
     APKG = "top.niunaijun.blackboxa32.v2"
     CALC = APKG + "/top.niunaijun.blackboxa.view.vault.CalculatorActivity"
-    PIN = "1234"
+    import random
+    PIN = "".join(random.choice("0123456789") for _ in range(6))
     log("########## ALA ##########")
     log("ALA-install: " + run(["install", "-r", ALA]).strip()[-300:])
     log("ALA-md5: " + shell("md5sum " + ALA).strip())
