@@ -1,0 +1,78 @@
+name: fm46-pub
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fm46-pub
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: adb and kernel modules
+        run: |
+          set +e
+          sudo apt-get update -qq
+          sudo apt-get install -y adb 2>&1 | tail -2
+          adb version | head -1
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"; echo "binder_rc=$?"
+          sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
+          lsmod | grep -E 'binder|ashmem'
+      - name: fetch apk
+        run: |
+          set -e
+          mkdir -p /tmp/apk
+          curl -fL --retry 3 -o /tmp/apk/fm46.apk "${{ secrets.APK_URL }}"
+          ls -l /tmp/apk
+          md5sum /tmp/apk/fm46.apk
+      - name: start redroid
+        run: |
+          set +e
+          mkdir -p /home/runner/redroid-data
+          sudo docker run -d --privileged --name redroid -p 5555:5555 \
+            -v /home/runner/redroid-data:/data \
+            redroid/redroid:13.0.0-latest \
+            androidboot.redroid_gpu_mode=guest
+          echo "docker_rc=$?"
+          sleep 20
+          sudo docker ps -a
+          sudo docker logs redroid 2>&1 | tail -15
+      - name: wait for boot
+        run: |
+          set +e
+          adb connect localhost:5555
+          for i in $(seq 1 50); do
+            st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            echo "t=$((i*10))s boot='$st'"
+            [ "$st" = "1" ] && break
+            sleep 10
+          done
+          adb -s localhost:5555 shell getprop ro.product.cpu.abilist
+          adb -s localhost:5555 shell getprop ro.build.version.release
+          adb -s localhost:5555 shell getprop ro.build.version.sdk
+      - name: run tests
+        run: |
+          set +e
+          mkdir -p out
+          python3 test46.py 2>&1 | tee out/run.txt
+      - name: push results
+        if: always()
+        run: |
+          set +e
+          git config user.name "ci-probe"
+          git config user.email "ci-probe@users.noreply.github.com"
+          git checkout -B main origin/main
+          git add -A
+          git commit -m "fm46 run results" || echo "no changes"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+            git fetch origin main
+            git reset --soft origin/main
+            git add -A
+            git commit -m "run results (retry $i)" || true
+          done
+          exit 0
