@@ -48,9 +48,10 @@ def shot(tag):
 
 def dump(tag):
     xml = ""
-    for _ in range(3):
+    for att in range(4):
+        flag = " --compressed" if att % 2 else ""
         shell("rm -f /sdcard/ui.xml")
-        shell("uiautomator dump /sdcard/ui.xml")
+        shell("uiautomator dump%s /sdcard/ui.xml" % flag)
         xml = shell("cat /sdcard/ui.xml")
         if xml.strip().startswith("<?xml"):
             break
@@ -224,6 +225,53 @@ def ensure_onboarded():
     return r
 
 
+
+def open_apk_by_route(tag):
+    """Flow 4 by the real route: app home -> Main storage -> Download -> tap fm46.apk."""
+    shell("input keyevent 4")
+    time.sleep(2)
+    shell("am start -n %s/local.camerafiles.merged.HubActivity" % FMPKG)
+    time.sleep(4)
+    r = dump(tag + "-hub")
+    show(r, tag + "-hub")
+    tap_text(r, r"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a", tag + "-fm", fallback=(360, 321))
+    time.sleep(4)
+    r = dump(tag + "-home")
+    show(r, tag + "-home")
+    hit = find(r, r"Main storage") if r is not None else None
+    if hit:
+        tap(hit[0][0], hit[0][1], tag + "-storage")
+    else:
+        tap(138, 360, tag + "-storage-fb")
+    time.sleep(4)
+    shot(tag + "-storage")
+    r = dump(tag + "-st")
+    show(r, tag + "-st")
+    hit = find(r, r"^Download$") if r is not None else None
+    if hit:
+        tap(hit[0][0], hit[0][1], tag + "-download")
+    else:
+        log(tag + "-ROUTE: no Download folder")
+        return False
+    time.sleep(4)
+    shot(tag + "-download")
+    r = dump(tag + "-dl")
+    show(r, tag + "-dl")
+    save(tag + "-dl.txt", top_text(r))
+    hit = find(r, r"fm46\\.apk") if r is not None else None
+    if not hit:
+        log(tag + "-ROUTE: fm46.apk not visible in Download")
+        return False
+    tap(hit[0][0], hit[0][1], tag + "-apk")
+    time.sleep(6)
+    shot(tag + "-after-open")
+    log(tag + "-FOCUS " + current_focus().replace("\n", " "))
+    r = dump(tag + "-res")
+    show(r, tag + "-res")
+    tap_chooser(tag + "-inst")
+    return True
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -245,33 +293,28 @@ ensure_onboarded()
 
 
 def tap_chooser(tag):
-    for _ in range(15):
-        if "ResolverActivity" in current_focus():
-            break
-        time.sleep(2)
+    if not wait_focus("ResolverActivity", 30):
+        log(tag + "-NO RESOLVER")
     r = dump(tag + "-ch")
     show(r, tag + "-ch")
-    hit = find(r, r"^Package installer$") if r else None
+    hit = find(r, r"Package installer")
     if hit:
         tap(hit[0][0], hit[0][1], tag + "-pkg")
     else:
         tap(218, 976, tag + "-pkg-fb")
-    time.sleep(2)
-    shot(tag + "-after-pkg")
+    time.sleep(1)
     r2 = dump(tag + "-ch2")
     show(r2, tag + "-ch2")
-    j = find(r2, r"^Just once$") if r2 else None
+    j = find(r2, r"Just once")
     if j:
         tap(j[0][0], j[0][1], tag + "-once")
     else:
-        log(tag + "-no Just once button; assuming the row tap launched the handler")
+        tap(460, 1120, tag + "-once-fb")
     time.sleep(5)
-    shot(tag + "-installer")
-    r3 = dump(tag + "-installer")
-    show(r3, tag + "-installer")
-    save(tag + "-installer.txt", top_text(r3))
-    log(tag + "-FOCUS " + current_focus().replace("\n", " "))
-    return r3
+    shot(tag + "-after-pkg")
+    log(tag + "-FOCUS2 " + current_focus().replace("\n", " "))
+    r3 = dump(tag + "-res")
+    show(r3, tag + "-res")
 
 
 # ---------------------------------------------------------------- diag: root
@@ -296,6 +339,7 @@ tap_chooser("A2")
 
 # ---------------------------------------------------------------- D: open apk -> install
 log("########## D: open apk -> install ##########")
+log("D-ROUTE-OK " + str(open_apk_by_route("D")))
 shell("input keyevent 4")
 time.sleep(2)
 start_intent("android.intent.action.VIEW", "local.camerafiles.merged.ApksInstall")
@@ -317,38 +361,64 @@ time.sleep(2)
 
 # ---------------------------------------------------------------- B: share -> save
 log("########## B: share -> save ##########")
+shell("input keyevent 4")
+time.sleep(2)
 log("Movies before: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
              "--eu android.intent.extra.STREAM " + share_uri())
-time.sleep(5)
+time.sleep(6)
 shot("B1-picker")
 rb = dump("B1")
 show(rb, "B1")
-tap_text(rb, r"^Movies$", "B2-movies", fallback=(203, 1001))
+log("B1-FOCUS " + current_focus().replace("\n", " "))
+# DocumentsUI may open on Download (a restricted root); climb to storage root for Movies
+if rb is not None and find(rb, r"^Download$") and not find(rb, r"^Movies$"):
+    hit = find(rb, r"redroid13_arm64")
+    if hit:
+        tap(hit[0][0], hit[0][1], "B1-up")
+    else:
+        tap(140, 192, "B1-up-fb")
+    time.sleep(3)
+    shot("B1b-root")
+    rb = dump("B1b")
+    show(rb, "B1b")
+hit = find(rb, r"^Movies$")
+if hit:
+    tap(hit[0][0], hit[0][1], "B2-movies")
+else:
+    log("B2: no Movies entry in the picker")
+time.sleep(3)
 shot("B2-movies")
 rb2 = dump("B2")
 show(rb2, "B2")
+log("B2-FOCUS " + current_focus().replace("\n", " "))
 tap_text(rb2, r"USE THIS FOLDER", "B3-use", fallback=(360, 1136))
 time.sleep(3)
 shot("B3-permission")
 rb3 = dump("B3")
 show(rb3, "B3")
-tap(569, 736, "B3b-allow-fixed")
-time.sleep(3)
+hit = find(rb3, r"Allow")
+if hit:
+    tap(hit[0][0], hit[0][1], "B3b-allow")
+else:
+    tap(569, 736, "B3b-allow-fb")
+time.sleep(4)
 shot("B4-after-allow")
 rb4 = dump("B4")
 show(rb4, "B4")
 log("B4-FOCUS " + current_focus().replace("\n", " "))
-hit = find(rb4, r"حفظ هنا")
+log("B4-TEXT " + top_text(rb4)[:600])
+hit = find(rb4, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
 if hit:
     tap(hit[0][0], hit[0][1], "B5-save")
 else:
     tap(360, 744, "B5-save-fallback")
-time.sleep(4)
+time.sleep(5)
 shot("B5-after-save")
 rb5 = dump("B5")
 show(rb5, "B5")
 log("B5-FOCUS " + current_focus().replace("\n", " "))
+log("B5-TEXT " + top_text(rb5)[:600])
 log("Movies after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 log("any fm46: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
 
@@ -361,7 +431,7 @@ time.sleep(4)
 shot("C0-hub")
 rc = dump("C0")
 show(rc, "C0")
-tap_text(rc, r"مدير الملفات", "C1-filemanager", fallback=(360, 321))
+tap_text(rc, r"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a", "C1-filemanager", fallback=(360, 321))
 time.sleep(4)
 for i in range(8):
     rc1 = dump("C1-%d" % i)
@@ -387,8 +457,8 @@ shot("C2-home")
 rc2 = dump("C2")
 show(rc2, "C2")
 save("C2-text.txt", top_text(rc2))
-if find(rc2, r"التطبيقات|تطبيقات|Apps"):
-    tap_text(rc2, r"التطبيقات|تطبيقات|Apps", "C3-apps")
+if find(rc2, r"Apps"):
+    tap_text(rc2, r"Apps", "C3-apps", fallback=(138, 843))
     time.sleep(3)
     shot("C3-apps")
     rc3 = dump("C3")
@@ -409,6 +479,11 @@ if find(rc2, r"التطبيقات|تطبيقات|Apps"):
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
 save("logcat.txt", lc)
-fatal = [l for l in lc.splitlines() if "FATAL EXCEPTION" in l]
-log("FATAL LINES: %d" % len(fatal))
+lines = lc.splitlines()
+fatal = [i for i, l in enumerate(lines) if "FATAL EXCEPTION" in l]
+appfatal = [i for i in fatal if any("local.camerafiles" in lines[j] for j in range(i, min(i + 25, len(lines))))]
+log("FATAL LINES: %d (app: %d)" % (len(fatal), len(appfatal)))
+for i in appfatal[:4]:
+    for l in lines[i:i + 18]:
+        log("APPC " + l[:220])
 log("########## DONE ##########")
