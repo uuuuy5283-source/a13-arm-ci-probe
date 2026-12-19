@@ -207,6 +207,10 @@ shell("logcat -c")
 
 
 def tap_chooser(tag):
+    for _ in range(15):
+        if "ResolverActivity" in current_focus():
+            break
+        time.sleep(2)
     r = dump(tag + "-ch")
     show(r, tag + "-ch")
     hit = find(r, r"^Package installer$") if r else None
@@ -240,7 +244,7 @@ time.sleep(2)
 # ---------------------------------------------------------------- A: share -> install
 log("########## A: share -> install ##########")
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.ApksInstall",
-             "-e android.intent.extra.STREAM " + share_uri())
+             "--eu android.intent.extra.STREAM " + share_uri())
 time.sleep(8)
 shot("A1-after-share")
 log("A1-FOCUS " + current_focus().replace("\n", " "))
@@ -276,7 +280,7 @@ time.sleep(2)
 log("########## B: share -> save ##########")
 log("Movies before: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
-             "-e android.intent.extra.STREAM " + share_uri())
+             "--eu android.intent.extra.STREAM " + share_uri())
 time.sleep(5)
 shot("B1-picker")
 rb = dump("B1")
@@ -296,11 +300,11 @@ shot("B4-after-allow")
 rb4 = dump("B4")
 show(rb4, "B4")
 log("B4-FOCUS " + current_focus().replace("\n", " "))
-hit = find(rb4, r"حفظ هنا|حفظ|Save")
+hit = find(rb4, r"حفظ هنا")
 if hit:
     tap(hit[0][0], hit[0][1], "B5-save")
 else:
-    tap(360, 1150, "B5-save-fallback")
+    tap(360, 744, "B5-save-fallback")
 time.sleep(4)
 shot("B5-after-save")
 rb5 = dump("B5")
