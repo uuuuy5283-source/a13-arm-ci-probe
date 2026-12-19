@@ -62,16 +62,21 @@ jobs:
       - name: wait for boot
         run: |
           set +e
-          adb connect localhost:5555
-          for i in $(seq 1 50); do
+          adb kill-server
+          adb start-server
+          for i in $(seq 1 60); do
+            adb connect localhost:5555 >/dev/null 2>&1
             st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            echo "t=$((i*10))s boot='$st'"
+            echo "t=$((i*10))s boot='$st' devs=$(adb devices | tail -n +2 | tr '\n' ' ')"
             [ "$st" = "1" ] && break
             sleep 10
           done
+          adb devices
           adb -s localhost:5555 shell getprop ro.product.cpu.abilist
           adb -s localhost:5555 shell getprop ro.build.version.release
           adb -s localhost:5555 shell getprop ro.build.version.sdk
+          echo "boot-step done"
+          exit 0
       - name: run tests
         run: |
           set +e
