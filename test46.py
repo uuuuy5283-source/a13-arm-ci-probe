@@ -204,6 +204,7 @@ def chooser_to_installer(tag):
 
 
 def ensure_onboarded():
+
     """Launch the app and walk the first-run onboarding to the file manager home."""
     shell("am start -n %s/local.camerafiles.merged.HubActivity" % FMPKG)
     time.sleep(4)
@@ -403,14 +404,18 @@ def ala_suite():
     log("A1b-TEXT " + top_text(r)[:600])
     present2 = [k for k in ["C", "7", "8", "9", "4", "5", "6", "1", "2", "3", "0", "=", "+", "-", "\u00d7", "\u00f7", "%"] if find(r, "^" + re.escape(k) + "$")]
     log("A1b-KEYS " + ",".join(present2))
-    # unlock: PIN then =
+    # unlock: tap the PIN digits on the keypad, then '=' (BACK would exit the calculator)
     shell("am start -n %s" % CALC)
     time.sleep(7)
     r = dump("A2-calc")
     show(r, "A2-calc")
     log("A2-calc-TEXT " + top_text(r)[:500])
-    type_pin(PIN)
-    shell("input keyevent 4")
+    for i, d in enumerate(PIN):
+        h = find(r, "^" + d + "$")
+        if h:
+            tap(h[0][0], h[0][1], "A2-key-%d" % i)
+        else:
+            log("A2-key-%d missing" % i)
     time.sleep(1)
     r = dump("A2-typed")
     log("A2-typed-TEXT " + top_text(r)[:300])
@@ -755,10 +760,70 @@ log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMP
 log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
+# ---------------------------------------------------------------- B: share -> save here
+log("########## B: share -> file manager with save-here ##########")
+back_until(r"local.camerafiles", 6, "B-pre")
+shell("am force-stop %s" % FMPKG)
+time.sleep(2)
+log("B-movies-before: " + shell("ls /sdcard/Movies").strip().replace("\n", " ; "))
+shell("logcat -c")
+start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
+             "--eu android.intent.extra.STREAM " + share_uri())
+time.sleep(8)
+shot("B1-file-manager")
+rb = dump("B1")
+show(rb, "B1")
+log("B1-FOCUS " + current_focus().replace("\n", " "))
+log("B1-TEXT " + top_text(rb)[:700])
+log("B-SAVEHERE-LOG " + shell("logcat -d -s SaveHere:V | tail -4").strip().replace("\n", " || ")[:500])
+# walk into a folder: the save item lives on the file list, not the home screen
+hit = find(rb, r"^Main storage$")
+if hit:
+    tap(hit[0][0], hit[0][1], "B1-storage")
+    time.sleep(4)
+    rb = dump("B1c")
+    show(rb, "B1c")
+    log("B1c-TEXT " + top_text(rb)[:600])
+    d = find(rb, r"^Download$")
+    if d:
+        tap(d[0][0], d[0][1], "B1-download")
+        time.sleep(4)
+        shot("B2-in-download")
+        rb = dump("B2")
+        show(rb, "B2")
+        log("B2-TEXT " + top_text(rb)[:700])
+hit = find(rb, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
+if not hit:
+    mo = find(rb, r"More options")
+    if mo:
+        tap(mo[0][0], mo[0][1], "B2b-overflow")
+        time.sleep(3)
+        rb = dump("B2b")
+        show(rb, "B2b")
+        log("B2b-TEXT " + top_text(rb)[:500])
+        hit = find(rb, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
+if hit:
+    shot("B3-save-here-found")
+    tap(hit[0][0], hit[0][1], "B3-save")
+    time.sleep(6)
+    shot("B4-after-save")
+    rb4 = dump("B4")
+    show(rb4, "B4")
+    log("B4-TEXT " + top_text(rb4)[:600])
+    log("B4-FOCUS " + current_focus().replace("\n", " "))
+else:
+    log("B3: no save-here item on screen")
+log("B-SAVEHERE-LOG2 " + shell("logcat -d -s SaveHere:V | tail -6").strip().replace("\n", " || ")[:700])
+log("B-movies-after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:300])
+log("B-dl-after: " + shell("ls -l /sdcard/Download | grep -i fm46").strip().replace("\n", " ; ")[:300])
+log("B-any: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -10").strip().replace("\n", " ; ")[:400])
+
+
+
+
 if any(os.path.exists(p) for p in ("/tmp/apk/ala-v2-41-signed-80abbb80.apk", "/tmp/apk/ala-v2-40-signed-fed754d0.apk")):
     ala_suite()
 ensure_onboarded()
-
 
 def tap_chooser(tag):
     if not wait_focus("ResolverActivity", 30):
@@ -897,64 +962,6 @@ if rows:
         log("C6-FOCUS " + current_focus().replace("\n", " "))
 shell("input keyevent 4")
 time.sleep(1)
-
-# ---------------------------------------------------------------- B: share -> save here
-log("########## B: share -> file manager with save-here ##########")
-back_until(r"local.camerafiles", 6, "B-pre")
-shell("am force-stop %s" % FMPKG)
-time.sleep(2)
-log("B-movies-before: " + shell("ls /sdcard/Movies").strip().replace("\n", " ; "))
-shell("logcat -c")
-start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
-             "--eu android.intent.extra.STREAM " + share_uri())
-time.sleep(8)
-shot("B1-file-manager")
-rb = dump("B1")
-show(rb, "B1")
-log("B1-FOCUS " + current_focus().replace("\n", " "))
-log("B1-TEXT " + top_text(rb)[:700])
-log("B-SAVEHERE-LOG " + shell("logcat -d -s SaveHere:V | tail -4").strip().replace("\n", " || ")[:500])
-# walk into a folder: the save item lives on the file list, not the home screen
-hit = find(rb, r"^Main storage$")
-if hit:
-    tap(hit[0][0], hit[0][1], "B1-storage")
-    time.sleep(4)
-    rb = dump("B1c")
-    show(rb, "B1c")
-    log("B1c-TEXT " + top_text(rb)[:600])
-    d = find(rb, r"^Download$")
-    if d:
-        tap(d[0][0], d[0][1], "B1-download")
-        time.sleep(4)
-        shot("B2-in-download")
-        rb = dump("B2")
-        show(rb, "B2")
-        log("B2-TEXT " + top_text(rb)[:700])
-hit = find(rb, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
-if not hit:
-    mo = find(rb, r"More options")
-    if mo:
-        tap(mo[0][0], mo[0][1], "B2b-overflow")
-        time.sleep(3)
-        rb = dump("B2b")
-        show(rb, "B2b")
-        log("B2b-TEXT " + top_text(rb)[:500])
-        hit = find(rb, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
-if hit:
-    shot("B3-save-here-found")
-    tap(hit[0][0], hit[0][1], "B3-save")
-    time.sleep(6)
-    shot("B4-after-save")
-    rb4 = dump("B4")
-    show(rb4, "B4")
-    log("B4-TEXT " + top_text(rb4)[:600])
-    log("B4-FOCUS " + current_focus().replace("\n", " "))
-else:
-    log("B3: no save-here item on screen")
-log("B-SAVEHERE-LOG2 " + shell("logcat -d -s SaveHere:V | tail -6").strip().replace("\n", " || ")[:700])
-log("B-movies-after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:300])
-log("B-dl-after: " + shell("ls -l /sdcard/Download | grep -i fm46").strip().replace("\n", " ; ")[:300])
-log("B-any: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -10").strip().replace("\n", " ; ")[:400])
 
 # ---------------------------------------------------------------- I: install test
 log("########## I: install test (manus file) ##########")
