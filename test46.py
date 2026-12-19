@@ -741,17 +741,22 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
+_fp = sorted(glob.glob("/tmp/apk/fm51.part.*"))
+if _fp:
+    with open("/tmp/apk/fm51.apk", "wb") as _f:
+        for _x in _fp:
+            _f.write(open(_x, "rb").read())
+    import hashlib as _hh
+    log("F-md5: " + _hh.md5(open("/tmp/apk/fm51.apk", "rb").read()).hexdigest())
+    log("F-install: " + run(["install", "-r", "/tmp/apk/fm51.apk"]).strip()[-300:])
+    log("F-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMPKG).strip())
 log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
-if os.path.exists("/tmp/apk/fm50c.part.0"):
-    fm50_suite()
-if any(os.path.exists(p) for p in ("/tmp/apk/ala-v2-41-signed-80abbb80.apk", "/tmp/apk/ala-v2-40-signed-fed754d0.apk", "/tmp/apk/ala-v2-39-signed-a600e39e.apk")):
+if any(os.path.exists(p) for p in ("/tmp/apk/ala-v2-41-signed-80abbb80.apk", "/tmp/apk/ala-v2-40-signed-fed754d0.apk")):
     ala_suite()
-    log("########## DONE ##########")
-    raise SystemExit(0)
 ensure_onboarded()
 
 
@@ -893,67 +898,63 @@ if rows:
 shell("input keyevent 4")
 time.sleep(1)
 
-# ---------------------------------------------------------------- B: share -> save
-log("########## B: share -> save ##########")
+# ---------------------------------------------------------------- B: share -> save here
+log("########## B: share -> file manager with save-here ##########")
 back_until(r"local.camerafiles", 6, "B-pre")
-log("Movies before: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
+shell("am force-stop %s" % FMPKG)
+time.sleep(2)
+log("B-movies-before: " + shell("ls /sdcard/Movies").strip().replace("\n", " ; "))
+shell("logcat -c")
 start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
              "--eu android.intent.extra.STREAM " + share_uri())
-time.sleep(6)
-shot("B1-picker")
+time.sleep(8)
+shot("B1-file-manager")
 rb = dump("B1")
 show(rb, "B1")
 log("B1-FOCUS " + current_focus().replace("\n", " "))
-# DocumentsUI may open on Download (a restricted root); climb to storage root for Movies
-if rb is not None and find(rb, r"^Download$") and not find(rb, r"^Movies$"):
-    hit = find(rb, r"redroid13_arm64")
-    if hit:
-        tap(hit[0][0], hit[0][1], "B1-up")
-    else:
-        tap(140, 192, "B1-up-fb")
-    time.sleep(3)
-    shot("B1b-root")
-    rb = dump("B1b")
-    show(rb, "B1b")
-hit = find(rb, r"^Movies$")
+log("B1-TEXT " + top_text(rb)[:700])
+log("B-SAVEHERE-LOG " + shell("logcat -d -s SaveHere:V | tail -4").strip().replace("\n", " || ")[:500])
+# walk into a folder: the save item lives on the file list, not the home screen
+hit = find(rb, r"^Main storage$")
 if hit:
-    tap(hit[0][0], hit[0][1], "B2-movies")
-else:
-    log("B2: no Movies entry in the picker")
-time.sleep(3)
-shot("B2-movies")
-rb2 = dump("B2")
-show(rb2, "B2")
-log("B2-FOCUS " + current_focus().replace("\n", " "))
-tap_text(rb2, r"USE THIS FOLDER", "B3-use", fallback=(360, 1136))
-time.sleep(3)
-shot("B3-permission")
-rb3 = dump("B3")
-show(rb3, "B3")
-hit = find(rb3, r"^ALLOW$")
+    tap(hit[0][0], hit[0][1], "B1-storage")
+    time.sleep(4)
+    rb = dump("B1c")
+    show(rb, "B1c")
+    log("B1c-TEXT " + top_text(rb)[:600])
+    d = find(rb, r"^Download$")
+    if d:
+        tap(d[0][0], d[0][1], "B1-download")
+        time.sleep(4)
+        shot("B2-in-download")
+        rb = dump("B2")
+        show(rb, "B2")
+        log("B2-TEXT " + top_text(rb)[:700])
+hit = find(rb, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
+if not hit:
+    mo = find(rb, r"More options")
+    if mo:
+        tap(mo[0][0], mo[0][1], "B2b-overflow")
+        time.sleep(3)
+        rb = dump("B2b")
+        show(rb, "B2b")
+        log("B2b-TEXT " + top_text(rb)[:500])
+        hit = find(rb, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
 if hit:
-    tap(hit[0][0], hit[0][1], "B3b-allow")
+    shot("B3-save-here-found")
+    tap(hit[0][0], hit[0][1], "B3-save")
+    time.sleep(6)
+    shot("B4-after-save")
+    rb4 = dump("B4")
+    show(rb4, "B4")
+    log("B4-TEXT " + top_text(rb4)[:600])
+    log("B4-FOCUS " + current_focus().replace("\n", " "))
 else:
-    tap(569, 736, "B3b-allow-fb")
-time.sleep(4)
-shot("B4-after-allow")
-rb4 = dump("B4")
-show(rb4, "B4")
-log("B4-FOCUS " + current_focus().replace("\n", " "))
-log("B4-TEXT " + top_text(rb4)[:600])
-hit = find(rb4, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
-if hit:
-    tap(hit[0][0], hit[0][1], "B5-save")
-else:
-    tap(360, 744, "B5-save-fallback")
-time.sleep(5)
-shot("B5-after-save")
-rb5 = dump("B5")
-show(rb5, "B5")
-log("B5-FOCUS " + current_focus().replace("\n", " "))
-log("B5-TEXT " + top_text(rb5)[:600])
-log("Movies after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; "))
-log("any fm46: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -20").strip().replace("\n", " ; "))
+    log("B3: no save-here item on screen")
+log("B-SAVEHERE-LOG2 " + shell("logcat -d -s SaveHere:V | tail -6").strip().replace("\n", " || ")[:700])
+log("B-movies-after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:300])
+log("B-dl-after: " + shell("ls -l /sdcard/Download | grep -i fm46").strip().replace("\n", " ; ")[:300])
+log("B-any: " + shell("find /sdcard -name '*fm46*' 2>/dev/null | head -10").strip().replace("\n", " ; ")[:400])
 
 # ---------------------------------------------------------------- I: install test
 log("########## I: install test (manus file) ##########")
