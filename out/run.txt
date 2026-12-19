@@ -7,7 +7,7 @@ Success
 
 appops: 
 appops get: Uid mode: MANAGE_EXTERNAL_STORAGE: allow
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 732.8 MB/s (31891594 bytes in 0.042s)
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 554.3 MB/s (31891594 bytes in 0.055s)
 ---- UI OB0 ----
  TextView text='الكاميرا والملفات' desc='' id='' click=false bounds=[64,112][656,177]
  Button text='الكاميرا' desc='' id='' click=true bounds=[64,177][656,273]
@@ -20,7 +20,7 @@ TAP OB1 'مدير الملفات' 360,321
  TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
  TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
- TextView text='198 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
+ TextView text='200 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
  TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
  TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
  TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
@@ -34,14 +34,14 @@ TAP OB1 'مدير الملفات' 360,321
  TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
  TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
  TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
- TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
-SHOT OB-home bytes=67367
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+SHOT OB-home bytes=67174
 ---- UI OB-home ----
  ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
  TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
  TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
- TextView text='198 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
+ TextView text='200 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
  TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
  TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
  TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
@@ -55,18 +55,18 @@ SHOT OB-home bytes=67367
  TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
  TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
  TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
- TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
 ########## DIAG ##########
 uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
 
 ########## A: share -> install ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall --eu android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras) }
-SHOT A1-after-share bytes=70770
-A1-FOCUS mCurrentFocus=Window{93fdb15 u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{a31e35 u0 android/com.android.internal.app.ResolverActivity} t9}
+SHOT A1-after-share bytes=70720
+A1-FOCUS mCurrentFocus=Window{13a09c3 u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{53d4447 u0 android/com.android.internal.app.ResolverActivity} t9}
 A1-CACHE: ls: /data/data/local.camerafiles.merged2.plus2/cache/apks_in: Permission denied
-A1-ACTIVITIES: topResumedActivity=ActivityRecord{a31e35 u0 android/com.android.internal.app.ResolverActivity} t9} ;   ResumedActivity: ActivityRecord{a31e35 u0 android/com.android.internal.app.ResolverActivity} t9}
-A1-LOGCAT: D/DataMigration( 2183): Legacy migration skiped: no migration app installed ; D/DataMigration( 2270): Legacy migration skiped: no migration app installed ; I/hwservicemanager(   21): Tried to start android.hardware.bluetooth@1.1::IBluetoothHci/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly. ; I/hwservicemanager(   21): Tried to start android.hardware.bluetooth@1.1::IBluetoothHci/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly. ; D/ProfileInstaller( 2154): Installing profile for local.camerafiles.merged2.plus2 ; I/ActivityTaskManager(  233): START u0 {act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive flg=0x10000000 cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras)} from uid 2000 ; D/CoreBackPreview(  233): Window{dabcf1a u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c5dac28, mPriority=0} ; I/ResolverListAdapter( 2460): Add DisplayResolveInfo component: ComponentInfo{local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}, intent component: ComponentInfo{local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} ; I/ResolverListAdapter( 2460): Add DisplayResolveInfo component: ComponentInfo{com.android.packageinstaller/com.android.packageinstaller.InstallStart}, intent component: ComponentInfo{com.android.packageinstaller/com.android.packageinstaller.InstallStart} ; D/CoreBackPreview(  233): Window{dabcf1a u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}: Setting back callb
+A1-ACTIVITIES: topResumedActivity=ActivityRecord{53d4447 u0 android/com.android.internal.app.ResolverActivity} t9} ;   ResumedActivity: ActivityRecord{53d4447 u0 android/com.android.internal.app.ResolverActivity} t9}
+A1-LOGCAT: D/DataMigration( 2272): Legacy migration skiped: no migration app installed ; I/hwservicemanager(   21): Tried to start android.hardware.bluetooth@1.1::IBluetoothHci/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly. ; I/hwservicemanager(   21): Tried to start android.hardware.bluetooth@1.1::IBluetoothHci/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly. ; D/ProfileInstaller( 2216): Installing profile for local.camerafiles.merged2.plus2 ; I/ActivityTaskManager(  229): START u0 {act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive flg=0x10000000 cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras)} from uid 2000 ; D/CoreBackPreview(  229): Window{59e5eb0 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@226ccae, mPriority=0} ; I/ResolverListAdapter( 2465): Add DisplayResolveInfo component: ComponentInfo{local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}, intent component: ComponentInfo{local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} ; I/ResolverListAdapter( 2465): Add DisplayResolveInfo component: ComponentInfo{com.android.packageinstaller/com.android.packageinstaller.InstallStart}, intent component: ComponentInfo{com.android.packageinstaller/com.android.packageinstaller.InstallStart} ; D/CoreBackPreview(  229): Window{59e5eb0 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}: Setting back callback null ; W/InputManager-JNI(  229): Input channel object '59e5eb0 local.came
 ---- UI A1 ----
  TextView text='Open with' desc='' id='android:id/title' click=false bounds=[48,625][672,668]
  TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,733][238,776]
@@ -85,10 +85,7 @@ A1-LOGCAT: D/DataMigration( 2183): Legacy migration skiped: no migration app ins
  TextView text='Package installer' desc='' id='android:id/text1' click=false bounds=[96,976][340,1019]
  Button text='Just once' desc='' id='android:id/button_once' click=true bounds=[374,1072][546,1168]
  Button text='Always' desc='' id='android:id/button_always' click=true bounds=[546,1072][684,1168]
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:254: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  hit = find(r, r"^Package installer$") if r else None
-TAP A2-pkg-fb 218,976
-SHOT A2-after-pkg bytes=71171
+TAP A2-pkg 218,997
 ---- UI A2-ch2 ----
  TextView text='Open with' desc='' id='android:id/title' click=false bounds=[48,625][672,668]
  TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,733][238,776]
@@ -98,25 +95,89 @@ SHOT A2-after-pkg bytes=71171
  TextView text='Package installer' desc='' id='android:id/text1' click=false bounds=[96,976][340,1019]
  Button text='Just once' desc='' id='android:id/button_once' click=true bounds=[374,1072][546,1168]
  Button text='Always' desc='' id='android:id/button_always' click=true bounds=[546,1072][684,1168]
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:263: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  j = find(r2, r"^Just once$") if r2 else None
-A2-no Just once button; assuming the row tap launched the handler
-SHOT A2-installer bytes=71171
----- UI A2-installer ----
- TextView text='Open with' desc='' id='android:id/title' click=false bounds=[48,625][672,668]
- TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,733][238,776]
- TextView text='File Manager +' desc='' id='android:id/text2' click=false bounds=[96,776][279,814]
- TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,845][238,888]
- TextView text='تثبيت تطبيق' desc='' id='android:id/text2' click=false bounds=[96,888][224,926]
- TextView text='Package installer' desc='' id='android:id/text1' click=false bounds=[96,976][340,1019]
- Button text='Just once' desc='' id='android:id/button_once' click=true bounds=[374,1072][546,1168]
- Button text='Always' desc='' id='android:id/button_always' click=true bounds=[546,1072][684,1168]
-A2-FOCUS mCurrentFocus=Window{93fdb15 u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{a31e35 u0 android/com.android.internal.app.ResolverActivity} t9}
+TAP A2-once 460,1120
+SHOT A2-after-pkg bytes=64860
+A2-FOCUS2 mCurrentFocus=Window{cd905aa u0 com.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}   mFocusedApp=ActivityRecord{ca4b425 u0 com.android.packageinstaller/.PackageInstallerActivity} t10}
+---- UI A2-res ----
+ TextView text='مدير الملفات' desc='' id='android:id/alertTitle' click=false bounds=[178,496][622,551]
+ TextView text='Do you want to update this app?' desc='' id='com.android.packageinstaller:id/install_confirm_question_update' click=false bounds=[98,572][552,615]
+ Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[340,671][494,767]
+ Button text='UPDATE' desc='' id='android:id/button1' click=true bounds=[494,671][646,767]
 ########## D: open apk -> install ##########
+---- UI D-hub ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
+ TextView text='200 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
+ TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
+ TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
+ TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,381][687,414]
+ TextView text='Audio' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[97,580][180,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,623][245,656]
+ TextView text='Videos' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[310,580][408,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,623][466,656]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[498,580][662,623]
+ TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,623][687,656]
+ TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
+ TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
+ TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+TAP D-fm fallback 360,321
+---- UI D-home ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
+ TextView text='200 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
+ TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
+ TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
+ TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,381][687,414]
+ TextView text='Audio' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[97,580][180,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,623][245,656]
+ TextView text='Videos' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[310,580][408,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,623][466,656]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[498,580][662,623]
+ TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,623][687,656]
+ TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
+ TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
+ TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+TAP D-storage 138,359
+SHOT D-storage bytes=68617
+---- UI D-st ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[448,56][544,152]
+ Button text='' desc='Search' id='local.camerafiles.merged2.plus2:id/menu_search' click=true bounds=[544,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ LinearLayout text='' desc='Analyze' id='local.camerafiles.merged2.plus2:id/button_action' click=true bounds=[503,162][712,246]
+ TextView text='64% USED' desc='' id='local.camerafiles.merged2.plus2:id/button_action_text' click=false bounds=[563,162][692,246]
+ TextView text='Alarms' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,392][144,463]
+ TextView text='Android' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,392][284,463]
+ TextView text='Audiobooks' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,392][424,463]
+ TextView text='backups' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,392][564,463]
+ TextView text='DCIM' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,392][704,463]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,603][144,674]
+ TextView text='Download' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,603][284,674]
+ TextView text='Movies' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,603][424,674]
+ TextView text='Music' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,603][564,674]
+ TextView text='Notifications' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,603][704,674]
+ TextView text='Pictures' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,814][144,885]
+ TextView text='Podcasts' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,814][284,885]
+ TextView text='Recordings' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,814][424,885]
+ TextView text='Ringtones' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,814][564,885]
+ TextView text='ui.xml' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,814][704,885]
+D-ROUTE: no Download folder
+D-ROUTE-OK False
 INTENT am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall ()
 
-SHOT D1-after-open bytes=67367
-D1-FOCUS mCurrentFocus=Window{6cb0811 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}   mFocusedApp=ActivityRecord{cb4fc91 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t8}
+SHOT D1-after-open bytes=67677
+D1-FOCUS mCurrentFocus=Window{bdb3022 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}   mFocusedApp=ActivityRecord{13631ca u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t8}
 D1-LOGCAT: 
 ---- UI D1 ----
  ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
@@ -138,6 +199,7 @@ D1-LOGCAT:
  TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
  TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
  TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+D2-NO RESOLVER
 ---- UI D2-ch ----
  ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
  TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
@@ -158,10 +220,7 @@ D1-LOGCAT:
  TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
  TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
  TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:254: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  hit = find(r, r"^Package installer$") if r else None
 TAP D2-pkg-fb 218,976
-SHOT D2-after-pkg bytes=67146
 ---- UI D2-ch2 ----
  ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
  TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
@@ -182,11 +241,10 @@ SHOT D2-after-pkg bytes=67146
  TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
  TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
  TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:263: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  j = find(r2, r"^Just once$") if r2 else None
-D2-no Just once button; assuming the row tap launched the handler
-SHOT D2-installer bytes=67146
----- UI D2-installer ----
+TAP D2-once-fb 460,1120
+SHOT D2-after-pkg bytes=67991
+D2-FOCUS2 mCurrentFocus=Window{bdb3022 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}   mFocusedApp=ActivityRecord{13631ca u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t8}
+---- UI D2-res ----
  ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
  TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
@@ -206,128 +264,201 @@ SHOT D2-installer bytes=67146
  TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
  TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
  TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
-D2-FOCUS mCurrentFocus=Window{6cb0811 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}   mFocusedApp=ActivityRecord{cb4fc91 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t8}
 D-CTRL: Starting: Intent { act=android.intent.action.VIEW dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive }
-SHOT D2-control bytes=70563
-D2-FOCUS mCurrentFocus=Window{2a05445 u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{f34b178 u0 android/com.android.internal.app.ResolverActivity} t10}
+SHOT D2-control bytes=74449
+D2-FOCUS mCurrentFocus=Window{1c3660d u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{17039e0 u0 android/com.android.internal.app.ResolverActivity} t11}
 ########## B: share -> save ##########
 Movies before: total 0
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn --eu android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-picker bytes=71091
-UI DUMP FAIL B1
+SHOT B1-picker bytes=71648
 ---- UI B1 ----
- (no dump)
-TAP B2-movies fallback 203,1001
-SHOT B2-movies bytes=65088
+ TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
+ TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
+ TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
+ TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
+ TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
+ ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
+ TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
+ TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
+ Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
+ TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
+ TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
+ TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
+ TextView text='backups' desc='' id='android:id/title' click=false bounds=[462,749][567,787]
+ TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[142,861][210,899]
+ TextView text='Documents' desc='' id='android:id/title' click=false bounds=[462,861][604,899]
+ TextView text='Download' desc='' id='android:id/title' click=false bounds=[142,973][266,1011]
+ TextView text='Movies' desc='' id='android:id/title' click=false bounds=[462,973][552,1011]
+ TextView text='Music' desc='' id='android:id/title' click=false bounds=[142,1085][217,1123]
+ TextView text='Notifications' desc='' id='android:id/title' click=false bounds=[462,1085][621,1123]
+ TextView text='Pictures' desc='' id='android:id/title' click=false bounds=[142,1197][244,1235]
+ TextView text='Podcasts' desc='' id='android:id/title' click=false bounds=[462,1197][579,1235]
+ Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
+B1-FOCUS mCurrentFocus=Window{414ef83 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{9ed882 u0 com.android.documentsui/.picker.PickActivity} t8}
+B2: no Movies entry in the picker
+SHOT B2-movies bytes=71648
 ---- UI B2 ----
- TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
+ TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
  TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
+ TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
  TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
  TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
  TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
  TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
  Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm-backup-error.txt' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm-backup-error.txt' desc='' id='android:id/title' click=false bounds=[148,928][328,966]
- TextView text='0 B' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][182,999]
- TextView text='3:36 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[190,966][277,999]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[576,608][672,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[468,928][587,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[468,966][569,999]
- TextView text='3:34 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[577,966][648,999]
+ TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
+ TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
+ TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
+ TextView text='backups' desc='' id='android:id/title' click=false bounds=[462,749][567,787]
+ TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[142,861][210,899]
+ TextView text='Documents' desc='' id='android:id/title' click=false bounds=[462,861][604,899]
+ TextView text='Download' desc='' id='android:id/title' click=false bounds=[142,973][266,1011]
+ TextView text='Movies' desc='' id='android:id/title' click=false bounds=[462,973][552,1011]
+ TextView text='Music' desc='' id='android:id/title' click=false bounds=[142,1085][217,1123]
+ TextView text='Notifications' desc='' id='android:id/title' click=false bounds=[462,1085][621,1123]
+ TextView text='Pictures' desc='' id='android:id/title' click=false bounds=[142,1197][244,1235]
+ TextView text='Podcasts' desc='' id='android:id/title' click=false bounds=[462,1197][579,1235]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
+B2-FOCUS mCurrentFocus=Window{414ef83 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{9ed882 u0 com.android.documentsui/.picker.PickActivity} t8}
 TAP B3-use 'Can’t use this folder' 302,413
-SHOT B3-permission bytes=65088
+SHOT B3-permission bytes=71648
 ---- UI B3 ----
- TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
+ TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
  TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
+ TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
  TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
  TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
  TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
  TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
  Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm-backup-error.txt' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm-backup-error.txt' desc='' id='android:id/title' click=false bounds=[148,928][328,966]
- TextView text='0 B' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][182,999]
- TextView text='3:36 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[190,966][277,999]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[576,608][672,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[468,928][587,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[468,966][569,999]
- TextView text='3:34 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[577,966][648,999]
+ TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
+ TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
+ TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
+ TextView text='backups' desc='' id='android:id/title' click=false bounds=[462,749][567,787]
+ TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[142,861][210,899]
+ TextView text='Documents' desc='' id='android:id/title' click=false bounds=[462,861][604,899]
+ TextView text='Download' desc='' id='android:id/title' click=false bounds=[142,973][266,1011]
+ TextView text='Movies' desc='' id='android:id/title' click=false bounds=[462,973][552,1011]
+ TextView text='Music' desc='' id='android:id/title' click=false bounds=[142,1085][217,1123]
+ TextView text='Notifications' desc='' id='android:id/title' click=false bounds=[462,1085][621,1123]
+ TextView text='Pictures' desc='' id='android:id/title' click=false bounds=[142,1197][244,1235]
+ TextView text='Podcasts' desc='' id='android:id/title' click=false bounds=[462,1197][579,1235]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-TAP B3b-allow-fixed 569,736
-SHOT B4-after-allow bytes=65088
+TAP B3b-allow-fb 569,736
+SHOT B4-after-allow bytes=38232
 ---- UI B4 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='backups' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][483,240]
+ TextView text='Files in backups' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
  TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
+ TextView text='backups' desc='' id='' click=false bounds=[32,69][183,123]
  TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
  TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm-backup-error.txt' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm-backup-error.txt' desc='' id='android:id/title' click=false bounds=[148,928][328,966]
- TextView text='0 B' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][182,999]
- TextView text='3:36 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[190,966][277,999]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[576,608][672,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[468,928][587,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[468,966][569,999]
- TextView text='3:34 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[577,966][648,999]
+ TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-B4-FOCUS mCurrentFocus=Window{170b267 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{83b6376 u0 com.android.documentsui/.picker.PickActivity} t8}
+B4-FOCUS mCurrentFocus=Window{414ef83 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{9ed882 u0 com.android.documentsui/.picker.PickActivity} t8}
+B4-TEXT redroid13_arm64 | backups | Files in backups | List view | backups | New folder | Sort by... | More options | No items | USE THIS FOLDER
 TAP B5-save-fallback 360,744
-SHOT B5-after-save bytes=65088
+SHOT B5-after-save bytes=38232
 ---- UI B5 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='backups' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][483,240]
+ TextView text='Files in backups' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
  TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
+ TextView text='backups' desc='' id='' click=false bounds=[32,69][183,123]
  TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
  TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm-backup-error.txt' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm-backup-error.txt' desc='' id='android:id/title' click=false bounds=[148,928][328,966]
- TextView text='0 B' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][182,999]
- TextView text='3:36 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[190,966][277,999]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[576,608][672,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[468,928][587,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[468,966][569,999]
- TextView text='3:34 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[577,966][648,999]
+ TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-B5-FOCUS mCurrentFocus=Window{170b267 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{83b6376 u0 com.android.documentsui/.picker.PickActivity} t8}
+B5-FOCUS mCurrentFocus=Window{414ef83 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{9ed882 u0 com.android.documentsui/.picker.PickActivity} t8}
+B5-TEXT redroid13_arm64 | backups | Files in backups | List view | backups | New folder | Sort by... | More options | No items | USE THIS FOLDER
 Movies after: total 0
 any fm46: 
 ########## C: multi-select ##########
 Starting: Intent { cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
-SHOT C0-hub bytes=71386
-UI DUMP FAIL C0
+SHOT C0-hub bytes=71648
 ---- UI C0 ----
- (no dump)
+ TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
+ TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
+ TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
+ TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
+ TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
+ ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
+ TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
+ TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
+ Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
+ TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
+ TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
+ TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
+ TextView text='backups' desc='' id='android:id/title' click=false bounds=[462,749][567,787]
+ TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[142,861][210,899]
+ TextView text='Documents' desc='' id='android:id/title' click=false bounds=[462,861][604,899]
+ TextView text='Download' desc='' id='android:id/title' click=false bounds=[142,973][266,1011]
+ TextView text='Movies' desc='' id='android:id/title' click=false bounds=[462,973][552,1011]
+ TextView text='Music' desc='' id='android:id/title' click=false bounds=[142,1085][217,1123]
+ TextView text='Notifications' desc='' id='android:id/title' click=false bounds=[462,1085][621,1123]
+ TextView text='Pictures' desc='' id='android:id/title' click=false bounds=[142,1197][244,1235]
+ TextView text='Podcasts' desc='' id='android:id/title' click=false bounds=[462,1197][579,1235]
+ Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
 TAP C1-filemanager fallback 360,321
-UI DUMP FAIL C1-0
 ---- UI C1-0 ----
- (no dump)
-SHOT C2-home bytes=71386
-UI DUMP FAIL C2
+ TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
+ TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
+ TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
+ TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
+ TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
+ ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
+ TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
+ TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
+ Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
+ TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
+ TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
+ TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
+ TextView text='backups' desc='' id='android:id/title' click=false bounds=[462,749][567,787]
+ TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[142,861][210,899]
+ TextView text='Documents' desc='' id='android:id/title' click=false bounds=[462,861][604,899]
+ TextView text='Download' desc='' id='android:id/title' click=false bounds=[142,973][266,1011]
+ TextView text='Movies' desc='' id='android:id/title' click=false bounds=[462,973][552,1011]
+ TextView text='Music' desc='' id='android:id/title' click=false bounds=[142,1085][217,1123]
+ TextView text='Notifications' desc='' id='android:id/title' click=false bounds=[462,1085][621,1123]
+ TextView text='Pictures' desc='' id='android:id/title' click=false bounds=[142,1197][244,1235]
+ TextView text='Podcasts' desc='' id='android:id/title' click=false bounds=[462,1197][579,1235]
+ Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
+SHOT C2-home bytes=70972
 ---- UI C2 ----
- (no dump)
-FATAL LINES: 12
+ TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
+ TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
+ TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
+ TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
+ TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
+ ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
+ TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
+ TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
+ Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
+ TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
+ TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
+ TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
+ TextView text='backups' desc='' id='android:id/title' click=false bounds=[462,749][567,787]
+ TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[142,861][210,899]
+ TextView text='Documents' desc='' id='android:id/title' click=false bounds=[462,861][604,899]
+ TextView text='Download' desc='' id='android:id/title' click=false bounds=[142,973][266,1011]
+ TextView text='Movies' desc='' id='android:id/title' click=false bounds=[462,973][552,1011]
+ TextView text='Music' desc='' id='android:id/title' click=false bounds=[142,1085][217,1123]
+ TextView text='Notifications' desc='' id='android:id/title' click=false bounds=[462,1085][621,1123]
+ TextView text='Pictures' desc='' id='android:id/title' click=false bounds=[142,1197][244,1235]
+ TextView text='Podcasts' desc='' id='android:id/title' click=false bounds=[462,1197][579,1235]
+ Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
+FATAL LINES: 6 (app: 0)
 ########## DONE ##########
