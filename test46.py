@@ -567,6 +567,27 @@ show(rj, "J1")
 log("J1-FOCUS " + current_focus().replace("\n", " "))
 save("J1-text.txt", top_text(rj))
 log("J1-TEXT " + top_text(rj)[:600])
+hit = find(rj, r"^Main storage$")
+if hit:
+    tap(hit[0][0], hit[0][1], "J2-storage")
+else:
+    tap(138, 359, "J2-storage-fb")
+time.sleep(4)
+shot("J2-storage")
+rj2 = dump("J2")
+show(rj2, "J2")
+log("J2-TEXT " + top_text(rj2)[:600])
+hit = find(rj2, r"^Download$")
+if hit:
+    tap(hit[0][0], hit[0][1], "J3-download")
+else:
+    tap(220, 638, "J3-download-fb")
+time.sleep(4)
+shot("J3-download")
+rj3 = dump("J3")
+show(rj3, "J3")
+log("J3-TEXT " + top_text(rj3)[:700])
+log("J3-FOCUS " + current_focus().replace("\n", " "))
 
 # ---------------------------------------------------------------- logcat
 lc = shell("logcat -d -v time")
