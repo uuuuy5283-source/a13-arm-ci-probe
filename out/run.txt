@@ -1,33 +1,27 @@
 ########## SETUP ##########
 13 sdk=33
 Performing Streamed Install
+Success
 Performing Streamed Install
+Success
 
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 41.4 MB/s (2810 bytes in 0.000s)
-total 4
--rw-rw---- 1 u0_a73 media_rw 2810 2026-12-19 12:09 fm46.apk
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 572.2 MB/s (31891594 bytes in 0.053s)
+total 31148
+-rw-rw---- 1 u0_a73 media_rw 31891594 2026-12-19 12:26 fm46.apk
 ########## A: share -> install ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras) }
-SHOT A1-after-share-install bytes=654040
-FOCUS mCurrentFocus=Window{6a4ee09 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{a5ea5d5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT A1-after-share-install bytes=638234
+FOCUS mCurrentFocus=Window{91d4d21 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}
+  mFocusedApp=ActivityRecord{97f9309 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
 ---- UI A1 ----
-  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
-  ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
-  TextView text='' desc='' id='com.android.quicksearchbox:id/search_widget_text' click=true long=false bounds=(131, 144, 676, 231)
-  TextView text='Gallery' desc='Gallery' id='' click=true long=true bounds=(188, 775, 360, 1010)
-  View text='' desc='Home' id='' click=false long=false bounds=(0, 48, 720, 1184)
-  TextView text='Contacts' desc='Contacts' id='' click=true long=true bounds=(16, 1060, 188, 1182)
-  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true long=true bounds=(360, 1060, 532, 1182)
-  TextView text='Camera' desc='Camera' id='' click=true long=true bounds=(532, 1060, 704, 1182)
 A1-VERDICT installer=NO
 ########## D: open apk -> install ##########
 INTENT am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall ()
 
-SHOT D1-after-open-apk bytes=654040
-FOCUS mCurrentFocus=Window{6a4ee09 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{a5ea5d5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT D1-after-open-apk bytes=654021
+FOCUS mCurrentFocus=Window{409e1c0 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+  mFocusedApp=ActivityRecord{9e31772 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
 ---- UI D1 ----
   AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
   ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
@@ -41,48 +35,35 @@ D1-VERDICT installer=NO
 ########## B: share -> save ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-savein-open bytes=654040
-FOCUS mCurrentFocus=Window{6a4ee09 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{a5ea5d5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT B1-savein-open bytes=70115
+FOCUS mCurrentFocus=Window{34dd791 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
+  mFocusedApp=ActivityRecord{6b2a89c u0 com.android.documentsui/.picker.PickActivity} t9}
+UI DUMP FAIL B1: no element found: line 1, column 0
 ---- UI B1 ----
-  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
-  ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
-  TextView text='' desc='' id='com.android.quicksearchbox:id/search_widget_text' click=true long=false bounds=(131, 144, 676, 231)
-  TextView text='Gallery' desc='Gallery' id='' click=true long=true bounds=(188, 775, 360, 1010)
-  View text='' desc='Home' id='' click=false long=false bounds=(0, 48, 720, 1184)
-  TextView text='Contacts' desc='Contacts' id='' click=true long=true bounds=(16, 1060, 188, 1182)
-  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true long=true bounds=(360, 1060, 532, 1182)
-  TextView text='Camera' desc='Camera' id='' click=true long=true bounds=(532, 1060, 704, 1182)
+  (no dump)
 NO Download entry in picker
-SHOT B4-savein-after-pick bytes=654040
-FOCUS mCurrentFocus=Window{6a4ee09 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{a5ea5d5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT B4-savein-after-pick bytes=70115
+FOCUS mCurrentFocus=Window{34dd791 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
+  mFocusedApp=ActivityRecord{6b2a89c u0 com.android.documentsui/.picker.PickActivity} t9}
+UI DUMP FAIL B4: no element found: line 1, column 0
 ---- UI B4 ----
-  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
-  ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
-  TextView text='' desc='' id='com.android.quicksearchbox:id/search_widget_text' click=true long=false bounds=(131, 144, 676, 231)
-  TextView text='Gallery' desc='Gallery' id='' click=true long=true bounds=(188, 775, 360, 1010)
-  View text='' desc='Home' id='' click=false long=false bounds=(0, 48, 720, 1184)
-  TextView text='Contacts' desc='Contacts' id='' click=true long=true bounds=(16, 1060, 188, 1182)
-  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true long=true bounds=(360, 1060, 532, 1182)
-  TextView text='Camera' desc='Camera' id='' click=true long=true bounds=(532, 1060, 704, 1182)
+  (no dump)
 NO SAVE BUTTON FOUND on the save screen
 DOWNLOAD DIR AFTER SAVE:
-total 4
--rw-rw---- 1 u0_a73 media_rw 2810 2026-12-19 12:09 fm46.apk
+total 31148
+-rw-rw---- 1 u0_a73 media_rw 31891594 2026-12-19 12:26 fm46.apk
 ########## C: multi-select ##########
-ACTIVITY 'No activity found'
-SHOT C0-home bytes=654040
+ACTIVITY 'local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity'
+SHOT C0-home bytes=32213
 ---- UI C0 ----
-  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
-  ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
-  TextView text='' desc='' id='com.android.quicksearchbox:id/search_widget_text' click=true long=false bounds=(131, 144, 676, 231)
-  TextView text='Gallery' desc='Gallery' id='' click=true long=true bounds=(188, 775, 360, 1010)
-  View text='' desc='Home' id='' click=false long=false bounds=(0, 48, 720, 1184)
-  TextView text='Contacts' desc='Contacts' id='' click=true long=true bounds=(16, 1060, 188, 1182)
-  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true long=true bounds=(360, 1060, 532, 1182)
-  TextView text='Camera' desc='Camera' id='' click=true long=true bounds=(532, 1060, 704, 1182)
+  TextView text='الكاميرا والملفات' desc='' id='' click=false long=false bounds=(64, 112, 656, 177)
+  Button text='الكاميرا' desc='' id='' click=true long=false bounds=(64, 177, 656, 273)
+  Button text='مدير الملفات' desc='' id='' click=true long=false bounds=(64, 273, 656, 369)
+  Button text='مشغل الفيديو' desc='' id='' click=true long=false bounds=(64, 369, 656, 465)
+  Button text='استخراج' desc='' id='' click=true long=false bounds=(64, 465, 656, 561)
 NO APPS CONTROL ON HOME
-FATAL LINES: 0
-PID at end: ''
+FATAL LINES: 2
+  12-19 12:27:42.277 E/AndroidRuntime( 2510): FATAL EXCEPTION: main
+  12-19 12:27:46.073 E/AndroidRuntime( 2548): FATAL EXCEPTION: main
+PID at end: '2602'
 ########## DONE ##########
