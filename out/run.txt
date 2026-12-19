@@ -7,9 +7,188 @@ Success
 
 appops: 
 appops get: Uid mode: MANAGE_EXTERNAL_STORAGE: allow
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 647.1 MB/s (31891594 bytes in 0.047s)
-Traceback (most recent call last):
-  File "/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py", line 394, in <module>
-    save_mode_probe("S")
-    ^^^^^^^^^^^^^^^
-NameError: name 'save_mode_probe' is not defined
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 836.1 MB/s (31891594 bytes in 0.036s)
+########## S: save-mode probe ##########
+BACK S-pre 0
+BACK S-pre 1
+BACK S-pre 2
+BACK S-pre 3
+BACK S-pre 4
+BACK S-pre 5
+Starting: Intent { act=local.camerafiles.merged.SAVE_FILE dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity }
+---- UI S1 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
+ TextView text='198 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
+ TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
+ TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
+ TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,381][687,414]
+ TextView text='Audio' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[97,580][180,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,623][245,656]
+ TextView text='Videos' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[310,580][408,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,623][466,656]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[498,580][662,623]
+ TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,623][687,656]
+ TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
+ TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
+ TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+TAP S-storage 138,359
+---- UI S2 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[448,56][544,152]
+ Button text='' desc='Search' id='local.camerafiles.merged2.plus2:id/menu_search' click=true bounds=[544,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ LinearLayout text='' desc='Analyze' id='local.camerafiles.merged2.plus2:id/button_action' click=true bounds=[503,162][712,246]
+ TextView text='64% USED' desc='' id='local.camerafiles.merged2.plus2:id/button_action_text' click=false bounds=[563,162][692,246]
+ TextView text='Alarms' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,392][144,463]
+ TextView text='Android' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,392][284,463]
+ TextView text='Audiobooks' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,392][424,463]
+ TextView text='backups' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,392][564,463]
+ TextView text='DCIM' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,392][704,463]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,603][144,674]
+ TextView text='Download' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,603][284,674]
+ TextView text='Movies' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,603][424,674]
+ TextView text='Music' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,603][564,674]
+ TextView text='Notifications' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,603][704,674]
+ TextView text='Pictures' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,814][144,885]
+ TextView text='Podcasts' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,814][284,885]
+ TextView text='Recordings' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,814][424,885]
+ TextView text='Ringtones' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,814][564,885]
+ TextView text='ui.xml' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,814][704,885]
+TAP S-download 220,638
+SHOT S3-download bytes=44542
+---- UI S3 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[448,56][544,152]
+ Button text='' desc='Search' id='local.camerafiles.merged2.plus2:id/menu_search' click=true bounds=[544,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ TextView text='Download' desc='' id='local.camerafiles.merged2.plus2:id/button' click=true bounds=[236,160][430,248]
+ ImageButton text='' desc='Navigate up' id='local.camerafiles.merged2.plus2:id/button_up' click=true bounds=[628,160][716,248]
+ TextView text='fm-backup-error.txt' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,392][144,463]
+ TextView text='fm46.apk' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,392][284,463]
+S3-TEXT Open navigation drawer | Main storage | ✓ | Search | More options | Home | Root folder | Download | Navigate up | fm-backup-error.txt | fm46.apk
+S-ls-before: total 31148 ; -rw-rw---- 1 u0_a73 media_rw        0 2026-12-19 19:44 fm-backup-error.txt ; -rw-rw---- 1 u0_a73 media_rw 31891594 2026-12-19 19:43 fm46.apk
+TAP S-tick 496,104
+SHOT S4-after-tick bytes=44542
+---- UI S4 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[448,56][544,152]
+ Button text='' desc='Search' id='local.camerafiles.merged2.plus2:id/menu_search' click=true bounds=[544,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ TextView text='Download' desc='' id='local.camerafiles.merged2.plus2:id/button' click=true bounds=[236,160][430,248]
+ ImageButton text='' desc='Navigate up' id='local.camerafiles.merged2.plus2:id/button_up' click=true bounds=[628,160][716,248]
+ TextView text='fm-backup-error.txt' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,392][144,463]
+ TextView text='fm46.apk' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,392][284,463]
+S4-TEXT Open navigation drawer | Main storage | ✓ | Search | More options | Home | Root folder | Download | Navigate up | fm-backup-error.txt | fm46.apk
+S-ls-after: total 31148 ; -rw-rw---- 1 u0_a73 media_rw        0 2026-12-19 19:44 fm-backup-error.txt ; -rw-rw---- 1 u0_a73 media_rw 31891594 2026-12-19 19:43 fm46.apk
+########## ALA ##########
+ALA-install: Performing Streamed Install
+Success
+SHOT ALA1-first bytes=29566
+---- UI ALA1 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+ALA1-TEXT Set vault PIN | PIN (4-8 digits) | Confirm PIN | SAVE
+TAP ALA-pin1 360,539
+TAP ALA-pin2 360,654
+SHOT ALA2-filled bytes=45342
+---- UI ALA2 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+TAP ALA-save 360,796
+SHOT ALA3-after-save bytes=44795
+---- UI ALA3 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='•••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+ALA3-FOCUS mCurrentFocus=Window{739f28e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}   mFocusedApp=ActivityRecord{f520a51 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} t9}
+ALA3-TEXT Set vault PIN | •••• | ••••• | SAVE
+SHOT ALA4-relaunch bytes=29566
+---- UI ALA4 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+ALA4-FOCUS mCurrentFocus=Window{b858bc9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}   mFocusedApp=ActivityRecord{2b0262a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} t10}
+ALA4-TEXT Set vault PIN | PIN (4-8 digits) | Confirm PIN | SAVE
+TAP ALA-unlock-0 360,416
+TAP ALA-unlock-ok-0 360,796
+SHOT ALA5-after-unlock-0 bytes=23716
+---- UI ALA5-0 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+ALA5-0-FOCUS mCurrentFocus=Window{b858bc9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}   mFocusedApp=ActivityRecord{2b0262a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} t10}
+ALA5-0-TEXT Set vault PIN | •••• | Confirm PIN | SAVE
+TAP ALA-unlock-1 360,416
+TAP ALA-unlock-ok-1 360,796
+SHOT ALA5-after-unlock-1 bytes=23726
+---- UI ALA5-1 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='••••••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+ALA5-1-FOCUS mCurrentFocus=Window{b858bc9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}   mFocusedApp=ActivityRecord{2b0262a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} t10}
+ALA5-1-TEXT Set vault PIN | •••••••• | Confirm PIN | SAVE
+TAP ALA-unlock-2 360,416
+TAP ALA-unlock-ok-2 360,796
+SHOT ALA5-after-unlock-2 bytes=23763
+---- UI ALA5-2 ----
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='••••••••' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+ALA5-2-FOCUS mCurrentFocus=Window{b858bc9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}   mFocusedApp=ActivityRecord{2b0262a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} t10}
+ALA5-2-TEXT Set vault PIN | •••••••• | Confirm PIN | SAVE
+ALA-push: /tmp/apk/codec-probe-c084c15c.apk: 1 file pushed, 0 skipped. 83.6 MB/s (8615 bytes in 0.000s)
+ALA-LOG 67 lines
+ALAL 12-19 19:45:16.638 D/CarrierSvcBindHelper(  841): onPackageModified: top.niunaijun.blackboxa32.v2
+ALAL 12-19 19:45:16.665 I/ActivityManager(  230): Force stopping top.niunaijun.blackboxa32.v2 appid=10078 user=0: clear data
+ALAL 12-19 19:45:16.667 I/ActivityManager(  230): Force stopping top.niunaijun.blackboxa32.v2 appid=10078 user=-1: clearApplicationUserData
+ALAL 12-19 19:45:16.679 D/CarrierSvcBindHelper(  841): onHandleForceStop: [top.niunaijun.blackboxa32.v2]
+ALAL 12-19 19:45:16.695 D/MediaProvider( 1233): Deleted 0 Android/media items belonging to top.niunaijun.blackboxa32.v2 on /data/user/0/com.android.providers.media.module/databases/external.db
+ALAL 12-19 19:45:17.705 I/ActivityTaskManager(  230): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
+ALAL 12-19 19:45:17.709 V/SplashScreenExceptionList(  230): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
+ALAL 12-19 19:45:17.715 D/CoreBackPreview(  230): Window{bc089df u0 Splash Screen top.niunaijun.blackboxa32.v2}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackIn
+ALAL 12-19 19:45:17.720 I/ActivityManager(  230): Start proc 2641:top.niunaijun.blackboxa32.v2/u0a78 for next-top-activity {top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.Calcula
+ALAL 12-19 19:45:17.779 E/vold    (   32): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/: Operation not supported on transport endpoint
+ALAL 12-19 19:45:17.779 E/vold    (   32): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/files/: Operation not supported on transport endpoint
+ALAL 12-19 19:45:17.786 I/ActivityManager(  230): Start proc 2665:top.niunaijun.blackboxa32.v2:black/u0a78 for content provider {top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.core.system.Sy
+ALAL 12-19 19:45:17.807 E/StorageManager( 1233): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
+ALAL 12-19 19:45:17.807 W/MediaProvider( 1233): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-19 19:45:17.807 W/MediaProvider( 1233): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-19 19:45:17.814 E/StorageManager( 1233): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
+ALAL 12-19 19:45:17.814 W/MediaProvider( 1233): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-19 19:45:17.814 W/MediaProvider( 1233): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-19 19:45:17.885 I/ActivityTaskManager(  230): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} from uid 10078
+ALAL 12-19 19:45:17.911 D/CoreBackPreview(  230): Window{739f28e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+ALAL 12-19 19:45:18.520 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity: +808ms
+ALAL 12-19 19:45:18.920 D/CoreBackPreview(  230): Window{bc089df u0 Splash Screen top.niunaijun.blackboxa32.v2 EXITING}: Setting back callback null
+ALAL 12-19 19:45:18.921 W/InputManager-JNI(  230): Input channel object 'bc089df Splash Screen top.niunaijun.blackboxa32.v2 (client)' was disposed without first being removed with the input manag
+ALAL 12-19 19:45:28.056 D/CoreBackPreview(  230): Window{739f28e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+ALAL 12-19 19:45:31.183 D/CoreBackPreview(  230): Window{739f28e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+ALAL 12-19 19:45:31.322 D/CoreBackPreview(  230): Window{739f28e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+ALAL 12-19 19:45:47.696 I/ActivityManager(  230): Force stopping top.niunaijun.blackboxa32.v2 appid=10078 user=0: from pid 2852
+ALAL 12-19 19:45:47.696 I/ActivityManager(  230): Killing 2641:top.niunaijun.blackboxa32.v2/u0a78 (adj 0): stop top.niunaijun.blackboxa32.v2 due to from pid 2852
+ALAL 12-19 19:45:47.698 W/ActivityTaskManager(  230): Force removing ActivityRecord{f520a51 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} t9 f}}: app died, 
+ALAL 12-19 19:45:47.700 W/InputManager-JNI(  230): Input channel object '739f28e top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity (client)' was disposed without fi
+########## DONE (ala only) ##########
