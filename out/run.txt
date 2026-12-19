@@ -3,15 +3,15 @@
 Performing Streamed Install
 Performing Streamed Install
 
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 34.9 MB/s (2810 bytes in 0.000s)
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 19.1 MB/s (2810 bytes in 0.000s)
 total 4
--rw-rw---- 1 u0_a73 media_rw 2810 2026-12-19 11:56 fm46.apk
+-rw-rw---- 1 u0_a73 media_rw 2810 2026-12-19 12:06 fm46.apk
 ########## A: share -> install ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras) }
-SHOT A1-after-share-install bytes=654219
-FOCUS mCurrentFocus=Window{73cb726 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{d5489d1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT A1-after-share-install bytes=654277
+FOCUS mCurrentFocus=Window{dfa0878 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+  mFocusedApp=ActivityRecord{8fd4f41 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
 ---- UI A1 ----
   AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
   ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
@@ -25,9 +25,9 @@ A1-VERDICT installer=NO
 ########## D: open apk -> install ##########
 INTENT am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall ()
 
-SHOT D1-after-open-apk bytes=653972
-FOCUS mCurrentFocus=Window{73cb726 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{d5489d1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT D1-after-open-apk bytes=654277
+FOCUS mCurrentFocus=Window{dfa0878 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+  mFocusedApp=ActivityRecord{8fd4f41 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
 ---- UI D1 ----
   AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
   ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
@@ -41,9 +41,9 @@ D1-VERDICT installer=NO
 ########## B: share -> save ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-savein-open bytes=653972
-FOCUS mCurrentFocus=Window{73cb726 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{d5489d1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT B1-savein-open bytes=654277
+FOCUS mCurrentFocus=Window{dfa0878 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+  mFocusedApp=ActivityRecord{8fd4f41 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
 ---- UI B1 ----
   AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
   ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
@@ -54,9 +54,9 @@ FOCUS mCurrentFocus=Window{73cb726 u0 com.android.launcher3/com.android.launcher
   TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true long=true bounds=(360, 1060, 532, 1182)
   TextView text='Camera' desc='Camera' id='' click=true long=true bounds=(532, 1060, 704, 1182)
 NO Download entry in picker
-SHOT B4-savein-after-pick bytes=653972
-FOCUS mCurrentFocus=Window{73cb726 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
-  mFocusedApp=ActivityRecord{d5489d1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT B4-savein-after-pick bytes=654277
+FOCUS mCurrentFocus=Window{dfa0878 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+  mFocusedApp=ActivityRecord{8fd4f41 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
 ---- UI B4 ----
   AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
   ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
@@ -69,10 +69,10 @@ FOCUS mCurrentFocus=Window{73cb726 u0 com.android.launcher3/com.android.launcher
 NO SAVE BUTTON FOUND on the save screen
 DOWNLOAD DIR AFTER SAVE:
 total 4
--rw-rw---- 1 u0_a73 media_rw 2810 2026-12-19 11:56 fm46.apk
+-rw-rw---- 1 u0_a73 media_rw 2810 2026-12-19 12:06 fm46.apk
 ########## C: multi-select ##########
 ACTIVITY 'No activity found'
-SHOT C0-home bytes=653972
+SHOT C0-home bytes=654616
 ---- UI C0 ----
   AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false long=false bounds=(16, 70, 704, 305)
   ImageView text='' desc='' id='com.android.quicksearchbox:id/search_icon' click=true long=false bounds=(35, 139, 131, 235)
