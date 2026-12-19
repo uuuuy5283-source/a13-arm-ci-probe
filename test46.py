@@ -411,6 +411,58 @@ def save_mode_probe(tag="S"):
     log(tag + "-ls-after: " + shell("ls -l /sdcard/Download").strip().replace("\n", " ; ")[:300])
 
 
+def fm50_suite():
+    """fm50: sharing a file must open the file manager in save mode with «حفظ هنا» in the bar."""
+    log("########## M: fm50 save mode ##########")
+    parts = sorted(glob.glob("/tmp/apk/fm50.part.*"))
+    log("M-parts: %d" % len(parts))
+    if not parts:
+        log("M: no fm50 parts in the release")
+        return
+    with open("/tmp/apk/fm50.apk", "wb") as f:
+        for p in parts:
+            f.write(open(p, "rb").read())
+    log("M-md5: " + shell("md5sum /tmp/apk/fm50.apk").strip())
+    log("M-install: " + run(["install", "-r", "/tmp/apk/fm50.apk"]).strip()[-300:])
+    log("M-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
+    shell("rm -f /sdcard/Movies/*")
+    log("M-movies-before: " + shell("ls /sdcard/Movies").strip().replace("\n", " ; "))
+    start_intent("android.intent.action.SEND", "local.camerafiles.merged.SaveIn",
+                 "--eu android.intent.extra.STREAM " + share_uri())
+    time.sleep(9)
+    shot("M1-after-share")
+    r = dump("M1")
+    show(r, "M1")
+    log("M1-FOCUS " + current_focus().replace("\n", " "))
+    log("M1-TEXT " + top_text(r)[:700])
+    h = find(r, r"^Main storage$")
+    if h:
+        tap(h[0][0], h[0][1], "M2-storage")
+    time.sleep(4)
+    r = dump("M2")
+    show(r, "M2")
+    log("M2-TEXT " + top_text(r)[:500])
+    h = find(r, r"^Movies$")
+    if h:
+        tap(h[0][0], h[0][1], "M3-movies")
+    time.sleep(4)
+    shot("M3-in-movies")
+    r = dump("M3")
+    show(r, "M3")
+    log("M3-TEXT " + top_text(r)[:700])
+    h = find(r, r"\u062d\u0641\u0638 \u0647\u0646\u0627")
+    if h:
+        tap(h[0][0], h[0][1], "M4-save-here")
+    else:
+        log("M4: no save-here item in the bar")
+    time.sleep(6)
+    shot("M4-after-save")
+    r = dump("M4")
+    show(r, "M4")
+    log("M4-TEXT " + top_text(r)[:700])
+    log("M-movies-after: " + shell("ls -l /sdcard/Movies").strip().replace("\n", " ; ")[:400])
+
+
 # ---------------------------------------------------------------- setup
 log("########## SETUP ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -428,6 +480,10 @@ log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMP
 log("appops get: " + shell("appops get %s MANAGE_EXTERNAL_STORAGE" % FMPKG).strip().replace("\n", " ; "))
 log(run(["push", "/tmp/apk/fm46.apk", APK]).strip()[-150:])
 shell("logcat -c")
+if os.path.exists("/tmp/apk/fm50.part.0"):
+    fm50_suite()
+    log("########## DONE (fm50 only) ##########")
+    raise SystemExit(0)
 if os.path.exists("/tmp/apk/ala-v2-38-signed-53737179.apk"):
     save_mode_probe("S")
     ala_suite()
