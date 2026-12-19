@@ -4,41 +4,37 @@ boot_completed='1'
 13 sdk=33
 Performing Streamed Install
 Success
-INSTALLED: versionCode=2105049 minSdk=28 targetSdk=35 ;     versionName=3.7.2-three-79
-APK-MD5-ON-DEVICE: 
 
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 720.5 MB/s (31891594 bytes in 0.042s)
-appops: 
-appops: 
-appops: 
-appops get: Uid mode: MANAGE_EXTERNAL_STORAGE: allow
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 484.9 MB/s (31891594 bytes in 0.063s)
 ########## DIAG ##########
 uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
 
-uid after root: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
 ########## A: share -> install ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras) }
-SHOT A1-after-share bytes=223271
-A1-FOCUS mCurrentFocus=Window{d9d8c1c u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{ca050b7 u0 android/com.android.internal.app.ResolverActivity} t9}
-A1-CACHE: total 31148 ; -rw------- 1 u0_a77 u0_a77_cache 31891594 2026-12-19 14:19 fm46.apk
-A1-CACHE2: total 4 ; drwx--S--- 2 u0_a77 u0_a77_cache 4096 2026-12-19 14:19 apks_in
-A1-ACTIVITIES: topResumedActivity=ActivityRecord{ca050b7 u0 android/com.android.internal.app.ResolverActivity} t9} ;   ResumedActivity: ActivityRecord{ca050b7 u0 android/com.android.internal.app.ResolverActivity} t9}
-A1-LOGCAT: I/FM49    ( 2342): direct: fm46.apk ; I/FM49    ( 2342): direct: starting VIEW ; I/ResolverListAdapter( 2375): Add DisplayResolveInfo component: ComponentInfo{com.android.packageinstaller/com.android.packageinstaller.InstallStart}, intent component: ComponentInfo{com.android.packageinstaller/com.android.packageinstaller.InstallStart}
+SHOT A1-after-share bytes=638389
+A1-FOCUS mCurrentFocus=Window{808c0a7 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}   mFocusedApp=ActivityRecord{dca18cf u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
+A1-CACHE: ls: /data/data/local.camerafiles.merged2.plus2/cache/apks_in: Permission denied
+A1-ACTIVITIES: topResumedActivity=ActivityRecord{dca18cf u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8} ;   ResumedActivity: ActivityRecord{dca18cf u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
+A1-LOGCAT: I/ActivityTaskManager(  226): START u0 {act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive flg=0x10000000 cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras)} from uid 2000 ; I/ActivityManager(  226): Start proc 2219:local.camerafiles.merged2.plus2/u0a77 for next-top-activity {local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} ; D/CoreBackPreview(  226): Window{808c0a7 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b0590fd, mPriority=0} ; I/ActivityTaskManager(  226): Displayed local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall: +191ms ; D/DataMigration( 2269): Legacy migration skiped: no migration app installed ; I/hwservicemanager(   21): Tried to start android.hardware.bluetooth@1.1::IBluetoothHci/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly. ; I/hwservicemanager(   21): Tried to start android.hardware.bluetooth@1.1::IBluetoothHci/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
 ---- UI A1 ----
- TextView text='Open with' desc='' id='android:id/title' click=false bounds=[48,625][672,668]
- TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,733][238,776]
- TextView text='File Manager +' desc='' id='android:id/text2' click=false bounds=[96,776][279,814]
- TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,845][238,888]
- TextView text='تثبيت تطبيق' desc='' id='android:id/text2' click=false bounds=[96,888][224,926]
- TextView text='Package installer' desc='' id='android:id/text1' click=false bounds=[96,976][340,1019]
- Button text='Just once' desc='' id='android:id/button_once' click=true bounds=[374,1072][546,1168]
- Button text='Always' desc='' id='android:id/button_always' click=true bounds=[546,1072][684,1168]
+---- UI A2-ch ----
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:212: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  hit = find(r, r"^Package installer$") if r else None
+TAP A2-pkg-fb 218,976
+SHOT A2-after-pkg bytes=638389
+---- UI A2-ch2 ----
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:221: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  j = find(r2, r"^Just once$") if r2 else None
+TAP A2-once-fb 460,1120
+SHOT A2-installer bytes=638662
+---- UI A2-installer ----
+A2-FOCUS mCurrentFocus=Window{808c0a7 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}   mFocusedApp=ActivityRecord{dca18cf u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
 ########## D: open apk -> install ##########
 INTENT am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall ()
 
-SHOT D1-after-open bytes=654493
-D1-FOCUS mCurrentFocus=Window{98b461e u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{fb20012 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+SHOT D1-after-open bytes=654805
+D1-FOCUS mCurrentFocus=Window{9266757 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{f8791f0 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
 D1-LOGCAT: 
 ---- UI D1 ----
  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
@@ -47,37 +43,39 @@ D1-LOGCAT:
  TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
  TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
+---- UI D2-ch ----
+ AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
+ TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
+ View text='' desc='Home' id='' click=false bounds=[0,48][720,1184]
+ TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
+ TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
+ TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:212: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  hit = find(r, r"^Package installer$") if r else None
+TAP D2-pkg-fb 218,976
+SHOT D2-after-pkg bytes=22166
+---- UI D2-ch2 ----
+ Button text='Camera' desc='' id='' click=true bounds=[273,550][447,682]
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/test46.py:221: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  j = find(r2, r"^Just once$") if r2 else None
+TAP D2-once-fb 460,1120
+SHOT D2-installer bytes=16056
+---- UI D2-installer ----
+ Button text='Camera' desc='' id='' click=true bounds=[273,550][447,682]
+D2-FOCUS mCurrentFocus=Window{6cf006e u0 com.android.gallery3d/com.android.gallery3d.app.GalleryActivity}   mFocusedApp=ActivityRecord{9baa14b u0 com.android.gallery3d/.app.GalleryActivity} t9}
 D-CTRL: Starting: Intent { act=android.intent.action.VIEW dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive }
-SHOT D2-control bytes=223271
-D2-FOCUS mCurrentFocus=Window{95d3aef u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{3d97891 u0 android/com.android.internal.app.ResolverActivity} t10}
+SHOT D2-control bytes=44288
+D2-FOCUS mCurrentFocus=Window{636dcc0 u0 android/com.android.internal.app.ResolverActivity}   mFocusedApp=ActivityRecord{53deadb u0 android/com.android.internal.app.ResolverActivity} t10}
 ########## B: share -> save ##########
 Movies before: total 0
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-picker bytes=70334
+SHOT B1-picker bytes=70668
+UI DUMP FAIL B1
 ---- UI B1 ----
- TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][296,240]
- TextView text='Files on redroid13_arm64' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
- TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='redroid13_arm64' desc='' id='' click=false bounds=[32,69][341,123]
- TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
- TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
- ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
- TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
- TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
- TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[462,749][530,787]
- TextView text='Alarms' desc='' id='android:id/title' click=false bounds=[142,637][230,675]
- TextView text='Android' desc='' id='android:id/title' click=false bounds=[462,637][559,675]
- TextView text='Audiobooks' desc='' id='android:id/title' click=false bounds=[142,749][290,787]
- TextView text='DCIM' desc='' id='android:id/title' click=false bounds=[462,749][530,787]
- TextView text='Documents' desc='' id='android:id/title' click=false bounds=[142,861][284,899]
- Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
+ (no dump)
 TAP B2-movies fallback 203,1001
-SHOT B2-movies bytes=36527
+SHOT B2-movies bytes=36909
 ---- UI B2 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
  TextView text='Movies' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][466,240]
@@ -90,14 +88,14 @@ SHOT B2-movies bytes=36527
  TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
 TAP B3-use 'USE THIS FOLDER' 360,1136
-SHOT B3-permission bytes=68771
+SHOT B3-permission bytes=68946
 ---- UI B3 ----
  TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
  TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
  Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
  Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
 TAP B3b-allow-fixed 569,736
-SHOT B4-after-allow bytes=248555
+SHOT B4-after-allow bytes=45724
 ---- UI B4 ----
  TextView text='حفظ في مدير الملفات' desc='' id='' click=false bounds=[101,337][619,389]
  TextView text='لا يوجد ملف محدد' desc='' id='' click=false bounds=[101,397][619,433]
@@ -107,9 +105,9 @@ SHOT B4-after-allow bytes=248555
  TextView text='لم يصل أي ملف، جرّب تشارك الملف تاني' desc='' id='' click=false bounds=[101,618][619,654]
  Button text='✔ حفظ هنا' desc='' id='' click=true bounds=[101,690][619,798]
  Button text='إلغاء' desc='' id='' click=true bounds=[101,810][619,902]
-B4-FOCUS mCurrentFocus=Window{9beeeaf u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn}   mFocusedApp=ActivityRecord{5829e51 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn} t11}
+B4-FOCUS mCurrentFocus=Window{611e062 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn}   mFocusedApp=ActivityRecord{c477dac u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn} t11}
 TAP B5-save 360,363
-SHOT B5-after-save bytes=248555
+SHOT B5-after-save bytes=45724
 ---- UI B5 ----
  TextView text='حفظ في مدير الملفات' desc='' id='' click=false bounds=[101,337][619,389]
  TextView text='لا يوجد ملف محدد' desc='' id='' click=false bounds=[101,397][619,433]
@@ -119,12 +117,12 @@ SHOT B5-after-save bytes=248555
  TextView text='لم يصل أي ملف، جرّب تشارك الملف تاني' desc='' id='' click=false bounds=[101,618][619,654]
  Button text='✔ حفظ هنا' desc='' id='' click=true bounds=[101,690][619,798]
  Button text='إلغاء' desc='' id='' click=true bounds=[101,810][619,902]
-B5-FOCUS mCurrentFocus=Window{9beeeaf u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn}   mFocusedApp=ActivityRecord{5829e51 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn} t11}
+B5-FOCUS mCurrentFocus=Window{611e062 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn}   mFocusedApp=ActivityRecord{c477dac u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn} t11}
 Movies after: total 0
 any fm46: 
 ########## C: multi-select ##########
 Starting: Intent { cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity }
-SHOT C0-hub bytes=32267
+SHOT C0-hub bytes=32374
 ---- UI C0 ----
  TextView text='الكاميرا والملفات' desc='' id='' click=false bounds=[64,112][656,177]
  Button text='الكاميرا' desc='' id='' click=true bounds=[64,177][656,273]
@@ -133,78 +131,30 @@ SHOT C0-hub bytes=32267
  Button text='استخراج' desc='' id='' click=true bounds=[64,465][656,561]
 TAP C1-filemanager 'مدير الملفات' 360,321
 ---- UI C1-0 ----
- ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
- TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
- ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
- TextView text='198 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
- TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
- TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
- TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
- TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,381][687,414]
- TextView text='Audio' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[97,580][180,623]
- TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,623][245,656]
- TextView text='Videos' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[310,580][408,623]
- TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,623][466,656]
- TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[498,580][662,623]
- TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,623][687,656]
- TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
- TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
- TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
- TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
-SHOT C2-home bytes=67362
----- UI C2 ----
- ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
- TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
- ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
- TextView text='198 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
- TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
- TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
- TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
- TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,381][687,414]
- TextView text='Audio' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[97,580][180,623]
- TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,623][245,656]
- TextView text='Videos' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[310,580][408,623]
- TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,623][466,656]
- TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[498,580][662,623]
- TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,623][687,656]
- TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
- TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
- TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
- TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
-TAP C3-apps 'Apps' 138,843
-SHOT C3-apps bytes=31864
----- UI C3 ----
- ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
- TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][227,128]
- Button text='' desc='Search' id='local.camerafiles.merged2.plus2:id/menu_search' click=true bounds=[432,56][528,152]
- Button text='' desc='Permit usage access' id='local.camerafiles.merged2.plus2:id/menu_permit_usage_access' click=true bounds=[528,56][624,152]
- Button text='' desc='View' id='local.camerafiles.merged2.plus2:id/menu_view_settings' click=true bounds=[624,56][720,152]
- LinearLayout text='' desc='DOWNLOADED' id='' click=false bounds=[0,160][360,256]
- TextView text='DOWNLOADED' desc='' id='' click=false bounds=[74,189][285,227]
- LinearLayout text='' desc='ALL' id='' click=true bounds=[360,160][720,256]
- TextView text='ALL' desc='' id='' click=false bounds=[511,189][568,227]
- TextView text='مدير الملفات' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,400][144,471]
-clickable nodes: 1
-LONGPRESS 80,371
-SHOT C4-select-0 bytes=40801
----- UI C4 ----
+ TextView text='File Manager +' desc='' id='' click=false bounds=[226,468][622,596]
+ TextView text='Privacy Policy' desc='' id='local.camerafiles.merged2.plus2:id/privacy_policy' click=true bounds=[228,636][492,749]
+ Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step1_next' click=true bounds=[40,1044][680,1164]
+SHOT C1-0-onboard bytes=30144
+TAP C1-next-0 'NEXT' 360,1104
+---- UI C1-1 ----
+ TextView text='Access request' desc='' id='' click=false bounds=[154,364][566,445]
+ TextView text='Allow access to manage all files on your device.' desc='' id='local.camerafiles.merged2.plus2:id/step2description' click=false bounds=[0,445][720,616]
+ Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step2_next' click=true bounds=[40,1044][680,1164]
+SHOT C1-1-onboard bytes=37958
+TAP C1-next-1 'NEXT' 360,1104
+---- UI C1-2 ----
+ FrameLayout text='' desc='All files access' id='com.android.settings:id/collapsing_toolbar' click=false bounds=[0,0][720,406]
  ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][227,128]
- LinearLayout text='' desc='DOWNLOADED' id='' click=false bounds=[0,160][360,256]
- TextView text='DOWNLOADED' desc='' id='' click=false bounds=[74,189][285,227]
- LinearLayout text='' desc='ALL' id='' click=true bounds=[360,160][720,256]
- TextView text='ALL' desc='' id='' click=false bounds=[511,189][568,227]
- TextView text='مدير الملفات' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,400][144,471]
- TextView text='Backup' desc='' id='local.camerafiles.merged2.plus2:id/text' click=false bounds=[2,1136][142,1174]
- TextView text='Uninstall' desc='' id='local.camerafiles.merged2.plus2:id/text' click=false bounds=[146,1136][286,1174]
- TextView text='Share' desc='' id='local.camerafiles.merged2.plus2:id/text' click=false bounds=[290,1136][430,1174]
- TextView text='Open' desc='' id='local.camerafiles.merged2.plus2:id/text' click=false bounds=[434,1136][574,1174]
- TextView text='Store' desc='' id='local.camerafiles.merged2.plus2:id/text' click=false bounds=[578,1136][718,1174]
- ImageView text='' desc='Done' id='local.camerafiles.merged2.plus2:id/action_mode_close_button' click=true bounds=[0,56][112,152]
- TextView text='1/1' desc='' id='local.camerafiles.merged2.plus2:id/action_bar_title' click=false bounds=[144,79][198,128]
- Button text='' desc='Select All' id='local.camerafiles.merged2.plus2:id/menu_select_all' click=true bounds=[520,56][624,152]
- Button text='✓' desc='' id='' click=true bounds=[624,56][720,152]
-FATAL LINES: 0
+ TextView text='مدير الملفات' desc='' id='com.android.settings:id/entity_header_title' click=false bounds=[270,566][449,621]
+ TextView text='3.7.2-three-79' desc='' id='com.android.settings:id/entity_header_summary' click=false bounds=[273,625][446,663]
+ TextView text='Allow access to manage all files' desc='' id='android:id/title' click=false bounds=[48,727][544,828]
+ TextView text='Allow this app to read, modify and delete all files on this ' desc='' id='android:id/title' click=false bounds=[48,948][688,1133]
+TAP C1-switch 632,777
+SHOT C1-after-switch bytes=43376
+SHOT C2-home bytes=45783
+---- UI C2 ----
+ TextView text='Access request' desc='' id='' click=false bounds=[154,322][566,403]
+ TextView text='Notifications permission is required to display file operati' desc='' id='local.camerafiles.merged2.plus2:id/step3description' click=false bounds=[0,403][720,616]
+ Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step3_next' click=true bounds=[40,1044][680,1164]
+FATAL LINES: 3
 ########## DONE ##########
