@@ -1,168 +1,140 @@
 ########## SETUP ##########
+adb devices: 
+boot_completed='1'
 13 sdk=33
 Performing Streamed Install
 Success
 
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 628.5 MB/s (31891594 bytes in 0.048s)
-########## DIAG: is there a package installer on this image? ##########
-package:com.android.certinstaller
-package:com.android.packageinstaller
-resolve VIEW package-archive:
-priority=0 preferredOrder=0 match=0x608000 specificIndex=-1 isDefault=true
-local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall
-query-activities VIEW package-archive:
-1 activities found:
-  Activity #0:
-    priority=0 preferredOrder=0 match=0x608000 specificIndex=-1 isDefault=true
-    local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall
-shell VIEW of our content uri (control, no component):
-Starting: Intent { act=android.intent.action.VIEW dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive }
-FOCUS mCurrentFocus=Window{f0ece0a u0 android/com.android.internal.app.ResolverActivity}
-  mFocusedApp=ActivityRecord{764a9e4 u0 android/com.android.internal.app.ResolverActivity} t8}
-SHOT X0-shell-view-apk bytes=223395
-framework install via pm (control):
-Success
-versionCode=2105046 minSdk=28 targetSdk=35
-    versionName=3.7.2-three-76
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 483.9 MB/s (31891594 bytes in 0.063s)
 ########## A: share -> install ##########
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall (has extras) }
-SHOT A1-after-share-install bytes=224574
-FOCUS mCurrentFocus=Window{c72977c u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}
-  mFocusedApp=ActivityRecord{b91a416 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t9}
----- UI A1 ----
-A1-VERDICT installer=NO
+SHOT A1-chooser bytes=628598
+---- UI A2-chooser ----
+TAP A2-pick-installer fallback 250,844
+SHOT A2-after-pick bytes=638579
+---- UI A2-after-pick ----
+TAP A2-just-once fallback 461,1120
+SHOT A2-installer bytes=638579
+---- UI A2-installer ----
+A2-FOCUS mCurrentFocus=Window{4c3c2db u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall}   mFocusedApp=ActivityRecord{c466e83 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall} t8}
+A-VERDICT installer_screen=NO
 ########## D: open apk -> install ##########
 INTENT am start -a android.intent.action.VIEW -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.ApksInstall ()
 
-SHOT D1-after-open-apk bytes=223617
-FOCUS mCurrentFocus=Window{f0ece0a u0 android/com.android.internal.app.ResolverActivity}
-  mFocusedApp=ActivityRecord{764a9e4 u0 android/com.android.internal.app.ResolverActivity} t8}
----- UI D1 ----
- TextView text='Open with' desc='' id='android:id/title' click=false bounds=[48,625][672,668]
- TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,733][238,776]
- TextView text='File Manager +' desc='' id='android:id/text2' click=false bounds=[96,776][279,814]
- TextView text='Package installer' desc='' id='android:id/text1' click=false bounds=[96,864][340,907]
- TextView text='مدير الملفات' desc='' id='android:id/text1' click=false bounds=[96,957][238,1000]
- TextView text='تثبيت تطبيق' desc='' id='android:id/text2' click=false bounds=[96,1000][224,1038]
- Button text='Just once' desc='' id='android:id/button_once' click=true bounds=[374,1072][546,1168]
- Button text='Always' desc='' id='android:id/button_always' click=true bounds=[546,1072][684,1168]
-D1-VERDICT installer=NO
+SHOT D1-chooser bytes=654486
+---- UI D2-chooser ----
+ AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
+ TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
+ View text='' desc='Home' id='' click=false bounds=[0,48][720,1184]
+ TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
+ TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
+ TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
+TAP D2-pick-installer fallback 250,844
+SHOT D2-after-pick bytes=22533
+---- UI D2-after-pick ----
+ Button text='Camera' desc='' id='' click=true bounds=[273,550][447,682]
+TAP D2-just-once fallback 461,1120
+SHOT D2-installer bytes=16308
+---- UI D2-installer ----
+ Button text='Camera' desc='' id='' click=true bounds=[273,550][447,682]
+D2-FOCUS mCurrentFocus=Window{77e0068 u0 com.android.gallery3d/com.android.gallery3d.app.GalleryActivity}   mFocusedApp=ActivityRecord{9f90387 u0 com.android.gallery3d/.app.GalleryActivity} t9}
+D-VERDICT installer_screen=NO
 ########## B: share -> save ##########
-Download before: total 31148 ; -rw-rw---- 1 u0_a73 media_rw 31891594 2026-12-19 12:32 fm46.apk
+Movies before: total 0
 INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn -e android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
 Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-savein-open bytes=70619
-FOCUS mCurrentFocus=Window{eb58d8c u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
-  mFocusedApp=ActivityRecord{953e773 u0 com.android.documentsui/.picker.PickActivity} t10}
+SHOT B1-picker bytes=70690
 UI DUMP FAIL B1
 ---- UI B1 ----
  (no dump)
 B1-VERDICT picker=YES
-TAP-TEXT miss B2 /^Download$
-TAP B2 Download fallback 477,878
-SHOT B2-picked-download bytes=60846
+TAP B2-movies fallback 203,1001
+SHOT B2-movies-selected bytes=36924
 ---- UI B2 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='Movies' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][466,240]
+ TextView text='Files in Movies' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
  TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
+ TextView text='Movies' desc='' id='' click=false bounds=[32,69][162,123]
  TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
  TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[148,928][267,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][249,999]
- TextView text='12:32 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[257,966][328,999]
+ TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-TAP B3 'Can’t use this folder' 302,413
-SHOT B3-after-use-folder bytes=60846
+TAP B3-use 'USE THIS FOLDER' 360,1136
+SHOT B3-after-use bytes=69245
 ---- UI B3 ----
- TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
- TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
- TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
- TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
- ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[148,928][267,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][249,999]
- TextView text='12:32 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[257,966][328,999]
- Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-TAP-TEXT miss B3b allow /^ALLOW$|^السماح$|Allow
-SHOT B4-back-in-savein bytes=60846
+ TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
+ TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
+ Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
+ Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
+TAP B3b-allow 'Allow مدير الملفات to access f' 360,525
+SHOT B3b-after-allow bytes=69245
+---- UI B3b ----
+ TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
+ TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
+ Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
+ Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
+SHOT B4-savein bytes=69245
 ---- UI B4 ----
- TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
- TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
- TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
- TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
- ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[148,928][267,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][249,999]
- TextView text='12:32 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[257,966][328,999]
- Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-TAP B5 save '' 360,1184
-SHOT B5-after-save bytes=60822
+ TextView text='Allow مدير الملفات to access files in Movies?' desc='' id='com.android.documentsui:id/alertTitle' click=false bounds=[114,479][606,572]
+ TextView text='This will let مدير الملفات access current and future content' desc='' id='android:id/message' click=false bounds=[66,588][654,660]
+ Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[332,688][485,784]
+ Button text='ALLOW' desc='' id='android:id/button1' click=true bounds=[501,688][638,784]
+TAP B5-save fallback 360,1100
+SHOT B5-after-save bytes=36473
 ---- UI B5 ----
  TextView text='redroid13_arm64' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[0,144][280,240]
- TextView text='Download' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][501,240]
- TextView text='Files in Download' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
+ TextView text='Movies' desc='' id='com.android.documentsui:id/breadcrumb_text' click=false bounds=[328,144][466,240]
+ TextView text='Files in Movies' desc='' id='com.android.documentsui:id/header_title' click=false bounds=[48,240][576,360]
  TextView text='' desc='List view' id='com.android.documentsui:id/sub_menu_list' click=true bounds=[576,252][672,348]
- TextView text='Download' desc='' id='' click=false bounds=[32,69][211,123]
+ TextView text='Movies' desc='' id='' click=false bounds=[32,69][162,123]
  TextView text='' desc='New folder' id='com.android.documentsui:id/option_menu_create_dir' click=true bounds=[432,48][528,144]
  TextView text='' desc='Sort by...' id='com.android.documentsui:id/option_menu_sort' click=true bounds=[528,48][624,144]
  ImageView text='' desc='More options' id='' click=true bounds=[624,48][720,144]
- TextView text='Can’t use this folder' desc='' id='com.android.documentsui:id/message_title' click=false bounds=[160,392][444,435]
- TextView text='To protect your privacy, choose another folder' desc='' id='com.android.documentsui:id/message_subtitle' click=false bounds=[160,435][648,496]
- Button text='CREATE NEW FOLDER' desc='' id='com.android.documentsui:id/action_button' click=true bounds=[287,496][640,592]
- FrameLayout text='' desc='Preview the file fm46.apk' id='com.android.documentsui:id/preview_icon' click=true bounds=[256,608][352,704]
- TextView text='fm46.apk' desc='' id='android:id/title' click=false bounds=[148,928][267,966]
- TextView text='31.89 MB' desc='' id='com.android.documentsui:id/details' click=false bounds=[148,966][249,999]
- TextView text='12:32 PM' desc='' id='com.android.documentsui:id/date' click=false bounds=[257,966][328,999]
+ TextView text='No items' desc='' id='com.android.documentsui:id/message' click=false bounds=[40,960][680,1003]
  Button text='USE THIS FOLDER' desc='' id='android:id/button1' click=true bounds=[28,1088][692,1184]
-SAVE-TAPPED True
-Download after: total 31148 ; -rw-rw---- 1 u0_a73 media_rw 31891594 2026-12-19 12:32 fm46.apk
-any saved copy: 
+B5-FOCUS mCurrentFocus=Window{a6e868b u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}   mFocusedApp=ActivityRecord{a266b7f u0 com.android.documentsui/.picker.PickActivity} t10}
+Movies after: total 0
+any fm46 anywhere: 
 ########## C: multi-select ##########
 Starting: Intent { cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity }
-SHOT C0-home bytes=32607
+SHOT C0-hub bytes=32316
 ---- UI C0 ----
  TextView text='الكاميرا والملفات' desc='' id='' click=false bounds=[64,112][656,177]
  Button text='الكاميرا' desc='' id='' click=true bounds=[64,177][656,273]
  Button text='مدير الملفات' desc='' id='' click=true bounds=[64,273][656,369]
  Button text='مشغل الفيديو' desc='' id='' click=true bounds=[64,369][656,465]
  Button text='استخراج' desc='' id='' click=true bounds=[64,465][656,561]
-TAP C1 file manager 'مدير الملفات' 360,321
-SHOT C1-filemanager bytes=30748
----- UI C1 ----
+TAP C1-filemanager 'مدير الملفات' 360,321
+---- UI C1-0 ----
  TextView text='File Manager +' desc='' id='' click=false bounds=[226,468][622,596]
  TextView text='Privacy Policy' desc='' id='local.camerafiles.merged2.plus2:id/privacy_policy' click=true bounds=[228,636][492,749]
  Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step1_next' click=true bounds=[40,1044][680,1164]
-FOCUS mCurrentFocus=Window{f1b54d2 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}
-  mFocusedApp=ActivityRecord{6d5db20 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t10}
-SHOT C2-scrolled bytes=30748
+SHOT C1-0-onboard bytes=30316
+TAP C1-next-0 'NEXT' 360,1104
+---- UI C1-1 ----
+ TextView text='Access request' desc='' id='' click=false bounds=[154,364][566,445]
+ TextView text='Allow access to manage all files on your device.' desc='' id='local.camerafiles.merged2.plus2:id/step2description' click=false bounds=[0,445][720,616]
+ Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step2_next' click=true bounds=[40,1044][680,1164]
+SHOT C1-1-onboard bytes=38125
+TAP C1-next-1 'NEXT' 360,1104
+---- UI C1-2 ----
+ FrameLayout text='' desc='All files access' id='com.android.settings:id/collapsing_toolbar' click=false bounds=[0,0][720,406]
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='مدير الملفات' desc='' id='com.android.settings:id/entity_header_title' click=false bounds=[270,566][449,621]
+ TextView text='3.7.2-three-76' desc='' id='com.android.settings:id/entity_header_summary' click=false bounds=[273,625][446,663]
+ TextView text='Allow access to manage all files' desc='' id='android:id/title' click=false bounds=[48,727][544,828]
+ TextView text='Allow this app to read, modify and delete all files on this ' desc='' id='android:id/title' click=false bounds=[48,948][688,1133]
+SHOT C2-home bytes=72759
 ---- UI C2 ----
- TextView text='File Manager +' desc='' id='' click=false bounds=[226,468][622,596]
- TextView text='Privacy Policy' desc='' id='local.camerafiles.merged2.plus2:id/privacy_policy' click=true bounds=[228,636][492,749]
- Button text='NEXT' desc='' id='local.camerafiles.merged2.plus2:id/step1_next' click=true bounds=[40,1044][680,1164]
+ FrameLayout text='' desc='All files access' id='com.android.settings:id/collapsing_toolbar' click=false bounds=[0,0][720,406]
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='مدير الملفات' desc='' id='com.android.settings:id/entity_header_title' click=false bounds=[270,566][449,621]
+ TextView text='3.7.2-three-76' desc='' id='com.android.settings:id/entity_header_summary' click=false bounds=[273,625][446,663]
+ TextView text='Allow access to manage all files' desc='' id='android:id/title' click=false bounds=[48,727][544,828]
+ TextView text='Allow this app to read, modify and delete all files on this ' desc='' id='android:id/title' click=false bounds=[48,948][688,1133]
+apps entry التطبيقات|تطبيقات|Apps|التطبيق|app -> ((360, 203), '')
 FATAL LINES: 3
- 12-19 12:34:20.862 E/AndroidRuntime( 2577): FATAL EXCEPTION: main
- 12-19 12:34:23.594 E/AndroidRuntime( 2605): FATAL EXCEPTION: main
- 12-19 12:34:26.259 E/AndroidRuntime( 2637): FATAL EXCEPTION: main
 ########## DONE ##########
