@@ -1,49 +1,5 @@
 ########## SETUP ##########
 adb devices: 
-boot_completed='1'
-13 sdk=33
-Performing Streamed Install
-Success
-F-md5: c0237432bcd9946b7de800cbba4d32d5
-F-install: Performing Streamed Install
-Success
-F-state: versionCode=2105053 minSdk=28 targetSdk=35 ;     versionName=3.7.2-three-83
-
-appops: 
-appops get: Uid mode: MANAGE_EXTERNAL_STORAGE: allow
-/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 680.3 MB/s (31908037 bytes in 0.045s)
-########## B: share -> file manager with save-here ##########
-BACK B-pre 0
-BACK B-pre 1
-BACK B-pre 2
-BACK B-pre 3
-BACK B-pre 4
-BACK B-pre 5
-B-movies-before: 
-INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn --eu android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
-Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
-SHOT B1-file-manager bytes=180999
----- UI B1 ----
- TextView text='تقرير الخطأ — اضغط نسخ أو مشاركة وابعته' desc='' id='android:id/alertTitle' click=false bounds=[98,116][622,215]
- TextView text='تقرير الأخطاء — الكاميرا والملفات
-Android 13 / SDK 33 / redr' desc='' id='' click=false bounds=[50,215][670,1040]
- Button text='مشاركة' desc='' id='android:id/button3' click=true bounds=[74,1048][202,1144]
- Button text='إغلاق' desc='' id='android:id/button2' click=true bounds=[390,1048][518,1144]
- Button text='نسخ' desc='' id='android:id/button1' click=true bounds=[518,1048][646,1144]
-B1-FOCUS mCurrentFocus=Window{9b6bea9 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity}   mFocusedApp=ActivityRecord{56bd22a u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.HubActivity} t8}
-B1-TEXT تقرير الخطأ — اضغط نسخ أو مشاركة وابعته | تقرير الأخطاء — الكاميرا والملفات
-Android 13 / SDK 33 / redroid redroid13_arm64
-وقت التقرير: 2026-12-19 23:51:40
-
-=== آخر انهيار جافا (2026-12-19 23:51:39) ===
-Camera merge v5 — local error report
-Android 13 / SDK 33 / redroid redroid13_arm64
-Thread: main
-java.lang.VerifyError: Verifier rejected class local.camerafiles.merged.SaveHere: boolean local.camerafiles.merged.SaveHere.save(android.content.Context, java.lang.String) failed to verify: boolean local.camerafiles.merged.SaveHere.save(android.content.Context, java.lang.String): [0x37] register v3 has type Precise Reference: java.lang.String but expected Reference: java.io.File (declaration of 'loc
-B-SAVEHERE-LOG 
-B3: no save-here item on screen
-B-SAVEHERE-LOG2 
-B-movies-after: total 0
-B-dl-after: -rw-rw---- 1 u0_a73 media_rw 31908037 2026-12-19 23:50 fm46.apk
-B-any: 
-########## DONE (quick save-flow run) ##########
+boot_completed=''
+DEVICE NOT AVAILABLE - the emulator did not come up on this runner
+########## DONE ##########
