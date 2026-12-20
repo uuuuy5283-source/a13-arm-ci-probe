@@ -7,8 +7,12 @@ I0-install: Performing Streamed Install
 Success
 I0-md5: 3d9ee951618fed8be5d6fe64cb8ef2da
 I0-state: versionCode=42 minSdk=21 targetSdk=30 ;     versionName=2.3.5
-I0-push-codec: /tmp/apk/codec-probe.apk: 1 file pushed, 0 skipped. 26.1 MB/s (8615 bytes in 0.000s)
-I0-push-identity: /tmp/apk/identity-probe.apk: 1 file pushed, 0 skipped. 116.3 MB/s (12711 bytes in 0.000s)
+I0-install-codec: Performing Streamed Install
+Success
+I0-push-codec: /tmp/apk/codec-probe.apk: 1 file pushed, 0 skipped. 75.2 MB/s (8615 bytes in 0.000s)
+I0-install-identity: Performing Streamed Install
+Success
+I0-push-identity: /tmp/apk/identity-probe.apk: 1 file pushed, 0 skipped. 159.4 MB/s (12711 bytes in 0.000s)
 ---- UI I1-first ----
  TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
  EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
@@ -68,16 +72,16 @@ I1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 I2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP I2-key-0 445,918
-TAP I2-key-1 275,590
-TAP I2-key-2 275,590
-TAP I2-key-3 275,1082
-TAP I2-key-4 275,1082
-TAP I2-key-5 105,754
+TAP I2-key-0 275,918
+TAP I2-key-1 445,590
+TAP I2-key-2 105,754
+TAP I2-key-3 275,754
+TAP I2-key-4 445,918
+TAP I2-key-5 105,918
 TAP I2-eq 615,1082
 I2-VAULT-OPEN YES
 I2-VAULT OPEN
-SHOT I2-vault bytes=51510
+SHOT I2-vault bytes=51979
 I2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 I3-start
 TAP I3-fab 616,1080
@@ -88,45 +92,49 @@ TAP I3-fab 616,1080
  TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
  TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
  TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
-I3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2
----- UI I3-p0 ----
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
- TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
- TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
- TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
- TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
----- UI I3-p1 ----
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
- TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
- TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
- TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
- TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
----- UI I3-p2 ----
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
- TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
- TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
- TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
- TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
----- UI I3-p3 ----
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
- TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
- TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
- TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
- TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
-SHOT I3-after-import bytes=34354
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,311][704,354]
+ TextView text='probe.codec' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,354][704,392]
+ TextView text='Identity Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,439][704,482]
+ TextView text='probe.identity' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,482][704,520]
+I3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Codec Probe | probe.codec | Identity Probe | probe.identity
+TAP I3-pick-app 416,332
+TAP I3-choose 545,104
+SHOT I3-after-import bytes=86142
 ---- UI I3-after-import ----
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
- TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
- TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
- TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
- TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
-I3-after-import-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2
-I3: probe row not in list
+ TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
+ TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
+ Button text='CHANGE VAULT PIN' desc='' id='' click=true bounds=[40,314][680,410]
+ TextView text='Apps and permissions' desc='' id='' click=false bounds=[40,410][680,523]
+ TextView text='Codec Probe' desc='' id='' click=false bounds=[40,550][388,591]
+ Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,523][680,619]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,619][680,732]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,732][680,770]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,770][680,883]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,883][680,954]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,954][680,1025]
+ TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,1025][680,1096]
+ TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1096][680,1167]
+ TextView text='Spaces' desc='' id='' click=false bounds=[40,1167][680,1184]
+I3-after-import-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+TAP I3-launch 214,570
+SHOT I3-probe bytes=86142
+---- UI I3-probe ----
+ TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
+ TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
+ Button text='CHANGE VAULT PIN' desc='' id='' click=true bounds=[40,314][680,410]
+ TextView text='Apps and permissions' desc='' id='' click=false bounds=[40,410][680,523]
+ TextView text='Codec Probe' desc='' id='' click=false bounds=[40,550][388,591]
+ Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,523][680,619]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,619][680,732]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,732][680,770]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,770][680,883]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,883][680,954]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,954][680,1025]
+ TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,1025][680,1096]
+ TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1096][680,1167]
+ TextView text='Spaces' desc='' id='' click=false bounds=[40,1167][680,1184]
+I3-probe-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+I3-HEX unknown
 I7-start
 ---- UI I7-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -151,16 +159,36 @@ I7-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 I7-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP I7-key-0 445,918
-TAP I7-key-1 275,590
-TAP I7-key-2 275,590
-TAP I7-key-3 275,1082
-TAP I7-key-4 275,1082
-TAP I7-key-5 105,754
+TAP I7-key-0 275,918
+TAP I7-key-1 445,590
+TAP I7-key-2 105,754
+TAP I7-key-3 275,754
+TAP I7-key-4 445,918
+TAP I7-key-5 105,918
 TAP I7-eq 615,1082
 I7-VAULT-OPEN YES
-I7-rows Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-I7: no row to long-press
+I7-rows Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+LONGPRESS I7-longpress 89,308
+---- UI I7-menu ----
+ TextView text='Lock app' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,368][360,411]
+ TextView text='App permissions' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,464][360,507]
+ TextView text='Clear Data' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,560][360,603]
+ TextView text='Stop Running' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,656][360,699]
+ TextView text='Hot-Fix Config' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,752][360,795]
+ TextView text='Uninstall App' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,848][360,891]
+ TextView text='Create Shortcut' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,944][360,987]
+ TextView text='Rename' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,1040][360,1083]
+I7-menu-TEXT Lock app | App permissions | Clear Data | Stop Running | Hot-Fix Config | Uninstall App | Create Shortcut | Rename
+TAP I7-rename 196,1061
+---- UI I7-dialog ----
+ TextView text='Name for probe.codec' desc='' id='android:id/alertTitle' click=false bounds=[98,503][622,557]
+ EditText text='Name' desc='' id='' click=true bounds=[50,557][670,648]
+ Button text='CANCEL' desc='' id='android:id/button2' click=true bounds=[365,661][518,757]
+ Button text='SAVE' desc='' id='android:id/button1' click=true bounds=[518,661][646,757]
+I7-dialog-TEXT Name for probe.codec | Name | CANCEL | SAVE
+TAP I7-field 360,530
+TAP I7-save 582,709
+I7-after-TEXT Vault | User 0 | Delete space | SETTING | More options | MyProbe | TODO
 ---- UI I7b-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
@@ -184,19 +212,19 @@ I7: no row to long-press
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 I7b-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP I7b-key-0 445,918
-TAP I7b-key-1 275,590
-TAP I7b-key-2 275,590
-TAP I7b-key-3 275,1082
-TAP I7b-key-4 275,1082
-TAP I7b-key-5 105,754
+TAP I7b-key-0 275,918
+TAP I7b-key-1 445,590
+TAP I7b-key-2 105,754
+TAP I7b-key-3 275,754
+TAP I7b-key-4 445,918
+TAP I7b-key-5 105,918
 TAP I7b-eq 615,1082
 I7b-VAULT-OPEN YES
-SHOT I7-after-restart bytes=51765
-I7-after-restart-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-I7-PERSIST NO
+SHOT I7-after-restart bytes=36890
+I7-after-restart-TEXT Vault | User 0 | Delete space | SETTING | More options | MyProbe | TODO
+I7-PERSIST YES
 I6-start
-I6-uninstall: Failure [DELETE_FAILED_INTERNAL_ERROR]
+I6-uninstall: Success
 I6-installed: 0
 ---- UI I6-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -221,12 +249,12 @@ I6-installed: 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 I6-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP I6-key-0 445,918
-TAP I6-key-1 275,590
-TAP I6-key-2 275,590
-TAP I6-key-3 275,1082
-TAP I6-key-4 275,1082
-TAP I6-key-5 105,754
+TAP I6-key-0 275,918
+TAP I6-key-1 445,590
+TAP I6-key-2 105,754
+TAP I6-key-3 275,754
+TAP I6-key-4 445,918
+TAP I6-key-5 105,918
 TAP I6-eq 615,1082
 I6-VAULT-OPEN YES
 I6: no row
@@ -254,14 +282,19 @@ I4-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 I4-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP I4-key-0 445,918
-TAP I4-key-1 275,590
-TAP I4-key-2 275,590
-TAP I4-key-3 275,1082
-TAP I4-key-4 275,1082
-TAP I4-key-5 105,754
+TAP I4-key-0 275,918
+TAP I4-key-1 445,590
+TAP I4-key-2 105,754
+TAP I4-key-3 275,754
+TAP I4-key-4 445,918
+TAP I4-key-5 105,918
 TAP I4-eq 615,1082
 I4-VAULT-OPEN YES
+TAP I4-overflow 680,104
+---- UI I4-overflow ----
+ TextView text='Search' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[352,99][680,142]
+ TextView text='Refresh Processes' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[352,195][680,238]
+I4-overflow-TEXT Search | Refresh Processes
 TAP I4-setting 558,104
 ---- UI I4-setting ----
  TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
@@ -278,5 +311,5 @@ TAP I4-setting 558,104
  TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1071][680,1142]
  TextView text='Spaces' desc='' id='' click=false bounds=[40,1142][680,1184]
 I4-setting-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
-SHOT I4-setting bytes=88333
+SHOT I4-setting bytes=87694
 ########## DONE ##########
