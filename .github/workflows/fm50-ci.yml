@@ -48,6 +48,7 @@ jobs:
           sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
           lsmod | grep -E 'binder|ashmem'
       - name: boot matrix
+        timeout-minutes: 8
         run: |
           set +e
           exec > >(tee out/probe3.txt) 2>&1
@@ -143,15 +144,12 @@ jobs:
           set +e
           git config user.name "ci-probe"
           git config user.email "ci-probe@users.noreply.github.com"
-          git checkout -B main origin/main
-          git add -A
+          git add out
           git commit -m "fm50 run results" || echo "no changes"
           for i in 1 2 3; do
             if git push origin HEAD:main; then break; fi
             sleep 8
             git fetch origin main
-            git reset --soft origin/main
-            git add -A
-            git commit -m "run results (retry $i)" || true
+            git rebase origin/main || { git rebase --abort; git reset --soft origin/main; git add out; git commit -m "run results (retry $i)" || true; }
           done
           exit 0
