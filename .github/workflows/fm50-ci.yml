@@ -44,24 +44,74 @@ jobs:
           sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"; echo "binder_rc=$?"
           sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
           lsmod | grep -E 'binder|ashmem'
+      - name: boot matrix
+        run: |
+          set +e
+          exec > >(tee out/probe3.txt) 2>&1
+          uname -a
+          nproc
+          free -m
+          lsmod | grep -E 'binder|ashmem'
+          sudo docker version --format '{{.Server.Version}}'
+          : > /tmp/chosen
+          try_one () {
+            name="$1"; img="$2"; shift 2
+            sudo docker rm -f redroid >/dev/null 2>&1
+            sleep 2
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img" "$@"
+            echo "--- $name run_rc=$?"
+            sleep 15
+            sudo docker ps -a --filter name=redroid --format '{{.Status}}'
+            sudo docker inspect redroid --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}} err={{.State.Error}}' 2>&1
+            sudo docker logs redroid 2>&1 | tail -25
+            adb kill-server >/dev/null 2>&1
+            adb start-server >/dev/null 2>&1
+            for k in 1 2 3 4 5 6; do
+              adb connect localhost:5555 >/dev/null 2>&1
+              st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              echo "  $name try$k boot='$st'"
+              if [ "$st" = "1" ]; then echo "$name" > /tmp/chosen; break; fi
+              sleep 5
+            done
+            echo "--- end $name chosen=$(cat /tmp/chosen)"
+          }
+          try_one A13guest redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one B13plain redroid/redroid:13.0.0-latest
+          [ -s /tmp/chosen ] || try_one C13host redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=host
+          [ -s /tmp/chosen ] || try_one E14guest redroid/redroid:14.0.0-latest androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one F15guest redroid/redroid:15.0.0-latest androidboot.redroid_gpu_mode=guest
+          echo "FINAL chosen=$(cat /tmp/chosen)"
+          sudo docker rm -f redroid >/dev/null 2>&1
       - name: start redroid
         run: |
           set +e
           mkdir -p /home/runner/redroid-data
-          sudo docker run -d --privileged --name redroid -p 5555:5555 \
-            -v /home/runner/redroid-data:/data \
-            redroid/redroid:13.0.0-latest \
-            androidboot.redroid_gpu_mode=guest
+          chosen=$(cat /tmp/chosen 2>/dev/null)
+          echo "chosen=$chosen"
+          case "$chosen" in
+            A13guest) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            B13plain) img=redroid/redroid:13.0.0-latest; extra="";;
+            C13host)  img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=host";;
+            E14guest) img=redroid/redroid:14.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            F15guest) img=redroid/redroid:15.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            *) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+          esac
+          sudo docker rm -f redroid >/dev/null 2>&1
+          if [ -n "$extra" ]; then
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img" "$extra"
+          else
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img"
+          fi
           echo "docker_rc=$?"
           sleep 20
           sudo docker ps -a
-          sudo docker logs redroid 2>&1 | tail -15
+          sudo docker logs redroid 2>&1 | tail -20
       - name: wait for boot
         run: |
           set +e
           adb kill-server
           adb start-server
-          for i in $(seq 1 60); do
+          for i in $(seq 1 36); do
             adb connect localhost:5555 >/dev/null 2>&1
             st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             echo "t=$((i*10))s boot='$st' devs=$(adb devices | tail -n +2 | tr '\n' ' ')"
