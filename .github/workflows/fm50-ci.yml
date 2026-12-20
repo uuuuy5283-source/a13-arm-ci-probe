@@ -35,6 +35,19 @@ jobs:
           echo "APK OK fm56 $GOT size=$SZ"
           split -b 16777216 -d -a 1 /tmp/apk/fm46.apk /tmp/apk/fm54.part.
           ls -l /tmp/apk
+      - name: decrypt ala apk from the repo
+        env:
+          APK_PASS: ${{ secrets.APK_PASS }}
+        run: |
+          set +e
+          mkdir -p /tmp/apk
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala41.enc -out /tmp/apk/ala-v2-41-signed-80abbb80.apk -pass env:APK_PASS
+          echo "ala_rc=$?"
+          md5sum /tmp/apk/ala-v2-41-signed-80abbb80.apk
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in codec.enc -out /tmp/apk/codec-probe-c084c15c.apk -pass env:APK_PASS
+          echo "codec_rc=$?"
+          md5sum /tmp/apk/codec-probe-c084c15c.apk
+          ls -l /tmp/apk
       - name: adb and kernel modules
         run: |
           set +e
