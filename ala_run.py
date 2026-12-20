@@ -350,6 +350,7 @@ def ala_suite():
     for alt in ("/tmp/apk/ala-v2-40-signed-fed754d0.apk", "/tmp/apk/ala-v2-39-signed-a600e39e.apk"):
         if not os.path.exists(ALA):
             ALA = alt
+    IDENT = "/tmp/apk/identity-probe.apk"
     PROBE = "/tmp/apk/codec-probe.apk"
     if not os.path.exists(PROBE):
         PROBE = "/tmp/apk/codec-probe-c084c15c.apk"
@@ -674,6 +675,246 @@ def ala_suite():
 
 
 
+
+# ---------------------------------------------------------------- vc42 suite
+KEYPAD_ORDER = ["C","Del","Percent","Div","7","8","9","Mul","4","5","6","Minus","1","2","3","Plus","Sign","0","Dot","Eq"]
+
+
+def keypad_layout(r):
+    got = []
+    for ident in KEYPAD_ORDER:
+        h = find_id(r, "btn" + ident)
+        if h:
+            got.append(ident)
+    return ",".join(got)
+
+
+def unlock(tag):
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    r = dump(tag + "-calc")
+    show(r, tag + "-calc")
+    if find_id(r, "btnEq") is None:
+        log(tag + "-no-keypad focus=" + current_focus().replace("\n", " ")[:160])
+        return dump(tag + "-vault0")
+    log(tag + "-KEYS " + keypad_layout(r))
+    for i, d in enumerate(PIN):
+        h = find_id(r, "btn" + d)
+        if h:
+            tap(h[0][0], h[0][1], tag + "-key-%d" % i)
+        else:
+            log(tag + "-key-%d missing" % i)
+    eq = find_id(r, "btnEq")
+    if eq:
+        tap(eq[0][0], eq[0][1], tag + "-eq")
+    for w in range(8):
+        time.sleep(2)
+        foc = current_focus()
+        if "view.main.MainActivity" in foc:
+            rv = dump(tag + "-vault")
+            log(tag + "-VAULT-OPEN YES")
+            return rv
+    log(tag + "-VAULT-OPEN NO focus=" + current_focus().replace("\n", " ")[:200])
+    return None
+
+
+def setup_pin_if_needed(tag):
+    r = dump(tag + "-first")
+    show(r, tag + "-first")
+    if not find_id(r, "pin1"):
+        log(tag + "-PIN-ALREADY-SET")
+        return False
+    h = find_id(r, "pin1")
+    tap(h[0][0], h[0][1], tag + "-pin1")
+    type_pin(PIN)
+    shell("input keyevent 4")
+    time.sleep(1)
+    r = dump(tag + "-p1")
+    h2 = find_id(r, "pin2")
+    if h2:
+        tap(h2[0][0], h2[0][1], tag + "-pin2")
+        type_pin(PIN)
+        shell("input keyevent 4")
+        time.sleep(1)
+    r = dump(tag + "-filled")
+    log(tag + "-FILLED " + top_text(r)[:200])
+    sv = find_id(r, "save")
+    if not sv:
+        sv = find(r, r"^SAVE$")
+    if sv:
+        tap(sv[0][0], sv[0][1], tag + "-save")
+    time.sleep(6)
+    log(tag + "-AFTER-SETUP " + top_text(dump(tag + "-after"))[:250])
+    return True
+
+
+def find_row(r, pat):
+    return find(r, pat)
+
+
+APKG = "top.niunaijun.blackboxa32.v2"
+CALC = APKG + "/top.niunaijun.blackboxa.view.vault.CalculatorActivity"
+ALA = os.environ.get("ALA_APK") or "/tmp/apk/ala.apk"
+PROBE = "/tmp/apk/codec-probe.apk"
+IDENT = "/tmp/apk/identity-probe.apk"
+PIN = "".join(random.choice("0123456789") for _ in range(6))
+
+
+def ala42_suite():
+    log("########## ALA vc42 SUITE ##########")
+    log("I0-install: " + run(["install", "-r", ALA]).strip()[-300:])
+    import hashlib as _h
+    log("I0-md5: " + _h.md5(open(ALA, "rb").read()).hexdigest())
+    log("I0-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % APKG).strip().replace("\n", " ; "))
+    if os.path.exists(PROBE):
+        log("I0-push-codec: " + run(["push", PROBE, "/sdcard/Download/codec-probe.apk"]).strip()[-100:])
+    if os.path.exists(IDENT):
+        log("I0-push-identity: " + run(["push", IDENT, "/sdcard/Download/identity-probe.apk"]).strip()[-100:])
+    shell("pm clear %s" % APKG)
+    shell("logcat -c")
+    time.sleep(1)
+    shell("am start -n %s" % CALC)
+    time.sleep(8)
+    setup_pin_if_needed("I1")
+
+    # item 1: calculator keypad
+    r = dump("I1-calc")
+    show(r, "I1-calc")
+    keys = keypad_layout(r)
+    log("I1-KEYS " + keys)
+    expect = "C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq"
+    log("I1-ORDER-OK " + ("YES" if keys == expect else "NO"))
+    shot("I1-calculator")
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-1.txt", lc)
+    log("I1-FATAL %d" % len([l for l in lc.splitlines() if "FATAL EXCEPTION" in l]))
+
+    # item 2: unlock -> vault
+    rv = unlock("I2")
+    log("I2-VAULT " + ("OPEN" if rv is not None else "FAILED"))
+    if rv is not None:
+        shot("I2-vault")
+        log("I2-VAULT-TEXT " + top_text(rv)[:400])
+
+    # item 3: import the codec probe via the FAB and run it
+    log("I3-start")
+    if rv is None:
+        log("I3: no vault")
+    else:
+        fab = find_id(rv, "fab")
+        if fab:
+            tap(fab[0][0], fab[0][1], "I3-fab")
+            time.sleep(5)
+            r = dump("I3-picker")
+            show(r, "I3-picker")
+            log("I3-picker-TEXT " + top_text(r)[:400])
+            pick_file("I3", "codec-probe")
+            time.sleep(8)
+            shot("I3-after-import")
+            r = dump("I3-after-import")
+            show(r, "I3-after-import")
+            log("I3-after-import-TEXT " + top_text(r)[:500])
+        else:
+            log("I3: no fab")
+            r = rv
+        row = find(r, r"codec|probe")
+        if row:
+            tap(row[0][0], row[0][1], "I3-launch")
+            time.sleep(10)
+            shot("I3-probe")
+            rp = dump("I3-probe")
+            show(rp, "I3-probe")
+            log("I3-probe-TEXT " + top_text(rp)[:500])
+            log("I3-HEX " + ("FOUND" if find(rp, r"FOUND") else ("MISSING" if find(rp, r"MISSING") else "unknown")))
+        else:
+            log("I3: probe row not in list")
+
+    # item 7: rename inside the vault, then check it persists
+    log("I7-start")
+    shell("am force-stop %s" % APKG)
+    time.sleep(2)
+    rv = unlock("I7")
+    if rv is None:
+        log("I7: vault did not open")
+    else:
+        row = find(rv, r"codec|probe|MyProbe")
+        log("I7-rows " + top_text(rv)[:300])
+        if row:
+            long_press(row[0][0], row[0][1], 1200, "I7-longpress")
+            time.sleep(2)
+            rm = dump("I7-menu")
+            show(rm, "I7-menu")
+            log("I7-menu-TEXT " + top_text(rm)[:400])
+            ren = find(rm, r"Rename")
+            if ren:
+                tap(ren[0][0], ren[0][1], "I7-rename")
+                time.sleep(3)
+                rd = dump("I7-dialog")
+                show(rd, "I7-dialog")
+                log("I7-dialog-TEXT " + top_text(rd)[:300])
+                box = find(rd, r"EditText|Name|name")
+                if box:
+                    tap(box[0][0], box[0][1], "I7-field")
+                    for _ in range(30):
+                        shell("input keyevent KEYCODE_DEL")
+                    shell("input text MyProbe")
+                    time.sleep(1)
+                    ok = find(rd, r"^OK$|^Save$|^SAVE$|^Rename$")
+                    if ok:
+                        tap(ok[0][0], ok[0][1], "I7-save")
+                    time.sleep(4)
+                    r1 = dump("I7-after")
+                    log("I7-after-TEXT " + top_text(r1)[:400])
+            else:
+                log("I7: no rename item")
+        else:
+            log("I7: no row to long-press")
+        shell("am force-stop %s" % APKG)
+        time.sleep(2)
+        rv2 = unlock("I7b")
+        if rv2 is not None:
+            shot("I7-after-restart")
+            log("I7-after-restart-TEXT " + top_text(rv2)[:400])
+            log("I7-PERSIST " + ("YES" if find(rv2, r"MyProbe") else "NO"))
+
+    # item 6: uninstall the original probe, launch the vault copy
+    log("I6-start")
+    log("I6-uninstall: " + shell("pm uninstall probe.codec").strip()[:200])
+    log("I6-installed: " + shell("pm list packages probe.codec | wc -l").strip())
+    rv = unlock("I6")
+    if rv is None:
+        log("I6: vault did not open")
+    else:
+        row = find(rv, r"codec|probe|MyProbe")
+        if row:
+            tap(row[0][0], row[0][1], "I6-launch")
+            time.sleep(10)
+            shot("I6-after-uninstall")
+            r6 = dump("I6-after-uninstall")
+            show(r6, "I6-after-uninstall")
+            log("I6-TEXT " + top_text(r6)[:400])
+            log("I6-HEX " + ("FOUND" if find(r6, r"FOUND") else ("MISSING" if find(r6, r"MISSING") else "unknown")))
+        else:
+            log("I6: no row")
+
+    # item 4: settings / spaces screen dump (learn the flow)
+    log("I4-start")
+    rv = unlock("I4")
+    if rv is None:
+        log("I4: vault did not open")
+    else:
+        st = find_id(rv, "main_setting")
+        if st:
+            tap(st[0][0], st[0][1], "I4-setting")
+            time.sleep(4)
+            r4 = dump("I4-setting")
+            show(r4, "I4-setting")
+            log("I4-setting-TEXT " + top_text(r4)[:600])
+            shot("I4-setting")
+        else:
+            log("I4: no setting button")
+
+
 # ---------------------------------------------------------------- main
 log("########## ALA-ONLY RUN ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -685,7 +926,7 @@ if boot != "1":
     raise SystemExit(0)
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
 try:
-    ala_suite()
+    ala42_suite()
 except SystemExit:
     raise
 except Exception as e:
