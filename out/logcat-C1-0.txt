@@ -1,326 +1,149 @@
 --------- beginning of main
-12-20 17:19:42.545 W/Parcel  ( 2467): Expecting binder but got null!
-12-20 17:19:42.546 D/hwcomposer(   91): VSYNC event status:1
+12-20 17:40:47.459 W/Parcel  ( 2364): Expecting binder but got null!
+12-20 17:40:47.459 D/hwcomposer(   86): VSYNC event status:1
 --------- beginning of system
-12-20 17:19:42.547 D/CoreBackPreview(  230): Window{c30c33c u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d46421a, mPriority=0}
-12-20 17:19:42.547 D/vaultx-launch( 2467): launchApk pkg=probe.codec
-12-20 17:19:42.548 D/vaultx-launch( 2467): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
-12-20 17:19:42.549 I/ActivityTaskManager(  230): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
-12-20 17:19:42.549 E/CellBroadcastUtils(  230): getDefaultCellBroadcastReceiverPackageName: no package found
-12-20 17:19:42.550 D/CompatibilityChangeReporter(  230): Compat change id reported: 181136395; UID 10077; state: DISABLED
-12-20 17:19:42.550 D/CompatibilityChangeReporter(  230): Compat change id reported: 174042936; UID 10077; state: DISABLED
-12-20 17:19:42.552 D/CoreBackPreview(  230): Window{c30c33c u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback null
-12-20 17:19:42.552 W/InputManager-JNI(  230): Input channel object 'c30c33c top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity (client)' was disposed without first being removed with the input manager!
-12-20 17:19:42.554 W/ActivityTaskManager(  230): Tried to set launchTime (0) < mLastActivityLaunchTime (262573)
-12-20 17:19:42.555 D/OomAdjuster(  230): Not killing cached processes
-12-20 17:19:42.556 D/libEGL  ( 2467): dlopen (libGLESv2_angle.so) success at 0x80aa831d
-12-20 17:19:42.558 D/ActivityStack( 2491): startActivityLocked : ActivityInfo{9931eac probe.Probe}
-12-20 17:19:42.559 D/ActivityStack( 2491): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-12-20 17:19:42.559 W/Parcel  ( 2467): Expecting binder but got null!
-12-20 17:19:42.559 D/BProcessManager( 2491): init bUid = 10001, bPid = 0
-12-20 17:19:42.559 D/BProcessManager( 2491): initProcess: probe.codec
-12-20 17:19:42.560 D/CompatibilityChangeReporter(  230): Compat change id reported: 135634846; UID 10077; state: DISABLED
-12-20 17:19:42.560 D/CompatibilityChangeReporter(  230): Compat change id reported: 143937733; UID 10077; state: ENABLED
-12-20 17:19:42.560 D/CoreBackPreview(  230): Window{5a4f279 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bc9736c, mPriority=0}
-12-20 17:19:42.563 D/Zygote  (  155): Forked child process 3463
-12-20 17:19:42.563 I/ActivityManager(  230): Start proc 3463:top.niunaijun.blackboxa32.v2:p0/u0a77 for content provider {top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyContentProvider$P0}
-12-20 17:19:42.572 I/Zygote  ( 3463): seccomp disabled by setenforce 0
-12-20 17:19:42.572 W/ackboxa32.v2:p0( 3463): Using default instruction set features for ARM CPU variant (generic) using conservative defaults
-12-20 17:19:42.574 I/adbd    (  127): jdwp connection from 3463
-12-20 17:19:42.578 D/CompatibilityChangeReporter( 3463): Compat change id reported: 171979766; UID 10077; state: DISABLED
-12-20 17:19:42.584 V/GraphicsEnvironment( 3463): ANGLE Developer option for 'top.niunaijun.blackboxa32.v2' set to: 'default'
-12-20 17:19:42.585 V/GraphicsEnvironment( 3463): ANGLE GameManagerService for top.niunaijun.blackboxa32.v2: false
-12-20 17:19:42.585 V/GraphicsEnvironment( 3463): Neither updatable production driver nor prerelease driver is supported.
-12-20 17:19:42.586 D/NetworkSecurityConfig( 3463): Using Network Security Config from resource network_security_config debugBuild: false
-12-20 17:19:42.586 D/NetworkSecurityConfig( 3463): Using Network Security Config from resource network_security_config debugBuild: false
-12-20 17:19:42.588 W/ackboxa32.v2:p0( 3463): Accessing hidden method Ldalvik/system/VMRuntime;->setHiddenApiExemptions([Ljava/lang/String;)V (blocked,core-platform-api, reflection, denied)
-12-20 17:19:42.589 W/BootstrapClass( 3463): reflect bootstrap failed:
-12-20 17:19:42.589 W/BootstrapClass( 3463): java.lang.reflect.InvocationTargetException
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at java.lang.reflect.Method.invoke(Native Method)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at me.weishu.reflection.BootstrapClass.<clinit>(BootstrapClass.java:29)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at me.weishu.reflection.BootstrapClass.exemptAll(Unknown Source:0)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at me.weishu.reflection.Reflection.unseal(Reflection.java:34)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at top.niunaijun.blackboxa.app.AppManager.doAttachBaseContext(AppManager.kt:25)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at top.niunaijun.blackboxa.app.App.attachBaseContext(App.kt:30)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.Application.attach(Application.java:346)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.Instrumentation.newApplication(Instrumentation.java:1244)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1458)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.os.Looper.loop(Looper.java:288)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at java.lang.reflect.Method.invoke(Native Method)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-20 17:19:42.589 W/BootstrapClass( 3463): Caused by: java.lang.NoSuchMethodException: dalvik.system.VMRuntime.setHiddenApiExemptions [class [Ljava.lang.String;]
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at java.lang.Class.getMethod(Class.java:2103)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	at java.lang.Class.getDeclaredMethod(Class.java:2081)
-12-20 17:19:42.589 W/BootstrapClass( 3463): 	... 22 more
-12-20 17:19:42.589 W/ackboxa32.v2:p0( 3463): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 17:19:42.589 W/ackboxa32.v2:p0( 3463): DexFile /data/user/0/top.niunaijun.blackboxa32.v2/code_cache/1797787182589.dex is in boot class path but is not in a known location
-12-20 17:19:42.590 W/ackboxa32.v2:p0( 3463): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 17:19:42.590 E/GraphicBufferAllocator( 2467): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.590 E/AHardwareBuffer( 2467): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.590 E/GraphicBufferAllocator( 2467): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.590 E/AHardwareBuffer( 2467): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.590 E/GraphicBufferAllocator( 2467): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.590 E/AHardwareBuffer( 2467): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.590 E/GraphicBufferAllocator( 2467): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.590 E/AHardwareBuffer( 2467): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.591 D/vaultx-codec( 3463): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 17:19:42.591 D/vaultx-codec( 3463): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-12-20 17:19:42.591 D/vaultx-crash( 3463): crash handler installed
-12-20 17:19:42.595 E/OpenGLRenderer( 2467): Unable to match the desired swap behavior.
-12-20 17:19:42.602 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +53ms
-12-20 17:19:42.609 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IStorageStatsManagerProxy@fe4d4a7
-12-20 17:19:42.610 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IWifiScannerProxy@d073ac0
-12-20 17:19:42.611 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IGraphicsStatsProxy@3a996b5
-12-20 17:19:42.612 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IConnectivityManagerProxy@7530384
-12-20 17:19:42.613 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IActivityTaskManagerProxy@6ae9725
-12-20 17:19:42.614 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IAppWidgetManagerProxy@2d4f023
-12-20 17:19:42.616 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.ITelephonyRegistryProxy@4f4a74c
-12-20 17:19:42.617 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IVibratorServiceProxy@5cfd411
-12-20 17:19:42.618 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IPersistentDataBlockServiceProxy@d85e702
-12-20 17:19:42.618 D/HookManager( 3463): hook error: top.niunaijun.blackbox.fake.service.IPersistentDataBlockServiceProxy@d85e702
-12-20 17:19:42.618 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.HCallbackProxy@84ff449
-12-20 17:19:42.619 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.INetworkManagementServiceProxy@a8dd368
-12-20 17:19:42.620 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.INotificationManagerProxy@15336bd
-12-20 17:19:42.620 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.context.ContentServiceStub@d55a780
-12-20 17:19:42.621 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.ISystemUpdateProxy@9af8075
-12-20 17:19:42.622 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IDisplayManagerProxy@9321ad6
-12-20 17:19:42.622 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IPackageManagerProxy@6b1aeae
-12-20 17:19:42.624 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IActivityClientProxy@ed725c8
-12-20 17:19:42.625 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.libcore.OsStub@8ce5099
-12-20 17:19:42.626 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IAlarmManagerProxy@ec8800c
-12-20 17:19:42.626 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.ILocaleManagerProxy@30079d1
-12-20 17:19:42.627 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IWindowManagerProxy@e7b65c2
-12-20 17:19:42.628 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IAppOpsManagerProxy@3e45c5
-12-20 17:19:42.629 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.context.RestrictionsManagerStub@9fc687d
-12-20 17:19:42.629 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IAccessibilityManagerProxy@1cfa4be
-12-20 17:19:42.630 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IContextHubServiceProxy@7f8483b
-12-20 17:19:42.631 D/HookManager( 3463): hook error: top.niunaijun.blackbox.fake.service.IContextHubServiceProxy@7f8483b
-12-20 17:19:42.631 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IShortcutManagerProxy@3698d96
-12-20 17:19:42.632 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.ITelephonyManagerProxy@af983b3
-12-20 17:19:42.634 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IMediaSessionManagerProxy@cbc509c
-12-20 17:19:42.635 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IFingerprintManagerProxy@351ac21
-12-20 17:19:42.636 D/HookManager( 3463): hook error: top.niunaijun.blackbox.fake.service.IFingerprintManagerProxy@351ac21
-12-20 17:19:42.636 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IDeviceIdentifiersPolicyProxy@ebe8846
-12-20 17:19:42.637 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IMediaRouterServiceProxy@d6abfa3
-12-20 17:19:42.638 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IJobServiceProxy@c8318cc
-12-20 17:19:42.638 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IPermissionManagerProxy@42cdf91
-12-20 17:19:42.639 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IAutofillManagerProxy@6da482
-12-20 17:19:42.639 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IActivityManagerProxy@55ad793
-12-20 17:19:42.641 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.ILocationManagerProxy@211bf85
-12-20 17:19:42.642 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IStorageManagerProxy@367a1a6
-12-20 17:19:42.643 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.ILauncherAppsProxy@e38cb83
-12-20 17:19:42.644 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.delegate.AppInstrumentation@8d2ed2c
-12-20 17:19:42.644 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IDevicePolicyManagerProxy@21a93f5
-12-20 17:19:42.646 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IUserManagerProxy@bb1c056
-12-20 17:19:42.646 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IVpnManagerProxy@d339b73
-12-20 17:19:42.648 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IAccountManagerProxy@b01f95c
-12-20 17:19:42.648 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IPhoneSubInfoProxy@220e1e1
-12-20 17:19:42.649 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IWifiManagerProxy@90217f4
-12-20 17:19:42.649 D/HookManager( 3463): hook: top.niunaijun.blackbox.fake.service.IPowerManagerProxy@3e8bb1d
-12-20 17:19:42.653 D/ActivityStack( 2491): ActivityInfo{9931eac probe.Probe}, windowIsTranslucent: false
-12-20 17:19:42.653 W/SettingsProvider(  230): call() with invalid method: 
-12-20 17:19:42.653 I/ActivityTaskManager(  230): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
-12-20 17:19:42.653 D/CompatibilityChangeReporter(  230): Compat change id reported: 265464455; UID 10077; state: DISABLED
-12-20 17:19:42.653 D/CompatibilityChangeReporter(  230): Compat change id reported: 265452344; UID 10077; state: DISABLED
-12-20 17:19:42.653 D/CompatibilityChangeReporter(  230): Compat change id reported: 266124927; UID 10077; state: DISABLED
-12-20 17:19:42.653 D/CompatibilityChangeReporter(  230): Compat change id reported: 265451093; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 265456536; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 255940284; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 236283604; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 263959004; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 264304459; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 264301586; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 254631730; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 273509367; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 263259275; UID 10077; state: DISABLED
-12-20 17:19:42.654 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=88]
-12-20 17:19:42.655 D/BlackBoxCore( 3463): getService: activity_manager, android.os.BinderProxy@78734d8
-12-20 17:19:42.655 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=76]
-12-20 17:19:42.654 D/CompatibilityChangeReporter(  230): Compat change id reported: 194480991; UID 10077; state: ENABLED
-12-20 17:19:42.655 D/BlackBoxCore( 3463): getService: job_manager, android.os.BinderProxy@dbb8031
-12-20 17:19:42.655 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=84]
-12-20 17:19:42.655 D/BlackBoxCore( 3463): getService: package_manager, android.os.BinderProxy@cab316
-12-20 17:19:42.655 D/CompatibilityChangeReporter(  230): Compat change id reported: 174042980; UID 10077; state: DISABLED
-12-20 17:19:42.656 E/CellBroadcastUtils(  230): getDefaultCellBroadcastReceiverPackageName: no package found
-12-20 17:19:42.656 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=84]
-12-20 17:19:42.656 D/BlackBoxCore( 3463): getService: storage_manager, android.os.BinderProxy@1e32497
-12-20 17:19:42.656 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=80]
-12-20 17:19:42.656 D/BlackBoxCore( 3463): getService: user_manager, android.os.BinderProxy@6a6c684
-12-20 17:19:42.656 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=84]
-12-20 17:19:42.656 D/CompatibilityChangeReporter(  230): Compat change id reported: 184838306; UID 10077; state: DISABLED
-12-20 17:19:42.656 D/BlackBoxCore( 3463): getService: xposed_manager, android.os.BinderProxy@396ee6d
-12-20 17:19:42.656 W/Parcel  (  230): Expecting binder but got null!
-12-20 17:19:42.657 D/CompatibilityChangeReporter(  230): Compat change id reported: 185004937; UID 10077; state: DISABLED
-12-20 17:19:42.657 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=84]
-12-20 17:19:42.657 D/BlackBoxCore( 3463): getService: account_manager, android.os.BinderProxy@936eaa2
-12-20 17:19:42.657 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=88]
-12-20 17:19:42.657 D/BlackBoxCore( 3463): getService: location_manager, android.os.BinderProxy@32b7333
-12-20 17:19:42.657 V/SplashScreenExceptionList(  230): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
-12-20 17:19:42.657 D/CompatibilityChangeReporter(  230): Compat change id reported: 205907456; UID 10077; state: DISABLED
-12-20 17:19:42.657 D/SystemCallProvider( 2491): call: VM, Bundle[mParcelledData.dataSize=96]
-12-20 17:19:42.657 D/BlackBoxCore( 3463): getService: notification_manager, android.os.BinderProxy@30bc6f0
-12-20 17:19:42.657 D/PackageManagerStub( 3463): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
-12-20 17:19:42.659 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.659 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.659 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.659 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.660 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.660 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.660 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.660 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.662 W/Parcel  (  230): Expecting binder but got null!
-12-20 17:19:42.663 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.663 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.663 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.663 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.663 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.663 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.663 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.663 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.722 D/CompatibilityChangeReporter(  230): Compat change id reported: 168419799; UID 10077; state: DISABLED
-12-20 17:19:42.722 D/CompatibilityChangeReporter(  230): Compat change id reported: 273564678; UID 10077; state: DISABLED
-12-20 17:19:42.724 D/ProxyActivityRecord( 3463): create: token=78fc3422-6994-49f0-b1be-b6700b0e75fa stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-12-20 17:19:42.726 D/PackageManagerStub( 3463): BBX-HIDE: system-app flag for probe.codec
-12-20 17:19:42.728 D/NativeCore( 3463): NativeCore init.
-12-20 17:19:42.729 D/NativeCore( 3463): libc got hook enabled: 1
-12-20 17:19:42.731 D/IStorageManagerProxy( 3463): getVolumeList args=[0, top.niunaijun.blackboxa32.v2, 256] proxied=1 real=1
-12-20 17:19:42.732 D/IStorageManagerProxy( 3463): getVolumeList args=[0, top.niunaijun.blackboxa32.v2, 256] proxied=1 real=1
-12-20 17:19:42.734 D/IOCore  ( 3463): BBX-PRIV: storage-denied probe.codec
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：canonicalize0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): get method id fail: java/io/UnixFileSystem canonicalize0
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：getBooleanAttributes0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：getLastModifiedTime0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：setPermission0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：createFileExclusively0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：list0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：createDirectory0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：setLastModifiedTime0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：setReadOnly0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/io/UnixFileSystem, method：getSpace0 success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：java/lang/VMClassLoader, method：findLoadedClass success!
-12-20 17:19:42.734 D/NativeCore( 3463): register class：android/os/Binder, method：getCallingUid success!
-12-20 17:19:42.734 D/NativeCore( 3463): NativeIOHook: not supported on this arch, skipped
-12-20 17:19:42.734 D/Pine    ( 3463): Hooking method public static boolean android.os.Environment.isExternalStorageManager() with callback top.niunaijun.blackbox.app.BActivityThread$2@2486202
-12-20 17:19:42.735 I/Pine    ( 3463): Pine native init...
-12-20 17:19:42.737 D/Pine    ( 3463): Mapped new memory 0xf4cab000 (size 4096)
-12-20 17:19:42.737 D/Pine    ( 3463): InstallReplacementTrampoline: origin 0x7191fb30 origin_entry 0xf01d2890 bridge_jump 0xf4cab001
-12-20 17:19:42.738 D/DeviceSpoof( 3463): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
-12-20 17:19:42.739 D/Pine    ( 3463): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$1@63a8713
-12-20 17:19:42.739 D/Pine    ( 3463): InstallReplacementTrampoline: origin 0x7194ef74 origin_entry 0x72363921 bridge_jump 0xf4cab091
-12-20 17:19:42.739 D/PrivacyHooks( 3463): BBX-PRIV: android_id a0202f74ecd64315
-12-20 17:19:42.739 D/Pine    ( 3463): Hooking method public static java.lang.String android.os.SystemProperties.get(java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$2@7c57d50
-12-20 17:19:42.739 D/Pine    ( 3463): InstallReplacementTrampoline: origin 0x719254d8 origin_entry 0x721ab431 bridge_jump 0xf4cab121
-12-20 17:19:42.739 D/Pine    ( 3463): Hooking method public static java.lang.String android.os.SystemProperties.get(java.lang.String,java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$2@7c57d50
-12-20 17:19:42.739 D/Pine    ( 3463): InstallReplacementTrampoline: origin 0x719254f0 origin_entry 0x721ab479 bridge_jump 0xf4cab1b1
-12-20 17:19:42.739 D/PrivacyHooks( 3463): BBX-PRIV: system properties spoofed
-12-20 17:19:42.739 D/PrivacyHooks( 3463): advertising id hook skipped: com.google.android.gms.ads.identifier.AdvertisingIdClient
-12-20 17:19:42.739 D/PrivacyHooks( 3463): firebase hook skipped: com.google.firebase.analytics.FirebaseAnalytics
-12-20 17:19:42.740 D/BlackBoxLoader( 3463): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-12-20 17:19:42.740 W/ziparchive( 3463): Unable to open '/data/app/~~lm8ROiTjx4vVbcbtnTnm9w==/probe.codec-AslKgXokgh1XCWeLcXdMEg==/base.dm': No such file or directory
-12-20 17:19:42.740 W/ziparchive( 3463): Unable to open '/data/app/~~lm8ROiTjx4vVbcbtnTnm9w==/probe.codec-AslKgXokgh1XCWeLcXdMEg==/base.dm': No such file or directory
-12-20 17:19:42.741 W/ackboxa32.v2:p0( 3463): JIT profile information will not be recorded: profile file does not exist.
-12-20 17:19:42.741 D/vaultx-codec( 3463): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@260845402 parent=java.lang.BootClassLoader@74502678
-12-20 17:19:42.741 W/ackboxa32.v2:p0( 3463): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 17:19:42.742 D/vaultx-codec( 3463): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 17:19:42.742 D/vaultx-codec( 3463): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-12-20 17:19:42.743 D/vaultx-codec( 3463): injected into probe.codec: +1 element(s), now 2
-12-20 17:19:42.743 D/vaultx-codec( 3463): verify probe.codec: Hex loadable=true
-12-20 17:19:42.743 D/vaultx-codec( 3463): context loader for probe.codec=dalvik.system.PathClassLoader@19114492 hexLoadable=true
-12-20 17:19:42.744 D/NetworkSecurityConfig( 3463): No Network Security Config specified, using platform default
-12-20 17:19:42.744 D/NetworkSecurityConfig( 3463): No Network Security Config specified, using platform default
-12-20 17:19:42.745 D/vaultx-codec( 3463): appLoader=dalvik.system.PathClassLoader@260845402 injected=dalvik.system.PathClassLoader@260845402 same=true hexLoadable=true
-12-20 17:19:42.746 W/SettingsProvider(  230): call() with invalid method: 
-12-20 17:19:42.746 D/BlackBoxLoader( 3463): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-12-20 17:19:42.746 D/NativeCore( 3463): NativeIOHook: not supported on this arch, skipped
-12-20 17:19:42.746 D/BlackBoxLoader( 3463): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-12-20 17:19:42.747 D/ProxyActivityRecord( 3463): create: token=78fc3422-6994-49f0-b1be-b6700b0e75fa stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-12-20 17:19:42.748 D/ActivityStack( 2491): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-12-20 17:19:42.758 D/AndroidRuntime( 3463): Shutting down VM
+12-20 17:40:47.461 D/CoreBackPreview(  228): Window{c3a7e2a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@25319b8, mPriority=0}
+12-20 17:40:47.461 D/vaultx-launch( 2364): launchApk pkg=probe.codec
+12-20 17:40:47.462 D/vaultx-launch( 2364): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
+12-20 17:40:47.462 I/ActivityTaskManager(  228): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
+12-20 17:40:47.463 E/CellBroadcastUtils(  228): getDefaultCellBroadcastReceiverPackageName: no package found
+12-20 17:40:47.463 D/CompatibilityChangeReporter(  228): Compat change id reported: 181136395; UID 10077; state: DISABLED
+12-20 17:40:47.463 D/CompatibilityChangeReporter(  228): Compat change id reported: 174042936; UID 10077; state: DISABLED
+12-20 17:40:47.465 D/CoreBackPreview(  228): Window{c3a7e2a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback null
+12-20 17:40:47.466 W/InputManager-JNI(  228): Input channel object 'c3a7e2a top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-20 17:40:47.467 W/ActivityTaskManager(  228): Tried to set launchTime (0) < mLastActivityLaunchTime (1222179)
+12-20 17:40:47.469 D/OomAdjuster(  228): Not killing cached processes
+12-20 17:40:47.469 D/libEGL  ( 2364): dlopen (libGLESv2_angle.so) success at 0xebdc3e6b
+12-20 17:40:47.472 D/ActivityStack( 2387): startActivityLocked : ActivityInfo{cef9013 probe.Probe}
+12-20 17:40:47.472 D/ActivityStack( 2387): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
+12-20 17:40:47.472 W/Parcel  ( 2364): Expecting binder but got null!
+12-20 17:40:47.473 D/ActivityStack( 2387): ActivityInfo{cef9013 probe.Probe}, windowIsTranslucent: false
+12-20 17:40:47.473 D/CoreBackPreview(  228): Window{2894def u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@64cd385, mPriority=0}
+12-20 17:40:47.473 I/ActivityTaskManager(  228): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+12-20 17:40:47.474 E/CellBroadcastUtils(  228): getDefaultCellBroadcastReceiverPackageName: no package found
+12-20 17:40:47.474 D/CompatibilityChangeReporter(  228): Compat change id reported: 197654537; UID 10077; state: DISABLED
+12-20 17:40:47.475 V/SplashScreenExceptionList(  228): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
+12-20 17:40:47.502 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.502 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.502 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.502 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.502 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.502 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.502 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.502 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.507 E/OpenGLRenderer( 2364): Unable to match the desired swap behavior.
+12-20 17:40:47.512 W/ActivityTaskManager(  228): Tried to set launchTime (0) < mLastActivityLaunchTime (1177707)
+12-20 17:40:47.513 D/ProxyActivityRecord( 3100): create: token=1fd7f3cb-2734-4436-bfc1-ded110b0d0ab stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+12-20 17:40:47.515 D/ActivityStack( 2387): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+12-20 17:40:47.515 D/libEGL  ( 3100): dlopen (libGLESv2_angle.so) success at 0xebdc3e6b
+12-20 17:40:47.515 D/AppInstrumentation( 3100): callActivityOnCreate: probe.Probe
+12-20 17:40:47.521 D/AndroidRuntime( 3100): Shutting down VM
 --------- beginning of crash
-12-20 17:19:42.758 E/AndroidRuntime( 3463): FATAL EXCEPTION: main
-12-20 17:19:42.758 E/AndroidRuntime( 3463): Process: probe.codec, PID: 3463
-12-20 17:19:42.758 E/AndroidRuntime( 3463): java.lang.VerifyError: Verifier rejected class probe.Probe: void probe.Probe.onCreate(android.os.Bundle) failed to verify: void probe.Probe.onCreate(android.os.Bundle): [0x47] copy1 v1<-v0 type=Imprecise Constant: 127 cat=3 (declaration of 'probe.Probe' appears in /data/app/~~lm8ROiTjx4vVbcbtnTnm9w==/probe.codec-AslKgXokgh1XCWeLcXdMEg==/base.apk)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at java.lang.Class.newInstance(Native Method)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.AppComponentFactory.instantiateActivity(AppComponentFactory.java:95)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.Instrumentation.newActivity(Instrumentation.java:1339)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.newActivity(BaseInstrumentationDelegate.java:235)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.newActivity(AppInstrumentation.java:145)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3537)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.os.Looper.loop(Looper.java:288)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at java.lang.reflect.Method.invoke(Native Method)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-20 17:19:42.758 E/AndroidRuntime( 3463): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-20 17:19:42.759 D/libEGL  ( 3463): dlopen (libGLESv2_angle.so) success at 0x80aa831d
-12-20 17:19:42.767 D/vaultx-crash( 3463): crash saved to /data/user/0/top.niunaijun.blackboxa32.v2/files/crash/crash-20261220-171942.txt
-12-20 17:19:42.768 I/DropBoxManagerService(  230): add tag=data_app_crash isTagEnabled=true flags=0x2
-12-20 17:19:42.769 W/ActivityTaskManager(  230):   Force finishing activity top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0
-12-20 17:19:42.770 I/Process ( 3463): Sending signal. PID: 3463 SIG: 9
-12-20 17:19:42.776 D/BProcessManager( 2491): App Died: probe.codec
-12-20 17:19:42.776 I/Process ( 2491): Sending signal. PID: 3463 SIG: 9
-12-20 17:19:42.776 I/ActivityManager(  230): Process top.niunaijun.blackboxa32.v2:p0 (pid 3463) has died: fg  TOP 
-12-20 17:19:42.776 I/Zygote  (  155): Process 3463 exited due to signal 9 (Killed)
-12-20 17:19:42.776 I/ActivityThread( 2491): Removing dead content provider:android.content.ContentProviderProxy@a10af3
-12-20 17:19:42.787 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147426b10
-12-20 17:19:42.787 W/TransactionTracing(  101): Could not find layer handle 0xb400ede1474285b0
-12-20 17:19:42.787 W/TransactionTracing(  101): Could not find layer handle 0xb400ede1474285b0
-12-20 17:19:42.787 W/TransactionTracing(  101): Could not find layer handle 0xb400ede1474285b0
-12-20 17:19:42.857 W/Parcel  (  230): Expecting binder but got null!
-12-20 17:19:42.859 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.859 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.859 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.859 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.860 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.860 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.860 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.860 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.862 W/Parcel  (  230): Expecting binder but got null!
-12-20 17:19:42.862 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.862 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.862 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.862 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.863 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:19:42.863 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.863 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:19:42.863 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:19:42.919 D/hwcomposer(   91): VSYNC event status:0
-12-20 17:19:42.988 D/CompatibilityChangeReporter(  230): Compat change id reported: 214016041; UID 10077; state: DISABLED
-12-20 17:19:43.269 W/ActivityTaskManager(  230): Activity top resumed state loss timeout for ActivityRecord{5e830f u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t-1 f}}
-12-20 17:19:43.387 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147424890
-12-20 17:19:43.387 W/TransactionTracing(  101): Could not find layer handle 0xb400ede14741e5f0
-12-20 17:19:43.387 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147429090
-12-20 17:19:43.387 W/TransactionTracing(  101): Could not find layer handle 0xb400ede14741efb0
-12-20 17:19:43.387 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147429090
-12-20 17:19:43.387 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147424890
-12-20 17:19:43.390 D/CoreBackPreview(  230): Window{5a4f279 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
-12-20 17:19:43.390 W/InputManager-JNI(  230): Input channel object '5a4f279 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first being removed with the input manager!
-12-20 17:19:43.454 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147420bd0
-12-20 17:19:43.520 W/TransactionTracing(  101): Could not find layer handle 0xb400ede14741c8b0
-12-20 17:19:45.517 I/ProvidersCache( 1263): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-20 17:19:46.159 E/TaskPersister(  230): File error accessing recents directory (directory doesn't exist?).
-12-20 17:19:48.150 E/TcpSocketTracker(  798): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
-12-20 17:19:48.150 E/TcpSocketTracker(  798): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
-12-20 17:19:48.666 D/OomAdjuster(  230): Not killing cached processes
-12-20 17:19:50.522 I/ProvidersCache( 1263): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-20 17:19:56.613 W/ProcessState( 3508): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-20 17:19:56.622 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-20 17:19:56.622 I/Gralloc4( 3508): mapper 4.x is not supported
-12-20 17:19:56.622 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
-12-20 17:19:56.622 W/Gralloc3( 3508): mapper 3.x is not supported
+12-20 17:40:47.522 E/AndroidRuntime( 3100): FATAL EXCEPTION: main
+12-20 17:40:47.522 E/AndroidRuntime( 3100): Process: probe.codec, PID: 3100
+12-20 17:40:47.522 E/AndroidRuntime( 3100): java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3644)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.os.Looper.loop(Looper.java:288)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at java.lang.reflect.Method.invoke(Native Method)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at probe.Probe.onCreate(Probe.java:10)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.Activity.performCreate(Activity.java:8342)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.Activity.performCreate(Activity.java:8321)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.callActivityOnCreate(BaseInstrumentationDelegate.java:240)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.callActivityOnCreate(AppInstrumentation.java:134)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
+12-20 17:40:47.522 E/AndroidRuntime( 3100): 	... 12 more
+12-20 17:40:47.528 D/vaultx-crash( 3100): crash saved to /data/user/0/top.niunaijun.blackboxa32.v2/files/crash/crash-20261220-174047.txt
+12-20 17:40:47.530 I/DropBoxManagerService(  228): add tag=data_app_crash isTagEnabled=true flags=0x2
+12-20 17:40:47.530 W/ActivityTaskManager(  228):   Force finishing activity top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0
+12-20 17:40:47.531 I/Process ( 3100): Sending signal. PID: 3100 SIG: 9
+12-20 17:40:47.539 I/ActivityManager(  228): Process top.niunaijun.blackboxa32.v2:p0 (pid 3100) has died: fg  TOP 
+12-20 17:40:47.539 D/BProcessManager( 2387): App Died: probe.codec
+12-20 17:40:47.539 I/Process ( 2387): Sending signal. PID: 3100 SIG: 9
+12-20 17:40:47.539 I/Zygote  (  154): Process 3100 exited due to signal 9 (Killed)
+12-20 17:40:47.542 W/ActivityManager(  228): setHasOverlayUi called on unknown pid: 3100
+12-20 17:40:47.566 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f066408d0
+12-20 17:40:47.566 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662b9f0
+12-20 17:40:47.566 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662b9f0
+12-20 17:40:47.566 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662b9f0
+12-20 17:40:47.632 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0663dd50
+12-20 17:40:47.632 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f06633af0
+12-20 17:40:47.632 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662b330
+12-20 17:40:47.632 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662dbb0
+12-20 17:40:47.638 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.638 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.638 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.638 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.639 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.639 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.639 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.639 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.642 E/OpenGLRenderer( 2364): Unable to match the desired swap behavior.
+12-20 17:40:47.643 I/ActivityTaskManager(  228): Activity reported stop, but no longer stopping: ActivityRecord{18076f7 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity} t8 f}} PAUSING
+12-20 17:40:47.644 I/ActivityTaskManager(  228): Activity reported stop, but no longer stopping: ActivityRecord{dca760d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t8} RESUMED
+12-20 17:40:47.703 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.703 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.703 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.703 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.704 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.704 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.704 E/GraphicBufferAllocator( 2364): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.704 E/AHardwareBuffer( 2364): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.708 E/OpenGLRenderer( 2364): Unable to match the desired swap behavior.
+12-20 17:40:47.769 W/Parcel  (  228): Expecting binder but got null!
+12-20 17:40:47.770 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.770 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.770 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.770 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.770 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.770 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.770 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.770 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.773 W/Parcel  (  228): Expecting binder but got null!
+12-20 17:40:47.774 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.774 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.774 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.774 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.774 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 17:40:47.774 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.774 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 17:40:47.774 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 17:40:47.831 D/hwcomposer(   86): VSYNC event status:0
+12-20 17:40:48.030 W/ActivityTaskManager(  228): Activity top resumed state loss timeout for ActivityRecord{98c2301 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t-1 f}}
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0663f2b0
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662b9f0
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662d010
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f06629e90
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662ecf0
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f066353b0
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0663f2b0
+12-20 17:40:48.299 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0662b9f0
+12-20 17:40:48.302 D/CoreBackPreview(  228): Window{2894def u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
+12-20 17:40:48.302 W/InputManager-JNI(  228): Input channel object '2894def top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first being removed with the input manager!
+12-20 17:40:48.366 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0663f250
+12-20 17:40:48.432 W/TransactionTracing(  107): Could not find layer handle 0xb400f11f0663fa30
+12-20 17:40:50.461 I/ProvidersCache( 1231): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 17:40:53.537 E/Netd    (  162): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-20 17:40:53.537 E/TcpSocketMonitor(  162): Failed to poll TCP socket info: No such file or directory
+12-20 17:40:54.003 E/TcpSocketTracker(  746): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-20 17:40:54.003 E/TcpSocketTracker(  746): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-20 17:40:55.471 I/ProvidersCache( 1231): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 17:41:00.001 D/hwcomposer(   86): VSYNC event status:1
+12-20 17:41:00.031 D/hwcomposer(   86): hw_composer sent 150 syncs in 69s
+12-20 17:41:00.365 D/hwcomposer(   86): VSYNC event status:0
+12-20 17:41:01.514 W/ProcessState( 3378): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 17:41:01.526 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 17:41:01.526 I/Gralloc4( 3378): mapper 4.x is not supported
+12-20 17:41:01.526 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-20 17:41:01.526 W/Gralloc3( 3378): mapper 3.x is not supported
