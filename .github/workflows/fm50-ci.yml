@@ -134,6 +134,8 @@ jobs:
           echo "boot-step done"
           exit 0
       - name: run ala tests
+        env:
+          CUE_KEY: ${{ secrets.CUE_KEY }}
         run: |
           set +e
           mkdir -p out
