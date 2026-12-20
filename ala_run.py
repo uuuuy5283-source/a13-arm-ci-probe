@@ -752,6 +752,14 @@ def find_row(r, pat):
     return find(r, pat)
 
 
+def vault_list(tag):
+    time.sleep(3)
+    r = dump(tag)
+    show(r, tag)
+    log(tag + "-TEXT " + top_text(r)[:400])
+    return r
+
+
 APKG = "top.niunaijun.blackboxa32.v2"
 CALC = APKG + "/top.niunaijun.blackboxa.view.vault.CalculatorActivity"
 ALA = os.environ.get("ALA_APK") or "/tmp/apk/ala.apk"
@@ -820,7 +828,12 @@ def ala42_suite():
                     time.sleep(10)
             else:
                 log("I3: probe app not listed in the picker")
-            time.sleep(8)
+            time.sleep(6)
+            shell("input keyevent 4")
+            time.sleep(4)
+            r = dump("I3-back")
+            show(r, "I3-back")
+            log("I3-back-TEXT " + top_text(r)[:400])
             shot("I3-after-import")
             r = dump("I3-after-import")
             show(r, "I3-after-import")
@@ -831,7 +844,7 @@ def ala42_suite():
         row = find(r, r"codec|probe")
         if row:
             tap(row[0][0], row[0][1], "I3-launch")
-            time.sleep(10)
+            time.sleep(18)
             shot("I3-probe")
             rp = dump("I3-probe")
             show(rp, "I3-probe")
@@ -896,10 +909,14 @@ def ala42_suite():
     if rv is None:
         log("I6: vault did not open")
     else:
+        rv = vault_list("I6-list")
         row = find(rv, r"codec|probe|MyProbe")
+        if not row:
+            log("I6-COPY-GONE: the vault list no longer shows the app after uninstalling the original")
+            shot("I6-copy-gone")
         if row:
             tap(row[0][0], row[0][1], "I6-launch")
-            time.sleep(10)
+            time.sleep(18)
             shot("I6-after-uninstall")
             r6 = dump("I6-after-uninstall")
             show(r6, "I6-after-uninstall")
@@ -932,6 +949,15 @@ def ala42_suite():
             show(r4, "I4-setting")
             log("I4-setting-TEXT " + top_text(r4)[:600])
             shot("I4-setting")
+            for sc in range(3):
+                shell("input swipe 360 900 360 400 300")
+                time.sleep(2)
+                r4 = dump("I4-scroll%d" % sc)
+                show(r4, "I4-scroll%d" % sc)
+                log("I4-scroll%d-TEXT " % sc + top_text(r4)[:600])
+                if find(r4, r"New space|Spaces|space"):
+                    shot("I4-spaces")
+                    break
         else:
             log("I4: no setting button")
 
