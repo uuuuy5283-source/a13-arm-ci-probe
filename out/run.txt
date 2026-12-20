@@ -7,9 +7,9 @@ ALA-install: Performing Streamed Install
 Success
 ALA-md5: 3d9ee951618fed8be5d6fe64cb8ef2da
 ALA-state: versionCode=42 minSdk=21 targetSdk=30 ;     versionName=2.3.5
-ALA-push: /tmp/apk/codec-probe.apk: 1 file pushed, 0 skipped. 121.3 MB/s (8615 bytes in 0.000s)
+ALA-push: /tmp/apk/codec-probe.apk: 1 file pushed, 0 skipped. 90.4 MB/s (8615 bytes in 0.000s)
 ALA-ITEM1-start
-SHOT A1-calc bytes=29688
+SHOT A1-calc bytes=29331
 ---- UI A1 ----
  TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
  EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
@@ -100,235 +100,80 @@ A1b-KEYS C,7,8,9,4,5,6,1,2,3,0,=,+,×,÷,%
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 A2-calc-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP A2-key-0 105,590
-TAP A2-key-1 445,754
-TAP A2-key-2 275,590
-TAP A2-key-3 360,230
-TAP A2-key-4 445,918
-TAP A2-key-5 275,918
-A2-typed-TEXT 76832 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+TAP A2-key-0 445,590
+TAP A2-key-1 105,918
+TAP A2-key-2 445,590
+TAP A2-key-3 275,590
+TAP A2-key-4 275,918
+TAP A2-key-5 105,918
+A2-typed-TEXT 919821 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 TAP A2-eq 615,1082
-A2-LOGCAT-LINES 79
-A2L 12-20 03:51:57.205 D/CoreBackPreview(  236): Window{f368830 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-A2L 12-20 03:51:58.281 D/AndroidRuntime( 2245): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 03:51:58.284 I/AndroidRuntime( 2245): Using default boot image
-A2L 12-20 03:51:58.284 I/AndroidRuntime( 2245): Leaving lock profiling enabled
-A2L 12-20 03:51:58.360 D/AndroidRuntime( 2245): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 03:51:59.386 D/AndroidRuntime( 2245): Shutting down VM
-A2L 12-20 03:52:00.383 D/CoreBackPreview(  236): Window{f368830 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-A2L 12-20 03:52:04.710 D/CoreBackPreview(  236): Window{f368830 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-A2L 12-20 03:52:05.764 D/AndroidRuntime( 2313): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 03:52:05.768 I/AndroidRuntime( 2313): Using default boot image
-A2L 12-20 03:52:05.768 I/AndroidRuntime( 2313): Leaving lock profiling enabled
-A2L 12-20 03:52:05.845 D/AndroidRuntime( 2313): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 03:52:06.919 D/AndroidRuntime( 2313): Shutting down VM
-A2L 12-20 03:52:07.779 I/ActivityTaskManager(  236): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 10077
-A2L 12-20 03:52:08.052 D/CoreBackPreview(  236): Window{f1026c6 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity}: Setting back callback OnBackInvokedCallbac
-A2L 12-20 03:52:08.139 I/ActivityTaskManager(  236): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity: +359ms
-A2L 12-20 03:52:08.782 D/CoreBackPreview(  236): Window{f368830 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback null
-A2L 12-20 03:52:08.783 W/InputManager-JNI(  236): Input channel object 'f368830 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity (client)' was disposed without fi
-A2L 12-20 03:52:16.852 D/AndroidRuntime( 2366): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 03:52:16.855 I/AndroidRuntime( 2366): Using default boot image
-A2L 12-20 03:52:16.855 I/AndroidRuntime( 2366): Leaving lock profiling enabled
-A2L 12-20 03:52:16.931 D/AndroidRuntime( 2366): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 03:52:17.267 W/.blackboxa32.v2( 1926): Cleared Reference was only reachable from finalizer (only reported once)
-A2L 12-20 03:52:17.947 D/AndroidRuntime( 2366): Shutting down VM
-A2L 12-20 03:52:18.856 D/AndroidRuntime( 2388): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 03:52:18.860 I/AndroidRuntime( 2388): Using default boot image
-A2L 12-20 03:52:18.860 I/AndroidRuntime( 2388): Leaving lock profiling enabled
-A2L 12-20 03:52:18.937 D/AndroidRuntime( 2388): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 03:52:19.952 D/AndroidRuntime( 2388): Shutting down VM
-A2L 12-20 03:52:20.806 I/ActivityTaskManager(  236): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
-A2L 12-20 03:52:27.886 D/AndroidRuntime( 2420): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 03:52:27.889 I/AndroidRuntime( 2420): Using default boot image
-A2L 12-20 03:52:27.889 I/AndroidRuntime( 2420): Leaving lock profiling enabled
-A2L 12-20 03:52:27.966 D/AndroidRuntime( 2420): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 03:52:28.981 D/AndroidRuntime( 2420): Shutting down VM
-A2L 12-20 03:52:43.027 D/AndroidRuntime( 2481): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 03:52:43.030 I/AndroidRuntime( 2481): Using default boot image
-A2L 12-20 03:52:43.030 I/AndroidRuntime( 2481): Leaving lock profiling enabled
-A2L 12-20 03:52:43.103 D/AndroidRuntime( 2481): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 03:52:44.120 D/AndroidRuntime( 2481): Shutting down VM
-A2-ACT   mFocusedApp=ActivityRecord{3bc6aab u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} t7} 
-SHOT A2-vault bytes=61369
+A2-LOGCAT-LINES 83
+A2L 12-20 04:21:38.158 D/AndroidRuntime( 2245): Calling main entry com.android.commands.uiautomator.Launcher
+A2L 12-20 04:21:39.173 D/AndroidRuntime( 2245): Shutting down VM
+A2L 12-20 04:21:40.167 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+A2L 12-20 04:21:44.470 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+A2L 12-20 04:21:45.545 D/AndroidRuntime( 2313): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+A2L 12-20 04:21:45.548 I/AndroidRuntime( 2313): Using default boot image
+A2L 12-20 04:21:45.548 I/AndroidRuntime( 2313): Leaving lock profiling enabled
+A2L 12-20 04:21:45.624 D/AndroidRuntime( 2313): Calling main entry com.android.commands.uiautomator.Launcher
+A2L 12-20 04:21:46.703 D/AndroidRuntime( 2313): Shutting down VM
+A2L 12-20 04:21:47.564 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 10077
+A2L 12-20 04:21:47.837 D/CoreBackPreview(  239): Window{4606e6 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity}: Setting back callback OnBackInvokedCallback
+A2L 12-20 04:21:47.921 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity: +357ms
+A2L 12-20 04:21:48.565 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback null
+A2L 12-20 04:21:48.566 W/InputManager-JNI(  239): Input channel object '9da4676 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity (client)' was disposed without fi
+A2L 12-20 04:21:55.978 W/.blackboxa32.v2( 1928): Cleared Reference was only reachable from finalizer (only reported once)
+A2L 12-20 04:21:56.630 D/AndroidRuntime( 2367): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+A2L 12-20 04:21:56.633 I/AndroidRuntime( 2367): Using default boot image
+A2L 12-20 04:21:56.633 I/AndroidRuntime( 2367): Leaving lock profiling enabled
+A2L 12-20 04:21:56.710 D/AndroidRuntime( 2367): Calling main entry com.android.commands.uiautomator.Launcher
+A2L 12-20 04:21:57.725 D/AndroidRuntime( 2367): Shutting down VM
+A2L 12-20 04:21:58.632 D/AndroidRuntime( 2388): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+A2L 12-20 04:21:58.635 I/AndroidRuntime( 2388): Using default boot image
+A2L 12-20 04:21:58.635 I/AndroidRuntime( 2388): Leaving lock profiling enabled
+A2L 12-20 04:21:58.712 D/AndroidRuntime( 2388): Calling main entry com.android.commands.uiautomator.Launcher
+A2L 12-20 04:21:59.728 D/AndroidRuntime( 2388): Shutting down VM
+A2L 12-20 04:22:00.579 I/ActivityTaskManager(  239): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
+A2L 12-20 04:22:07.655 D/AndroidRuntime( 2420): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+A2L 12-20 04:22:07.658 I/AndroidRuntime( 2420): Using default boot image
+A2L 12-20 04:22:07.658 I/AndroidRuntime( 2420): Leaving lock profiling enabled
+A2L 12-20 04:22:07.734 D/AndroidRuntime( 2420): Calling main entry com.android.commands.uiautomator.Launcher
+A2L 12-20 04:22:08.749 D/AndroidRuntime( 2420): Shutting down VM
+A2L 12-20 04:22:22.791 D/AndroidRuntime( 2481): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+A2L 12-20 04:22:22.794 I/AndroidRuntime( 2481): Using default boot image
+A2L 12-20 04:22:22.794 I/AndroidRuntime( 2481): Leaving lock profiling enabled
+A2L 12-20 04:22:22.870 D/AndroidRuntime( 2481): Calling main entry com.android.commands.uiautomator.Launcher
+A2L 12-20 04:22:23.887 D/AndroidRuntime( 2481): Shutting down VM
+A2L 12-20 04:22:24.742 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.WelcomeActivity} from uid 10077
+A2L 12-20 04:22:24.771 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} from uid 10077
+A2L 12-20 04:22:24.792 D/CoreBackPreview(  239): Window{e904df1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{m
+A2L 12-20 04:22:25.170 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity: +427ms
+A2-ACT   mFocusedApp=ActivityRecord{8cb0b0a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t7} 
+SHOT A2-vault bytes=51680
 ---- UI A2-vault ----
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A2-vault-TEXT 76832 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-A2-FOCUS mCurrentFocus=Window{f1026c6 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity}   mFocusedApp=ActivityRecord{3bc6aab u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} t7}
-A2-USER0 NO
-SHOT VAULT-OPEN bytes=61369
-VAULT-OPEN-TEXT 76832 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+A2-vault-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+A2-FOCUS mCurrentFocus=Window{e904df1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{8cb0b0a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t7}
+A2-USER0 YES
+A2-VAULT-CHECK0 focus=mCurrentFocus=Window{e904df1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{8cb0b0a u0 top.niunaij
+SHOT VAULT-OPEN bytes=51680
+VAULT-OPEN-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 A2-VAULT-OPEN YES
 A2-ITEM2-done
 ALA-ITEM3-start
-A3-add-control ^\+$
-TAP A3-add 615,918
----- UI A3-picker ----
- TextView text='76832 +' desc='' id='top.niunaijun.blackboxa32.v2:id/expression' click=false bounds=[20,68][700,116]
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A3-picker-TEXT 76832 + | 76832 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
----- UI A3-p0 ----
- TextView text='76832 +' desc='' id='top.niunaijun.blackboxa32.v2:id/expression' click=false bounds=[20,68][700,116]
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
----- UI A3-p1 ----
- TextView text='76832 +' desc='' id='top.niunaijun.blackboxa32.v2:id/expression' click=false bounds=[20,68][700,116]
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
----- UI A3-p2 ----
- TextView text='76832 +' desc='' id='top.niunaijun.blackboxa32.v2:id/expression' click=false bounds=[20,68][700,116]
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
----- UI A3-p3 ----
- TextView text='76832 +' desc='' id='top.niunaijun.blackboxa32.v2:id/expression' click=false bounds=[20,68][700,116]
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-SHOT A3-after-import bytes=64210
----- UI A3-after-import ----
- TextView text='76832 +' desc='' id='top.niunaijun.blackboxa32.v2:id/expression' click=false bounds=[20,68][700,116]
- TextView text='76832' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A3-after-import-TEXT 76832 + | 76832 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+A3: no add/import control found
 A3: probe not in the list
 ALA-ITEM7-start
 TAP A7-eq 615,1082
 ---- UI A7-vault ----
- TextView text='153664' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
  Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
@@ -349,14 +194,14 @@ TAP A7-eq 615,1082
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A7-vault-TEXT 153664 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+A7-vault-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 A7: no app row to long-press
 ALA-ITEM58-start
 A58-uninstall: Failure [DELETE_FAILED_INTERNAL_ERROR]
 A58-installed: 0
 TAP A58-eq 615,1082
 ---- UI A58-vault ----
- TextView text='230496' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
  Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
@@ -377,35 +222,35 @@ TAP A58-eq 615,1082
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A58-vault-TEXT 230496 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+A58-vault-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 A58: app row gone from the list
 ALA-ITEM4-start
 A4: no settings control found
-ALA-LOG 38 lines
-ALAL 12-20 03:51:39.579 D/MediaProvider( 1122): Deleted 0 Android/media items belonging to top.niunaijun.blackboxa32.v2 on /data/user/0/com.android.providers.media.module/databases/external.db
-ALAL 12-20 03:51:40.563 I/ActivityTaskManager(  236): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
-ALAL 12-20 03:51:40.567 V/SplashScreenExceptionList(  236): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
-ALAL 12-20 03:51:40.571 D/CoreBackPreview(  236): Window{6d48d15 u0 Splash Screen top.niunaijun.blackboxa32.v2}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackIn
-ALAL 12-20 03:51:40.576 I/ActivityManager(  236): Start proc 1926:top.niunaijun.blackboxa32.v2/u0a77 for next-top-activity {top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.Calcula
-ALAL 12-20 03:51:40.613 E/vold    (   32): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/: Operation not supported on transport endpoint
-ALAL 12-20 03:51:40.613 E/vold    (   32): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/files/: Operation not supported on transport endpoint
-ALAL 12-20 03:51:40.618 I/ActivityManager(  236): Start proc 1948:top.niunaijun.blackboxa32.v2:black/u0a77 for content provider {top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.core.system.Sy
-ALAL 12-20 03:51:40.638 V/GraphicsEnvironment( 1948): ANGLE Developer option for 'top.niunaijun.blackboxa32.v2' set to: 'default'
-ALAL 12-20 03:51:40.638 V/GraphicsEnvironment( 1948): ANGLE GameManagerService for top.niunaijun.blackboxa32.v2: false
-ALAL 12-20 03:51:40.646 E/StorageManager( 1122): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
-ALAL 12-20 03:51:40.648 W/MediaProvider( 1122): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 03:51:40.648 W/MediaProvider( 1122): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 03:51:40.648 W/boxa32.v2:black( 1948): DexFile /data/user/0/top.niunaijun.blackboxa32.v2/code_cache/1797738700647.dex is in boot class path but is not in a known location
-ALAL 12-20 03:51:40.650 E/StorageManager( 1122): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
-ALAL 12-20 03:51:40.651 W/MediaProvider( 1122): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 03:51:40.651 W/MediaProvider( 1122): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 03:51:40.711 D/ActivityThread( 1948): Loading provider top.niunaijun.blackboxa32.v2.blackbox.SystemCallProvider: top.niunaijun.blackbox.core.system.SystemCallProvider
-ALAL 12-20 03:51:40.726 I/ActivityTaskManager(  236): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} from uid 10077
-ALAL 12-20 03:51:40.753 D/CoreBackPreview(  236): Window{f368830 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-ALAL 12-20 03:51:40.790 D/vulkan  ( 1926): searching for layers in '/data/app/~~Rb11hz9HKQGQ041bV0gMwQ==/top.niunaijun.blackboxa32.v2-UCiJ5oEUjluQPQbX7gPiFQ==/lib/arm'
-ALAL 12-20 03:51:40.790 D/vulkan  ( 1926): searching for layers in '/data/app/~~Rb11hz9HKQGQ041bV0gMwQ==/top.niunaijun.blackboxa32.v2-UCiJ5oEUjluQPQbX7gPiFQ==/base.apk!/lib/armeabi-v7a'
-ALAL 12-20 03:51:41.388 I/ActivityTaskManager(  236): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity: +813ms
-ALAL 12-20 03:51:41.847 D/CoreBackPreview(  236): Window{6d48d15 u0 Splash Screen top.niunaijun.blackboxa32.v2 EXITING}: Setting back callback null
-ALAL 12-20 03:51:41.847 W/InputManager-JNI(  236): Input channel object '6d48d15 Splash Screen top.niunaijun.blackboxa32.v2 (client)' was disposed without first being removed with the input manag
+ALA-LOG 46 lines
+ALAL 12-20 04:21:18.283 D/MediaProvider( 1121): Deleted 0 Android/media items belonging to top.niunaijun.blackboxa32.v2 on /data/user/0/com.android.providers.media.module/databases/external.db
+ALAL 12-20 04:21:19.267 I/ActivityTaskManager(  239): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
+ALAL 12-20 04:21:19.272 V/SplashScreenExceptionList(  239): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
+ALAL 12-20 04:21:19.281 D/CoreBackPreview(  239): Window{c89eda7 u0 Splash Screen top.niunaijun.blackboxa32.v2}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackIn
+ALAL 12-20 04:21:19.286 I/ActivityManager(  239): Start proc 1928:top.niunaijun.blackboxa32.v2/u0a77 for next-top-activity {top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.Calcula
+ALAL 12-20 04:21:19.331 E/vold    (   31): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/: Operation not supported on transport endpoint
+ALAL 12-20 04:21:19.331 E/vold    (   31): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/files/: Operation not supported on transport endpoint
+ALAL 12-20 04:21:19.337 I/ActivityManager(  239): Start proc 1950:top.niunaijun.blackboxa32.v2:black/u0a77 for content provider {top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.core.system.Sy
+ALAL 12-20 04:21:19.354 V/GraphicsEnvironment( 1950): ANGLE Developer option for 'top.niunaijun.blackboxa32.v2' set to: 'default'
+ALAL 12-20 04:21:19.354 V/GraphicsEnvironment( 1950): ANGLE GameManagerService for top.niunaijun.blackboxa32.v2: false
+ALAL 12-20 04:21:19.358 E/StorageManager( 1121): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
+ALAL 12-20 04:21:19.358 W/MediaProvider( 1121): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-20 04:21:19.358 W/MediaProvider( 1121): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-20 04:21:19.359 E/StorageManager( 1121): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
+ALAL 12-20 04:21:19.359 W/MediaProvider( 1121): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-20 04:21:19.359 W/MediaProvider( 1121): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+ALAL 12-20 04:21:19.359 W/boxa32.v2:black( 1950): DexFile /data/user/0/top.niunaijun.blackboxa32.v2/code_cache/1797740479359.dex is in boot class path but is not in a known location
+ALAL 12-20 04:21:19.423 D/ActivityThread( 1950): Loading provider top.niunaijun.blackboxa32.v2.blackbox.SystemCallProvider: top.niunaijun.blackbox.core.system.SystemCallProvider
+ALAL 12-20 04:21:19.438 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} from uid 10077
+ALAL 12-20 04:21:19.464 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
+ALAL 12-20 04:21:19.508 D/vulkan  ( 1928): searching for layers in '/data/app/~~jHnbigpqMIDEEP5mNNAmqg==/top.niunaijun.blackboxa32.v2-V6FE2SBsVRXqY1iGSJK7ng==/lib/arm'
+ALAL 12-20 04:21:19.508 D/vulkan  ( 1928): searching for layers in '/data/app/~~jHnbigpqMIDEEP5mNNAmqg==/top.niunaijun.blackboxa32.v2-V6FE2SBsVRXqY1iGSJK7ng==/base.apk!/lib/armeabi-v7a'
+ALAL 12-20 04:21:20.106 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity: +827ms
+ALAL 12-20 04:21:20.564 D/CoreBackPreview(  239): Window{c89eda7 u0 Splash Screen top.niunaijun.blackboxa32.v2 EXITING}: Setting back callback null
+ALAL 12-20 04:21:20.564 W/InputManager-JNI(  239): Input channel object 'c89eda7 Splash Screen top.niunaijun.blackboxa32.v2 (client)' was disposed without first being removed with the input manag
 ########## ALA done ##########
 ########## DONE ##########
