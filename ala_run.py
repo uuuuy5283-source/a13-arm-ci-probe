@@ -1112,18 +1112,38 @@ def ala43_suite():
             log("J5F " + l[:190])
         row = find(rv, r"codec")
         if row:
-            opened = False
-            for lname, dy in (("J5-launch", 0), ("J5-launch2", -40), ("J5-launch3", -65)):
-                tap(row[0][0], row[0][1] + dy, lname)
-                for w in range(6):
-                    time.sleep(5)
-                    if "view.main.MainActivity" not in current_focus():
-                        opened = True
+            tap(row[0][0], row[0][1], "J5-launch")
+            time.sleep(4)
+            d = dump("J5-pin")
+            show(d, "J5-pin")
+            log("J5-pin-TEXT " + top_text(d)[:300])
+            et = None
+            if d is not None:
+                for n, b, c in items(d):
+                    if "EditText" in (n.get("class") or "") and c:
+                        et = (c, n.get("text", ""))
                         break
-                if opened:
+            log("J5-pin-edit " + ("found" if et else "none"))
+            if et:
+                tap(et[0][0], et[0][1], "J5-pin-tap")
+                time.sleep(1)
+                type_pin(PIN)
+                time.sleep(1)
+                shell("input keyevent 4")
+                time.sleep(2)
+                d2 = dump("J5-pin-filled")
+                show(d2, "J5-pin-filled")
+                btn = find(d2, r"^(OK|OPEN|LAUNCH|CONFIRM|ENTER|GO|DONE)$", clickable=True)
+                if btn:
+                    tap(btn[0][0], btn[0][1], "J5-pin-ok")
+            opened = False
+            for w in range(8):
+                time.sleep(5)
+                if "view.main.MainActivity" not in current_focus():
+                    opened = True
                     break
             log("J5-opened " + ("YES" if opened else "NO"))
-            time.sleep(10)
+            time.sleep(8)
             shot("J5-app")
             rp = dump("J5-app")
             show(rp, "J5-app")
