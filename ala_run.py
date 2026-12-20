@@ -1530,6 +1530,120 @@ def space_sweep(tag):
     time.sleep(2)
 
 
+def open3(tag, pat, times=3):
+    """Open one app `times` times, closing in between; returns the last screen text."""
+    txt = ""
+    for k in range(times):
+        t = "%s-%d" % (tag, k)
+        rv = unlock(t + "-unlock")
+        if rv is None:
+            rv = media_unlock(t + "-unlock2")
+        if rv is None:
+            log(t + "-vault-fail")
+            return txt
+        rl = vault_list(t + "-list")
+        row = find(rl, pat)
+        if not row:
+            log(t + "-no-row")
+            return txt
+        shell("logcat -c")
+        tap(row[0][0], row[0][1], t + "-launch")
+        time.sleep(11)
+        ra = dump(t + "-app")
+        txt = top_text(ra)
+        log(t + "-TEXT " + txt[:300])
+        shot(t + "-app")
+        crashlog(t)
+        shell("input keyevent 4")
+        time.sleep(2)
+        shell("input keyevent 4")
+        time.sleep(2)
+    return txt
+
+
+def stress2_phase(tag="T"):
+    """Short stress round: 3 opens per app, the per-app update button, deletes, then reopen the vault."""
+    log(tag + "-start")
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-160:])
+    log(tag + "-ala-pkg " + shell("pm list packages %s" % APKG).strip()[:120])
+    if os.path.exists("stress-apks.enc"):
+        local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in stress-apks.enc -out /tmp/stress.zip -pass env:CUE_KEY 2>&1")
+        local("rm -rf /tmp/stress && mkdir -p /tmp/stress && cd /tmp/stress && unzip -o -q /tmp/stress.zip 2>&1")
+        for i in range(1, 7):
+            p = "/tmp/stress/sv%d-final.apk" % i
+            if os.path.exists(p):
+                log("%s-install sv%d %s" % (tag, i, run(["install", "-r", p]).strip()[-120:]))
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    if media_unlock(tag + "-u") is None:
+        log(tag + "-vault-fail")
+        return
+    apps = [r"Probe S1", r"Probe S2", r"Probe S3", r"Probe S4", r"Probe S5"]
+    for i, pat in enumerate(apps):
+        rl = vault_list("%s-l%d" % (tag, i))
+        if find(rl, pat):
+            log("%s-import-%d already" % (tag, i))
+            continue
+        import_app(rl, "%s-i%d" % (tag, i), pat)
+        crashlog("%s-i%d" % (tag, i))
+    rl = vault_list(tag + "-apps")
+    log(tag + "-apps-TEXT " + top_text(rl)[:600])
+    shot(tag + "-apps")
+    bb = badge_node(rl)
+    log(tag + "-vault-badge " + (str(bb) if bb else "none"))
+    for i, pat in enumerate(apps):
+        open3("%s-o%d" % (tag, i), pat, 3)
+    # the per-app update control: long press the first app and dump the menu
+    rl = vault_list(tag + "-menu0")
+    row = find(rl, r"Probe S1")
+    if row:
+        long_press(row[0][0], row[0][1], 900, tag + "-lp")
+        time.sleep(2)
+        rm = dump(tag + "-menu")
+        log(tag + "-menu-TEXT " + top_text(rm)[:500])
+        shot(tag + "-menu")
+        up = find(rm, "\u062a\u062d\u062f\u064a\u062b|update|refresh|UPDATE")
+        log(tag + "-menu-update " + (str(up) if up else "none"))
+        if up:
+            tap(up[0][0], up[0][1], tag + "-upd")
+            time.sleep(8)
+            ru = dump(tag + "-after-update")
+            log(tag + "-after-update-TEXT " + top_text(ru)[:400])
+            shot(tag + "-after-update")
+            crashlog(tag + "-upd")
+        else:
+            shell("input keyevent 4")
+            time.sleep(2)
+    # deletes
+    for i in (3, 4):
+        delete_copy("%s-del%d" % (tag, i), apps[i])
+        crashlog("%s-del%d" % (tag, i))
+    rl = vault_list(tag + "-after-del")
+    log(tag + "-after-del-TEXT " + top_text(rl)[:600])
+    shot(tag + "-after-del")
+    bb2 = badge_node(rl)
+    log(tag + "-vault-badge2 " + (str(bb2) if bb2 else "none"))
+    # reopen the vault twice
+    for k in range(2):
+        shell("am force-stop %s" % APKG)
+        time.sleep(3)
+        rv = media_unlock("%s-re%d" % (tag, k))
+        if rv is None:
+            log("%s-re%d-fail" % (tag, k))
+            continue
+        rl2 = vault_list("%s-re%d-list" % (tag, k))
+        log("%s-re%d-TEXT " % (tag, k) + top_text(rl2)[:400])
+        shot("%s-re%d" % (tag, k))
+    lc = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in|VerifyError' | head -20")
+    for l in lc.splitlines()[:20]:
+        log(tag + "-FATAL " + l[:190])
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def update_phase(tag="U"):
     """Install the old build (vc41), set it up with data, then update to the current build and check nothing is lost."""
     log(tag + "-start")
@@ -2440,12 +2554,14 @@ DEVBOX_ONLY = os.path.exists("devbox-only")
 STRESS_ONLY = os.path.exists("stress-only")
 SPLITS_ONLY = os.path.exists("splits-only")
 UPDATE_ONLY = os.path.exists("update-only")
+STRESS2_ONLY = os.path.exists("stress2-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
     DEVBOX_ONLY = ROUND == "devbox"
     STRESS_ONLY = ROUND == "stress"
     UPDATE_ONLY = ROUND == "update"
+    STRESS2_ONLY = ROUND == "stress2"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -2456,6 +2572,17 @@ if MEDIA_ONLY:
         raise
     except Exception as e:
         log("MEDIA-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if STRESS2_ONLY:
+    try:
+        stress2_phase("T")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("STRESS2-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
     log("########## DONE ##########")
