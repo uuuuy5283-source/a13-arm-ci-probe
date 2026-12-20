@@ -1,40 +1,40 @@
-12-20 19:07:49.385 V/installd(  169): DexInv: --- BEGIN '/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/base.apk' ---
-12-20 19:07:49.385 V/installd(  169): Running /apex/com.android.art/bin/dex2oat32 in=base.apk out=/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/oat/arm64/base.odex
-12-20 19:07:49.399 I/dex2oat32( 6536): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
-12-20 19:07:49.450 V/installd(  169): DexInv: --- END '/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/base.apk' (success) ---
-12-20 19:07:49.450 V/BackupManagerService(  231): [UserID:0] restoreAtInstall pkg=probe.split token=5 restoreSet=0
-12-20 19:07:49.454 I/MediaProvider( 1217): Invalidating LocalCallingIdentity cache for package probe.split. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 19:07:49.458 D/CarrierSvcBindHelper(  845): onPackageAdded: probe.split
-12-20 19:07:49.472 W/BackupTransportManager(  231): Package probe.split enabled setting: 0
-12-20 19:07:49.473 D/CarrierSvcBindHelper(  845): onPackageModified: probe.split
-12-20 19:08:59.253 D/Settings( 6856): loaded Package: probe.split
-12-20 19:08:59.326 D/BroadcastManager( 6856): register: probe.split, size: 0
-12-20 19:09:19.430 D/vaultx-codec( 6856): split added to probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:09:19.432 E/PackageManagerCompat( 6856): native libs extracted for probe.split
-12-20 19:09:19.432 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:19.436 D/vaultx-codec( 6856): split added to probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:09:19.438 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.401 D/vaultx-launch( 6838): launchApk pkg=probe.split
-12-20 19:09:30.403 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.403 D/vaultx-launch( 6838): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.split cmp=probe.split/probe.Probe } component=ComponentInfo{probe.split/probe.Probe} pkg=probe.split
-12-20 19:09:30.414 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.421 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.421 D/ActivityStack( 6856): BBX-TASK: new task for probe.split component=probe.Probe process=probe.split
-12-20 19:09:30.423 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.423 D/BProcessManager( 6856): initProcess: probe.split
-12-20 19:09:30.521 D/PackageManagerStub( 7034): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.split)
-12-20 19:09:30.553 D/ProxyActivityRecord( 7034): create: token=89a8c0d8-2ce8-4f92-8a42-1ef389b73499 stashHit=true target=ComponentInfo{probe.split/probe.Probe}
-12-20 19:09:30.555 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.557 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.557 D/PackageManagerStub( 7034): BBX-HIDE: system-app flag for probe.split
-12-20 19:09:30.562 D/vaultx-splits( 6856): probe.split: 0 split(s) added, total 3
-12-20 19:09:30.567 D/IOCore  ( 7034): BBX-PRIV: storage-denied probe.split
-12-20 19:09:30.573 D/DeviceSpoof( 7034): BBX-SPOOF: probe.split#0 -> SM-A145F (8cdfb2ebdb953bcb)
-12-20 19:09:30.574 D/BlackBoxLoader( 7034): beforeCreateApplication: pkg probe.split, processName probe.split,userID:0
-12-20 19:09:30.582 W/ziparchive( 7034): Unable to open '/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/base.dm': No such file or directory
-12-20 19:09:30.582 W/ziparchive( 7034): Unable to open '/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/base.dm': No such file or directory
-12-20 19:09:30.582 W/ziparchive( 7034): Unable to open '/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/split_config.s1.dm': No such file or directory
-12-20 19:09:30.582 W/ziparchive( 7034): Unable to open '/data/app/~~LTjcaCggm6bebiX-VYEZWw==/probe.split-l2C4LyivPpT3NTIpJFzVmQ==/split_config.s1.dm': No such file or directory
-12-20 19:09:30.582 W/ziparchive( 7034): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.split/split_config.s1.dm': No such file or directory
-12-20 19:09:30.584 E/AndroidRuntime( 7034): Process: probe.split, PID: 7034
-12-20 19:09:30.602 D/BProcessManager( 6856): App Died: probe.split
+12-20 19:28:19.165 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNames=2
+12-20 19:28:19.165 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
+12-20 19:28:19.165 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
+12-20 19:28:19.170 D/IOCore  ( 7243): BBX-PRIV: storage-denied probe.split
+12-20 19:28:19.175 D/DeviceSpoof( 7243): BBX-SPOOF: probe.split#0 -> SM-A145F (8cdfb2ebdb953bcb)
+12-20 19:28:19.176 D/BlackBoxLoader( 7243): beforeCreateApplication: pkg probe.split, processName probe.split,userID:0
+12-20 19:28:19.177 W/ziparchive( 7243): Unable to open '/data/app/~~IIvTakmNDouB9YoHSc9AyA==/probe.split-PR11sognLjXfvD1lcUjFbw==/base.dm': No such file or directory
+12-20 19:28:19.177 W/ziparchive( 7243): Unable to open '/data/app/~~IIvTakmNDouB9YoHSc9AyA==/probe.split-PR11sognLjXfvD1lcUjFbw==/base.dm': No such file or directory
+12-20 19:28:19.177 W/ziparchive( 7243): Unable to open '/data/app/~~IIvTakmNDouB9YoHSc9AyA==/probe.split-PR11sognLjXfvD1lcUjFbw==/split_config.s1.dm': No such file or directory
+12-20 19:28:19.177 W/ziparchive( 7243): Unable to open '/data/app/~~IIvTakmNDouB9YoHSc9AyA==/probe.split-PR11sognLjXfvD1lcUjFbw==/split_config.s1.dm': No such file or directory
+12-20 19:28:19.178 W/ziparchive( 7243): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.split/split_config.s1.dm': No such file or directory
+12-20 19:28:19.179 D/vaultx-codec( 7243): install pkg=probe.split user=0 loader=dalvik.system.PathClassLoader@135409367 parent=java.lang.BootClassLoader@206819282
+12-20 19:28:19.179 D/vaultx-codec( 7243): already visible to probe.split, nothing to do
+12-20 19:28:19.181 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNames=2
+12-20 19:28:19.181 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
+12-20 19:28:19.181 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
+12-20 19:28:19.184 D/BlackBoxLoader( 7243): beforeApplicationOnCreate: pkg probe.split, processName probe.split
+12-20 19:28:19.184 D/BlackBoxLoader( 7243): afterApplicationOnCreate: pkg probe.split, processName probe.split
+12-20 19:28:19.184 D/ProxyActivityRecord( 7243): create: token=3bee36ac-f3c3-4afb-90b0-23a03ecc31a6 stashHit=true target=ComponentInfo{probe.split/probe.Probe}
+12-20 19:28:19.185 D/ActivityStack( 7066): onActivityCreated : ComponentInfo{probe.split/probe.Probe}
+12-20 19:28:19.191 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNames=2
+12-20 19:28:19.191 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
+12-20 19:28:19.191 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
+12-20 19:28:19.193 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNames=2
+12-20 19:28:19.193 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
+12-20 19:28:19.193 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
+12-20 19:28:19.197 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNames=2
+12-20 19:28:19.197 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
+12-20 19:28:19.197 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
+12-20 19:28:19.211 D/CoreBackPreview(  234): Window{2a3061a u0 probe.split/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ad93b28, mPriority=0}
+12-20 19:28:19.212 D/ActivityStack( 7066): onActivityResumed : ComponentInfo{probe.split/probe.Probe}
+12-20 19:28:38.226 D/ActivityStack( 7066): onFinishActivity : ComponentInfo{probe.split/probe.Probe}
+12-20 19:28:38.288 D/vaultx-codec( 7066): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:28:38.289 D/vaultx-codec( 7066): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:28:38.290 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNames=2
+12-20 19:28:38.290 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
+12-20 19:28:38.290 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
+12-20 19:28:38.292 D/vaultx-codec( 7066): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:28:38.945 D/CoreBackPreview(  234): Window{2a3061a u0 probe.split/probe.Probe}: Setting back callback null
+12-20 19:28:38.945 W/InputManager-JNI(  234): Input channel object '2a3061a probe.split/probe.Probe (client)' was disposed without first being removed with the input manager!
