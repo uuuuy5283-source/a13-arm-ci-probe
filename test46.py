@@ -820,19 +820,6 @@ if hit:
     show(rb4, "B4")
     log("B4-TEXT " + top_text(rb4)[:600])
     log("B4-FOCUS " + current_focus().replace("\n", " "))
-    nu = find(rb4, r"Navigate up")
-    if nu:
-        tap(nu[0][0], nu[0][1], "B5-up")
-        time.sleep(2)
-        rb5 = dump("B5")
-        m5 = find(rb5, r"^Movies$")
-        if m5:
-            tap(m5[0][0], m5[0][1], "B5-movies")
-            time.sleep(3)
-            shot("B5-movies-after-save")
-            rb5b = dump("B5b")
-            show(rb5b, "B5b")
-            log("B5b-TEXT " + top_text(rb5b)[:700])
 else:
     log("B3: no save-here item on screen")
 log("B-SAVEHERE-LOG2 " + shell("logcat -d -s SaveHere:V | tail -6").strip().replace("\n", " || ")[:700])
