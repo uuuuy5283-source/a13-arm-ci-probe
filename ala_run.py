@@ -119,6 +119,21 @@ def find(root, pat, clickable=False):
     return None
 
 
+def find_id(root, ident, clickable=False):
+    """Find a node whose resource-id contains ident; return (center, text)."""
+    if root is None:
+        return None
+    for n, b, c in items(root):
+        i = (n.get("resource-id", "") or "").strip()
+        if ident not in i:
+            continue
+        if clickable and n.get("clickable") != "true":
+            continue
+        if c:
+            return (c, (n.get("text", "") or "").strip())
+    return None
+
+
 def back_until(pat, tries=6, tag="back"):
     """Press back until the focused window matches pat."""
     for i in range(tries):
@@ -415,7 +430,9 @@ def ala_suite():
     show(r, "A2-calc")
     log("A2-calc-TEXT " + top_text(r)[:500])
     for i, d in enumerate(PIN):
-        h = find(r, "^" + d + "$")
+        h = find_id(r, "btn" + d)
+        if not h:
+            h = find(r, "^" + re.escape(d) + "$")
         if h:
             tap(h[0][0], h[0][1], "A2-key-%d" % i)
         else:
@@ -441,15 +458,33 @@ def ala_suite():
     log("A2-vault-TEXT " + top_text(r)[:800])
     log("A2-FOCUS " + current_focus().replace("\n", " "))
     log("A2-USER0 " + ("YES" if find(r, r"User 0") else "NO"))
-    # wait for the vault itself and capture it
+    # wait for the vault itself (focused activity must leave the calculator)
     vault_ok = False
-    for w in range(6):
+    for w in range(8):
+        foc = current_focus()
         rv = dump("A2-vault%d" % w)
-        if find(rv, r"User 0") or find(rv, r"^\+$") or find(rv, r"Import"):
+        on_vault = ("view.main.MainActivity" in foc) or find(rv, r"User 0")
+        log("A2-VAULT-CHECK%d focus=%s" % (w, foc.replace("\n", " ")[:160]))
+        if on_vault and not find(rv, r"btnEq"):
             vault_ok = True
             shot("VAULT-OPEN")
             log("VAULT-OPEN-TEXT " + top_text(rv)[:900])
             break
+        if w == 2 and not vault_ok:
+            # wrong PIN or missed key: clear and retype once
+            cbtn = find_id(rv, "btnC")
+            if cbtn:
+                tap(cbtn[0][0], cbtn[0][1], "A2-clear")
+                time.sleep(1)
+                rv2 = dump("A2-retype")
+                for i, d in enumerate(PIN):
+                    h = find_id(rv2, "btn" + d)
+                    if h:
+                        tap(h[0][0], h[0][1], "A2-key2-%d" % i)
+                eq2 = find_id(rv2, "btnEq")
+                if eq2:
+                    tap(eq2[0][0], eq2[0][1], "A2-eq2")
+                time.sleep(4)
         time.sleep(3)
     log("A2-VAULT-OPEN " + ("YES" if vault_ok else "NO"))
     log("A2-ITEM2-done")
