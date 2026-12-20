@@ -324,6 +324,13 @@ def type_pin(pin):
         time.sleep(0.35)
 
 
+def launchlog(tag):
+    lc = shell("logcat -d -v time | grep -E 'vaultx-launch|Settings|BlackBox' | tail -60")
+    save("ala-logcat-%s.txt" % tag, lc)
+    for l in lc.splitlines()[-60:]:
+        log(tag.upper().replace("-", "") + "L " + l[:190])
+
+
 def pick_file(tag, name="codec-probe"):
     """Walk the system file picker to the pushed probe apk."""
     for i in range(4):
@@ -1103,6 +1110,7 @@ def ala43_suite():
                     o3 = True
                     break
             log("J3-opened " + ("YES" if o3 else "NO"))
+            launchlog("j3-launch")
             time.sleep(6)
             shot("J3-app")
             rp3 = dump("J3-app")
@@ -1176,6 +1184,7 @@ def ala43_suite():
                     opened = True
                     break
             log("J5-opened " + ("YES" if opened else "NO"))
+            launchlog("j5-launch")
             time.sleep(8)
             shot("J5-app")
             rp = dump("J5-app")
