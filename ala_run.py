@@ -1613,8 +1613,14 @@ def cue_phase():
     if "ai.manus.agents" not in shell("pm list packages ai.manus.agents"):
         log("C0: not installed, stop")
         return
-    shell("monkey -p ai.manus.agents -c android.intent.category.LAUNCHER 1")
+    comp = shell("cmd package resolve-activity --brief ai.manus.agents | tail -1").strip()
+    log("C0-component " + comp[:120])
+    if "/" in comp:
+        log("C0-start " + shell("am start -n %s" % comp).strip()[:200])
+    else:
+        log("C0-start " + shell("monkey -p ai.manus.agents -c android.intent.category.LAUNCHER 1").strip()[:200])
     time.sleep(15)
+    log("C0-focus " + current_focus().replace("\n", " ")[:160])
     shot("C1-open")
     r = dump("C1-open")
     show(r, "C1-open")
