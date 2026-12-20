@@ -1,84 +1,153 @@
 ���������� - ���������� ������
-����������: 2026-12-20 17:40:47
+����������: 2026-12-20 18:26:05
 ������������: top.niunaijun.blackboxa32.v2
 ��������������: probe.codec
-��������������: 2.5.1 (58)
+��������������: 2.5.2 (59)
 ��������������: 13 / SDK 33
 ������������: samsung SM-A145F
 ����������: main
 
 --- ������������������ ---
-java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
-	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3644)
-	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
-	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
-	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
-	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
-	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
-	at android.os.Handler.dispatchMessage(Handler.java:106)
+java.lang.RuntimeException: Unable to makeApplication
+	at top.niunaijun.blackbox.app.BActivityThread.handleBindApplication(BActivityThread.java:443)
+	at top.niunaijun.blackbox.app.BActivityThread.bindApplication(BActivityThread.java:316)
+	at top.niunaijun.blackbox.fake.service.HCallbackProxy.handleLaunchActivity(HCallbackProxy.java:173)
+	at top.niunaijun.blackbox.fake.service.HCallbackProxy.handleMessage(HCallbackProxy.java:82)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
 	at android.os.Looper.loopOnce(Looper.java:201)
 	at android.os.Looper.loop(Looper.java:288)
 	at android.app.ActivityThread.main(ActivityThread.java:7918)
 	at java.lang.reflect.Method.invoke(Native Method)
 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
-	at probe.Probe.onCreate(Probe.java:10)
-	at android.app.Activity.performCreate(Activity.java:8342)
-	at android.app.Activity.performCreate(Activity.java:8321)
-	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
-	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.callActivityOnCreate(BaseInstrumentationDelegate.java:240)
-	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.callActivityOnCreate(AppInstrumentation.java:134)
-	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
-	... 12 more
+Caused by: java.lang.NullPointerException: Attempt to read from null array
+	at android.app.LoadedApk.registerAppInfoToArt(LoadedApk.java:1157)
+	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1075)
+	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1126)
+	at android.app.ContextImpl.getClassLoader(ContextImpl.java:469)
+	at top.niunaijun.blackbox.app.BActivityThread.handleBindApplication(BActivityThread.java:404)
+	... 10 more
 
 --- ������ 100 ������ ���� ���������� ---
 --------- beginning of main
-12-20 17:40:47.459  2364  2407 W Parcel  : Expecting binder but got null!
-12-20 17:40:47.461  2364  2890 D vaultx-launch: launchApk pkg=probe.codec
-12-20 17:40:47.462  2364  2890 D vaultx-launch: launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
-12-20 17:40:47.469  2364  3352 D libEGL  : dlopen (libGLESv2_angle.so) success at 0xebdc3e6b
-12-20 17:40:47.472  2387  2977 D ActivityStack: startActivityLocked : ActivityInfo{cef9013 probe.Probe}
-12-20 17:40:47.472  2387  2977 D ActivityStack: BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-12-20 17:40:47.472  2364  2407 W Parcel  : Expecting binder but got null!
-12-20 17:40:47.473  2387  2977 D ActivityStack: ActivityInfo{cef9013 probe.Probe}, windowIsTranslucent: false
-12-20 17:40:47.502  2364  2407 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:40:47.502  2364  2407 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:40:47.502  2364  2407 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:40:47.502  2364  2407 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:40:47.502  2364  2407 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 17:40:47.502  2364  2407 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:40:47.502  2364  2407 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 17:40:47.502  2364  2407 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 17:40:47.507  2364  2407 E OpenGLRenderer: Unable to match the desired swap behavior.
-12-20 17:40:47.513  3100  3100 D ProxyActivityRecord: create: token=1fd7f3cb-2734-4436-bfc1-ded110b0d0ab stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-12-20 17:40:47.515  2387  2977 D ActivityStack: onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-12-20 17:40:47.515  3100  3355 D libEGL  : dlopen (libGLESv2_angle.so) success at 0xebdc3e6b
-12-20 17:40:47.515  3100  3100 D AppInstrumentation: callActivityOnCreate: probe.Probe
-12-20 17:40:47.521  3100  3100 D AndroidRuntime: Shutting down VM
+12-20 18:26:05.466  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IConnectivityManagerProxy@d200c99
+12-20 18:26:05.466  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.ILocaleManagerProxy@1119f6a
+12-20 18:26:05.467  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IMediaSessionManagerProxy@35d6337
+12-20 18:26:05.468  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.ITelephonyRegistryProxy@169b310
+12-20 18:26:05.469  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IJobServiceProxy@b46c1c5
+12-20 18:26:05.470  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IStorageManagerProxy@7eb2ae6
+12-20 18:26:05.470  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.INetworkManagementServiceProxy@16a7fc3
+12-20 18:26:05.471  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.context.ContentServiceStub@29ce06c
+12-20 18:26:05.471  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.context.RestrictionsManagerStub@41670b1
+12-20 18:26:05.472  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IGraphicsStatsProxy@1063922
+12-20 18:26:05.472  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IAutofillManagerProxy@7f984e9
+12-20 18:26:05.473  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IContextHubServiceProxy@f2c56e
+12-20 18:26:05.473  3398  3398 D HookManager: hook error: top.niunaijun.blackbox.fake.service.IContextHubServiceProxy@f2c56e
+12-20 18:26:05.473  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.ITelephonyManagerProxy@25c86a5
+12-20 18:26:05.476  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.INotificationManagerProxy@85a1446
+12-20 18:26:05.476  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.service.IPhoneSubInfoProxy@bc5e55d
+12-20 18:26:05.477  3398  3398 D HookManager: hook: top.niunaijun.blackbox.fake.delegate.AppInstrumentation@cc89ea0
+12-20 18:26:05.479  2495  3104 D ActivityStack: ActivityInfo{e0426f9 probe.Probe}, windowIsTranslucent: false
+12-20 18:26:05.481  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=88]
+12-20 18:26:05.482  3398  3398 D BlackBoxCore: getService: activity_manager, android.os.BinderProxy@d8c03fb
+12-20 18:26:05.482  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=76]
+12-20 18:26:05.482  3398  3398 D BlackBoxCore: getService: job_manager, android.os.BinderProxy@cf65c18
+12-20 18:26:05.482  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=84]
+12-20 18:26:05.482  3398  3398 D BlackBoxCore: getService: package_manager, android.os.BinderProxy@784b671
+12-20 18:26:05.482  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=84]
+12-20 18:26:05.482  3398  3398 D BlackBoxCore: getService: storage_manager, android.os.BinderProxy@f7e4c56
+12-20 18:26:05.482  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=80]
+12-20 18:26:05.482  3398  3398 D BlackBoxCore: getService: user_manager, android.os.BinderProxy@48ce4d7
+12-20 18:26:05.482  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=84]
+12-20 18:26:05.483  3398  3398 D BlackBoxCore: getService: xposed_manager, android.os.BinderProxy@30121c4
+12-20 18:26:05.483  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=84]
+12-20 18:26:05.483  3398  3398 D BlackBoxCore: getService: account_manager, android.os.BinderProxy@15d48ad
+12-20 18:26:05.483  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=88]
+12-20 18:26:05.483  3398  3398 D BlackBoxCore: getService: location_manager, android.os.BinderProxy@3aad7e2
+12-20 18:26:05.483  2495  2508 D SystemCallProvider: call: VM, Bundle[mParcelledData.dataSize=96]
+12-20 18:26:05.484  3398  3398 D BlackBoxCore: getService: notification_manager, android.os.BinderProxy@850f773
+12-20 18:26:05.484  3398  3398 D PackageManagerStub: BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+12-20 18:26:05.509  3398  3398 D ProxyActivityRecord: create: token=04216783-e7ef-4266-b40d-9436194315cc stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+12-20 18:26:05.510  2495  2508 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 18:26:05.514  2495  2508 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:26:05.515  2495  3104 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 18:26:05.516  2495  3104 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:26:05.516  3398  3398 D PackageManagerStub: BBX-HIDE: system-app flag for probe.codec
+12-20 18:26:05.518  3398  3398 D NativeCore: NativeCore init.
+12-20 18:26:05.518  3398  3398 D NativeCore: libc got hook enabled: 1
+12-20 18:26:05.519  2495  3104 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 18:26:05.520  2495  3104 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:26:05.521  3398  3398 D IStorageManagerProxy: getVolumeList args=[0, top.niunaijun.blackboxa32.v2, 256] proxied=1 real=1
+12-20 18:26:05.522  3398  3398 D IStorageManagerProxy: getVolumeList args=[0, top.niunaijun.blackboxa32.v2, 256] proxied=1 real=1
+12-20 18:26:05.524  3398  3398 D IOCore  : BBX-PRIV: storage-denied probe.codec
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：canonicalize0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: get method id fail: java/io/UnixFileSystem canonicalize0
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：getBooleanAttributes0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：getLastModifiedTime0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：setPermission0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：createFileExclusively0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：list0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：createDirectory0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：setLastModifiedTime0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：setReadOnly0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/io/UnixFileSystem, method：getSpace0 success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：java/lang/VMClassLoader, method：findLoadedClass success!
+12-20 18:26:05.524  3398  3398 D NativeCore: register class：android/os/Binder, method：getCallingUid success!
+12-20 18:26:05.524  3398  3398 D NativeCore: NativeIOHook: not supported on this arch, skipped
+12-20 18:26:05.524  3398  3398 D Pine    : Hooking method public static boolean android.os.Environment.isExternalStorageManager() with callback top.niunaijun.blackbox.app.BActivityThread$2@bf0a18d
+12-20 18:26:05.525  3398  3398 I Pine    : Pine native init...
+12-20 18:26:05.527  3398  3398 D Pine    : Mapped new memory 0xec442000 (size 4096)
+12-20 18:26:05.527  3398  3398 D Pine    : InstallReplacementTrampoline: origin 0x70c2cb30 origin_entry 0xe7ed9890 bridge_jump 0xec442001
+12-20 18:26:05.528  3398  3398 D DeviceSpoof: BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+12-20 18:26:05.529  3398  3398 D Pine    : Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$1@6bbef42
+12-20 18:26:05.529  3398  3398 D Pine    : InstallReplacementTrampoline: origin 0x70c5bf74 origin_entry 0x71670921 bridge_jump 0xec442091
+12-20 18:26:05.529  3398  3398 D PrivacyHooks: BBX-PRIV: android_id a0202f74ecd64315
+12-20 18:26:05.529  3398  3398 D Pine    : Hooking method public static java.lang.String android.os.SystemProperties.get(java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$2@ff72b53
+12-20 18:26:05.529  3398  3398 D Pine    : InstallReplacementTrampoline: origin 0x70c324d8 origin_entry 0x714b8431 bridge_jump 0xec442121
+12-20 18:26:05.529  3398  3398 D Pine    : Hooking method public static java.lang.String android.os.SystemProperties.get(java.lang.String,java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$2@ff72b53
+12-20 18:26:05.529  3398  3398 D Pine    : InstallReplacementTrampoline: origin 0x70c324f0 origin_entry 0x714b8479 bridge_jump 0xec4421b1
+12-20 18:26:05.529  3398  3398 D PrivacyHooks: BBX-PRIV: system properties spoofed
+12-20 18:26:05.529  3398  3398 D PrivacyHooks: advertising id hook skipped: com.google.android.gms.ads.identifier.AdvertisingIdClient
+12-20 18:26:05.529  3398  3398 D PrivacyHooks: firebase hook skipped: com.google.firebase.analytics.FirebaseAnalytics
+12-20 18:26:05.529  3398  3398 D BlackBoxLoader: beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+12-20 18:26:05.530  3398  3398 W ziparchive: Unable to open '/data/app/~~rqZ7BL-zT6kZWIGjyHXTZg==/probe.codec-9YkABMy13ehFl5CKhdFuAA==/base.dm': No such file or directory
+12-20 18:26:05.530  3398  3398 W ziparchive: Unable to open '/data/app/~~rqZ7BL-zT6kZWIGjyHXTZg==/probe.codec-9YkABMy13ehFl5CKhdFuAA==/base.dm': No such file or directory
+12-20 18:26:05.531  3398  3398 W System.err: java.lang.NullPointerException: Attempt to read from null array
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.app.LoadedApk.registerAppInfoToArt(LoadedApk.java:1157)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1075)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1126)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.app.ContextImpl.getClassLoader(ContextImpl.java:469)
+12-20 18:26:05.531  3398  3398 W System.err: 	at top.niunaijun.blackbox.app.BActivityThread.handleBindApplication(BActivityThread.java:404)
+12-20 18:26:05.531  3398  3398 W System.err: 	at top.niunaijun.blackbox.app.BActivityThread.bindApplication(BActivityThread.java:316)
+12-20 18:26:05.531  3398  3398 W System.err: 	at top.niunaijun.blackbox.fake.service.HCallbackProxy.handleLaunchActivity(HCallbackProxy.java:173)
+12-20 18:26:05.531  3398  3398 W System.err: 	at top.niunaijun.blackbox.fake.service.HCallbackProxy.handleMessage(HCallbackProxy.java:82)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.os.Looper.loop(Looper.java:288)
+12-20 18:26:05.531  3398  3398 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-20 18:26:05.531  3398  3398 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-20 18:26:05.531  3398  3398 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-20 18:26:05.531  3398  3398 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-20 18:26:05.531  3398  3398 D AndroidRuntime: Shutting down VM
 --------- beginning of crash
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: FATAL EXCEPTION: main
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: Process: probe.codec, PID: 3100
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3644)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7918)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at probe.Probe.onCreate(Probe.java:10)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8342)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8321)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.callActivityOnCreate(BaseInstrumentationDelegate.java:240)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.callActivityOnCreate(AppInstrumentation.java:134)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
-12-20 17:40:47.522  3100  3100 E AndroidRuntime: 	... 12 more
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: FATAL EXCEPTION: main
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: Process: probe.codec, PID: 3398
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: java.lang.RuntimeException: Unable to makeApplication
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at top.niunaijun.blackbox.app.BActivityThread.handleBindApplication(BActivityThread.java:443)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at top.niunaijun.blackbox.app.BActivityThread.bindApplication(BActivityThread.java:316)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.service.HCallbackProxy.handleLaunchActivity(HCallbackProxy.java:173)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.service.HCallbackProxy.handleMessage(HCallbackProxy.java:82)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from null array
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.app.LoadedApk.registerAppInfoToArt(LoadedApk.java:1157)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1075)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1126)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at android.app.ContextImpl.getClassLoader(ContextImpl.java:469)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	at top.niunaijun.blackbox.app.BActivityThread.handleBindApplication(BActivityThread.java:404)
+12-20 18:26:05.531  3398  3398 E AndroidRuntime: 	... 10 more

@@ -1,52 +1,58 @@
-12-20 17:38:11.402 E/PackageSettings(  228): Failed to get SELinux context for /data/system/packages.list
-12-20 17:38:11.402 E/PackageSettings(  228): Failed to set packages.list SELinux context
-12-20 17:38:11.878 W/BootstrapClass( 2387): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-12-20 17:38:11.878 W/BootstrapClass( 2387): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-12-20 17:38:11.880 D/vaultx-codec( 2387): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 17:38:11.880 D/vaultx-codec( 2387): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-12-20 17:38:11.942 D/BlackBoxCore( 2387): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@1bf2473
-12-20 17:38:11.944 D/BlackBoxCore( 2364): getService: activity_manager, android.os.BinderProxy@b8f8193
-12-20 17:38:11.944 D/BlackBoxCore( 2364): getService: job_manager, android.os.BinderProxy@4725d0
-12-20 17:38:11.944 D/BlackBoxCore( 2364): getService: package_manager, android.os.BinderProxy@ab0a9c9
-12-20 17:38:11.944 D/BlackBoxCore( 2364): getService: storage_manager, android.os.BinderProxy@b69b8ce
-12-20 17:38:11.944 D/BlackBoxCore( 2364): getService: user_manager, android.os.BinderProxy@fa6a3ef
-12-20 17:38:11.944 D/BlackBoxCore( 2364): getService: xposed_manager, android.os.BinderProxy@9c0cefc
-12-20 17:38:11.945 D/BlackBoxCore( 2364): getService: account_manager, android.os.BinderProxy@9111985
-12-20 17:38:11.945 D/BlackBoxCore( 2364): getService: location_manager, android.os.BinderProxy@3ec93da
-12-20 17:38:11.945 D/BlackBoxCore( 2364): getService: notification_manager, android.os.BinderProxy@563900b
-12-20 17:39:24.405 D/Settings( 2387): loaded Package: probe.codec
-12-20 17:39:28.434 I/ActivityTaskManager(  228): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
-12-20 17:39:28.702 D/CoreBackPreview(  228): Window{97b94f u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@98e9de5, mPriority=0}
-12-20 17:39:28.722 I/ActivityTaskManager(  228): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +287ms
-12-20 17:39:41.370 D/CoreBackPreview(  228): Window{97b94f u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-12-20 17:39:41.370 W/InputManager-JNI(  228): Input channel object '97b94f top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed without first being removed with the input manager!
-12-20 17:39:51.863 D/vaultx-launch( 2364): launchApk pkg=probe.codec
-12-20 17:39:51.864 D/vaultx-launch( 2364): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
-12-20 17:39:51.902 W/BootstrapClass( 3100): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-12-20 17:39:51.902 W/BootstrapClass( 3100): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-12-20 17:39:51.903 D/vaultx-codec( 3100): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 17:39:51.903 D/vaultx-codec( 3100): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-12-20 17:39:51.961 W/SettingsProvider(  228): call() with invalid method: 
-12-20 17:39:51.963 D/BlackBoxCore( 3100): getService: activity_manager, android.os.BinderProxy@ff73042
-12-20 17:39:51.963 D/BlackBoxCore( 3100): getService: job_manager, android.os.BinderProxy@1ffd853
-12-20 17:39:51.963 D/BlackBoxCore( 3100): getService: package_manager, android.os.BinderProxy@10a9590
-12-20 17:39:51.963 D/BlackBoxCore( 3100): getService: storage_manager, android.os.BinderProxy@873be89
-12-20 17:39:51.963 D/BlackBoxCore( 3100): getService: user_manager, android.os.BinderProxy@44c0e8e
-12-20 17:39:51.964 D/BlackBoxCore( 3100): getService: xposed_manager, android.os.BinderProxy@a5a6af
-12-20 17:39:51.964 D/BlackBoxCore( 3100): getService: account_manager, android.os.BinderProxy@9ab7abc
-12-20 17:39:51.964 D/BlackBoxCore( 3100): getService: location_manager, android.os.BinderProxy@6d0ba45
-12-20 17:39:51.964 D/BlackBoxCore( 3100): getService: notification_manager, android.os.BinderProxy@5fe859a
-12-20 17:39:51.985 D/Pine    ( 3100): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$1@14cbf25
-12-20 17:39:51.986 D/BlackBoxLoader( 3100): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-12-20 17:39:51.987 D/vaultx-codec( 3100): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@13573556 parent=java.lang.BootClassLoader@99368080
-12-20 17:39:51.988 D/vaultx-codec( 3100): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 17:39:51.988 D/vaultx-codec( 3100): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-12-20 17:39:51.989 D/vaultx-codec( 3100): injected into probe.codec: +1 element(s), now 2
-12-20 17:39:51.989 D/vaultx-codec( 3100): verify probe.codec: Hex loadable=false
-12-20 17:39:51.994 D/vaultx-codec( 3100): injected into probe.codec#retry: +1 element(s), now 3
-12-20 17:39:51.994 D/vaultx-codec( 3100): verify probe.codec retry: Hex loadable=false
-12-20 17:39:51.994 D/vaultx-codec( 3100): context loader for probe.codec=dalvik.system.PathClassLoader@4586054 hexLoadable=true
-12-20 17:39:51.995 D/vaultx-codec( 3100): appLoader=dalvik.system.PathClassLoader@13573556 injected=dalvik.system.PathClassLoader@13573556 same=true hexLoadable=false
-12-20 17:39:51.996 W/SettingsProvider(  228): call() with invalid method: 
-12-20 17:39:51.996 D/BlackBoxLoader( 3100): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-12-20 17:39:51.997 D/BlackBoxLoader( 3100): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+12-20 18:22:49.614 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:22:49.614 D/vaultx-codec( 2495): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+12-20 18:22:49.725 D/BlackBoxCore( 2495): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@547a1b8
+12-20 18:22:49.730 D/BlackBoxCore( 2469): getService: activity_manager, android.os.BinderProxy@7860458
+12-20 18:22:49.730 D/BlackBoxCore( 2469): getService: job_manager, android.os.BinderProxy@d72d9b1
+12-20 18:22:49.730 D/BlackBoxCore( 2469): getService: package_manager, android.os.BinderProxy@820ce96
+12-20 18:22:49.730 D/BlackBoxCore( 2469): getService: storage_manager, android.os.BinderProxy@2edda17
+12-20 18:22:49.731 D/BlackBoxCore( 2469): getService: user_manager, android.os.BinderProxy@c830e04
+12-20 18:22:49.731 D/BlackBoxCore( 2469): getService: xposed_manager, android.os.BinderProxy@d2a5fed
+12-20 18:22:49.731 D/BlackBoxCore( 2469): getService: account_manager, android.os.BinderProxy@2933e22
+12-20 18:22:49.731 D/BlackBoxCore( 2469): getService: location_manager, android.os.BinderProxy@5ec00b3
+12-20 18:22:49.731 D/BlackBoxCore( 2469): getService: notification_manager, android.os.BinderProxy@b250670
+12-20 18:22:58.589 E/PackageSettings(  232): Failed to get SELinux context for /data/system/packages.list
+12-20 18:22:58.590 E/PackageSettings(  232): Failed to set packages.list SELinux context
+12-20 18:24:02.095 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:02.095 D/vaultx-codec( 2495): split added to probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:02.100 D/Settings( 2495): loaded Package: probe.codec
+12-20 18:24:02.102 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:02.106 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:06.105 I/ActivityTaskManager(  232): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+12-20 18:24:06.272 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:06.275 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:06.306 D/CoreBackPreview(  232): Window{d80cb71 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@79381d7, mPriority=0}
+12-20 18:24:06.386 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:06.386 I/ActivityTaskManager(  232): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +280ms
+12-20 18:24:06.388 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:11.395 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:11.397 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:16.400 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:16.403 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:18.387 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:19.041 D/CoreBackPreview(  232): Window{d80cb71 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+12-20 18:24:19.041 W/InputManager-JNI(  232): Input channel object 'd80cb71 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed without first being removed with the input manager!
+12-20 18:24:29.556 D/vaultx-launch( 2469): launchApk pkg=probe.codec
+12-20 18:24:29.558 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.558 D/vaultx-launch( 2469): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
+12-20 18:24:29.569 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.573 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.575 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.600 W/BootstrapClass( 3075): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+12-20 18:24:29.600 W/BootstrapClass( 3075): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+12-20 18:24:29.602 D/vaultx-codec( 3075): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.602 D/vaultx-codec( 3075): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+12-20 18:24:29.663 W/SettingsProvider(  232): call() with invalid method: 
+12-20 18:24:29.664 D/BlackBoxCore( 3075): getService: activity_manager, android.os.BinderProxy@d8c03fb
+12-20 18:24:29.665 D/BlackBoxCore( 3075): getService: job_manager, android.os.BinderProxy@cf65c18
+12-20 18:24:29.665 D/BlackBoxCore( 3075): getService: package_manager, android.os.BinderProxy@784b671
+12-20 18:24:29.665 D/BlackBoxCore( 3075): getService: storage_manager, android.os.BinderProxy@f7e4c56
+12-20 18:24:29.665 D/BlackBoxCore( 3075): getService: user_manager, android.os.BinderProxy@48ce4d7
+12-20 18:24:29.666 D/BlackBoxCore( 3075): getService: xposed_manager, android.os.BinderProxy@30121c4
+12-20 18:24:29.666 D/BlackBoxCore( 3075): getService: account_manager, android.os.BinderProxy@15d48ad
+12-20 18:24:29.666 D/BlackBoxCore( 3075): getService: location_manager, android.os.BinderProxy@3aad7e2
+12-20 18:24:29.666 D/BlackBoxCore( 3075): getService: notification_manager, android.os.BinderProxy@850f773
+12-20 18:24:29.710 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.712 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.716 D/vaultx-codec( 2495): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 18:24:29.728 D/Pine    ( 3075): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback top.niunaijun.blackbox.fake.hook.PrivacyHooks$1@6bbef42
+12-20 18:24:29.729 D/BlackBoxLoader( 3075): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
