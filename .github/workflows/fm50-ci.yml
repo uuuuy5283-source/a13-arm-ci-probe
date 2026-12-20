@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/apk
-          REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true)][0].id')
+          REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true) | select([.assets[].name] | index("fm54.part.0"))][0].id')
           test -n "$REL" || { echo "NO DRAFT RELEASE"; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/releases/$REL/assets" --jq '.[] | "\(.id) \(.name)"' > /tmp/assets.txt
           cat /tmp/assets.txt
