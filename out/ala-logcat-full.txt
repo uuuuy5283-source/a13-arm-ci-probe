@@ -1,617 +1,247 @@
 --------- beginning of main
-12-20 21:21:07.449 W/Parcel  ( 3102): Expecting binder but got null!
-12-20 21:21:07.449 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:16.283 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:16.654 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:19.849 W/doh::connection(  163): Connection driver returns some Err: Closed
+12-20 21:31:19.903 E/TcpSocketTracker(  755): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-20 21:31:19.903 E/TcpSocketTracker(  755): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-20 21:31:24.256 I/ProvidersCache( 1247): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 21:31:33.302 I/MediaProvider( 1224): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-20 21:31:33.366 D/AndroidRuntime( 4620): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 21:31:33.370 I/AndroidRuntime( 4620): Using default boot image
+12-20 21:31:33.370 I/AndroidRuntime( 4620): Leaving lock profiling enabled
+12-20 21:31:33.371 W/app_process( 4620): ART APEX data files are untrusted.
+12-20 21:31:33.371 I/app_process( 4620): Core platform API reporting enabled, enforcing=false
+12-20 21:31:33.435 D/app_process( 4620): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-20 21:31:33.435 D/app_process( 4620): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-20 21:31:33.440 W/app_process( 4620): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-20 21:31:33.453 D/AndroidRuntime( 4620): Calling main entry com.android.commands.uiautomator.Launcher
+12-20 21:31:33.458 D/hwcomposer(   91): VSYNC event status:1
 --------- beginning of system
-12-20 21:21:07.451 D/CoreBackPreview(  228): Window{bc8ad19 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@79ef8db, mPriority=0}
-12-20 21:21:07.451 D/vaultx-launch( 3102): launchApk pkg=com.alamedia
-12-20 21:21:07.453 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 21:21:07.453 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 21:21:07.453 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 21:21:07.453 D/vaultx-launch( 3102): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.alamedia cmp=com.alamedia/.MainActivity } component=ComponentInfo{com.alamedia/com.alamedia.MainActivity} pkg=com.alamedia
-12-20 21:21:07.454 I/ActivityTaskManager(  228): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 265464455; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 265452344; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 266124927; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 265451093; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 265456536; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 255940284; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 236283604; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 263959004; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 264304459; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 264301586; UID 10077; state: DISABLED
-12-20 21:21:07.454 D/CompatibilityChangeReporter(  228): Compat change id reported: 254631730; UID 10077; state: DISABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 273509367; UID 10077; state: DISABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 263259275; UID 10077; state: DISABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 194480991; UID 10077; state: ENABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 174042980; UID 10077; state: DISABLED
-12-20 21:21:07.455 E/CellBroadcastUtils(  228): getDefaultCellBroadcastReceiverPackageName: no package found
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 184838306; UID 10077; state: DISABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 185004937; UID 10077; state: DISABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 181136395; UID 10077; state: DISABLED
-12-20 21:21:07.455 D/CompatibilityChangeReporter(  228): Compat change id reported: 174042936; UID 10077; state: DISABLED
-12-20 21:21:07.458 D/CoreBackPreview(  228): Window{bc8ad19 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback null
-12-20 21:21:07.458 W/InputManager-JNI(  228): Input channel object 'bc8ad19 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity (client)' was disposed without first being removed with the input manager!
-12-20 21:21:07.460 I/Pine    ( 3102): handleBridge: artMethod=0x7098a920 originExtras=0xf2f8f8b0 extras=0xf2f9d7d0 sp=0xff89cd80
-12-20 21:21:07.460 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onPause()
-12-20 21:21:07.460 W/ActivityTaskManager(  228): Tried to set launchTime (0) < mLastActivityLaunchTime (342568)
-12-20 21:21:07.461 D/CompatibilityChangeReporter(  228): Compat change id reported: 168419799; UID 10077; state: DISABLED
-12-20 21:21:07.461 D/CompatibilityChangeReporter(  228): Compat change id reported: 273564678; UID 10077; state: DISABLED
-12-20 21:21:07.462 D/OomAdjuster(  228): Not killing cached processes
-12-20 21:21:07.463 D/libEGL  ( 3102): dlopen (libGLESv2_angle.so) success at 0xc31c7061
-12-20 21:21:07.464 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 21:21:07.464 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 21:21:07.464 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 21:21:07.467 I/Pine    ( 3102): handleBridge: artMethod=0x7098ab30 originExtras=0xf2f8f490 extras=0xf2f933f0 sp=0xff89cd70
-12-20 21:21:07.467 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onResume()
-12-20 21:21:07.467 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 21:21:07.467 W/Parcel  ( 3102): Expecting binder but got null!
-12-20 21:21:07.467 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 21:21:07.467 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 21:21:07.468 D/ActivityStack( 3122): startActivityLocked : ActivityInfo{631b640 com.alamedia.MainActivity}
-12-20 21:21:07.468 D/CoreBackPreview(  228): Window{841e8e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@64a0abc, mPriority=0}
-12-20 21:21:07.468 D/ActivityStack( 3122): BBX-TASK: new task for com.alamedia component=com.alamedia.MainActivity process=com.alamedia
-12-20 21:21:07.469 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 21:21:07.470 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 21:21:07.470 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 21:21:07.470 D/ActivityStack( 3122): ActivityInfo{631b640 com.alamedia.MainActivity}, windowIsTranslucent: false
-12-20 21:21:07.471 I/ActivityTaskManager(  228): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
-12-20 21:21:07.471 E/CellBroadcastUtils(  228): getDefaultCellBroadcastReceiverPackageName: no package found
-12-20 21:21:07.473 V/SplashScreenExceptionList(  228): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
-12-20 21:21:07.473 D/CompatibilityChangeReporter(  228): Compat change id reported: 205907456; UID 10077; state: DISABLED
-12-20 21:21:07.506 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:07.506 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.506 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:07.506 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.507 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:07.507 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.507 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:07.507 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.512 E/OpenGLRenderer( 3102): Unable to match the desired swap behavior.
-12-20 21:21:07.517 I/Pine    ( 3102): handleBridge: artMethod=0x7098a920 originExtras=0xf2f8f8b0 extras=0xf2fbd1b0 sp=0xff89cd80
-12-20 21:21:07.517 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onPause()
-12-20 21:21:07.518 W/ActivityTaskManager(  228): Tried to set launchTime (0) < mLastActivityLaunchTime (342745)
-12-20 21:21:07.519 D/ProxyActivityRecord( 3325): create: token=17f1d4f7-0f39-47e1-92d9-a85242c09c6f stashHit=true target=ComponentInfo{com.alamedia/com.alamedia.MainActivity}
-12-20 21:21:07.521 D/ActivityStack( 3122): onActivityCreated : ComponentInfo{com.alamedia/com.alamedia.MainActivity}
-12-20 21:21:07.522 D/libEGL  ( 3325): dlopen (libGLESv2_angle.so) success at 0xc31c7061
-12-20 21:21:07.523 D/AppInstrumentation( 3325): callActivityOnCreate: com.alamedia.MainActivity
-12-20 21:21:07.525 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 21:21:07.526 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 21:21:07.526 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 21:21:07.529 I/Pine    ( 3325): handleBridge: artMethod=0x709cdf74 originExtras=0xf2f93ab0 extras=0xf2fa36b0 sp=0xff89c320
-12-20 21:21:07.529 D/Pine    ( 3325): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
-12-20 21:21:07.532 D/AutofillManager( 3325): Fill dialog is enabled:false, hints=[]
-12-20 21:21:07.533 I/Pine    ( 3325): handleBridge: artMethod=0x709cdf74 originExtras=0xf2f93ab0 extras=0xf2fa36b0 sp=0xff89c280
-12-20 21:21:07.533 D/Pine    ( 3325): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
-12-20 21:21:07.533 I/Pine    ( 3325): handleBridge: artMethod=0x709cdf74 originExtras=0xf2f93ab0 extras=0xf2fa36b0 sp=0xff89c250
-12-20 21:21:07.533 D/Pine    ( 3325): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
-12-20 21:21:07.536 I/Pine    ( 3325): handleBridge: artMethod=0x7098ab30 originExtras=0xf2f8ded0 extras=0xf2f93150 sp=0xff89cd60
-12-20 21:21:07.536 D/Pine    ( 3325): handleCall for method protected void android.app.Activity.onResume()
-12-20 21:21:07.537 D/vaultx-media( 3325): badge attached to com.alamedia.MainActivity
-12-20 21:21:07.537 W/Parcel  ( 3325): Expecting binder but got null!
-12-20 21:21:07.539 D/CoreBackPreview(  228): Window{8839aec u0 com.alamedia/com.alamedia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e60994a, mPriority=0}
-12-20 21:21:07.539 D/ActivityStack( 3122): onActivityResumed : ComponentInfo{com.alamedia/com.alamedia.MainActivity}
-12-20 21:21:07.555 I/cr_MediaCodecBridge( 3325): create MediaCodec video decoder, mime video/avc, decoder name OMX.google.h264.decoder
-12-20 21:21:07.556 I/OMXClient( 3325): IOmx service obtained
-12-20 21:21:07.556 I/OMXStore(  168): makeComponentInstance(OMX.google.h264.decoder) in android.hardwar process
-12-20 21:21:07.558 I/MediaCodec( 3325): MediaCodec will operate in async mode
-12-20 21:21:07.558 D/MediaCodec( 3325): flushMediametrics
-12-20 21:21:07.558 D/SurfaceUtils( 3325): connecting to surface 0xf2fe4368, reason connectToSurface
-12-20 21:21:07.558 I/MediaCodec( 3325): [OMX.google.h264.decoder] setting surface generation to 3404802
-12-20 21:21:07.558 D/SurfaceUtils( 3325): disconnecting from surface 0xf2fe4368, reason connectToSurface(reconnect)
-12-20 21:21:07.558 D/SurfaceUtils( 3325): connecting to surface 0xf2fe4368, reason connectToSurface(reconnect)
-12-20 21:21:07.559 E/OMXNodeInstance(  168): getExtensionIndex(0xef1004e0:google.h264.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
-12-20 21:21:07.559 E/ACodec  ( 3325): [OMX.google.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-20 21:21:07.559 E/OMXNodeInstance(  168): getParameter(0xef1004e0:google.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
-12-20 21:21:07.559 W/OMXNodeInstance(  168): [0xef1004e0:google.h264.decoder] component does not support metadata mode; using fallback
-12-20 21:21:07.559 D/SoftVideoDecoderOMXComponent(  168): Color Aspects preference: 1 
-12-20 21:21:07.559 E/OMXNodeInstance(  168): getConfig(0xef1004e0:google.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
-12-20 21:21:07.560 E/OMXNodeInstance(  168): getConfig(0xef1004e0:google.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
-12-20 21:21:07.560 D/MediaCodec( 3325): keep callback message for reclaim
-12-20 21:21:07.563 W/ResourceManagerService(  164): Ignoring request to add new resource entry with value <= 0
-12-20 21:21:07.564 D/SoftVideoDecoderOMXComponent(  168): Color Aspects preference: 1 
-12-20 21:21:07.564 E/OMXNodeInstance(  168): getConfig(0xef1004e0:google.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
-12-20 21:21:07.575 E/GraphicBufferAllocator( 3325): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:07.575 E/AHardwareBuffer( 3325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.575 E/GraphicBufferAllocator( 3325): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:07.575 E/AHardwareBuffer( 3325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.576 E/GraphicBufferAllocator( 3325): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:07.576 E/AHardwareBuffer( 3325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.576 E/GraphicBufferAllocator( 3325): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:07.576 E/AHardwareBuffer( 3325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:07.581 E/OpenGLRenderer( 3325): Unable to match the desired swap behavior.
-12-20 21:21:07.582 D/libEGL  ( 3325): dlopen (libGLESv2_angle.so) success at 0xc31c7061
-12-20 21:21:07.614 I/ActivityTaskManager(  228): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +149ms
-12-20 21:21:07.615 D/MediaCodec( 3325): [OMX.google.h264.decoder] setting dataspace on output surface to #103
-12-20 21:21:07.640 I/Pine    ( 3325): handleBridge: artMethod=0x709cdf74 originExtras=0xf2f93ab0 extras=0xf2f9b370 sp=0xff89cb80
-12-20 21:21:07.640 D/Pine    ( 3325): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
-12-20 21:21:07.643 D/SoftwareRenderer( 3325): setting dataspace on output surface to #8000103
-12-20 21:21:07.703 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c224950
-12-20 21:21:07.704 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:07.770 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:07.778 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:07.835 D/hwcomposer(   91): VSYNC event status:0
-12-20 21:21:07.837 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:07.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:07.903 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:07.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:07.970 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:07.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.037 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:08.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.106 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.170 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22da70
-12-20 21:21:08.170 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c222d90
-12-20 21:21:08.170 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c222d90
-12-20 21:21:08.170 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22da70
-12-20 21:21:08.173 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.303 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c2333b0
-12-20 21:21:08.306 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:08.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:09.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:10.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:11.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.506 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:12.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.505 D/MediaCodec( 3325): keep callback message for reclaim
-12-20 21:21:13.573 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.639 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:13.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.164 E/TcpSocketTracker(  736): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
-12-20 21:21:14.164 E/TcpSocketTracker(  736): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
-12-20 21:21:14.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.394 W/doh::connection(  165): Connection driver returns some Err: Closed
-12-20 21:21:14.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:14.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.428 I/ProvidersCache( 1257): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-20 21:21:15.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:15.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.039 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:16.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.439 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.639 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:17.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.239 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:18.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.439 D/MediaCodec( 3325): keep callback message for reclaim
-12-20 21:21:19.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:19.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:20.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:21.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:22.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:23.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.372 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.438 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.465 I/MediaProvider( 1243): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
-12-20 21:21:24.506 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.525 D/AndroidRuntime( 6566): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-20 21:21:24.528 I/AndroidRuntime( 6566): Using default boot image
-12-20 21:21:24.528 I/AndroidRuntime( 6566): Leaving lock profiling enabled
-12-20 21:21:24.529 W/app_process( 6566): ART APEX data files are untrusted.
-12-20 21:21:24.530 I/app_process( 6566): Core platform API reporting enabled, enforcing=false
-12-20 21:21:24.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.590 D/app_process( 6566): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-20 21:21:24.590 D/app_process( 6566): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
-12-20 21:21:24.595 W/app_process( 6566): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
-12-20 21:21:24.607 D/AndroidRuntime( 6566): Calling main entry com.android.commands.uiautomator.Launcher
-12-20 21:21:24.612 W/WindowMagnificationMgr(  228): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-20 21:21:24.613 V/UiAutomation( 6566): Init UiAutomation@e5a160b[id=25, flags=0]
-12-20 21:21:24.613 W/WindowMagnificationMgr(  228): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-20 21:21:24.615 D/BatterySaverPolicy(  228): accessibility changed to true, updating policy.
-12-20 21:21:24.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.838 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:24.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.372 D/MediaCodec( 3325): keep callback message for reclaim
-12-20 21:21:25.373 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.439 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.571 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.619 W/MediaProvider( 1243): isAppCloneUserPair for user 0: false
-12-20 21:21:25.619 D/CompatibilityChangeReporter(  228): Compat change id reported: 161145287; UID 10077; state: DISABLED
-12-20 21:21:25.619 V/MediaProvider( 1243): Inserted id:1000000019 less than next row id backup:1000001000.
-12-20 21:21:25.620 E/StorageManager( 1243): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-20 21:21:25.620 W/MediaProvider( 1243): Failed to update quota type for /storage/emulated/0/ui.xml
-12-20 21:21:25.620 W/MediaProvider( 1243): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at android.os.Looper.loop(Looper.java:288)
-12-20 21:21:25.620 W/MediaProvider( 1243): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-20 21:21:25.621 E/StorageManager( 1243): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-20 21:21:25.621 W/MediaProvider( 1243): Failed to update quota type for /storage/emulated/0/ui.xml
-12-20 21:21:25.621 W/MediaProvider( 1243): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at android.os.Looper.loop(Looper.java:288)
-12-20 21:21:25.621 W/MediaProvider( 1243): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-20 21:21:25.622 W/AccessibilityNodeInfoDumper( 6566): Fetch time: 5ms
-12-20 21:21:25.624 W/WindowMagnificationMgr(  228): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-20 21:21:25.625 D/AndroidRuntime( 6566): Shutting down VM
-12-20 21:21:25.625 D/BatterySaverPolicy(  228): accessibility changed to false, updating policy.
-12-20 21:21:25.638 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.703 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c224350
-12-20 21:21:25.705 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.771 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.839 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.905 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:25.971 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.038 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.105 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.171 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.238 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.305 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.371 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.439 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.505 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.537 W/ProcessState( 6692): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-20 21:21:26.546 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-20 21:21:26.546 I/Gralloc4( 6692): mapper 4.x is not supported
-12-20 21:21:26.546 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
-12-20 21:21:26.546 W/Gralloc3( 6692): mapper 3.x is not supported
-12-20 21:21:26.572 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.640 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.656 D/AutofillManagerService(  228): onBackKeyPressed()
-12-20 21:21:26.657 D/ActivityStack( 3122): onFinishActivity : ComponentInfo{com.alamedia/com.alamedia.MainActivity}
-12-20 21:21:26.669 I/Pine    ( 3325): handleBridge: artMethod=0x7098a920 originExtras=0xf2f8d270 extras=0xf2f932d0 sp=0xff89cd70
-12-20 21:21:26.669 D/Pine    ( 3325): handleCall for method protected void android.app.Activity.onPause()
-12-20 21:21:26.671 I/Pine    ( 3102): handleBridge: artMethod=0x7098ab30 originExtras=0xf2f8f490 extras=0xf2fbb650 sp=0xff89cd70
-12-20 21:21:26.671 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onResume()
-12-20 21:21:26.672 D/OomAdjuster(  228): Not killing cached processes
-12-20 21:21:26.704 D/WindowManager(  228): relayoutVisibleWindow: Window{841e8e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity EXITING} mAnimatingExit=true, mRemoveOnExit=false, mDestroying=false
-12-20 21:21:26.705 I/Pine    ( 3325): handleBridge: artMethod=0x709cdf74 originExtras=0xf2f93ab0 extras=0xf2f932d0 sp=0xff89cb80
-12-20 21:21:26.705 D/Pine    ( 3325): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
-12-20 21:21:26.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:26.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:26.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:26.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:26.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.707 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.712 E/OpenGLRenderer( 3102): Unable to match the desired swap behavior.
-12-20 21:21:26.719 I/Pine    ( 3102): handleBridge: artMethod=0x7098a920 originExtras=0xf2f8f8b0 extras=0xf2fb3d90 sp=0xff89cd80
-12-20 21:21:26.720 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onPause()
-12-20 21:21:26.722 I/Pine    ( 3102): handleBridge: artMethod=0x7098ab30 originExtras=0xf2f8f490 extras=0xf2fb3d90 sp=0xff89cce0
-12-20 21:21:26.722 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onResume()
-12-20 21:21:26.723 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 21:21:26.723 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 21:21:26.723 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 21:21:26.729 I/DropBoxManagerService(  228): add tag=system_server_strictmode isTagEnabled=true flags=0x2
-12-20 21:21:26.772 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.776 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:26.776 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.776 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:26.776 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.777 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:26.777 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.777 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:26.777 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:26.781 E/OpenGLRenderer( 3102): Unable to match the desired swap behavior.
-12-20 21:21:26.789 I/Pine    ( 3102): handleBridge: artMethod=0x7098a6c8 originExtras=0xf2f8f790 extras=0xf2fb6e50 sp=0xff89ced0
-12-20 21:21:26.789 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onDestroy()
-12-20 21:21:26.791 D/CoreBackPreview(  228): Window{841e8e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
-12-20 21:21:26.791 W/InputManager-JNI(  228): Input channel object '841e8e top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first being removed with the input manager!
-12-20 21:21:26.837 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c231490
-12-20 21:21:26.837 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22d590
-12-20 21:21:26.837 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c231490
-12-20 21:21:26.837 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c237a30
-12-20 21:21:26.837 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c234850
-12-20 21:21:26.840 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.904 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:26.906 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:26.970 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:26.972 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:27.037 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:27.040 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:27.104 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:27.108 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:27.170 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:27.172 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:27.237 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-12-20 21:21:27.239 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:27.306 E/chromium( 3325): [ERROR:egl_fence_utils.cc(15)] Failed to create android native fence sync object.
-12-20 21:21:27.370 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22f390
-12-20 21:21:27.370 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c223750
-12-20 21:21:27.370 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c223750
-12-20 21:21:27.370 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22f390
-12-20 21:21:27.375 I/Pine    ( 3325): handleBridge: artMethod=0x7098a6c8 originExtras=0xf2f8da50 extras=0xf2f9c6f0 sp=0xff89ce30
-12-20 21:21:27.375 D/Pine    ( 3325): handleCall for method protected void android.app.Activity.onDestroy()
-12-20 21:21:27.376 W/cr_MediaCodecBridge( 3325): Releasing: OMX.google.h264.decoder
-12-20 21:21:27.376 D/SurfaceUtils( 3325): connecting to surface 0xf2fe2a38, reason connectToSurface
-12-20 21:21:27.376 D/CoreBackPreview(  228): Window{8839aec u0 com.alamedia/com.alamedia.MainActivity}: Setting back callback null
-12-20 21:21:27.376 I/MediaCodec( 3325): [OMX.google.h264.decoder] setting surface generation to 3404803
-12-20 21:21:27.376 D/SurfaceUtils( 3325): disconnecting from surface 0xf2fe2a38, reason connectToSurface(reconnect)
-12-20 21:21:27.376 D/SurfaceUtils( 3325): connecting to surface 0xf2fe2a38, reason connectToSurface(reconnect)
-12-20 21:21:27.376 D/SurfaceUtils( 3325): disconnecting from surface 0xf2fe4368, reason disconnectFromSurface
-12-20 21:21:27.376 W/cr_MediaCodecBridge( 3325): Codec released
-12-20 21:21:27.379 W/InputManager-JNI(  228): Input channel object '8839aec com.alamedia/com.alamedia.MainActivity (client)' was disposed without first being removed with the input manager!
-12-20 21:21:27.384 D/SurfaceUtils( 3325): disconnecting from surface 0xf2fe2a38, reason disconnectFromSurface
-12-20 21:21:27.384 D/MediaCodec( 3325): flushMediametrics
-12-20 21:21:27.384 D/MediaCodec( 3325): flushMediametrics
-12-20 21:21:27.436 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c225490
-12-20 21:21:27.436 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c232ed0
-12-20 21:21:28.683 D/AutofillManagerService(  228): onBackKeyPressed()
-12-20 21:21:28.694 D/hwcomposer(   91): VSYNC event status:1
-12-20 21:21:28.694 I/Pine    ( 3102): handleBridge: artMethod=0x7098a920 originExtras=0xf2f8f8b0 extras=0xf2fb3910 sp=0xff89cd80
-12-20 21:21:28.694 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onPause()
-12-20 21:21:28.696 I/Pine    ( 3102): handleBridge: artMethod=0x7098ab30 originExtras=0xf2f8f490 extras=0xf2fb3910 sp=0xff89ccd0
-12-20 21:21:28.696 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onResume()
-12-20 21:21:28.705 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:28.705 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:28.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:28.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.706 E/GraphicBufferAllocator( 3102): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:28.706 E/AHardwareBuffer( 3102): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.711 E/OpenGLRenderer( 3102): Unable to match the desired swap behavior.
-12-20 21:21:28.774 W/Parcel  (  228): Expecting binder but got null!
-12-20 21:21:28.775 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:28.775 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.775 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:28.775 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.775 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:28.775 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.775 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:28.775 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.778 W/Parcel  (  228): Expecting binder but got null!
-12-20 21:21:28.778 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:28.778 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.778 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:28.778 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.779 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 21:21:28.779 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.779 E/GraphicBufferAllocator(  228): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 21:21:28.779 E/AHardwareBuffer(  228): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 21:21:28.970 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c235090
-12-20 21:21:29.035 D/hwcomposer(   91): VSYNC event status:0
-12-20 21:21:29.303 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c225cd0
-12-20 21:21:29.303 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c234190
-12-20 21:21:29.303 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c231610
-12-20 21:21:29.304 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c2227f0
-12-20 21:21:29.304 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c234610
-12-20 21:21:29.304 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c239590
-12-20 21:21:29.304 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c231610
-12-20 21:21:29.304 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c225cd0
-12-20 21:21:29.307 I/Pine    ( 3102): handleBridge: artMethod=0x7098a6c8 originExtras=0xf2f8f790 extras=0xf2fbd1b0 sp=0xff89cdb0
-12-20 21:21:29.307 D/Pine    ( 3102): handleCall for method protected void android.app.Activity.onDestroy()
-12-20 21:21:29.308 D/CoreBackPreview(  228): Window{be8f96 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback null
-12-20 21:21:29.308 W/InputManager-JNI(  228): Input channel object 'be8f96 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity (client)' was disposed without first being removed with the input manager!
-12-20 21:21:29.370 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22d7d0
-12-20 21:21:29.436 W/TransactionTracing(  107): Could not find layer handle 0xb400effd5c22b550
-12-20 21:21:30.294 W/cr_AwContentsClient( 3325): Denied starting an intent without a user gesture, URI http://127.0.0.1:8080/page2.html
+12-20 21:31:33.458 W/WindowMagnificationMgr(  234): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 21:31:33.459 D/BatterySaverPolicy(  234): accessibility changed to true, updating policy.
+12-20 21:31:33.459 V/UiAutomation( 4620): Init UiAutomation@32b69d4[id=25, flags=0]
+12-20 21:31:33.460 W/WindowMagnificationMgr(  234): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 21:31:33.854 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:34.464 W/MediaProvider( 1224): isAppCloneUserPair for user 0: false
+12-20 21:31:34.465 V/MediaProvider( 1224): Inserted id:1000000019 less than next row id backup:1000001000.
+12-20 21:31:34.466 E/StorageManager( 1224): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-20 21:31:34.466 W/MediaProvider( 1224): Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:34.466 W/MediaProvider( 1224): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Looper.loop(Looper.java:288)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-20 21:31:34.466 E/StorageManager( 1224): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-20 21:31:34.466 W/AccessibilityNodeInfoDumper( 4620): Fetch time: 3ms
+12-20 21:31:34.466 W/MediaProvider( 1224): Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:34.466 W/MediaProvider( 1224): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.Looper.loop(Looper.java:288)
+12-20 21:31:34.466 W/MediaProvider( 1224): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-20 21:31:34.467 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:34.468 W/WindowMagnificationMgr(  234): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 21:31:34.468 D/AndroidRuntime( 4620): Shutting down VM
+12-20 21:31:34.470 D/BatterySaverPolicy(  234): accessibility changed to false, updating policy.
+12-20 21:31:34.588 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586821830
+12-20 21:31:34.854 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:35.369 W/ProcessState( 4641): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 21:31:35.381 I/hwservicemanager(   24): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 21:31:35.381 I/Gralloc4( 4641): mapper 4.x is not supported
+12-20 21:31:35.381 I/hwservicemanager(   24): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-20 21:31:35.381 W/Gralloc3( 4641): mapper 3.x is not supported
+12-20 21:31:35.466 W/Parcel  ( 3327): Expecting binder but got null!
+12-20 21:31:35.467 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:35.468 D/CoreBackPreview(  234): Window{96e0ed6 u0 com.alamedia/com.alamedia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@71e44b0, mPriority=0}
+12-20 21:31:35.526 E/GraphicBufferAllocator( 3327): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 21:31:35.526 E/AHardwareBuffer( 3327): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:35.526 E/GraphicBufferAllocator( 3327): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 21:31:35.526 E/AHardwareBuffer( 3327): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:35.527 E/GraphicBufferAllocator( 3327): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 21:31:35.527 E/AHardwareBuffer( 3327): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:35.527 E/GraphicBufferAllocator( 3327): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 21:31:35.527 E/AHardwareBuffer( 3327): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:35.530 E/OpenGLRenderer( 3327): Unable to match the desired swap behavior.
+12-20 21:31:35.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58681ded0
+12-20 21:31:35.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586823f90
+12-20 21:31:35.590 I/Pine    ( 3327): handleBridge: artMethod=0x70de1f74 originExtras=0xe8b11710 extras=0xae4c0550 sp=0xffa4e1e0
+12-20 21:31:35.590 D/Pine    ( 3327): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
+12-20 21:31:35.722 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:35.789 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:35.854 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:35.855 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:35.922 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:35.989 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:36.055 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.123 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:37.255 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.322 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.389 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.456 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.521 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:37.522 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.589 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:37.655 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:39.371 E/Netd    (  163): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-20 21:31:39.371 E/TcpSocketMonitor(  163): Failed to poll TCP socket info: No such file or directory
+12-20 21:31:39.924 E/TcpSocketTracker(  755): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-20 21:31:39.924 E/TcpSocketTracker(  755): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-20 21:31:43.321 I/ProvidersCache( 1247): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 21:31:49.535 W/ProcessState( 4658): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 21:31:49.549 I/hwservicemanager(   24): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 21:31:49.549 I/Gralloc4( 4658): mapper 4.x is not supported
+12-20 21:31:49.549 I/hwservicemanager(   24): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-20 21:31:49.549 W/Gralloc3( 4658): mapper 3.x is not supported
+12-20 21:31:49.672 I/MediaProvider( 1224): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-20 21:31:49.731 D/AndroidRuntime( 4671): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 21:31:49.734 I/AndroidRuntime( 4671): Using default boot image
+12-20 21:31:49.734 I/AndroidRuntime( 4671): Leaving lock profiling enabled
+12-20 21:31:49.735 W/app_process( 4671): ART APEX data files are untrusted.
+12-20 21:31:49.735 I/app_process( 4671): Core platform API reporting enabled, enforcing=false
+12-20 21:31:49.796 D/app_process( 4671): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-20 21:31:49.796 D/app_process( 4671): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-20 21:31:49.802 W/app_process( 4671): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-20 21:31:49.814 D/AndroidRuntime( 4671): Calling main entry com.android.commands.uiautomator.Launcher
+12-20 21:31:49.820 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:49.820 W/WindowMagnificationMgr(  234): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 21:31:49.820 V/UiAutomation( 4671): Init UiAutomation@d551064[id=26, flags=0]
+12-20 21:31:49.821 D/BatterySaverPolicy(  234): accessibility changed to true, updating policy.
+12-20 21:31:49.821 W/WindowMagnificationMgr(  234): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 21:31:49.855 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:49.922 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:50.188 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:50.826 W/MediaProvider( 1224): isAppCloneUserPair for user 0: false
+12-20 21:31:50.827 V/MediaProvider( 1224): Inserted id:1000000019 less than next row id backup:1000001000.
+12-20 21:31:50.828 E/StorageManager( 1224): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-20 21:31:50.828 W/MediaProvider( 1224): Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:50.828 W/MediaProvider( 1224): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Looper.loop(Looper.java:288)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-20 21:31:50.828 E/StorageManager( 1224): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-20 21:31:50.828 W/MediaProvider( 1224): Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:50.828 W/MediaProvider( 1224): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.Looper.loop(Looper.java:288)
+12-20 21:31:50.828 W/MediaProvider( 1224): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-20 21:31:50.828 W/AccessibilityNodeInfoDumper( 4671): Fetch time: 4ms
+12-20 21:31:50.829 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:50.830 W/WindowMagnificationMgr(  234): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 21:31:50.831 D/AndroidRuntime( 4671): Shutting down VM
+12-20 21:31:50.831 D/BatterySaverPolicy(  234): accessibility changed to false, updating policy.
+12-20 21:31:50.855 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:50.922 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58681e710
+12-20 21:31:50.922 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:51.188 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:51.708 D/AutofillManagerService(  234): onBackKeyPressed()
+12-20 21:31:51.709 D/CoreBackPreview(  234): Window{96e0ed6 u0 com.alamedia/com.alamedia.MainActivity}: Setting back callback null
+12-20 21:31:51.709 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:51.712 W/InputManager-JNI(  234): Input channel object '96e0ed6 com.alamedia/com.alamedia.MainActivity (client)' was disposed without first being removed with the input manager!
+12-20 21:31:51.714 W/InputEventReceiver( 3327): Attempted to finish an input event but the input event receiver has already been disposed.
+12-20 21:31:51.722 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58682a8f0
+12-20 21:31:51.722 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd5868198b0
+12-20 21:31:51.722 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:51.722 V/WindowManager(  234): Unknown focus tokens, dropping reportFocusChanged
+12-20 21:31:51.789 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:51.789 I/Pine    ( 3327): handleBridge: artMethod=0x70de1f74 originExtras=0xe8b11710 extras=0xae4c7390 sp=0xffa4e1e0
+12-20 21:31:51.789 D/Pine    ( 3327): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
+12-20 21:31:51.855 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:51.922 E/CompositionEngine(  100): [Dim Layer for - Task=11#343] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:51.988 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586821830
+12-20 21:31:51.988 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586831790
+12-20 21:31:51.988 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586831790
+12-20 21:31:52.054 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:52.055 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58681dc90
+12-20 21:31:52.055 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58681ded0
+12-20 21:31:53.738 D/AutofillManagerService(  234): onBackKeyPressed()
+12-20 21:31:53.740 D/ActivityStack( 3122): onFinishActivity : ComponentInfo{com.alamedia/com.alamedia.MainActivity}
+12-20 21:31:53.741 D/hwcomposer(   91): VSYNC event status:1
+12-20 21:31:53.752 I/Pine    ( 3327): handleBridge: artMethod=0x70d9e920 originExtras=0xe8b0e830 extras=0xae4c7390 sp=0xffa4e3d0
+12-20 21:31:53.752 D/Pine    ( 3327): handleCall for method protected void android.app.Activity.onPause()
+12-20 21:31:53.753 I/Pine    ( 3104): handleBridge: artMethod=0x70d9eb30 originExtras=0xe8b0d690 extras=0xe8b1a950 sp=0xffa4e3d0
+12-20 21:31:53.753 D/Pine    ( 3104): handleCall for method protected void android.app.Activity.onResume()
+12-20 21:31:53.754 D/OomAdjuster(  234): Not killing cached processes
+12-20 21:31:53.787 D/hwcomposer(   91): hw_composer sent 96 syncs in 61s
+12-20 21:31:53.790 I/Pine    ( 3327): handleBridge: artMethod=0x70de1f74 originExtras=0xe8b11710 extras=0xe8b11170 sp=0xffa4e1e0
+12-20 21:31:53.790 D/Pine    ( 3327): handleCall for method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String)
+12-20 21:31:53.791 I/Pine    ( 3104): handleBridge: artMethod=0x70d9e920 originExtras=0xe8b0db10 extras=0xe8b1a950 sp=0xffa4e3e0
+12-20 21:31:53.791 D/Pine    ( 3104): handleCall for method protected void android.app.Activity.onPause()
+12-20 21:31:53.860 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 21:31:53.860 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.860 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 21:31:53.860 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.861 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 21:31:53.861 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.861 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 21:31:53.861 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.865 E/OpenGLRenderer( 3104): Unable to match the desired swap behavior.
+12-20 21:31:53.872 I/Pine    ( 3104): handleBridge: artMethod=0x70d9eb30 originExtras=0xe8b0d690 extras=0xe8b3e710 sp=0xffa4e340
+12-20 21:31:53.872 D/Pine    ( 3104): handleCall for method protected void android.app.Activity.onResume()
+12-20 21:31:53.872 W/boxa32.v2:black( 3122): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 21:31:53.873 D/vaultx-codec( 3122): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 21:31:53.873 D/vaultx-codec( 3122): codec apk for com.alamedia -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 21:31:53.925 D/WindowManager(  234): relayoutVisibleWindow: Window{af7d48 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity EXITING} mAnimatingExit=true, mRemoveOnExit=false, mDestroying=false
+12-20 21:31:53.927 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 21:31:53.927 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.927 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 21:31:53.927 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.927 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 21:31:53.927 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.927 E/GraphicBufferAllocator( 3104): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 21:31:53.927 E/AHardwareBuffer( 3104): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 21:31:53.932 E/OpenGLRenderer( 3104): Unable to match the desired swap behavior.
+12-20 21:31:53.989 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586823270
+12-20 21:31:53.989 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58682c090
+12-20 21:31:54.055 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd5868285b0
+12-20 21:31:54.056 E/CompositionEngine(  100): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:54.121 D/hwcomposer(   91): VSYNC event status:0
+12-20 21:31:54.122 E/CompositionEngine(  100): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:54.189 E/CompositionEngine(  100): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:54.256 E/CompositionEngine(  100): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:54.322 E/CompositionEngine(  100): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:54.389 E/CompositionEngine(  100): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-20 21:31:54.457 I/Pine    ( 3104): handleBridge: artMethod=0x70d9e6c8 originExtras=0xe8b0dff0 extras=0xe8b190f0 sp=0xffa4e530
+12-20 21:31:54.457 D/Pine    ( 3104): handleCall for method protected void android.app.Activity.onDestroy()
+12-20 21:31:54.458 D/CoreBackPreview(  234): Window{74fad38 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
+12-20 21:31:54.459 W/InputManager-JNI(  234): Input channel object '74fad38 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first being removed with the input manager!
+12-20 21:31:54.522 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586821470
+12-20 21:31:54.522 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586825a30
+12-20 21:31:54.527 I/Pine    ( 3327): handleBridge: artMethod=0x70d9e6c8 originExtras=0xe8b0e230 extras=0xe8b15910 sp=0xffa4e490
+12-20 21:31:54.527 D/Pine    ( 3327): handleCall for method protected void android.app.Activity.onDestroy()
+12-20 21:31:54.528 D/CoreBackPreview(  234): Window{265b6b8 u0 com.alamedia/com.alamedia.MainActivity}: Setting back callback null
+12-20 21:31:54.530 W/InputManager-JNI(  234): Input channel object '265b6b8 com.alamedia/com.alamedia.MainActivity (client)' was disposed without first being removed with the input manager!
+12-20 21:31:54.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd5868302f0
+12-20 21:31:54.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586829ed0
+12-20 21:31:54.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58682e550
+12-20 21:31:54.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd586819730
+12-20 21:31:54.589 W/TransactionTracing(  100): Could not find layer handle 0xb400ecd58682f990

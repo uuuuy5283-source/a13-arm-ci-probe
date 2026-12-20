@@ -5,11 +5,11 @@ boot_completed='1'
 MODE cue_on=False cue_only=False devbox_only=False
 M-start
 M-unpack ala-big-1600x1200.png ala-clip-6s.mp4 ala-extra.png ala-hls-0.ts ala-small-120x90.png ala-stream.m3u8 hls.html index.html one.html page2.html
-M-assets total 124 ; -rw-r--r-- 1 runner runner 13309 Dec 20 19:06 ala-big-1600x1200.png ; -rw-r--r-- 1 runner runner 40669 Dec 20 19:06 ala-clip-6s.mp4 ; -rw-r--r-- 1 runner runner   281 Dec 20 20:14 ala-extra.png ; -rw-r--r-- 1 runner runner 38728 Dec 20 19:07 ala-hls-0.ts ; -rw-r--r-- 1 runner runner   281 Dec 20 19:06 ala-small-120x90.png ; -rw-r--r-- 1 runner runner   119 Dec 20 19:07 ala-stream.m3u8 ; -rw-r--r-- 1 runner runner   361 Dec 20 20:14 hls.html ; -rw-r--r-- 1 runner runner   521 Dec 20 20:14 index.html ; -rw-r--r-- 1 runner runner   151 Dec 20 19:06 one.html ; -rw-r--r-- 1 runner runne
+M-assets total 124 ; -rw-r--r-- 1 runner runner 13309 Dec 20 19:06 ala-big-1600x1200.png ; -rw-r--r-- 1 runner runner 40669 Dec 20 19:06 ala-clip-6s.mp4 ; -rw-r--r-- 1 runner runner   281 Dec 20 20:14 ala-extra.png ; -rw-r--r-- 1 runner runner 38728 Dec 20 19:07 ala-hls-0.ts ; -rw-r--r-- 1 runner runner   281 Dec 20 19:06 ala-small-120x90.png ; -rw-r--r-- 1 runner runner   119 Dec 20 19:07 ala-stream.m3u8 ; -rw-r--r-- 1 runner runner   361 Dec 20 20:14 hls.html ; -rw-r--r-- 1 runner runner   621 Dec 20 21:26 index.html ; -rw-r--r-- 1 runner runner   151 Dec 20 19:06 one.html ; -rw-r--r-- 1 runner runne
 M-srv 200
-M-srv-log 127.0.0.1 - - [20/Dec/2026 21:17:45] "GET /index.html HTTP/1.1" 200 -
+M-srv-log 127.0.0.1 - - [20/Dec/2026 21:27:50] "GET /index.html HTTP/1.1" 200 -
 M-reverse 8080
-M-reverse-list host-12 tcp:8080 tcp:8080
+M-reverse-list host-13 tcp:8080 tcp:8080
 M-ala-install Performing Streamed Install
 Success
 M-ala-pkg package:top.niunaijun.blackboxa32.v2
@@ -27,17 +27,17 @@ TAP M-setup-pin2 360,654
 M-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
 TAP M-setup-save 360,796
 M-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP M-u-k0 445,754
-TAP M-u-k1 445,754
-TAP M-u-k2 445,918
+TAP M-u-k0 105,754
+TAP M-u-k1 105,590
+TAP M-u-k2 275,1082
 TAP M-u-k3 275,918
-TAP M-u-k4 275,1082
-TAP M-u-k5 445,590
-M-u-display 663209 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+TAP M-u-k4 445,590
+TAP M-u-k5 445,754
+M-u-display 470296 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 TAP M-u-eq 615,1082
 M-u-VAULT-OPEN YES
 M-vault-badge none
-SHOT M-vault bytes=51645
+SHOT M-vault bytes=51985
 ---- UI M-list0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -82,12 +82,12 @@ TAP M-pick 416,332
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 M-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP M-reunlock-key-0 445,754
-TAP M-reunlock-key-1 445,754
-TAP M-reunlock-key-2 445,918
+TAP M-reunlock-key-0 105,754
+TAP M-reunlock-key-1 105,590
+TAP M-reunlock-key-2 275,1082
 TAP M-reunlock-key-3 275,918
-TAP M-reunlock-key-4 275,1082
-TAP M-reunlock-key-5 445,590
+TAP M-reunlock-key-4 445,590
+TAP M-reunlock-key-5 445,754
 TAP M-reunlock-eq 615,1082
 M-reunlock-VAULT-OPEN YES
 ---- UI M-list2 ----
@@ -110,35 +110,47 @@ M-IN-LIST YES
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 M-p1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO
 TAP M-p1-launch 89,308
-SHOT M-page bytes=41548
+SHOT M-page bytes=38023
 ---- UI M-page ----
-M-page-TEXT 
-M-focus mCurrentFocus=Window{cdf7286 u0 com.alamedia/com.alamedia.MainActivity}   mFocusedApp=ActivityRecord{763f38e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.black
-M-badge none
-SHOT M-badge bytes=41636
-M-p2-TEXT ALA Media Test Page | ALA Media Test Page | ala-big-1600x1200 | ala-small-120x90 | index page
-M-badge-nav none
-SHOT M-nav bytes=41262
+ TextView text='٣' desc='' id='' click=true bounds=[636,108][704,176]
+M-page-TEXT ٣
+M-focus mCurrentFocus=Window{265b6b8 u0 com.alamedia/com.alamedia.MainActivity}   mFocusedApp=ActivityRecord{4bb8eb9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.black
+M-badge ((670, 142), '٣')
+SHOT M-badge bytes=37758
+M-p2-TEXT ALA Media Page 2 | ALA Media Page 2 | ala-extra | page two | ٤
+M-badge-nav ((670, 142), '٤')
+SHOT M-nav bytes=20547
+TAP M-badge-tap 670,142
+SHOT M-after-tap bytes=41942
+M-after-tap-dl total 108 ; -rw-rw---- 1 u0_a73 media_rw 110592 2026-12-20 21:30 top.niunaijun.blackboxa32.v2_logcat.txt ; 
+M-after-tap-new-files top.niunaijun.blackboxa32.v2_logcat.txt 
+M-after-tap-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 110592 2026-12-20 21:30 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+M-notif       AppSettings: com.android.providers.downloads (10017) importance=DEFAULT userSet=false ;       AppSettings: com.alamedia (10078) importance=NONE userSet=false ;     mConsolidatedPolicy=NotificationManager.Policy[priorityCategories=PRIORITY_CATEGORY_ALARMS,PRIORITY_CATEGORY_MEDIA,PRIORITY_CATEGORY_MESSAGES,PRIORITY_CATEGORY_CALLS,PRIORITY_CATEGORY_REPEAT_CALLERS,PRIORITY_CATEGORY_CONVERSATIONS
+M-tap-LOGBYTES full=129206 crash=0
+M-tap-CRASH NO
 M-hls-swap 200
 ---- UI M-p3-list ----
- TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
- TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
- TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
- TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
- ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
- ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-M-p3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO
-TAP M-p3-launch 89,308
-SHOT M-hls bytes=41225
+ WebView text='ALA Media Page 2' desc='' id='' click=false bounds=[0,48][720,1184]
+ TextView text='ALA Media Page 2' desc='' id='' click=false bounds=[12,64][708,102]
+ Image text='ala-extra' desc='' id='' click=false bounds=[12,106][252,286]
+ TextView text='page two' desc='' id='' click=false bounds=[12,326][708,364]
+ TextView text='٤' desc='' id='' click=true bounds=[636,108][704,176]
+M-p3-list-TEXT ALA Media Page 2 | ALA Media Page 2 | ala-extra | page two | ٤
+TAP M-p3-launch 360,616
+SHOT M-hls bytes=20334
 ---- UI M-hls ----
- WebView text='ALA Media Test Page' desc='' id='' click=false bounds=[0,48][720,1184]
- TextView text='ALA Media Test Page' desc='' id='' click=false bounds=[12,64][708,102]
- Image text='ala-big-1600x1200' desc='' id='' click=false bounds=[12,106][492,466]
- Image text='ala-small-120x90' desc='' id='' click=false bounds=[12,474][252,654]
- TextView text='index page' desc='' id='' click=false bounds=[12,1062][708,1100]
-M-hls-TEXT ALA Media Test Page | ALA Media Test Page | ala-big-1600x1200 | ala-small-120x90 | index page
-M-badge-hls none
-M-MEDIA 12-20 21:21:07.537 D/vaultx-media( 3325): badge attached to com.alamedia.MainActivity
+ WebView text='ALA Media Page 2' desc='' id='' click=false bounds=[0,48][720,1184]
+ TextView text='ALA Media Page 2' desc='' id='' click=false bounds=[12,64][708,102]
+ Image text='ala-extra' desc='' id='' click=false bounds=[12,106][252,286]
+ TextView text='page two' desc='' id='' click=false bounds=[12,326][708,364]
+ TextView text='٤' desc='' id='' click=true bounds=[636,108][704,176]
+M-hls-TEXT ALA Media Page 2 | ALA Media Page 2 | ala-extra | page two | ٤
+M-badge-hls ((670, 142), '٤')
+TAP M-badge-hls-tap 670,142
+SHOT M-hls-after bytes=41942
+M-hls-after-dl total 108 ; -rw-rw---- 1 u0_a73 media_rw 114688 2026-12-20 21:31 top.niunaijun.blackboxa32.v2_logcat.txt ; 
+M-hls-after-new-files top.niunaijun.blackboxa32.v2_logcat.txt 
+M-hls-after-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 114688 2026-12-20 21:31 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+M-hls-after-TEXT الوسائط اللي لقيتها | 1. صورة | 2. صورة | 3. فيديو | 4. صورة | إلغاء | نزّل الكل
 M-done
 ########## DONE ##########
