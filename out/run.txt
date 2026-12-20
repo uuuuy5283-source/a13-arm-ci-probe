@@ -23,7 +23,7 @@ TAP J1-save 360,796
 J1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 J1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
 J1-ORDER-OK YES
-SHOT J1-calculator bytes=53929
+SHOT J1-calculator bytes=53431
 J1-FATAL 0
 ---- UI J2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -48,16 +48,16 @@ J1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J2-key-0 105,918
+TAP J2-key-0 445,754
 TAP J2-key-1 445,918
-TAP J2-key-2 275,754
-TAP J2-key-3 275,918
-TAP J2-key-4 105,754
-TAP J2-key-5 275,1082
+TAP J2-key-2 445,918
+TAP J2-key-3 275,754
+TAP J2-key-4 275,754
+TAP J2-key-5 445,754
 TAP J2-eq 615,1082
 J2-VAULT-OPEN YES
 J2-VAULT OPEN
-SHOT J2-vault bytes=52437
+SHOT J2-vault bytes=51523
 J2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 J3-import-start
 TAP J3-fab 616,1080
@@ -74,37 +74,62 @@ J3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissi
  TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
-SHOT J3-list-after-import bytes=37978
+SHOT J3-list-after-import bytes=37100
 J3-IN-LIST YES
 J3-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J3L 12-20 10:51:58.365 D/AndroidRuntime( 2411): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 10:51:58.368 I/AndroidRuntime( 2411): Using default boot image
-J3L 12-20 10:51:58.368 I/AndroidRuntime( 2411): Leaving lock profiling enabled
-J3L 12-20 10:51:58.448 D/AndroidRuntime( 2411): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 10:51:59.465 D/AndroidRuntime( 2411): Shutting down VM
-J3L 12-20 10:52:16.598 D/AndroidRuntime( 2495): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 10:52:16.601 I/AndroidRuntime( 2495): Using default boot image
-J3L 12-20 10:52:16.601 I/AndroidRuntime( 2495): Leaving lock profiling enabled
-J3L 12-20 10:52:16.680 D/AndroidRuntime( 2495): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 10:52:17.697 D/AndroidRuntime( 2495): Shutting down VM
-J3L 12-20 10:52:25.790 D/AndroidRuntime( 2532): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 10:52:25.794 I/AndroidRuntime( 2532): Using default boot image
-J3L 12-20 10:52:25.794 I/AndroidRuntime( 2532): Leaving lock profiling enabled
-J3L 12-20 10:52:25.874 D/AndroidRuntime( 2532): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 10:52:26.891 D/AndroidRuntime( 2532): Shutting down VM
-J3L 12-20 10:52:41.855 D/AndroidRuntime( 2590): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 10:52:41.858 I/AndroidRuntime( 2590): Using default boot image
-J3L 12-20 10:52:41.858 I/AndroidRuntime( 2590): Leaving lock profiling enabled
-J3L 12-20 10:52:41.935 D/AndroidRuntime( 2590): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 10:52:43.232 D/AndroidRuntime( 2590): Shutting down VM
-J3L 12-20 10:52:51.176 D/AndroidRuntime( 2620): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 10:52:51.180 I/AndroidRuntime( 2620): Using default boot image
-J3L 12-20 10:52:51.180 I/AndroidRuntime( 2620): Leaving lock profiling enabled
-J3L 12-20 10:52:51.257 D/AndroidRuntime( 2620): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 10:52:52.273 D/AndroidRuntime( 2620): Shutting down VM
+J3L 12-20 11:15:13.101 D/AndroidRuntime( 2414): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 11:15:13.104 I/AndroidRuntime( 2414): Using default boot image
+J3L 12-20 11:15:13.104 I/AndroidRuntime( 2414): Leaving lock profiling enabled
+J3L 12-20 11:15:13.179 D/AndroidRuntime( 2414): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 11:15:14.194 D/AndroidRuntime( 2414): Shutting down VM
+J3L 12-20 11:15:31.293 D/AndroidRuntime( 2497): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 11:15:31.296 I/AndroidRuntime( 2497): Using default boot image
+J3L 12-20 11:15:31.297 I/AndroidRuntime( 2497): Leaving lock profiling enabled
+J3L 12-20 11:15:31.371 D/AndroidRuntime( 2497): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 11:15:32.387 D/AndroidRuntime( 2497): Shutting down VM
+J3L 12-20 11:15:40.434 D/AndroidRuntime( 2534): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 11:15:40.437 I/AndroidRuntime( 2534): Using default boot image
+J3L 12-20 11:15:40.437 I/AndroidRuntime( 2534): Leaving lock profiling enabled
+J3L 12-20 11:15:40.512 D/AndroidRuntime( 2534): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 11:15:41.528 D/AndroidRuntime( 2534): Shutting down VM
+J3L 12-20 11:15:56.471 D/AndroidRuntime( 2592): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 11:15:56.474 I/AndroidRuntime( 2592): Using default boot image
+J3L 12-20 11:15:56.474 I/AndroidRuntime( 2592): Leaving lock profiling enabled
+J3L 12-20 11:15:56.547 D/AndroidRuntime( 2592): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 11:15:57.851 D/AndroidRuntime( 2592): Shutting down VM
+J3L 12-20 11:16:05.783 D/AndroidRuntime( 2622): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 11:16:05.786 I/AndroidRuntime( 2622): Using default boot image
+J3L 12-20 11:16:05.786 I/AndroidRuntime( 2622): Leaving lock profiling enabled
+J3L 12-20 11:16:05.862 D/AndroidRuntime( 2622): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 11:16:06.877 D/AndroidRuntime( 2622): Shutting down VM
 TAP J3-launch 89,308
+J3LA 12-20 11:16:10.182 E/AHardwareBuffer(  231): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 11:16:10.182 E/GraphicBufferAllocator(  231): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 11:16:10.182 E/AHardwareBuffer(  231): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 11:16:10.183 E/GraphicBufferAllocator(  231): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+J3LA 12-20 11:16:10.183 E/AHardwareBuffer(  231): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 11:16:10.183 E/GraphicBufferAllocator(  231): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 11:16:10.183 E/AHardwareBuffer(  231): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 11:16:10.241 D/hwcomposer(   84): VSYNC event status:0
+J3LA 12-20 11:16:10.310 D/CompatibilityChangeReporter(  231): Compat change id reported: 214016041; UID 10077; state: DISABLED
+J3LA 12-20 11:16:10.567 W/ActivityTaskManager(  231): Activity top resumed state loss timeout for ActivityRecord{80c08f7 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity
+J3LA 12-20 11:16:10.708 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c40810
+J3LA 12-20 11:16:10.709 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c34090
+J3LA 12-20 11:16:10.709 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c402d0
+J3LA 12-20 11:16:10.709 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c40cf0
+J3LA 12-20 11:16:10.709 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c402d0
+J3LA 12-20 11:16:10.709 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c40810
+J3LA 12-20 11:16:10.712 D/CoreBackPreview(  231): Window{876e0f u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
+J3LA 12-20 11:16:10.712 W/InputManager-JNI(  231): Input channel object '876e0f top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first being
+J3LA 12-20 11:16:10.775 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c2ccb0
+J3LA 12-20 11:16:10.842 W/TransactionTracing(   96): Could not find layer handle 0xb400fbecb7c29bf0
+J3LA 12-20 11:16:12.889 E/Netd    (  170): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+J3LA 12-20 11:16:12.889 E/TcpSocketMonitor(  170): Failed to poll TCP socket info: No such file or directory
+J3LA 12-20 11:16:13.291 E/TcpSocketTracker(  613): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+J3LA 12-20 11:16:13.291 E/TcpSocketTracker(  613): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+J3LA 12-20 11:16:13.499 E/TaskPersister(  231): File error accessing recents directory (directory doesn't exist?).
 J3-opened NO
-SHOT J3-app bytes=38083
+SHOT J3-app bytes=36814
 ---- UI J3-app ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -115,6 +140,17 @@ SHOT J3-app bytes=38083
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J3-app-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 J3-HEX unknown
+LONGPRESS J3-longpress 89,308
+---- UI J3-longpress ----
+ TextView text='Lock app' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,368][360,411]
+ TextView text='App permissions' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,464][360,507]
+ TextView text='Clear Data' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,560][360,603]
+ TextView text='Stop Running' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,656][360,699]
+ TextView text='Hot-Fix Config' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,752][360,795]
+ TextView text='Uninstall App' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,848][360,891]
+ TextView text='Create Shortcut' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,944][360,987]
+ TextView text='Rename' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,1040][360,1083]
+J3-longpress-TEXT Lock app | App permissions | Clear Data | Stop Running | Hot-Fix Config | Uninstall App | Create Shortcut | Rename
 J4-uninstall: Success
 J4-still-installed: 0
 J5-start
@@ -141,12 +177,12 @@ J5-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J5-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J5-key-0 105,918
+TAP J5-key-0 445,754
 TAP J5-key-1 445,918
-TAP J5-key-2 275,754
-TAP J5-key-3 275,918
-TAP J5-key-4 105,754
-TAP J5-key-5 275,1082
+TAP J5-key-2 445,918
+TAP J5-key-3 275,754
+TAP J5-key-4 275,754
+TAP J5-key-5 445,754
 TAP J5-eq 615,1082
 J5-VAULT-OPEN YES
 ---- UI J5-list ----
@@ -159,61 +195,61 @@ J5-VAULT-OPEN YES
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J5-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 J5-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J5L 12-20 10:52:51.176 D/AndroidRuntime( 2620): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 10:52:51.180 I/AndroidRuntime( 2620): Using default boot image
-J5L 12-20 10:52:51.180 I/AndroidRuntime( 2620): Leaving lock profiling enabled
-J5L 12-20 10:52:51.257 D/AndroidRuntime( 2620): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 10:52:52.273 D/AndroidRuntime( 2620): Shutting down VM
-J5L 12-20 10:52:53.361 D/AndroidRuntime( 2658): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 10:52:53.365 I/AndroidRuntime( 2658): Using default boot image
-J5L 12-20 10:52:53.365 I/AndroidRuntime( 2658): Leaving lock profiling enabled
-J5L 12-20 10:52:53.442 D/AndroidRuntime( 2658): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 10:52:54.458 D/AndroidRuntime( 2658): Shutting down VM
-J5L 12-20 10:53:43.756 D/AndroidRuntime( 2774): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 10:53:43.759 I/AndroidRuntime( 2774): Using default boot image
-J5L 12-20 10:53:43.759 I/AndroidRuntime( 2774): Leaving lock profiling enabled
-J5L 12-20 10:53:43.837 D/AndroidRuntime( 2774): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 10:53:44.854 D/AndroidRuntime( 2774): Shutting down VM
-J5L 12-20 10:53:59.980 D/AndroidRuntime( 2918): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 10:53:59.983 I/AndroidRuntime( 2918): Using default boot image
-J5L 12-20 10:53:59.983 I/AndroidRuntime( 2918): Leaving lock profiling enabled
-J5L 12-20 10:54:00.062 D/AndroidRuntime( 2918): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 10:54:01.079 D/AndroidRuntime( 2918): Shutting down VM
-J5L 12-20 10:54:18.193 D/AndroidRuntime( 3001): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 10:54:18.196 I/AndroidRuntime( 3001): Using default boot image
-J5L 12-20 10:54:18.196 I/AndroidRuntime( 3001): Leaving lock profiling enabled
-J5L 12-20 10:54:18.278 D/AndroidRuntime( 3001): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 10:54:19.296 D/AndroidRuntime( 3001): Shutting down VM
-J5L 12-20 10:54:23.212 D/AndroidRuntime( 3022): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 10:54:23.215 I/AndroidRuntime( 3022): Using default boot image
-J5L 12-20 10:54:23.215 I/AndroidRuntime( 3022): Leaving lock profiling enabled
-J5L 12-20 10:54:23.296 D/AndroidRuntime( 3022): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 10:54:24.313 D/AndroidRuntime( 3022): Shutting down VM
-SHOT J5-list-after-uninstall bytes=37778
+J5L 12-20 11:16:07.941 D/AndroidRuntime( 2660): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 11:16:07.944 I/AndroidRuntime( 2660): Using default boot image
+J5L 12-20 11:16:07.944 I/AndroidRuntime( 2660): Leaving lock profiling enabled
+J5L 12-20 11:16:08.016 D/AndroidRuntime( 2660): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 11:16:09.032 D/AndroidRuntime( 2660): Shutting down VM
+J5L 12-20 11:17:01.338 D/AndroidRuntime( 2781): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 11:17:01.342 I/AndroidRuntime( 2781): Using default boot image
+J5L 12-20 11:17:01.342 I/AndroidRuntime( 2781): Leaving lock profiling enabled
+J5L 12-20 11:17:01.419 D/AndroidRuntime( 2781): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 11:17:02.436 D/AndroidRuntime( 2781): Shutting down VM
+J5L 12-20 11:17:06.317 D/AndroidRuntime( 2810): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 11:17:06.320 I/AndroidRuntime( 2810): Using default boot image
+J5L 12-20 11:17:06.320 I/AndroidRuntime( 2810): Leaving lock profiling enabled
+J5L 12-20 11:17:06.396 D/AndroidRuntime( 2810): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 11:17:07.412 D/AndroidRuntime( 2810): Shutting down VM
+J5L 12-20 11:17:22.552 D/AndroidRuntime( 2956): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 11:17:22.556 I/AndroidRuntime( 2956): Using default boot image
+J5L 12-20 11:17:22.556 I/AndroidRuntime( 2956): Leaving lock profiling enabled
+J5L 12-20 11:17:22.646 D/AndroidRuntime( 2956): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 11:17:23.663 D/AndroidRuntime( 2956): Shutting down VM
+J5L 12-20 11:17:40.761 D/AndroidRuntime( 3039): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 11:17:40.764 I/AndroidRuntime( 3039): Using default boot image
+J5L 12-20 11:17:40.764 I/AndroidRuntime( 3039): Leaving lock profiling enabled
+J5L 12-20 11:17:40.840 D/AndroidRuntime( 3039): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 11:17:41.856 D/AndroidRuntime( 3039): Shutting down VM
+J5L 12-20 11:17:45.761 D/AndroidRuntime( 3060): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 11:17:45.764 I/AndroidRuntime( 3060): Using default boot image
+J5L 12-20 11:17:45.764 I/AndroidRuntime( 3060): Leaving lock profiling enabled
+J5L 12-20 11:17:45.839 D/AndroidRuntime( 3060): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 11:17:46.855 D/AndroidRuntime( 3060): Shutting down VM
+SHOT J5-list-after-uninstall bytes=36814
 J5-IN-LIST YES
-J5F 12-20 10:52:31.825 I/ActivityTaskManager(  236): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
-J5F 12-20 10:52:32.026 D/CoreBackPreview(  236): Window{71cf013 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
-J5F 12-20 10:52:32.106 I/ActivityTaskManager(  236): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +281ms
-J5F 12-20 10:52:44.760 D/CoreBackPreview(  236): Window{71cf013 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-J5F 12-20 10:52:44.760 W/InputManager-JNI(  236): Input channel object '71cf013 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
-J5F 12-20 10:52:55.429 W/SettingsProvider(  236): call() with invalid method: 
-J5F 12-20 10:53:51.774 E/PackageSettings(  236): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 10:53:51.774 E/PackageSettings(  236): Failed to set packages.list SELinux context
-J5F 12-20 10:53:53.971 W/BootstrapClass( 2878): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5F 12-20 10:53:53.971 W/BootstrapClass( 2878): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5F 12-20 10:53:54.042 D/Settings( 2878): loaded Package: probe.codec
-J5F 12-20 10:53:54.044 D/BlackBoxCore( 2878): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@69112b8
-J5F 12-20 10:53:54.046 D/BlackBoxCore( 2859): getService: activity_manager, android.os.BinderProxy@3dd7e27
-J5F 12-20 10:53:54.047 D/BlackBoxCore( 2859): getService: job_manager, android.os.BinderProxy@ae8c8d4
-J5F 12-20 10:53:54.047 D/BlackBoxCore( 2859): getService: package_manager, android.os.BinderProxy@a464a7d
-J5F 12-20 10:53:54.047 D/BlackBoxCore( 2859): getService: storage_manager, android.os.BinderProxy@44dfd72
-J5F 12-20 10:53:54.047 D/BlackBoxCore( 2859): getService: user_manager, android.os.BinderProxy@99d5c3
-J5F 12-20 10:53:54.047 D/BlackBoxCore( 2859): getService: xposed_manager, android.os.BinderProxy@8739e40
-J5F 12-20 10:53:54.048 D/BlackBoxCore( 2859): getService: account_manager, android.os.BinderProxy@8f21179
-J5F 12-20 10:53:54.048 D/BlackBoxCore( 2859): getService: location_manager, android.os.BinderProxy@cfa7ebe
-J5F 12-20 10:53:54.048 D/BlackBoxCore( 2859): getService: notification_manager, android.os.BinderProxy@e3a0b1f
-J5F 12-20 10:54:01.776 E/PackageSettings(  236): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 10:54:01.777 E/PackageSettings(  236): Failed to set packages.list SELinux context
+J5F 12-20 11:15:46.443 I/ActivityTaskManager(  231): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J5F 12-20 11:15:46.711 D/CoreBackPreview(  231): Window{e598e13 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J5F 12-20 11:15:46.731 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +287ms
+J5F 12-20 11:15:59.379 D/CoreBackPreview(  231): Window{e598e13 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J5F 12-20 11:15:59.379 W/InputManager-JNI(  231): Input channel object 'e598e13 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J5F 12-20 11:16:09.995 W/SettingsProvider(  231): call() with invalid method: 
+J5F 12-20 11:17:14.331 E/PackageSettings(  231): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 11:17:14.331 E/PackageSettings(  231): Failed to set packages.list SELinux context
+J5F 12-20 11:17:16.534 W/BootstrapClass( 2915): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5F 12-20 11:17:16.534 W/BootstrapClass( 2915): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5F 12-20 11:17:16.606 D/Settings( 2915): loaded Package: probe.codec
+J5F 12-20 11:17:16.608 D/BlackBoxCore( 2915): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@b4741a5
+J5F 12-20 11:17:16.610 D/BlackBoxCore( 2897): getService: activity_manager, android.os.BinderProxy@8a920f8
+J5F 12-20 11:17:16.610 D/BlackBoxCore( 2897): getService: job_manager, android.os.BinderProxy@fdec9d1
+J5F 12-20 11:17:16.611 D/BlackBoxCore( 2897): getService: package_manager, android.os.BinderProxy@bffcc36
+J5F 12-20 11:17:16.611 D/BlackBoxCore( 2897): getService: storage_manager, android.os.BinderProxy@3e69737
+J5F 12-20 11:17:16.611 D/BlackBoxCore( 2897): getService: user_manager, android.os.BinderProxy@6cb54a4
+J5F 12-20 11:17:16.611 D/BlackBoxCore( 2897): getService: xposed_manager, android.os.BinderProxy@335320d
+J5F 12-20 11:17:16.611 D/BlackBoxCore( 2897): getService: account_manager, android.os.BinderProxy@5f475c2
+J5F 12-20 11:17:16.612 D/BlackBoxCore( 2897): getService: location_manager, android.os.BinderProxy@b036fd3
+J5F 12-20 11:17:16.612 D/BlackBoxCore( 2897): getService: notification_manager, android.os.BinderProxy@cbb1710
+J5F 12-20 11:17:24.334 E/PackageSettings(  231): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 11:17:24.334 E/PackageSettings(  231): Failed to set packages.list SELinux context
 TAP J5-launch 89,308
 ---- UI J5-pin ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
@@ -226,7 +262,7 @@ TAP J5-launch 89,308
 J5-pin-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 J5-pin-edit none
 J5-opened NO
-SHOT J5-app bytes=37506
+SHOT J5-app bytes=37183
 ---- UI J5-app ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -237,8 +273,8 @@ SHOT J5-app bytes=37506
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J5-app-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 J5-HEX unknown
-J5-FOCUS mCurrentFocus=Window{ebe352 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{3af5887 u0 top.niunaiju
-J5-TOP     topResumedActivity=ActivityRecord{3af5887 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t9} 
+J5-FOCUS mCurrentFocus=Window{2cce54e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{7764c13 u0 top.niunaij
+J5-TOP     topResumedActivity=ActivityRecord{7764c13 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t9} 
 K1-start
 ---- UI K1-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -263,17 +299,17 @@ K1-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 K1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP K1-key-0 105,918
+TAP K1-key-0 445,754
 TAP K1-key-1 445,918
-TAP K1-key-2 275,754
-TAP K1-key-3 275,918
-TAP K1-key-4 105,754
-TAP K1-key-5 275,1082
+TAP K1-key-2 445,918
+TAP K1-key-3 275,754
+TAP K1-key-4 275,754
+TAP K1-key-5 445,754
 TAP K1-eq 615,1082
 K1-VAULT-OPEN YES
 TAP K1-settings 558,104
 K1-scroll0-TEXT Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 1 | Space 0 · 1 | Rename
-TAP K1-newspace 360,1015
+TAP K1-newspace 360,994
 ---- UI K1-after-new ----
  TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
  TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
@@ -290,7 +326,7 @@ TAP K1-newspace 360,1015
  TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1096][680,1167]
  TextView text='Spaces' desc='' id='' click=false bounds=[40,1167][680,1184]
 K1-after-new-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) |
-SHOT K1-after-new bytes=86758
+SHOT K1-after-new bytes=85754
 ---- UI K1-list0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -301,5 +337,5 @@ SHOT K1-after-new bytes=86758
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
-SHOT K1-space0 bytes=38047
+SHOT K1-space0 bytes=37094
 ########## DONE ##########
