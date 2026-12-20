@@ -1073,6 +1073,10 @@ def ala43_suite():
             shot("J3-list-after-import")
             log("J3-IN-LIST " + ("YES" if find(rl, r"codec") else "NO"))
         log("J3-vault-apks " + shell("su 0 find /data/user/0/%s -name '*.apk' 2>/dev/null | head -8" % APKG).strip().replace("\n", " ; ")[:500])
+        lc3 = shell("logcat -d -v time")
+        save("ala-logcat-j3.txt", lc3)
+        for l in [x for x in lc3.splitlines() if "FATAL EXCEPTION" in x or "AndroidRuntime" in x][-25:]:
+            log("J3L " + l[:190])
         st3 = find_id(rl, "main_setting") if rl is not None else None
         if st3 and rl is not None and not find(rl, r"codec"):
             tap(st3[0][0], st3[0][1], "J3-settings")
@@ -1096,6 +1100,10 @@ def ala43_suite():
     else:
         rv = vault_list("J5-list")
         log("J5-vault-apks " + shell("su 0 find /data/user/0/%s -name '*.apk' 2>/dev/null | head -8" % APKG).strip().replace("\n", " ; ")[:500])
+        lc5 = shell("logcat -d -v time")
+        save("ala-logcat-j5.txt", lc5)
+        for l in [x for x in lc5.splitlines() if "FATAL EXCEPTION" in x or "AndroidRuntime" in x][-30:]:
+            log("J5L " + l[:190])
         shot("J5-list-after-uninstall")
         log("J5-IN-LIST " + ("YES" if find(rv, r"codec") else "NO"))
         row = find(rv, r"codec")
