@@ -1533,6 +1533,16 @@ def space_sweep(tag):
 def stress_phase(tag="S"):
     """Try hard to break the vault: 10 apps, renames, open/close cycles, spaces, settings, deletes, rotate."""
     log(tag + "-start")
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-200:])
+    log(tag + "-ala-pkg " + shell("pm list packages %s" % APKG).strip()[:120])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    if media_unlock(tag + "-u") is None:
+        log(tag + "-vault-fail")
+        return
     if os.path.exists("stress-apks.enc"):
         local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in stress-apks.enc -out /tmp/stress.zip -pass env:CUE_KEY 2>&1")
         local("rm -rf /tmp/stress && mkdir -p /tmp/stress && cd /tmp/stress && unzip -o -q /tmp/stress.zip 2>&1")
@@ -2357,13 +2367,24 @@ if boot != "1":
     log("########## DONE ##########")
     raise SystemExit(0)
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
+ROUND = ""
+try:
+    ROUND = open("round").read().strip()
+except Exception:
+    ROUND = ""
 CUE_ON = os.environ.get("CUE_TEST", "0") == "1" or os.path.exists("cue-on") or os.path.exists("cue-only")
 CUE_ONLY = os.path.exists("cue-only")
 DEVBOX_ONLY = os.path.exists("devbox-only")
 STRESS_ONLY = os.path.exists("stress-only")
 SPLITS_ONLY = os.path.exists("splits-only")
 MEDIA_ONLY = os.path.exists("media-only")
-log("MODE cue_on=%s cue_only=%s devbox_only=%s" % (CUE_ON, CUE_ONLY, DEVBOX_ONLY))
+if ROUND:
+    CUE_ONLY = ROUND == "cue"
+    DEVBOX_ONLY = ROUND == "devbox"
+    STRESS_ONLY = ROUND == "stress"
+    SPLITS_ONLY = ROUND == "splits"
+    MEDIA_ONLY = ROUND == "media"
+log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
 if MEDIA_ONLY:
     try:
         media_test("M")
