@@ -2,43 +2,43 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=media cue_on=False cue_only=False devbox_only=False stress=False splits=False media=True
-M-start
-M-unpack ala-big-1600x1200.png ala-clip-6s.mp4 ala-extra.png ala-hls-0.ts ala-small-120x90.png ala-stream.m3u8 hls.html index.html one.html page2.html
-M-assets total 124 ; -rw-r--r-- 1 runner runner 13309 Dec 20 19:06 ala-big-1600x1200.png ; -rw-r--r-- 1 runner runner 40669 Dec 20 19:06 ala-clip-6s.mp4 ; -rw-r--r-- 1 runner runner   281 Dec 20 20:14 ala-extra.png ; -rw-r--r-- 1 runner runner 38728 Dec 20 19:07 ala-hls-0.ts ; -rw-r--r-- 1 runner runner   281 Dec 20 19:06 ala-small-120x90.png ; -rw-r--r-- 1 runner runner   119 Dec 20 19:07 ala-stream.m3u8 ; -rw-r--r-- 1 runner runner   361 Dec 20 20:14 hls.html ; -rw-r--r-- 1 runner runner   621 Dec 20 21:26 index.html ; -rw-r--r-- 1 runner runner   151 Dec 20 19:06 one.html ; -rw-r--r-- 1 runner runne
-M-srv 200
-M-srv-log 127.0.0.1 - - [20/Dec/2026 22:32:02] "GET /index.html HTTP/1.1" 200 -
-M-reverse 8080
-M-reverse-list host-12 tcp:8080 tcp:8080
-M-ala-install Performing Streamed Install
+MODE round=stress2 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+T-start
+T-ala-install Performing Streamed Install
 Success
-M-ala-pkg package:top.niunaijun.blackboxa32.v2
-M-app-install Performing Streamed Install
+T-ala-pkg package:top.niunaijun.blackboxa32.v2
+T-install sv1 Performing Streamed Install
 Success
-M-app-pkg package:com.alamedia
-M-dl-before total 0 ; 
----- UI M-setup-first ----
+T-install sv2 Performing Streamed Install
+Success
+T-install sv3 Performing Streamed Install
+Success
+T-install sv4 Performing Streamed Install
+Success
+T-install sv5 Performing Streamed Install
+Success
+T-install sv6 Performing Streamed Install
+Success
+---- UI T-setup-first ----
  TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
  EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
  EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
  Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
-TAP M-setup-pin1 360,539
-TAP M-setup-pin2 360,654
-M-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
-TAP M-setup-save 360,796
-M-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP M-u-k0 275,754
-TAP M-u-k1 105,754
-TAP M-u-k2 275,918
-TAP M-u-k3 445,754
-TAP M-u-k4 445,754
-TAP M-u-k5 105,754
-M-u-display 542664 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP M-u-eq 615,1082
-M-u-VAULT-OPEN YES
-M-vault-badge none
-SHOT M-vault bytes=52114
----- UI M-list0 ----
+TAP T-setup-pin1 360,539
+TAP T-setup-pin2 360,654
+T-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
+TAP T-setup-save 360,796
+T-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+TAP T-u-k0 275,754
+TAP T-u-k1 445,918
+TAP T-u-k2 105,590
+TAP T-u-k3 445,918
+TAP T-u-k4 105,590
+TAP T-u-k5 445,754
+T-u-display 537376 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+TAP T-u-eq 615,1082
+T-u-VAULT-OPEN YES
+---- UI T-l0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
@@ -46,20 +46,161 @@ SHOT M-vault bytes=52114
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-M-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-TAP M-fab 616,1080
----- UI M-picker ----
- ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
- TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
- TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
- TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
- TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
- TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
- TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,311][704,354]
- TextView text='com.alamedia' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,354][704,392]
-M-picker-row ((416, 332), 'ALA Media')
-TAP M-pick 416,332
----- UI M-reunlock-calc ----
+T-l0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+TAP T-i0-fab 616,1080
+T-i0-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Probe S1 | probe.s1 | Probe S2 | probe.s2 | Probe S3 | probe.s3 | Probe S4 | probe.s4 | Probe S5 | probe.s5 | Probe S6 | probe.s6
+TAP T-i0-pick 416,332
+TAP T-i0-choose 545,104
+T-i0-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Probe S1 | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Sp
+---- UI T-i0-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-i0-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | TODO
+T-i0-LOGBYTES full=1891634 crash=68128
+T-i0-IGNORED foreign crash (not ours)
+T-i0-CRASH NO
+---- UI T-l1 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-l1-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | TODO
+TAP T-i1-fab 616,1080
+T-i1-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Probe S1 | probe.s1 | Probe S2 | probe.s2 | Probe S3 | probe.s3 | Probe S4 | probe.s4 | Probe S5 | probe.s5 | Probe S6 | probe.s6
+TAP T-i1-pick 416,460
+TAP T-i1-choose 545,104
+T-i1-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Probe S1 | APP PERMISSIONS | Probe S2 | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked
+---- UI T-i1-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-i1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | TODO
+T-i1-LOGBYTES full=1966740 crash=68128
+T-i1-IGNORED foreign crash (not ours)
+T-i1-CRASH NO
+---- UI T-l2 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-l2-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | TODO
+TAP T-i2-fab 616,1080
+T-i2-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Probe S1 | probe.s1 | Probe S2 | probe.s2 | Probe S3 | probe.s3 | Probe S4 | probe.s4 | Probe S5 | probe.s5 | Probe S6 | probe.s6
+TAP T-i2-pick 416,588
+TAP T-i2-choose 545,104
+T-i2-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Probe S1 | APP PERMISSIONS | Probe S2 | APP PERMISSIONS | Probe S3 | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked
+---- UI T-i2-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-i2-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
+T-i2-LOGBYTES full=1965268 crash=68128
+T-i2-IGNORED foreign crash (not ours)
+T-i2-CRASH NO
+---- UI T-l3 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-l3-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
+TAP T-i3-fab 616,1080
+T-i3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Probe S1 | probe.s1 | Probe S2 | probe.s2 | Probe S3 | probe.s3 | Probe S4 | probe.s4 | Probe S5 | probe.s5 | Probe S6 | probe.s6
+TAP T-i3-pick 416,716
+TAP T-i3-choose 545,104
+T-i3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Probe S1 | APP PERMISSIONS | Probe S2 | APP PERMISSIONS | Probe S3 | APP PERMISSIONS | Probe S4 | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on
+---- UI T-i3-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-i3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | TODO
+T-i3-LOGBYTES full=2054042 crash=68128
+T-i3-IGNORED foreign crash (not ours)
+T-i3-CRASH NO
+---- UI T-l4 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-l4-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | TODO
+TAP T-i4-fab 616,1080
+T-i4-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Probe S1 | probe.s1 | Probe S2 | probe.s2 | Probe S3 | probe.s3 | Probe S4 | probe.s4 | Probe S5 | probe.s5 | Probe S6 | probe.s6
+TAP T-i4-pick 416,844
+TAP T-i4-choose 545,104
+T-i4-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Probe S1 | APP PERMISSIONS | Probe S2 | APP PERMISSIONS | Probe S3 | APP PERMISSIONS | Probe S4 | APP PERMISSIONS | Probe S5 | APP PERMISSIONS | Active grants | No active grants right now. | Privacy
+---- UI T-i4-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-i4-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+T-i4-LOGBYTES full=2004166 crash=68128
+T-i4-IGNORED foreign crash (not ours)
+T-i4-CRASH NO
+---- UI T-apps ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-apps-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+T-apps-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+SHOT T-apps bytes=51277
+T-vault-badge none
+---- UI T-o0-0-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
@@ -81,128 +222,326 @@ TAP M-pick 416,332
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-M-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP M-reunlock-key-0 275,754
-TAP M-reunlock-key-1 105,754
-TAP M-reunlock-key-2 275,918
-TAP M-reunlock-key-3 445,754
-TAP M-reunlock-key-4 445,754
-TAP M-reunlock-key-5 105,754
-TAP M-reunlock-eq 615,1082
-M-reunlock-VAULT-OPEN YES
----- UI M-list2 ----
+T-o0-0-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o0-0-unlock-key-0 275,754
+TAP T-o0-0-unlock-key-1 445,918
+TAP T-o0-0-unlock-key-2 105,590
+TAP T-o0-0-unlock-key-3 445,918
+TAP T-o0-0-unlock-key-4 105,590
+TAP T-o0-0-unlock-key-5 445,754
+TAP T-o0-0-unlock-eq 615,1082
+T-o0-0-unlock-VAULT-OPEN YES
+---- UI T-o0-0-list ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-M-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO
-M-IN-LIST YES
----- UI M-p1-list ----
+T-o0-0-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o0-0-launch 90,308
+T-o0-0-TEXT Probe S1 | Hex: FOUND (?)
+Parent loader: java.lang.BootClassLoader@435c45b
+SHOT T-o0-0-app bytes=34117
+T-o0-0-LOGBYTES full=57967 crash=0
+T-o0-0-CRASH NO
+---- UI T-o0-1-unlock-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+T-o0-1-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o0-1-unlock-key-0 275,754
+TAP T-o0-1-unlock-key-1 445,918
+TAP T-o0-1-unlock-key-2 105,590
+TAP T-o0-1-unlock-key-3 445,918
+TAP T-o0-1-unlock-key-4 105,590
+TAP T-o0-1-unlock-key-5 445,754
+TAP T-o0-1-unlock-eq 615,1082
+T-o0-1-unlock-VAULT-OPEN YES
+---- UI T-o0-1-list ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-M-p1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO
-TAP M-p1-launch 89,308
-SHOT M-page bytes=37992
----- UI M-page ----
- TextView text='٣' desc='' id='' click=true bounds=[636,108][704,176]
-M-page-TEXT ٣
-M-focus mCurrentFocus=Window{dca2395 u0 com.alamedia/com.alamedia.MainActivity}   mFocusedApp=ActivityRecord{14d0c94 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.black
-M-badge ((670, 142), '٣')
-SHOT M-badge bytes=38041
-M-p2-TEXT ALA Media Page 2 | HLS PAGE | HLS PAGE | ALA Media Page 2 | ala-extra | page two | ٤
-M-badge-nav ((670, 142), '٤')
-SHOT M-nav bytes=25955
-TAP M-badge-tap 670,142
-M-sheet-TEXT الوسائط اللي لقيتها | 1. صورة-1.png
-    صورة · 0.0 ميجا | 2. ala-small-120x90-2.png
-    صورة · 0.0 ميجا | 3. ala-clip-6s-3.mp4
-    فيديو · 0.0 ميجا | 4. ala-extra-4.png
-    صورة · 0.0 ميجا | إلغاء | نزّل الكل
-SHOT M-sheet bytes=71362
-M-sheet-dl ((579, 861), 'نزّل الكل')
-TAP M-dl-all 579,861
-SHOT M-after-download bytes=25955
-M-after-download-dl total 180 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-20 22:35 ala-clip-6s-3.mp4 ; -rwxrwx--- 1 u0_a73 media_rw    281 2026-12-20 22:35 ala-extra-4.png ; -rwxrwx--- 1 u0_a73 media_rw    281 2026-12-20 22:35 ala-small-120x90-2.png ; -rw-rw---- 1 u0_a73 media_rw 126976 2026-12-20 22:35 top.niunaijun.blackboxa32.v2_logcat.txt ; -rwxrwx--- 1 u0_a73 media_rw  13309 2026-12-20 22:35 صورة-1.png ; 
-M-after-download-new-files ala-clip-6s-3.mp4 ala-extra-4.png ala-small-120x90-2.png صورة-1.png top.niunaijun.blackboxa32.v2_logcat.txt 
-M-after-download-file ala-clip-6s-3.mp4 -rwxrwx--- 1 u0_a73 media_rw 40669 2026-12-20 22:35 /sdcard/Download/ala-clip-6s-3.mp4
-M-after-download-file ala-extra-4.png -rwxrwx--- 1 u0_a73 media_rw 281 2026-12-20 22:35 /sdcard/Download/ala-extra-4.png
-M-after-download-file ala-small-120x90-2.png -rwxrwx--- 1 u0_a73 media_rw 281 2026-12-20 22:35 /sdcard/Download/ala-small-120x90-2.png
-M-after-download-file صورة-1.png -rwxrwx--- 1 u0_a73 media_rw 13309 2026-12-20 22:35 /sdcard/Download/صورة-1.png
-M-after-download-TEXT ALA Media Page 2 | HLS PAGE | HLS PAGE | ALA Media Page 2 | ala-extra | page two | ٤
-M-notif         NotificationChannel{mId='vaultx_download@black-0', mName=تحميل الوسائط, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOrigi
-M-save 12-20 22:35:18.009 D/vaultx-save( 3348): downloaded 13309 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118005.part ; 12-20 22:35:18.009 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118006.part ; 12-20 22:35:18.018 D/vaultx-save( 3348): saved via MediaStore: صورة-1.png (13309) ; 12-20 22:35:18.018 D/vaultx-save( 3348): saved: اتحفظ في Download/صورة-1.png ; 12-20 22:35:18.019 D/vaultx-save( 3348): saved via MediaStore: ala-small-120x90-2.png (281) ; 12-20 22:35:18.019 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-small-120x90-2.png ; 12-20 22:35:18.027 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118025.part ; 12-20 22:35:18.030 D/vaultx-save( 3348): downloaded 40669 bytes to 
-M-tap-LOGBYTES full=184680 crash=0
-M-tap-CRASH NO
-SHOT M-hls bytes=48884
-M-hls-TEXT ALA HLS Page | ALA HLS Page | play | unmute | enter full screen | show more media controls | elapsed time: 0:01, video time scrubber | hls stream page | ٥
-M-badge-hls ((670, 142), '٥')
-TAP M-badge-hls-tap 670,142
-M-hls-sheet-TEXT الوسائط اللي لقيتها | 1. صورة-1.png
-    صورة · 0.0 ميجا | 2. ala-small-120x90-2.png
-    صورة · 0.0 ميجا | 3. ala-clip-6s-3.mp4
-    فيديو · 0.0 ميجا | 4. ala-extra-4.png
-    صورة · 0.0 ميجا | 5. ala-stream-5.m3u8
-    فيديو · 0.0 ميجا | إلغاء | نزّل الكل
-SHOT M-hls-sheet bytes=81984
-M-hls-sheet-dl ((579, 909), 'نزّل الكل')
-TAP M-hls-dl-all 579,909
-SHOT M-hls-after bytes=62511
-M-hls-after-TEXT ALA HLS Page | ALA HLS Page | play | unmute | enter full screen | show more media controls | elapsed time: 0:01, video time scrubber | hls stream page
-M-hls-after-dl total 312 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-20 22:36 ala-clip-6s-3 (1).mp4 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-20 22:35 ala-clip-6s-3.mp4 ; -rwxrwx--- 1 u0_a73 media_rw    281 2026-12-20 22:36 ala-extra-4 (1).png ; -rwxrwx--- 1 u0_a73 media_rw    281 2026-12-20 22:35 ala-extra-4.png ; -rwxrwx--- 1 u0_a73 media_rw    281 2026-12-20 22:36 ala-small-120x90-2 (1).png ; -rwxrwx--- 1 u0_a73 media_rw    281 2026-12-20 22:35 ala-small-120x90-2.png ; -rwxrwx--- 1 u0_a73 media_rw  38728 2026-12-20 22:36 ala-stream-5.ts ; -rw-rw---- 1 u0_a73 media_rw 147456 2026-12-20 22:36 top.niunaijun.blackboxa32.v2_logcat.txt ; -rwxrwx--- 1 u0_a73 media_rw  13309 2026-12-20 22:36 صورة-1 (1).png ; -rwxrwx--- 1 u0_a73 media_rw  13309 2026-12-20 22:35 صورة-1.png ; 
-M-hls-after-new-files ala-clip-6s-3 (1).mp4 ala-extra-4 (1).png ala-stream-5.ts ala-small-120x90-2 (1).png صورة-1 (1).png top.niunaijun.blackboxa32.v2_logcat.txt 
-M-hls-after-file ala-clip-6s-3 ls: /sdcard/Download/ala-clip-6s-3: No such file or directory
-M-hls-after-file (1).mp4 /system/bin/sh: syntax error: unexpected '('
-M-hls-after-file ala-extra-4 ls: /sdcard/Download/ala-extra-4: No such file or directory
-M-hls-after-file (1).png /system/bin/sh: syntax error: unexpected '('
-M-hls-notif     TextToastRecord{a9a51ff 3348:top.niunaijun.blackboxa32.v2/u0a77 isSystemToast=false token=android.os.BinderProxy@2eacbcc text=اتحفظ في Download/ala-clip-6s-3.mp4 duration=1} ;         NotificationChannel{mId='vaultx_download@black-0', mName=تحميل الوسائط, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttri
-M-hls-save 12-20 22:35:18.019 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-small-120x90-2.png ; 12-20 22:35:18.027 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118025.part ; 12-20 22:35:18.030 D/vaultx-save( 3348): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118026.part ; 12-20 22:35:18.034 D/vaultx-save( 3348): saved via MediaStore: ala-extra-4.png (281) ; 12-20 22:35:18.034 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-extra-4.png ; 12-20 22:35:18.037 D/vaultx-save( 3348): saved via MediaStore: ala-clip-6s-3.mp4 (40669) ; 12-20 22:35:18.037 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-clip-6s-3.mp4 ; 12-20 22:36:00.393 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaul
-M-MEDIA 12-20 22:34:33.470 D/vaultx-media( 3348): badge attached to com.alamedia.MainActivity
-M-MEDIA 12-20 22:34:33.507 D/vaultx-media( 3348): media #1 image size=-1 http://127.0.0.1:8080/ala-big-1600x1200.png
-M-MEDIA 12-20 22:34:33.509 D/vaultx-media( 3348): media #2 image size=-1 http://127.0.0.1:8080/ala-small-120x90.png
-M-MEDIA 12-20 22:34:33.727 D/vaultx-media( 3348): media #3 video size=-1 http://127.0.0.1:8080/ala-clip-6s.mp4
-M-MEDIA 12-20 22:34:57.468 D/vaultx-media( 3348): media #4 image size=-1 http://127.0.0.1:8080/ala-extra.png
-M-MEDIA 12-20 22:35:17.999 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-big-1600x1200.png as صورة-1.png
-M-MEDIA 12-20 22:35:18.000 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-small-120x90.png as ala-small-120x90-2.png
-M-MEDIA 12-20 22:35:18.003 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-clip-6s.mp4 as ala-clip-6s-3.mp4
-M-MEDIA 12-20 22:35:18.004 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-extra.png as ala-extra-4.png
-M-MEDIA 12-20 22:35:18.009 D/vaultx-save( 3348): downloaded 13309 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118005.part
-M-MEDIA 12-20 22:35:18.009 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118006.part
-M-MEDIA 12-20 22:35:18.018 D/vaultx-save( 3348): saved via MediaStore: صورة-1.png (13309)
-M-MEDIA 12-20 22:35:18.018 D/vaultx-save( 3348): saved: اتحفظ في Download/صورة-1.png
-M-MEDIA 12-20 22:35:18.019 D/vaultx-save( 3348): saved via MediaStore: ala-small-120x90-2.png (281)
-M-MEDIA 12-20 22:35:18.019 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-small-120x90-2.png
-M-MEDIA 12-20 22:35:18.027 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118025.part
-M-MEDIA 12-20 22:35:18.030 D/vaultx-save( 3348): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806118026.part
-M-MEDIA 12-20 22:35:18.034 D/vaultx-save( 3348): saved via MediaStore: ala-extra-4.png (281)
-M-MEDIA 12-20 22:35:18.034 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-extra-4.png
-M-MEDIA 12-20 22:35:18.037 D/vaultx-save( 3348): saved via MediaStore: ala-clip-6s-3.mp4 (40669)
-M-MEDIA 12-20 22:35:18.037 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-clip-6s-3.mp4
-M-MEDIA 12-20 22:35:38.030 D/vaultx-media( 3348): media #5 video size=-1 http://127.0.0.1:8080/ala-stream.m3u8
-M-MEDIA 12-20 22:36:00.378 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-big-1600x1200.png as صورة-1.png
-M-MEDIA 12-20 22:36:00.380 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-small-120x90.png as ala-small-120x90-2.png
-M-MEDIA 12-20 22:36:00.382 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-clip-6s.mp4 as ala-clip-6s-3.mp4
-M-MEDIA 12-20 22:36:00.383 D/vaultx-media( 3348): download: http://127.0.0.1:8080/ala-extra.png as ala-extra-4.png
-M-MEDIA 12-20 22:36:00.384 D/vaultx-media( 3348): hls download: http://127.0.0.1:8080/ala-stream.m3u8 as ala-stream-5.m3u8
-M-MEDIA 12-20 22:36:00.393 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806160390.part
-M-MEDIA 12-20 22:36:00.394 D/vaultx-save( 3348): downloaded 13309 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806160389.part
-M-MEDIA 12-20 22:36:00.401 D/vaultx-save( 3348): saved via MediaStore: ala-small-120x90-2.png (281)
-M-MEDIA 12-20 22:36:00.401 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-small-120x90-2.png
-M-MEDIA 12-20 22:36:00.402 D/vaultx-save( 3348): saved via MediaStore: صورة-1.png (13309)
-M-MEDIA 12-20 22:36:00.402 D/vaultx-save( 3348): saved: اتحفظ في Download/صورة-1.png
-M-MEDIA 12-20 22:36:00.405 D/vaultx-save( 3348): saved via MediaStore: ala-stream-5.ts (38728)
-M-MEDIA 12-20 22:36:00.413 D/vaultx-save( 3348): downloaded 281 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806160410.part
-M-MEDIA 12-20 22:36:00.414 D/vaultx-save( 3348): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797806160409.part
-M-MEDIA 12-20 22:36:00.419 D/vaultx-save( 3348): saved via MediaStore: ala-extra-4.png (281)
-M-MEDIA 12-20 22:36:00.419 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-extra-4.png
-M-MEDIA 12-20 22:36:00.422 D/vaultx-save( 3348): saved via MediaStore: ala-clip-6s-3.mp4 (40669)
-M-MEDIA 12-20 22:36:00.422 D/vaultx-save( 3348): saved: اتحفظ في Download/ala-clip-6s-3.mp4
-M-done
-########## DONE ##########
+T-o0-1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o0-1-launch 90,308
+T-o0-1-TEXT Probe S1 | Hex: FOUND (?)
+Parent loader: java.lang.BootClassLoader@435c45b
+SHOT T-o0-1-app bytes=33838
+T-o0-1-LOGBYTES full=18885 crash=0
+T-o0-1-CRASH NO
+---- UI T-o0-2-unlock-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+T-o0-2-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o0-2-unlock-key-0 275,754
+TAP T-o0-2-unlock-key-1 445,918
+TAP T-o0-2-unlock-key-2 105,590
+TAP T-o0-2-unlock-key-3 445,918
+TAP T-o0-2-unlock-key-4 105,590
+TAP T-o0-2-unlock-key-5 445,754
+TAP T-o0-2-unlock-eq 615,1082
+T-o0-2-unlock-VAULT-OPEN YES
+---- UI T-o0-2-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-o0-2-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o0-2-launch 90,308
+T-o0-2-TEXT Probe S1 | Hex: FOUND (?)
+Parent loader: java.lang.BootClassLoader@435c45b
+SHOT T-o0-2-app bytes=34206
+T-o0-2-LOGBYTES full=21430 crash=0
+T-o0-2-CRASH NO
+---- UI T-o1-0-unlock-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+T-o1-0-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o1-0-unlock-key-0 275,754
+TAP T-o1-0-unlock-key-1 445,918
+TAP T-o1-0-unlock-key-2 105,590
+TAP T-o1-0-unlock-key-3 445,918
+TAP T-o1-0-unlock-key-4 105,590
+TAP T-o1-0-unlock-key-5 445,754
+TAP T-o1-0-unlock-eq 615,1082
+T-o1-0-unlock-VAULT-OPEN YES
+---- UI T-o1-0-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-o1-0-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o1-0-launch 270,308
+T-o1-0-TEXT Probe S2 | Hex: FOUND (?)
+Parent loader: java.lang.BootClassLoader@435c45b
+SHOT T-o1-0-app bytes=34756
+T-o1-0-LOGBYTES full=55284 crash=0
+T-o1-0-CRASH NO
+---- UI T-o1-1-unlock-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+T-o1-1-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o1-1-unlock-key-0 275,754
+TAP T-o1-1-unlock-key-1 445,918
+TAP T-o1-1-unlock-key-2 105,590
+TAP T-o1-1-unlock-key-3 445,918
+TAP T-o1-1-unlock-key-4 105,590
+TAP T-o1-1-unlock-key-5 445,754
+TAP T-o1-1-unlock-eq 615,1082
+T-o1-1-unlock-VAULT-OPEN YES
+---- UI T-o1-1-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-o1-1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o1-1-launch 270,308
+T-o1-1-TEXT Probe S2 | Hex: FOUND (?)
+Parent loader: java.lang.BootClassLoader@435c45b
+SHOT T-o1-1-app bytes=34647
+T-o1-1-LOGBYTES full=19291 crash=0
+T-o1-1-CRASH NO
+---- UI T-o1-2-unlock-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+T-o1-2-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o1-2-unlock-key-0 275,754
+TAP T-o1-2-unlock-key-1 445,918
+TAP T-o1-2-unlock-key-2 105,590
+TAP T-o1-2-unlock-key-3 445,918
+TAP T-o1-2-unlock-key-4 105,590
+TAP T-o1-2-unlock-key-5 445,754
+TAP T-o1-2-unlock-eq 615,1082
+T-o1-2-unlock-VAULT-OPEN YES
+---- UI T-o1-2-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-o1-2-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o1-2-launch 270,308
+T-o1-2-TEXT Probe S2 | Hex: FOUND (?)
+Parent loader: java.lang.BootClassLoader@435c45b
+SHOT T-o1-2-app bytes=34256
+T-o1-2-LOGBYTES full=18455 crash=0
+T-o1-2-CRASH NO
+---- UI T-o2-0-unlock-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+T-o2-0-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP T-o2-0-unlock-key-0 275,754
+TAP T-o2-0-unlock-key-1 445,918
+TAP T-o2-0-unlock-key-2 105,590
+TAP T-o2-0-unlock-key-3 445,918
+TAP T-o2-0-unlock-key-4 105,590
+TAP T-o2-0-unlock-key-5 445,754
+TAP T-o2-0-unlock-eq 615,1082
+T-o2-0-unlock-VAULT-OPEN YES
+---- UI T-o2-0-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ TextView text='Probe S4' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[582,292][678,325]
+ TextView text='Probe S5' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,457][138,490]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+T-o2-0-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | Probe S4 | Probe S5 | TODO
+TAP T-o2-0-launch 450,308
