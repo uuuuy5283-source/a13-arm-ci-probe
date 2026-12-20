@@ -325,7 +325,7 @@ def type_pin(pin):
 
 
 def launchlog(tag):
-    lc = shell("logcat -d -v time | grep -E 'vaultx-launch|Settings|BlackBox' | tail -60")
+    lc = shell("logcat -d -v time | grep -E 'vaultx-launch|vaultx-codec|Settings|BlackBox' | tail -80")
     save("ala-logcat-%s.txt" % tag, lc)
     for l in lc.splitlines()[-60:]:
         log(tag.upper().replace("-", "") + "L " + l[:190])
