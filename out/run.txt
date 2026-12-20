@@ -5,8 +5,8 @@ boot_completed='1'
 ########## ALA vc43 SUITE (test 19) ##########
 J0-install: Performing Streamed Install
 Success
-J0-md5: 56a74a1082f2a7108434619f3dd167d4
-J0-state: versionCode=53 minSdk=21 targetSdk=30 ;     versionName=2.4.6
+J0-md5: 1a23980631cba9abaa2b035b99f1142e
+J0-state: versionCode=54 minSdk=21 targetSdk=30 ;     versionName=2.4.7
 J0-install-codec: Performing Streamed Install
 Success
 J0-install-identity: Performing Streamed Install
@@ -26,7 +26,7 @@ TAP J1-save 360,796
 J1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 J1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
 J1-ORDER-OK YES
-SHOT J1-calculator bytes=53705
+SHOT J1-calculator bytes=53659
 J1-FATAL 0
 ---- UI J2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -51,16 +51,16 @@ J1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J2-key-0 105,918
-TAP J2-key-1 275,1082
-TAP J2-key-2 445,754
-TAP J2-key-3 275,590
-TAP J2-key-4 105,590
-TAP J2-key-5 275,754
+TAP J2-key-0 445,918
+TAP J2-key-1 105,918
+TAP J2-key-2 275,918
+TAP J2-key-3 445,918
+TAP J2-key-4 105,918
+TAP J2-key-5 105,918
 TAP J2-eq 615,1082
 J2-VAULT-OPEN YES
 J2-VAULT OPEN
-SHOT J2-vault bytes=51801
+SHOT J2-vault bytes=51773
 J2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 J3-import-start
 TAP J3-fab 616,1080
@@ -77,205 +77,202 @@ J3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissi
  TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
-SHOT J3-list-after-import bytes=37669
+SHOT J3-list-after-import bytes=37179
 J3-IN-LIST YES
 J3-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J3L 12-20 16:01:38.042 D/AndroidRuntime( 2594): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 16:01:38.046 I/AndroidRuntime( 2594): Using default boot image
-J3L 12-20 16:01:38.046 I/AndroidRuntime( 2594): Leaving lock profiling enabled
-J3L 12-20 16:01:38.125 D/AndroidRuntime( 2594): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 16:01:39.141 D/AndroidRuntime( 2594): Shutting down VM
-J3L 12-20 16:01:56.295 D/AndroidRuntime( 2678): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 16:01:56.299 I/AndroidRuntime( 2678): Using default boot image
-J3L 12-20 16:01:56.299 I/AndroidRuntime( 2678): Leaving lock profiling enabled
-J3L 12-20 16:01:56.392 D/AndroidRuntime( 2678): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 16:01:57.410 D/AndroidRuntime( 2678): Shutting down VM
-J3L 12-20 16:02:05.486 D/AndroidRuntime( 2716): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 16:02:05.489 I/AndroidRuntime( 2716): Using default boot image
-J3L 12-20 16:02:05.489 I/AndroidRuntime( 2716): Leaving lock profiling enabled
-J3L 12-20 16:02:05.570 D/AndroidRuntime( 2716): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 16:02:06.587 D/AndroidRuntime( 2716): Shutting down VM
-J3L 12-20 16:02:21.562 D/AndroidRuntime( 2773): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 16:02:21.566 I/AndroidRuntime( 2773): Using default boot image
-J3L 12-20 16:02:21.566 I/AndroidRuntime( 2773): Leaving lock profiling enabled
-J3L 12-20 16:02:21.649 D/AndroidRuntime( 2773): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 16:02:22.915 D/AndroidRuntime( 2773): Shutting down VM
-J3L 12-20 16:02:30.865 D/AndroidRuntime( 2803): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 16:02:30.868 I/AndroidRuntime( 2803): Using default boot image
-J3L 12-20 16:02:30.869 I/AndroidRuntime( 2803): Leaving lock profiling enabled
-J3L 12-20 16:02:30.951 D/AndroidRuntime( 2803): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 16:02:31.969 D/AndroidRuntime( 2803): Shutting down VM
+J3L 12-20 16:21:39.063 D/AndroidRuntime( 2546): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 16:21:39.066 I/AndroidRuntime( 2546): Using default boot image
+J3L 12-20 16:21:39.066 I/AndroidRuntime( 2546): Leaving lock profiling enabled
+J3L 12-20 16:21:39.146 D/AndroidRuntime( 2546): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 16:21:40.161 D/AndroidRuntime( 2546): Shutting down VM
+J3L 12-20 16:21:57.277 D/AndroidRuntime( 2630): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 16:21:57.280 I/AndroidRuntime( 2630): Using default boot image
+J3L 12-20 16:21:57.280 I/AndroidRuntime( 2630): Leaving lock profiling enabled
+J3L 12-20 16:21:57.357 D/AndroidRuntime( 2630): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 16:21:58.374 D/AndroidRuntime( 2630): Shutting down VM
+J3L 12-20 16:22:06.432 D/AndroidRuntime( 2667): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 16:22:06.435 I/AndroidRuntime( 2667): Using default boot image
+J3L 12-20 16:22:06.435 I/AndroidRuntime( 2667): Leaving lock profiling enabled
+J3L 12-20 16:22:06.510 D/AndroidRuntime( 2667): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 16:22:07.528 D/AndroidRuntime( 2667): Shutting down VM
+J3L 12-20 16:22:22.488 D/AndroidRuntime( 2726): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 16:22:22.491 I/AndroidRuntime( 2726): Using default boot image
+J3L 12-20 16:22:22.491 I/AndroidRuntime( 2726): Leaving lock profiling enabled
+J3L 12-20 16:22:22.567 D/AndroidRuntime( 2726): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 16:22:23.825 D/AndroidRuntime( 2726): Shutting down VM
+J3L 12-20 16:22:31.760 D/AndroidRuntime( 2756): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 16:22:31.763 I/AndroidRuntime( 2756): Using default boot image
+J3L 12-20 16:22:31.763 I/AndroidRuntime( 2756): Leaving lock profiling enabled
+J3L 12-20 16:22:31.841 D/AndroidRuntime( 2756): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 16:22:32.858 D/AndroidRuntime( 2756): Shutting down VM
 TAP J3-launch 89,308
-J3LA 12-20 16:02:35.438 W/TransactionTracing(  106): Could not find layer handle 0xb400f32540223c50
-J3LA 12-20 16:02:35.438 W/TransactionTracing(  106): Could not find layer handle 0xb400f325402266b0
-J3LA 12-20 16:02:35.438 W/TransactionTracing(  106): Could not find layer handle 0xb400f3254022e030
-J3LA 12-20 16:02:35.439 W/TransactionTracing(  106): Could not find layer handle 0xb400f3254022e030
-J3LA 12-20 16:02:35.439 W/TransactionTracing(  106): Could not find layer handle 0xb400f325402266b0
-J3LA 12-20 16:02:35.439 W/TransactionTracing(  106): Could not find layer handle 0xb400f325402232f0
-J3LA 12-20 16:02:35.565 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-J3LA 12-20 16:02:35.565 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
-J3LA 12-20 16:02:35.573 D/CompatibilityChangeReporter(  240): Compat change id reported: 214016041; UID 10077; state: DISABLED
-J3LA 12-20 16:02:35.576 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +406ms
-J3LA 12-20 16:02:35.638 W/TransactionTracing(  106): Could not find layer handle 0xb400f32540237e10
-J3LA 12-20 16:02:35.639 E/CompositionEngine(  106): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 16:02:35.705 W/TransactionTracing(  106): Could not find layer handle 0xb400f3254022c650
-J3LA 12-20 16:02:35.705 W/TransactionTracing(  106): Could not find layer handle 0xb400f32540236010
-J3LA 12-20 16:02:35.705 W/TransactionTracing(  106): Could not find layer handle 0xb400f32540236eb0
-J3LA 12-20 16:02:35.705 W/TransactionTracing(  106): Could not find layer handle 0xb400f3254022dfd0
-J3LA 12-20 16:02:35.705 W/TransactionTracing(  106): Could not find layer handle 0xb400f32540223d10
-J3LA 12-20 16:02:35.705 W/TransactionTracing(  106): Could not find layer handle 0xb400f325402332b0
-J3LA 12-20 16:02:35.705 E/CompositionEngine(  106): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 16:02:35.772 E/CompositionEngine(  106): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 16:02:35.838 E/CompositionEngine(  106): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 16:02:35.905 E/CompositionEngine(  106): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 16:02:35.972 E/CompositionEngine(  106): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 16:02:36.171 W/TransactionTracing(  106): Could not find layer handle 0xb400f3254022fa70
-J3LA 12-20 16:02:36.171 W/TransactionTracing(  106): Could not find layer handle 0xb400f3254022fa70
+J3LA 12-20 16:22:36.281 D/hwcomposer(   88): VSYNC event status:0
+J3LA 12-20 16:22:36.282 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a2d650
+J3LA 12-20 16:22:36.282 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a1f850
+J3LA 12-20 16:22:36.474 I/hwservicemanager(   28): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+J3LA 12-20 16:22:36.474 I/hwservicemanager(   28): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+J3LA 12-20 16:22:36.483 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +451ms
+J3LA 12-20 16:22:36.486 D/AutofillManager( 2219): Fill dialog is enabled:false, hints=[]
+J3LA 12-20 16:22:36.549 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a28130
+J3LA 12-20 16:22:36.549 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a27170
+J3LA 12-20 16:22:36.549 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a2e1f0
+J3LA 12-20 16:22:36.549 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a34f70
+J3LA 12-20 16:22:36.549 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a2ce10
+J3LA 12-20 16:22:36.549 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a28790
+J3LA 12-20 16:22:36.550 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 16:22:36.616 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 16:22:36.682 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 16:22:36.749 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 16:22:36.816 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 16:22:36.883 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 16:22:37.016 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a31490
+J3LA 12-20 16:22:37.016 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a20b70
+J3LA 12-20 16:22:37.016 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a20b70
+J3LA 12-20 16:22:37.016 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a31490
+J3LA 12-20 16:22:37.082 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a35f30
+J3LA 12-20 16:22:37.082 W/TransactionTracing(  107): Could not find layer handle 0xb400fd6e42a35f30
 J3-opened YES
-J3LAUNCHL 12-20 16:00:54.774 W/BootstrapClass( 2291): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J3LAUNCHL 12-20 16:00:54.774 W/BootstrapClass( 2291): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J3LAUNCHL 12-20 16:00:54.775 D/vaultx-codec( 2291): self apk=null
-J3LAUNCHL 12-20 16:00:54.775 D/vaultx-codec( 2291): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J3LAUNCHL 12-20 16:00:54.775 D/vaultx-codec( 2291): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHL 12-20 16:00:54.844 D/BlackBoxCore( 2291): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@a9c56d0
-J3LAUNCHL 12-20 16:00:54.846 D/BlackBoxCore( 2268): getService: activity_manager, android.os.BinderProxy@9b4ed70
-J3LAUNCHL 12-20 16:00:54.847 D/BlackBoxCore( 2268): getService: job_manager, android.os.BinderProxy@70168e9
-J3LAUNCHL 12-20 16:00:54.847 D/BlackBoxCore( 2268): getService: package_manager, android.os.BinderProxy@6c6d96e
-J3LAUNCHL 12-20 16:00:54.847 D/BlackBoxCore( 2268): getService: storage_manager, android.os.BinderProxy@1fe480f
-J3LAUNCHL 12-20 16:00:54.847 D/BlackBoxCore( 2268): getService: user_manager, android.os.BinderProxy@dd3709c
-J3LAUNCHL 12-20 16:00:54.847 D/BlackBoxCore( 2268): getService: xposed_manager, android.os.BinderProxy@3feaaa5
-J3LAUNCHL 12-20 16:00:54.848 D/BlackBoxCore( 2268): getService: account_manager, android.os.BinderProxy@c0b1e7a
-J3LAUNCHL 12-20 16:00:54.848 D/BlackBoxCore( 2268): getService: location_manager, android.os.BinderProxy@61562b
-J3LAUNCHL 12-20 16:00:54.848 D/BlackBoxCore( 2268): getService: notification_manager, android.os.BinderProxy@1f4fa88
-J3LAUNCHL 12-20 16:01:04.002 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J3LAUNCHL 12-20 16:01:04.002 E/PackageSettings(  240): Failed to set packages.list SELinux context
-J3LAUNCHL 12-20 16:02:07.486 D/Settings( 2291): loaded Package: probe.codec
-J3LAUNCHL 12-20 16:02:11.507 I/ActivityTaskManager(  240): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
-J3LAUNCHL 12-20 16:02:11.775 D/CoreBackPreview(  240): Window{1333bd1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
-J3LAUNCHL 12-20 16:02:11.797 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +290ms
-J3LAUNCHL 12-20 16:02:24.443 D/CoreBackPreview(  240): Window{1333bd1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-J3LAUNCHL 12-20 16:02:24.443 W/InputManager-JNI(  240): Input channel object '1333bd1 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
-J3LAUNCHL 12-20 16:02:35.035 D/vaultx-launch( 2268): launchApk pkg=probe.codec
-J3LAUNCHL 12-20 16:02:35.037 D/vaultx-launch( 2268): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J3LAUNCHL 12-20 16:02:35.097 W/BootstrapClass( 2871): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J3LAUNCHL 12-20 16:02:35.097 W/BootstrapClass( 2871): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J3LAUNCHL 12-20 16:02:35.098 D/vaultx-codec( 2871): self apk=null
-J3LAUNCHL 12-20 16:02:35.098 D/vaultx-codec( 2871): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J3LAUNCHL 12-20 16:02:35.098 D/vaultx-codec( 2871): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHL 12-20 16:02:35.162 W/SettingsProvider(  240): call() with invalid method: 
-J3LAUNCHL 12-20 16:02:35.164 D/BlackBoxCore( 2871): getService: activity_manager, android.os.BinderProxy@beb1a73
-J3LAUNCHL 12-20 16:02:35.164 D/BlackBoxCore( 2871): getService: job_manager, android.os.BinderProxy@d1b7d30
-J3LAUNCHL 12-20 16:02:35.164 D/BlackBoxCore( 2871): getService: package_manager, android.os.BinderProxy@7f91da9
-J3LAUNCHL 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: storage_manager, android.os.BinderProxy@5d14f2e
-J3LAUNCHL 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: user_manager, android.os.BinderProxy@bd2eacf
-J3LAUNCHL 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: xposed_manager, android.os.BinderProxy@7733c5c
-J3LAUNCHL 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: account_manager, android.os.BinderProxy@39ceb65
-J3LAUNCHL 12-20 16:02:35.166 D/BlackBoxCore( 2871): getService: location_manager, android.os.BinderProxy@ea7303a
-J3LAUNCHL 12-20 16:02:35.166 D/BlackBoxCore( 2871): getService: notification_manager, android.os.BinderProxy@4bd64eb
-J3LAUNCHL 12-20 16:02:35.198 D/Pine    ( 2871): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
-J3LAUNCHL 12-20 16:02:35.199 D/BlackBoxLoader( 2871): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J3LAUNCHL 12-20 16:02:35.200 D/vaultx-codec( 2871): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@11727613 parent=java.lang.BootClassLoader@243120297
-J3LAUNCHL 12-20 16:02:35.200 D/vaultx-codec( 2871): self apk=null
-J3LAUNCHL 12-20 16:02:35.200 D/vaultx-codec( 2871): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J3LAUNCHL 12-20 16:02:35.201 D/vaultx-codec( 2871): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHL 12-20 16:02:35.202 D/vaultx-codec( 2871): injected into probe.codec: +1 element(s), now 2
-J3LAUNCHL 12-20 16:02:35.202 D/vaultx-codec( 2871): verify probe.codec: Hex loadable=false
-J3LAUNCHL 12-20 16:02:35.207 D/vaultx-codec( 2871): injected into probe.codec#retry: +1 element(s), now 3
-J3LAUNCHL 12-20 16:02:35.207 D/vaultx-codec( 2871): verify probe.codec retry: Hex loadable=false
-J3LAUNCHL 12-20 16:02:35.207 D/vaultx-codec( 2871): context loader for probe.codec=dalvik.system.PathClassLoader hexLoadable=true
-J3LAUNCHL 12-20 16:02:35.210 D/vaultx-codec( 2871): appLoader=dalvik.system.PathClassLoader@11727613 injected=dalvik.system.PathClassLoader@11727613 same=true hexLoadable=false
-J3LAUNCHL 12-20 16:02:35.211 W/SettingsProvider(  240): call() with invalid method: 
-J3LAUNCHL 12-20 16:02:35.211 D/BlackBoxLoader( 2871): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHL 12-20 16:02:35.211 D/BlackBoxLoader( 2871): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHF 12-20 16:01:56.299 I/AndroidRuntime( 2678): Leaving lock profiling enabled
-J3LAUNCHF 12-20 16:01:56.392 D/AndroidRuntime( 2678): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 16:01:57.410 D/AndroidRuntime( 2678): Shutting down VM
-J3LAUNCHF 12-20 16:01:58.585 D/AppsRepository( 2268): AppInfo(name=الآلة ٢, icon=android.graphics.drawable.BitmapDrawable@9c59955, packageName=top.niunaijun.blackboxa32.v2, sourceDir=/data/app/~~DMHJB
-J3LAUNCHF 12-20 16:02:05.486 D/AndroidRuntime( 2716): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3LAUNCHF 12-20 16:02:05.489 I/AndroidRuntime( 2716): Using default boot image
-J3LAUNCHF 12-20 16:02:05.489 I/AndroidRuntime( 2716): Leaving lock profiling enabled
-J3LAUNCHF 12-20 16:02:05.570 D/AndroidRuntime( 2716): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 16:02:06.587 D/AndroidRuntime( 2716): Shutting down VM
-J3LAUNCHF 12-20 16:02:07.481 E/PackageManagerCompat( 2291): native libs extracted for probe.codec
-J3LAUNCHF 12-20 16:02:07.486 D/Settings( 2291): loaded Package: probe.codec
-J3LAUNCHF 12-20 16:02:07.486 D/BroadcastManager( 2291): register: probe.codec, size: 0
-J3LAUNCHF 12-20 16:02:07.486 D/BPackageManagerService( 2291): onPackageInstalled: probe.codec, userId: 0
-J3LAUNCHF 12-20 16:02:21.562 D/AndroidRuntime( 2773): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3LAUNCHF 12-20 16:02:21.566 I/AndroidRuntime( 2773): Using default boot image
-J3LAUNCHF 12-20 16:02:21.566 I/AndroidRuntime( 2773): Leaving lock profiling enabled
-J3LAUNCHF 12-20 16:02:21.649 D/AndroidRuntime( 2773): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 16:02:22.915 D/AndroidRuntime( 2773): Shutting down VM
-J3LAUNCHF 12-20 16:02:30.865 D/AndroidRuntime( 2803): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3LAUNCHF 12-20 16:02:30.868 I/AndroidRuntime( 2803): Using default boot image
-J3LAUNCHF 12-20 16:02:30.869 I/AndroidRuntime( 2803): Leaving lock profiling enabled
-J3LAUNCHF 12-20 16:02:30.951 D/AndroidRuntime( 2803): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 16:02:31.969 D/AndroidRuntime( 2803): Shutting down VM
-J3LAUNCHF 12-20 16:02:33.067 D/AndroidRuntime( 2841): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3LAUNCHF 12-20 16:02:33.071 I/AndroidRuntime( 2841): Using default boot image
-J3LAUNCHF 12-20 16:02:33.071 I/AndroidRuntime( 2841): Leaving lock profiling enabled
-J3LAUNCHF 12-20 16:02:33.152 D/AndroidRuntime( 2841): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 16:02:34.170 D/AndroidRuntime( 2841): Shutting down VM
-J3LAUNCHF 12-20 16:02:35.035 D/vaultx-launch( 2268): launchApk pkg=probe.codec
-J3LAUNCHF 12-20 16:02:35.037 D/vaultx-launch( 2268): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J3LAUNCHF 12-20 16:02:35.037 I/ActivityTaskManager(  240): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
-J3LAUNCHF 12-20 16:02:35.067 D/ActivityStack( 2291): startActivityLocked : ActivityInfo{4c80cb6 probe.Probe}
-J3LAUNCHF 12-20 16:02:35.067 D/ActivityStack( 2291): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-J3LAUNCHF 12-20 16:02:35.068 D/CoreBackPreview(  240): Window{41d5948 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
-J3LAUNCHF 12-20 16:02:35.068 D/BProcessManager( 2291): initProcess: probe.codec
-J3LAUNCHF 12-20 16:02:35.097 W/BootstrapClass( 2871): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J3LAUNCHF 12-20 16:02:35.097 W/BootstrapClass( 2871): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J3LAUNCHF 12-20 16:02:35.098 D/vaultx-codec( 2871): self apk=null
-J3LAUNCHF 12-20 16:02:35.098 D/vaultx-codec( 2871): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J3LAUNCHF 12-20 16:02:35.098 D/vaultx-codec( 2871): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHF 12-20 16:02:35.121 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +83ms
-J3LAUNCHF 12-20 16:02:35.163 D/ActivityStack( 2291): ActivityInfo{4c80cb6 probe.Probe}, windowIsTranslucent: false
-J3LAUNCHF 12-20 16:02:35.164 I/ActivityTaskManager(  240): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
-J3LAUNCHF 12-20 16:02:35.164 D/BlackBoxCore( 2871): getService: activity_manager, android.os.BinderProxy@beb1a73
-J3LAUNCHF 12-20 16:02:35.164 D/BlackBoxCore( 2871): getService: job_manager, android.os.BinderProxy@d1b7d30
-J3LAUNCHF 12-20 16:02:35.164 D/BlackBoxCore( 2871): getService: package_manager, android.os.BinderProxy@7f91da9
-J3LAUNCHF 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: storage_manager, android.os.BinderProxy@5d14f2e
-J3LAUNCHF 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: user_manager, android.os.BinderProxy@bd2eacf
-J3LAUNCHF 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: xposed_manager, android.os.BinderProxy@7733c5c
-J3LAUNCHF 12-20 16:02:35.165 D/BlackBoxCore( 2871): getService: account_manager, android.os.BinderProxy@39ceb65
-J3LAUNCHF 12-20 16:02:35.166 D/BlackBoxCore( 2871): getService: location_manager, android.os.BinderProxy@ea7303a
-J3LAUNCHF 12-20 16:02:35.166 D/BlackBoxCore( 2871): getService: notification_manager, android.os.BinderProxy@4bd64eb
-J3LAUNCHF 12-20 16:02:35.166 D/PackageManagerStub( 2871): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
-J3LAUNCHF 12-20 16:02:35.178 D/ProxyActivityRecord( 2871): create: token=7a39eff7-9d2c-45a2-bcbf-d4a3d272ca82 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 16:02:35.181 D/PackageManagerStub( 2871): BBX-HIDE: system-app flag for probe.codec
-J3LAUNCHF 12-20 16:02:35.192 D/IOCore  ( 2871): BBX-PRIV: storage-denied probe.codec
-J3LAUNCHF 12-20 16:02:35.197 D/DeviceSpoof( 2871): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
-J3LAUNCHF 12-20 16:02:35.199 D/BlackBoxLoader( 2871): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J3LAUNCHF 12-20 16:02:35.199 W/ziparchive( 2871): Unable to open '/data/app/~~Zt4tZ-Tmzcvvlz5FzWFTPg==/probe.codec-ufu7LhKDQEYjcnVuUF7SHw==/base.dm': No such file or directory
-J3LAUNCHF 12-20 16:02:35.199 W/ziparchive( 2871): Unable to open '/data/app/~~Zt4tZ-Tmzcvvlz5FzWFTPg==/probe.codec-ufu7LhKDQEYjcnVuUF7SHw==/base.dm': No such file or directory
-J3LAUNCHF 12-20 16:02:35.200 D/vaultx-codec( 2871): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@11727613 parent=java.lang.BootClassLoader@243120297
-J3LAUNCHF 12-20 16:02:35.200 D/vaultx-codec( 2871): self apk=null
-J3LAUNCHF 12-20 16:02:35.200 D/vaultx-codec( 2871): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J3LAUNCHF 12-20 16:02:35.201 D/vaultx-codec( 2871): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHF 12-20 16:02:35.201 W/ziparchive( 2871): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
-J3LAUNCHF 12-20 16:02:35.202 D/vaultx-codec( 2871): injected into probe.codec: +1 element(s), now 2
-J3LAUNCHF 12-20 16:02:35.202 D/vaultx-codec( 2871): verify probe.codec: Hex loadable=false
-J3LAUNCHF 12-20 16:02:35.202 W/ziparchive( 2871): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
-J3LAUNCHF 12-20 16:02:35.207 D/vaultx-codec( 2871): injected into probe.codec#retry: +1 element(s), now 3
-J3LAUNCHF 12-20 16:02:35.207 D/vaultx-codec( 2871): verify probe.codec retry: Hex loadable=false
-J3LAUNCHF 12-20 16:02:35.207 D/vaultx-codec( 2871): context loader for probe.codec=dalvik.system.PathClassLoader hexLoadable=true
-J3LAUNCHF 12-20 16:02:35.210 D/vaultx-codec( 2871): appLoader=dalvik.system.PathClassLoader@11727613 injected=dalvik.system.PathClassLoader@11727613 same=true hexLoadable=false
-J3LAUNCHF 12-20 16:02:35.211 D/BlackBoxLoader( 2871): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHF 12-20 16:02:35.211 D/BlackBoxLoader( 2871): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHF 12-20 16:02:35.212 D/ProxyActivityRecord( 2871): create: token=7a39eff7-9d2c-45a2-bcbf-d4a3d272ca82 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 16:02:35.213 D/ActivityStack( 2291): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 16:02:35.217 D/AppInstrumentation( 2871): callActivityOnCreate: probe.Probe
-J3LAUNCHF 12-20 16:02:35.238 D/CoreBackPreview(  240): Window{3436dfd u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
-J3LAUNCHF 12-20 16:02:35.239 D/ActivityStack( 2291): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 16:02:35.576 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +406ms
-J3LAUNCHS     topResumedActivity=ActivityRecord{64c8153 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t9}
-SHOT J3-app bytes=48828
+J3LAUNCHL 12-20 16:20:55.889 W/BootstrapClass( 2241): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHL 12-20 16:20:55.889 W/BootstrapClass( 2241): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHL 12-20 16:20:55.891 D/vaultx-codec( 2241): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 16:20:55.891 D/vaultx-codec( 2241): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 16:20:55.956 D/BlackBoxCore( 2241): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@ec52194
+J3LAUNCHL 12-20 16:20:55.957 D/BlackBoxCore( 2219): getService: activity_manager, android.os.BinderProxy@bb07634
+J3LAUNCHL 12-20 16:20:55.958 D/BlackBoxCore( 2219): getService: job_manager, android.os.BinderProxy@e5e5c5d
+J3LAUNCHL 12-20 16:20:55.958 D/BlackBoxCore( 2219): getService: package_manager, android.os.BinderProxy@b3fd9d2
+J3LAUNCHL 12-20 16:20:55.958 D/BlackBoxCore( 2219): getService: storage_manager, android.os.BinderProxy@8f9eaa3
+J3LAUNCHL 12-20 16:20:55.958 D/BlackBoxCore( 2219): getService: user_manager, android.os.BinderProxy@4f8c1a0
+J3LAUNCHL 12-20 16:20:55.958 D/BlackBoxCore( 2219): getService: xposed_manager, android.os.BinderProxy@aa96159
+J3LAUNCHL 12-20 16:20:55.959 D/BlackBoxCore( 2219): getService: account_manager, android.os.BinderProxy@99dc11e
+J3LAUNCHL 12-20 16:20:55.959 D/BlackBoxCore( 2219): getService: location_manager, android.os.BinderProxy@4368dff
+J3LAUNCHL 12-20 16:20:55.959 D/BlackBoxCore( 2219): getService: notification_manager, android.os.BinderProxy@cb857cc
+J3LAUNCHL 12-20 16:21:05.062 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J3LAUNCHL 12-20 16:21:05.063 E/PackageSettings(  239): Failed to set packages.list SELinux context
+J3LAUNCHL 12-20 16:22:08.426 D/Settings( 2241): loaded Package: probe.codec
+J3LAUNCHL 12-20 16:22:12.417 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J3LAUNCHL 12-20 16:22:12.619 D/CoreBackPreview(  239): Window{dc25e5b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J3LAUNCHL 12-20 16:22:12.698 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +280ms
+J3LAUNCHL 12-20 16:22:25.353 D/CoreBackPreview(  239): Window{dc25e5b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J3LAUNCHL 12-20 16:22:25.354 W/InputManager-JNI(  239): Input channel object 'dc25e5b top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J3LAUNCHL 12-20 16:22:35.913 D/vaultx-launch( 2219): launchApk pkg=probe.codec
+J3LAUNCHL 12-20 16:22:35.914 D/vaultx-launch( 2219): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J3LAUNCHL 12-20 16:22:35.960 W/BootstrapClass( 2821): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHL 12-20 16:22:35.960 W/BootstrapClass( 2821): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHL 12-20 16:22:35.962 D/vaultx-codec( 2821): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 16:22:35.962 D/vaultx-codec( 2821): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 16:22:36.025 W/SettingsProvider(  239): call() with invalid method: 
+J3LAUNCHL 12-20 16:22:36.027 D/BlackBoxCore( 2821): getService: activity_manager, android.os.BinderProxy@c393fc7
+J3LAUNCHL 12-20 16:22:36.027 D/BlackBoxCore( 2821): getService: job_manager, android.os.BinderProxy@b8f9f4
+J3LAUNCHL 12-20 16:22:36.027 D/BlackBoxCore( 2821): getService: package_manager, android.os.BinderProxy@1a2f51d
+J3LAUNCHL 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: storage_manager, android.os.BinderProxy@a7f6392
+J3LAUNCHL 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: user_manager, android.os.BinderProxy@d801163
+J3LAUNCHL 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: xposed_manager, android.os.BinderProxy@a65c160
+J3LAUNCHL 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: account_manager, android.os.BinderProxy@e7ec619
+J3LAUNCHL 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: location_manager, android.os.BinderProxy@cac26de
+J3LAUNCHL 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: notification_manager, android.os.BinderProxy@6d860bf
+J3LAUNCHL 12-20 16:22:36.105 D/Pine    ( 2821): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
+J3LAUNCHL 12-20 16:22:36.106 D/BlackBoxLoader( 2821): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J3LAUNCHL 12-20 16:22:36.108 D/vaultx-codec( 2821): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@198548017 parent=java.lang.BootClassLoader@177250333
+J3LAUNCHL 12-20 16:22:36.109 D/vaultx-codec( 2821): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 16:22:36.109 D/vaultx-codec( 2821): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 16:22:36.110 D/vaultx-codec( 2821): injected into probe.codec: +1 element(s), now 2
+J3LAUNCHL 12-20 16:22:36.110 D/vaultx-codec( 2821): verify probe.codec: Hex loadable=false
+J3LAUNCHL 12-20 16:22:36.119 D/vaultx-codec( 2821): injected into probe.codec#retry: +1 element(s), now 3
+J3LAUNCHL 12-20 16:22:36.119 D/vaultx-codec( 2821): verify probe.codec retry: Hex loadable=false
+J3LAUNCHL 12-20 16:22:36.119 D/vaultx-codec( 2821): context loader for probe.codec=dalvik.system.PathClassLoader@201347899 hexLoadable=true
+J3LAUNCHL 12-20 16:22:36.121 D/vaultx-codec( 2821): appLoader=dalvik.system.PathClassLoader@198548017 injected=dalvik.system.PathClassLoader@198548017 same=true hexLoadable=false
+J3LAUNCHL 12-20 16:22:36.122 W/SettingsProvider(  239): call() with invalid method: 
+J3LAUNCHL 12-20 16:22:36.123 D/BlackBoxLoader( 2821): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHL 12-20 16:22:36.123 D/BlackBoxLoader( 2821): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 16:21:57.277 D/AndroidRuntime( 2630): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3LAUNCHF 12-20 16:21:57.280 I/AndroidRuntime( 2630): Using default boot image
+J3LAUNCHF 12-20 16:21:57.280 I/AndroidRuntime( 2630): Leaving lock profiling enabled
+J3LAUNCHF 12-20 16:21:57.357 D/AndroidRuntime( 2630): Calling main entry com.android.commands.uiautomator.Launcher
+J3LAUNCHF 12-20 16:21:58.374 D/AndroidRuntime( 2630): Shutting down VM
+J3LAUNCHF 12-20 16:21:59.560 D/AppsRepository( 2219): AppInfo(name=الآلة ٢, icon=android.graphics.drawable.BitmapDrawable@49b08c2, packageName=top.niunaijun.blackboxa32.v2, sourceDir=/data/app/~~V5qmR
+J3LAUNCHF 12-20 16:22:06.432 D/AndroidRuntime( 2667): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3LAUNCHF 12-20 16:22:06.435 I/AndroidRuntime( 2667): Using default boot image
+J3LAUNCHF 12-20 16:22:06.435 I/AndroidRuntime( 2667): Leaving lock profiling enabled
+J3LAUNCHF 12-20 16:22:06.510 D/AndroidRuntime( 2667): Calling main entry com.android.commands.uiautomator.Launcher
+J3LAUNCHF 12-20 16:22:07.528 D/AndroidRuntime( 2667): Shutting down VM
+J3LAUNCHF 12-20 16:22:08.420 E/PackageManagerCompat( 2241): native libs extracted for probe.codec
+J3LAUNCHF 12-20 16:22:08.426 D/Settings( 2241): loaded Package: probe.codec
+J3LAUNCHF 12-20 16:22:08.426 D/BroadcastManager( 2241): register: probe.codec, size: 0
+J3LAUNCHF 12-20 16:22:08.426 D/BPackageManagerService( 2241): onPackageInstalled: probe.codec, userId: 0
+J3LAUNCHF 12-20 16:22:22.488 D/AndroidRuntime( 2726): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3LAUNCHF 12-20 16:22:22.491 I/AndroidRuntime( 2726): Using default boot image
+J3LAUNCHF 12-20 16:22:22.491 I/AndroidRuntime( 2726): Leaving lock profiling enabled
+J3LAUNCHF 12-20 16:22:22.567 D/AndroidRuntime( 2726): Calling main entry com.android.commands.uiautomator.Launcher
+J3LAUNCHF 12-20 16:22:23.825 D/AndroidRuntime( 2726): Shutting down VM
+J3LAUNCHF 12-20 16:22:31.760 D/AndroidRuntime( 2756): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3LAUNCHF 12-20 16:22:31.763 I/AndroidRuntime( 2756): Using default boot image
+J3LAUNCHF 12-20 16:22:31.763 I/AndroidRuntime( 2756): Leaving lock profiling enabled
+J3LAUNCHF 12-20 16:22:31.841 D/AndroidRuntime( 2756): Calling main entry com.android.commands.uiautomator.Launcher
+J3LAUNCHF 12-20 16:22:32.858 D/AndroidRuntime( 2756): Shutting down VM
+J3LAUNCHF 12-20 16:22:33.946 D/AndroidRuntime( 2794): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3LAUNCHF 12-20 16:22:33.949 I/AndroidRuntime( 2794): Using default boot image
+J3LAUNCHF 12-20 16:22:33.949 I/AndroidRuntime( 2794): Leaving lock profiling enabled
+J3LAUNCHF 12-20 16:22:34.026 D/AndroidRuntime( 2794): Calling main entry com.android.commands.uiautomator.Launcher
+J3LAUNCHF 12-20 16:22:35.043 D/AndroidRuntime( 2794): Shutting down VM
+J3LAUNCHF 12-20 16:22:35.913 D/vaultx-launch( 2219): launchApk pkg=probe.codec
+J3LAUNCHF 12-20 16:22:35.914 D/vaultx-launch( 2219): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J3LAUNCHF 12-20 16:22:35.914 I/ActivityTaskManager(  239): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
+J3LAUNCHF 12-20 16:22:35.930 D/ActivityStack( 2241): startActivityLocked : ActivityInfo{c7aca9a probe.Probe}
+J3LAUNCHF 12-20 16:22:35.930 D/ActivityStack( 2241): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
+J3LAUNCHF 12-20 16:22:35.931 D/BProcessManager( 2241): initProcess: probe.codec
+J3LAUNCHF 12-20 16:22:35.931 D/CoreBackPreview(  239): Window{836e1e2 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
+J3LAUNCHF 12-20 16:22:35.960 W/BootstrapClass( 2821): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHF 12-20 16:22:35.960 W/BootstrapClass( 2821): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHF 12-20 16:22:35.962 D/vaultx-codec( 2821): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 16:22:35.962 D/vaultx-codec( 2821): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHF 12-20 16:22:35.964 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +49ms
+J3LAUNCHF 12-20 16:22:36.026 D/ActivityStack( 2241): ActivityInfo{c7aca9a probe.Probe}, windowIsTranslucent: false
+J3LAUNCHF 12-20 16:22:36.027 I/ActivityTaskManager(  239): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+J3LAUNCHF 12-20 16:22:36.027 D/BlackBoxCore( 2821): getService: activity_manager, android.os.BinderProxy@c393fc7
+J3LAUNCHF 12-20 16:22:36.027 D/BlackBoxCore( 2821): getService: job_manager, android.os.BinderProxy@b8f9f4
+J3LAUNCHF 12-20 16:22:36.027 D/BlackBoxCore( 2821): getService: package_manager, android.os.BinderProxy@1a2f51d
+J3LAUNCHF 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: storage_manager, android.os.BinderProxy@a7f6392
+J3LAUNCHF 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: user_manager, android.os.BinderProxy@d801163
+J3LAUNCHF 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: xposed_manager, android.os.BinderProxy@a65c160
+J3LAUNCHF 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: account_manager, android.os.BinderProxy@e7ec619
+J3LAUNCHF 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: location_manager, android.os.BinderProxy@cac26de
+J3LAUNCHF 12-20 16:22:36.028 D/BlackBoxCore( 2821): getService: notification_manager, android.os.BinderProxy@6d860bf
+J3LAUNCHF 12-20 16:22:36.028 D/PackageManagerStub( 2821): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+J3LAUNCHF 12-20 16:22:36.086 D/ProxyActivityRecord( 2821): create: token=f80c9a0a-6f7a-415f-8457-e0d0cb8cecf9 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 16:22:36.089 D/PackageManagerStub( 2821): BBX-HIDE: system-app flag for probe.codec
+J3LAUNCHF 12-20 16:22:36.100 D/IOCore  ( 2821): BBX-PRIV: storage-denied probe.codec
+J3LAUNCHF 12-20 16:22:36.105 D/DeviceSpoof( 2821): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+J3LAUNCHF 12-20 16:22:36.106 D/BlackBoxLoader( 2821): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J3LAUNCHF 12-20 16:22:36.107 W/ziparchive( 2821): Unable to open '/data/app/~~0c50q2YEFaqph5wrp4bmuw==/probe.codec-auIie4TOqe3x285onTyDmw==/base.dm': No such file or directory
+J3LAUNCHF 12-20 16:22:36.107 W/ziparchive( 2821): Unable to open '/data/app/~~0c50q2YEFaqph5wrp4bmuw==/probe.codec-auIie4TOqe3x285onTyDmw==/base.dm': No such file or directory
+J3LAUNCHF 12-20 16:22:36.108 D/vaultx-codec( 2821): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@198548017 parent=java.lang.BootClassLoader@177250333
+J3LAUNCHF 12-20 16:22:36.109 D/vaultx-codec( 2821): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 16:22:36.109 D/vaultx-codec( 2821): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHF 12-20 16:22:36.109 W/ziparchive( 2821): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
+J3LAUNCHF 12-20 16:22:36.110 D/vaultx-codec( 2821): injected into probe.codec: +1 element(s), now 2
+J3LAUNCHF 12-20 16:22:36.110 D/vaultx-codec( 2821): verify probe.codec: Hex loadable=false
+J3LAUNCHF 12-20 16:22:36.110 W/ziparchive( 2821): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
+J3LAUNCHF 12-20 16:22:36.119 D/vaultx-codec( 2821): injected into probe.codec#retry: +1 element(s), now 3
+J3LAUNCHF 12-20 16:22:36.119 D/vaultx-codec( 2821): verify probe.codec retry: Hex loadable=false
+J3LAUNCHF 12-20 16:22:36.119 D/vaultx-codec( 2821): context loader for probe.codec=dalvik.system.PathClassLoader@201347899 hexLoadable=true
+J3LAUNCHF 12-20 16:22:36.121 D/vaultx-codec( 2821): appLoader=dalvik.system.PathClassLoader@198548017 injected=dalvik.system.PathClassLoader@198548017 same=true hexLoadable=false
+J3LAUNCHF 12-20 16:22:36.123 D/BlackBoxLoader( 2821): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 16:22:36.123 D/BlackBoxLoader( 2821): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 16:22:36.123 D/ProxyActivityRecord( 2821): create: token=f80c9a0a-6f7a-415f-8457-e0d0cb8cecf9 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 16:22:36.125 D/ActivityStack( 2241): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 16:22:36.128 D/AppInstrumentation( 2821): callActivityOnCreate: probe.Probe
+J3LAUNCHF 12-20 16:22:36.147 D/CoreBackPreview(  239): Window{82c0690 u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
+J3LAUNCHF 12-20 16:22:36.148 D/ActivityStack( 2241): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 16:22:36.483 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +451ms
+J3LAUNCHS     topResumedActivity=ActivityRecord{15076ea u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t8}
+SHOT J3-app bytes=47480
 ---- UI J3-app ----
  TextView text='Codec Probe' desc='' id='' click=false bounds=[32,77][262,131]
  TextView text='Hex: MISSING
 java.lang.ClassNotFoundException: org.apache.co' desc='' id='' click=false bounds=[0,160][720,1184]
 J3-app-TEXT Codec Probe | Hex: MISSING
 java.lang.ClassNotFoundException: org.apache.commons.codec.binary.Hex
-Parent loader: java.lang.BootClassLoader@e7db8a9
+Parent loader: java.lang.BootClassLoader@a90a01d
 J3-HEX MISSING
 J4-uninstall: Success
 J4-still-installed: 0
@@ -303,12 +300,12 @@ J5-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J5-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J5-key-0 105,918
-TAP J5-key-1 275,1082
-TAP J5-key-2 445,754
-TAP J5-key-3 275,590
-TAP J5-key-4 105,590
-TAP J5-key-5 275,754
+TAP J5-key-0 445,918
+TAP J5-key-1 105,918
+TAP J5-key-2 275,918
+TAP J5-key-3 445,918
+TAP J5-key-4 105,918
+TAP J5-key-5 105,918
 TAP J5-eq 615,1082
 J5-VAULT-OPEN YES
 ---- UI J5-list ----
@@ -321,226 +318,222 @@ J5-VAULT-OPEN YES
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J5-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 J5-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J5L 12-20 16:02:30.865 D/AndroidRuntime( 2803): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 16:02:30.868 I/AndroidRuntime( 2803): Using default boot image
-J5L 12-20 16:02:30.869 I/AndroidRuntime( 2803): Leaving lock profiling enabled
-J5L 12-20 16:02:30.951 D/AndroidRuntime( 2803): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 16:02:31.969 D/AndroidRuntime( 2803): Shutting down VM
-J5L 12-20 16:02:33.067 D/AndroidRuntime( 2841): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 16:02:33.071 I/AndroidRuntime( 2841): Using default boot image
-J5L 12-20 16:02:33.071 I/AndroidRuntime( 2841): Leaving lock profiling enabled
-J5L 12-20 16:02:33.152 D/AndroidRuntime( 2841): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 16:02:34.170 D/AndroidRuntime( 2841): Shutting down VM
-J5L 12-20 16:02:51.444 D/AndroidRuntime( 2954): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 16:02:51.448 I/AndroidRuntime( 2954): Using default boot image
-J5L 12-20 16:02:51.448 I/AndroidRuntime( 2954): Leaving lock profiling enabled
-J5L 12-20 16:02:51.525 D/AndroidRuntime( 2954): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 16:02:52.543 D/AndroidRuntime( 2954): Shutting down VM
-J5L 12-20 16:03:07.705 D/AndroidRuntime( 3097): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 16:03:07.708 I/AndroidRuntime( 3097): Using default boot image
-J5L 12-20 16:03:07.708 I/AndroidRuntime( 3097): Leaving lock profiling enabled
-J5L 12-20 16:03:07.789 D/AndroidRuntime( 3097): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 16:03:08.806 D/AndroidRuntime( 3097): Shutting down VM
-J5L 12-20 16:03:25.932 D/AndroidRuntime( 3182): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 16:03:25.935 I/AndroidRuntime( 3182): Using default boot image
-J5L 12-20 16:03:25.935 I/AndroidRuntime( 3182): Leaving lock profiling enabled
-J5L 12-20 16:03:26.020 D/AndroidRuntime( 3182): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 16:03:27.038 D/AndroidRuntime( 3182): Shutting down VM
-J5L 12-20 16:03:30.959 D/AndroidRuntime( 3203): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 16:03:30.963 I/AndroidRuntime( 3203): Using default boot image
-J5L 12-20 16:03:30.963 I/AndroidRuntime( 3203): Leaving lock profiling enabled
-J5L 12-20 16:03:31.046 D/AndroidRuntime( 3203): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 16:03:32.062 D/AndroidRuntime( 3203): Shutting down VM
-SHOT J5-list-after-uninstall bytes=37798
+J5L 12-20 16:22:31.760 D/AndroidRuntime( 2756): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 16:22:31.763 I/AndroidRuntime( 2756): Using default boot image
+J5L 12-20 16:22:31.763 I/AndroidRuntime( 2756): Leaving lock profiling enabled
+J5L 12-20 16:22:31.841 D/AndroidRuntime( 2756): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 16:22:32.858 D/AndroidRuntime( 2756): Shutting down VM
+J5L 12-20 16:22:33.946 D/AndroidRuntime( 2794): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 16:22:33.949 I/AndroidRuntime( 2794): Using default boot image
+J5L 12-20 16:22:33.949 I/AndroidRuntime( 2794): Leaving lock profiling enabled
+J5L 12-20 16:22:34.026 D/AndroidRuntime( 2794): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 16:22:35.043 D/AndroidRuntime( 2794): Shutting down VM
+J5L 12-20 16:22:52.312 D/AndroidRuntime( 2905): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 16:22:52.315 I/AndroidRuntime( 2905): Using default boot image
+J5L 12-20 16:22:52.315 I/AndroidRuntime( 2905): Leaving lock profiling enabled
+J5L 12-20 16:22:52.391 D/AndroidRuntime( 2905): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 16:22:53.409 D/AndroidRuntime( 2905): Shutting down VM
+J5L 12-20 16:23:08.557 D/AndroidRuntime( 3048): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 16:23:08.560 I/AndroidRuntime( 3048): Using default boot image
+J5L 12-20 16:23:08.560 I/AndroidRuntime( 3048): Leaving lock profiling enabled
+J5L 12-20 16:23:08.638 D/AndroidRuntime( 3048): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 16:23:09.656 D/AndroidRuntime( 3048): Shutting down VM
+J5L 12-20 16:23:26.769 D/AndroidRuntime( 3133): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 16:23:26.772 I/AndroidRuntime( 3133): Using default boot image
+J5L 12-20 16:23:26.772 I/AndroidRuntime( 3133): Leaving lock profiling enabled
+J5L 12-20 16:23:26.848 D/AndroidRuntime( 3133): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 16:23:27.864 D/AndroidRuntime( 3133): Shutting down VM
+J5L 12-20 16:23:31.777 D/AndroidRuntime( 3154): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 16:23:31.780 I/AndroidRuntime( 3154): Using default boot image
+J5L 12-20 16:23:31.780 I/AndroidRuntime( 3154): Leaving lock profiling enabled
+J5L 12-20 16:23:31.857 D/AndroidRuntime( 3154): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 16:23:32.873 D/AndroidRuntime( 3154): Shutting down VM
+SHOT J5-list-after-uninstall bytes=37809
 J5-IN-LIST YES
-J5F 12-20 16:01:04.002 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 16:01:04.002 E/PackageSettings(  240): Failed to set packages.list SELinux context
-J5F 12-20 16:02:11.507 I/ActivityTaskManager(  240): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
-J5F 12-20 16:02:11.775 D/CoreBackPreview(  240): Window{1333bd1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
-J5F 12-20 16:02:11.797 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +290ms
-J5F 12-20 16:02:24.443 D/CoreBackPreview(  240): Window{1333bd1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-J5F 12-20 16:02:24.443 W/InputManager-JNI(  240): Input channel object '1333bd1 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
-J5F 12-20 16:02:35.162 W/SettingsProvider(  240): call() with invalid method: 
-J5F 12-20 16:02:35.211 W/SettingsProvider(  240): call() with invalid method: 
-J5F 12-20 16:02:59.469 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 16:02:59.470 E/PackageSettings(  240): Failed to set packages.list SELinux context
-J5F 12-20 16:03:01.691 W/BootstrapClass( 3057): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5F 12-20 16:03:01.691 W/BootstrapClass( 3057): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5F 12-20 16:03:01.693 D/vaultx-codec( 3057): self apk=null
-J5F 12-20 16:03:01.693 D/vaultx-codec( 3057): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J5F 12-20 16:03:01.693 D/vaultx-codec( 3057): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5F 12-20 16:03:01.763 D/Settings( 3057): loaded Package: probe.codec
-J5F 12-20 16:03:01.765 D/BlackBoxCore( 3057): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@5254ca6
-J5F 12-20 16:03:01.767 D/BlackBoxCore( 3037): getService: activity_manager, android.os.BinderProxy@d820aed
-J5F 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: job_manager, android.os.BinderProxy@10d22
-J5F 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: package_manager, android.os.BinderProxy@cbf23b3
-J5F 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: storage_manager, android.os.BinderProxy@9b4ed70
-J5F 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: user_manager, android.os.BinderProxy@70168e9
-J5F 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: xposed_manager, android.os.BinderProxy@6c6d96e
-J5F 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: account_manager, android.os.BinderProxy@1fe480f
-J5F 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: location_manager, android.os.BinderProxy@dd3709c
-J5F 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: notification_manager, android.os.BinderProxy@3feaaa5
-J5F 12-20 16:03:09.469 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 16:03:09.470 E/PackageSettings(  240): Failed to set packages.list SELinux context
+J5F 12-20 16:21:05.062 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 16:21:05.063 E/PackageSettings(  239): Failed to set packages.list SELinux context
+J5F 12-20 16:22:12.417 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J5F 12-20 16:22:12.619 D/CoreBackPreview(  239): Window{dc25e5b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J5F 12-20 16:22:12.698 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +280ms
+J5F 12-20 16:22:25.353 D/CoreBackPreview(  239): Window{dc25e5b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J5F 12-20 16:22:25.354 W/InputManager-JNI(  239): Input channel object 'dc25e5b top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J5F 12-20 16:22:36.025 W/SettingsProvider(  239): call() with invalid method: 
+J5F 12-20 16:22:36.122 W/SettingsProvider(  239): call() with invalid method: 
+J5F 12-20 16:23:00.330 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 16:23:00.330 E/PackageSettings(  239): Failed to set packages.list SELinux context
+J5F 12-20 16:23:02.547 W/BootstrapClass( 3010): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5F 12-20 16:23:02.547 W/BootstrapClass( 3010): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5F 12-20 16:23:02.549 D/vaultx-codec( 3010): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5F 12-20 16:23:02.550 D/vaultx-codec( 3010): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5F 12-20 16:23:02.623 D/Settings( 3010): loaded Package: probe.codec
+J5F 12-20 16:23:02.626 D/BlackBoxCore( 3010): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@2ddc78a
+J5F 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: activity_manager, android.os.BinderProxy@462ef21
+J5F 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: job_manager, android.os.BinderProxy@7820f46
+J5F 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: package_manager, android.os.BinderProxy@92c0507
+J5F 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: storage_manager, android.os.BinderProxy@bb07634
+J5F 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: user_manager, android.os.BinderProxy@e5e5c5d
+J5F 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: xposed_manager, android.os.BinderProxy@b3fd9d2
+J5F 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: account_manager, android.os.BinderProxy@8f9eaa3
+J5F 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: location_manager, android.os.BinderProxy@4f8c1a0
+J5F 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: notification_manager, android.os.BinderProxy@aa96159
+J5F 12-20 16:23:10.331 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 16:23:10.331 E/PackageSettings(  239): Failed to set packages.list SELinux context
 TAP J5-launch 89,308
 ---- UI J5-pin ----
  TextView text='Codec Probe' desc='' id='' click=false bounds=[32,77][262,131]
  TextView text='Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@e7db' desc='' id='' click=false bounds=[0,160][720,1184]
+Parent loader: java.lang.BootClassLoader@a90a' desc='' id='' click=false bounds=[0,160][720,1184]
 J5-pin-TEXT Codec Probe | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@e7db8a9
+Parent loader: java.lang.BootClassLoader@a90a01d
 J5-pin-edit none
 J5-opened YES
-J5LAUNCHL 12-20 16:01:04.002 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J5LAUNCHL 12-20 16:01:04.002 E/PackageSettings(  240): Failed to set packages.list SELinux context
-J5LAUNCHL 12-20 16:02:11.507 I/ActivityTaskManager(  240): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
-J5LAUNCHL 12-20 16:02:11.775 D/CoreBackPreview(  240): Window{1333bd1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
-J5LAUNCHL 12-20 16:02:11.797 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +290ms
-J5LAUNCHL 12-20 16:02:24.443 D/CoreBackPreview(  240): Window{1333bd1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-J5LAUNCHL 12-20 16:02:24.443 W/InputManager-JNI(  240): Input channel object '1333bd1 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
-J5LAUNCHL 12-20 16:02:35.162 W/SettingsProvider(  240): call() with invalid method: 
-J5LAUNCHL 12-20 16:02:35.211 W/SettingsProvider(  240): call() with invalid method: 
-J5LAUNCHL 12-20 16:02:59.469 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J5LAUNCHL 12-20 16:02:59.470 E/PackageSettings(  240): Failed to set packages.list SELinux context
-J5LAUNCHL 12-20 16:03:01.691 W/BootstrapClass( 3057): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5LAUNCHL 12-20 16:03:01.691 W/BootstrapClass( 3057): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5LAUNCHL 12-20 16:03:01.693 D/vaultx-codec( 3057): self apk=null
-J5LAUNCHL 12-20 16:03:01.693 D/vaultx-codec( 3057): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J5LAUNCHL 12-20 16:03:01.693 D/vaultx-codec( 3057): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHL 12-20 16:03:01.763 D/Settings( 3057): loaded Package: probe.codec
-J5LAUNCHL 12-20 16:03:01.765 D/BlackBoxCore( 3057): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@5254ca6
-J5LAUNCHL 12-20 16:03:01.767 D/BlackBoxCore( 3037): getService: activity_manager, android.os.BinderProxy@d820aed
-J5LAUNCHL 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: job_manager, android.os.BinderProxy@10d22
-J5LAUNCHL 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: package_manager, android.os.BinderProxy@cbf23b3
-J5LAUNCHL 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: storage_manager, android.os.BinderProxy@9b4ed70
-J5LAUNCHL 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: user_manager, android.os.BinderProxy@70168e9
-J5LAUNCHL 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: xposed_manager, android.os.BinderProxy@6c6d96e
-J5LAUNCHL 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: account_manager, android.os.BinderProxy@1fe480f
-J5LAUNCHL 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: location_manager, android.os.BinderProxy@dd3709c
-J5LAUNCHL 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: notification_manager, android.os.BinderProxy@3feaaa5
-J5LAUNCHL 12-20 16:03:09.469 E/PackageSettings(  240): Failed to get SELinux context for /data/system/packages.list
-J5LAUNCHL 12-20 16:03:09.470 E/PackageSettings(  240): Failed to set packages.list SELinux context
-J5LAUNCHL 12-20 16:03:33.164 D/vaultx-launch( 3037): launchApk pkg=probe.codec
-J5LAUNCHL 12-20 16:03:33.166 D/vaultx-launch( 3037): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J5LAUNCHL 12-20 16:03:33.216 W/BootstrapClass( 3248): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5LAUNCHL 12-20 16:03:33.216 W/BootstrapClass( 3248): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5LAUNCHL 12-20 16:03:33.217 D/vaultx-codec( 3248): self apk=null
-J5LAUNCHL 12-20 16:03:33.218 D/vaultx-codec( 3248): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J5LAUNCHL 12-20 16:03:33.218 D/vaultx-codec( 3248): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHL 12-20 16:03:33.284 W/SettingsProvider(  240): call() with invalid method: 
-J5LAUNCHL 12-20 16:03:33.286 D/BlackBoxCore( 3248): getService: activity_manager, android.os.BinderProxy@beb1a73
-J5LAUNCHL 12-20 16:03:33.286 D/BlackBoxCore( 3248): getService: job_manager, android.os.BinderProxy@d1b7d30
-J5LAUNCHL 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: package_manager, android.os.BinderProxy@7f91da9
-J5LAUNCHL 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: storage_manager, android.os.BinderProxy@5d14f2e
-J5LAUNCHL 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: user_manager, android.os.BinderProxy@bd2eacf
-J5LAUNCHL 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: xposed_manager, android.os.BinderProxy@7733c5c
-J5LAUNCHL 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: account_manager, android.os.BinderProxy@39ceb65
-J5LAUNCHL 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: location_manager, android.os.BinderProxy@ea7303a
-J5LAUNCHL 12-20 16:03:33.288 D/BlackBoxCore( 3248): getService: notification_manager, android.os.BinderProxy@4bd64eb
-J5LAUNCHL 12-20 16:03:33.312 D/Pine    ( 3248): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
-J5LAUNCHL 12-20 16:03:33.313 D/BlackBoxLoader( 3248): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J5LAUNCHL 12-20 16:03:33.315 D/vaultx-codec( 3248): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@250133490 parent=java.lang.BootClassLoader@243120297
-J5LAUNCHL 12-20 16:03:33.316 D/vaultx-codec( 3248): self apk=null
-J5LAUNCHL 12-20 16:03:33.316 D/vaultx-codec( 3248): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J5LAUNCHL 12-20 16:03:33.316 D/vaultx-codec( 3248): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHL 12-20 16:03:33.316 D/vaultx-codec( 3248): injected into probe.codec: +1 element(s), now 2
-J5LAUNCHL 12-20 16:03:33.317 D/vaultx-codec( 3248): verify probe.codec: Hex loadable=true
-J5LAUNCHL 12-20 16:03:33.317 D/vaultx-codec( 3248): context loader for probe.codec=dalvik.system.PathClassLoader hexLoadable=true
-J5LAUNCHL 12-20 16:03:33.320 D/vaultx-codec( 3248): appLoader=dalvik.system.PathClassLoader@250133490 injected=dalvik.system.PathClassLoader@250133490 same=true hexLoadable=true
-J5LAUNCHL 12-20 16:03:33.321 W/SettingsProvider(  240): call() with invalid method: 
-J5LAUNCHL 12-20 16:03:33.321 D/BlackBoxLoader( 3248): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHL 12-20 16:03:33.321 D/BlackBoxLoader( 3248): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHF 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: job_manager, android.os.BinderProxy@10d22
-J5LAUNCHF 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: package_manager, android.os.BinderProxy@cbf23b3
-J5LAUNCHF 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: storage_manager, android.os.BinderProxy@9b4ed70
-J5LAUNCHF 12-20 16:03:01.768 D/BlackBoxCore( 3037): getService: user_manager, android.os.BinderProxy@70168e9
-J5LAUNCHF 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: xposed_manager, android.os.BinderProxy@6c6d96e
-J5LAUNCHF 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: account_manager, android.os.BinderProxy@1fe480f
-J5LAUNCHF 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: location_manager, android.os.BinderProxy@dd3709c
-J5LAUNCHF 12-20 16:03:01.769 D/BlackBoxCore( 3037): getService: notification_manager, android.os.BinderProxy@3feaaa5
-J5LAUNCHF 12-20 16:03:07.705 D/AndroidRuntime( 3097): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5LAUNCHF 12-20 16:03:07.708 I/AndroidRuntime( 3097): Using default boot image
-J5LAUNCHF 12-20 16:03:07.708 I/AndroidRuntime( 3097): Leaving lock profiling enabled
-J5LAUNCHF 12-20 16:03:07.789 D/AndroidRuntime( 3097): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 16:03:08.806 D/AndroidRuntime( 3097): Shutting down VM
-J5LAUNCHF 12-20 16:03:21.920 E/PackageManagerCompat( 3057): native libs extracted for probe.codec
-J5LAUNCHF 12-20 16:03:25.932 D/AndroidRuntime( 3182): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5LAUNCHF 12-20 16:03:25.935 I/AndroidRuntime( 3182): Using default boot image
-J5LAUNCHF 12-20 16:03:25.935 I/AndroidRuntime( 3182): Leaving lock profiling enabled
-J5LAUNCHF 12-20 16:03:26.020 D/AndroidRuntime( 3182): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 16:03:27.038 D/AndroidRuntime( 3182): Shutting down VM
-J5LAUNCHF 12-20 16:03:30.959 D/AndroidRuntime( 3203): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5LAUNCHF 12-20 16:03:30.963 I/AndroidRuntime( 3203): Using default boot image
-J5LAUNCHF 12-20 16:03:30.963 I/AndroidRuntime( 3203): Leaving lock profiling enabled
-J5LAUNCHF 12-20 16:03:31.046 D/AndroidRuntime( 3203): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 16:03:32.062 D/AndroidRuntime( 3203): Shutting down VM
-J5LAUNCHF 12-20 16:03:33.164 D/vaultx-launch( 3037): launchApk pkg=probe.codec
-J5LAUNCHF 12-20 16:03:33.166 D/vaultx-launch( 3037): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J5LAUNCHF 12-20 16:03:33.166 I/ActivityTaskManager(  240): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
-J5LAUNCHF 12-20 16:03:33.186 D/ActivityStack( 3057): startActivityLocked : ActivityInfo{bd2eacf probe.Probe}
-J5LAUNCHF 12-20 16:03:33.186 D/ActivityStack( 3057): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-J5LAUNCHF 12-20 16:03:33.187 D/CoreBackPreview(  240): Window{c1275eb u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
-J5LAUNCHF 12-20 16:03:33.187 D/BProcessManager( 3057): initProcess: probe.codec
-J5LAUNCHF 12-20 16:03:33.216 W/BootstrapClass( 3248): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5LAUNCHF 12-20 16:03:33.216 W/BootstrapClass( 3248): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5LAUNCHF 12-20 16:03:33.217 D/vaultx-codec( 3248): self apk=null
-J5LAUNCHF 12-20 16:03:33.218 D/vaultx-codec( 3248): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J5LAUNCHF 12-20 16:03:33.218 D/vaultx-codec( 3248): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHF 12-20 16:03:33.255 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +88ms
-J5LAUNCHF 12-20 16:03:33.285 D/ActivityStack( 3057): ActivityInfo{bd2eacf probe.Probe}, windowIsTranslucent: false
-J5LAUNCHF 12-20 16:03:33.286 I/ActivityTaskManager(  240): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
-J5LAUNCHF 12-20 16:03:33.286 D/BlackBoxCore( 3248): getService: activity_manager, android.os.BinderProxy@beb1a73
-J5LAUNCHF 12-20 16:03:33.286 D/BlackBoxCore( 3248): getService: job_manager, android.os.BinderProxy@d1b7d30
-J5LAUNCHF 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: package_manager, android.os.BinderProxy@7f91da9
-J5LAUNCHF 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: storage_manager, android.os.BinderProxy@5d14f2e
-J5LAUNCHF 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: user_manager, android.os.BinderProxy@bd2eacf
-J5LAUNCHF 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: xposed_manager, android.os.BinderProxy@7733c5c
-J5LAUNCHF 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: account_manager, android.os.BinderProxy@39ceb65
-J5LAUNCHF 12-20 16:03:33.287 D/BlackBoxCore( 3248): getService: location_manager, android.os.BinderProxy@ea7303a
-J5LAUNCHF 12-20 16:03:33.288 D/BlackBoxCore( 3248): getService: notification_manager, android.os.BinderProxy@4bd64eb
-J5LAUNCHF 12-20 16:03:33.288 D/PackageManagerStub( 3248): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
-J5LAUNCHF 12-20 16:03:33.293 D/ProxyActivityRecord( 3248): create: token=14af6bc5-1c97-4d5e-b2b6-5288bf9736a0 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 16:03:33.296 D/PackageManagerStub( 3248): BBX-HIDE: system-app flag for probe.codec
-J5LAUNCHF 12-20 16:03:33.304 E/StorageManagerService(  240): Couldn't find package to fixup app dir /storage/emulated/0/Android/data/probe.codec/cache
-J5LAUNCHF 12-20 16:03:33.304 E/StorageManagerService(  240): android.content.pm.PackageManager$NameNotFoundException: probe.codec
-J5LAUNCHF 12-20 16:03:33.305 D/IOCore  ( 3248): BBX-PRIV: storage-denied probe.codec
-J5LAUNCHF 12-20 16:03:33.311 D/DeviceSpoof( 3248): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
-J5LAUNCHF 12-20 16:03:33.313 D/BlackBoxLoader( 3248): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J5LAUNCHF 12-20 16:03:33.313 W/ziparchive( 3248): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.dm': No such file or directory
-J5LAUNCHF 12-20 16:03:33.314 W/PackageManager(  240): Loading a package that does not exist for the calling user. package=probe.codec, user=0
-J5LAUNCHF 12-20 16:03:33.315 D/vaultx-codec( 3248): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@250133490 parent=java.lang.BootClassLoader@243120297
-J5LAUNCHF 12-20 16:03:33.316 D/vaultx-codec( 3248): self apk=null
-J5LAUNCHF 12-20 16:03:33.316 D/vaultx-codec( 3248): try apk=/data/app/~~DMHJBLbOG4XEzOvR34smqA==/top.niunaijun.blackboxa32.v2-qeSnsFtK8tiOBpEQI3rv2Q==/base.apk
-J5LAUNCHF 12-20 16:03:33.316 D/vaultx-codec( 3248): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHF 12-20 16:03:33.316 W/PackageManager(  240): Loading a package that does not exist for the calling user. package=probe.codec, user=0
-J5LAUNCHF 12-20 16:03:33.316 D/vaultx-codec( 3248): injected into probe.codec: +1 element(s), now 2
-J5LAUNCHF 12-20 16:03:33.317 D/vaultx-codec( 3248): verify probe.codec: Hex loadable=true
-J5LAUNCHF 12-20 16:03:33.317 D/vaultx-codec( 3248): context loader for probe.codec=dalvik.system.PathClassLoader hexLoadable=true
-J5LAUNCHF 12-20 16:03:33.320 D/vaultx-codec( 3248): appLoader=dalvik.system.PathClassLoader@250133490 injected=dalvik.system.PathClassLoader@250133490 same=true hexLoadable=true
-J5LAUNCHF 12-20 16:03:33.321 D/BlackBoxLoader( 3248): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHF 12-20 16:03:33.321 D/BlackBoxLoader( 3248): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHF 12-20 16:03:33.322 D/ProxyActivityRecord( 3248): create: token=14af6bc5-1c97-4d5e-b2b6-5288bf9736a0 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 16:03:33.323 D/ActivityStack( 3057): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 16:03:33.335 D/AppInstrumentation( 3248): callActivityOnCreate: probe.Probe
-J5LAUNCHF 12-20 16:03:33.357 D/CoreBackPreview(  240): Window{398c1a8 u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
-J5LAUNCHF 12-20 16:03:33.358 D/ActivityStack( 3057): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 16:03:33.717 I/ActivityTaskManager(  240): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +426ms
-J5LAUNCHF 12-20 16:03:39.246 D/AndroidRuntime( 3290): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5LAUNCHF 12-20 16:03:39.250 I/AndroidRuntime( 3290): Using default boot image
-J5LAUNCHF 12-20 16:03:39.250 I/AndroidRuntime( 3290): Leaving lock profiling enabled
-J5LAUNCHF 12-20 16:03:39.334 D/AndroidRuntime( 3290): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 16:03:40.353 D/AndroidRuntime( 3290): Shutting down VM
-J5LAUNCHS     topResumedActivity=ActivityRecord{fe1958d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t11}
-SHOT J5-app bytes=35270
+J5LAUNCHL 12-20 16:21:05.062 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J5LAUNCHL 12-20 16:21:05.063 E/PackageSettings(  239): Failed to set packages.list SELinux context
+J5LAUNCHL 12-20 16:22:12.417 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J5LAUNCHL 12-20 16:22:12.619 D/CoreBackPreview(  239): Window{dc25e5b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J5LAUNCHL 12-20 16:22:12.698 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +280ms
+J5LAUNCHL 12-20 16:22:25.353 D/CoreBackPreview(  239): Window{dc25e5b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J5LAUNCHL 12-20 16:22:25.354 W/InputManager-JNI(  239): Input channel object 'dc25e5b top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J5LAUNCHL 12-20 16:22:36.025 W/SettingsProvider(  239): call() with invalid method: 
+J5LAUNCHL 12-20 16:22:36.122 W/SettingsProvider(  239): call() with invalid method: 
+J5LAUNCHL 12-20 16:23:00.330 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J5LAUNCHL 12-20 16:23:00.330 E/PackageSettings(  239): Failed to set packages.list SELinux context
+J5LAUNCHL 12-20 16:23:02.547 W/BootstrapClass( 3010): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHL 12-20 16:23:02.547 W/BootstrapClass( 3010): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHL 12-20 16:23:02.549 D/vaultx-codec( 3010): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 16:23:02.550 D/vaultx-codec( 3010): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 16:23:02.623 D/Settings( 3010): loaded Package: probe.codec
+J5LAUNCHL 12-20 16:23:02.626 D/BlackBoxCore( 3010): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@2ddc78a
+J5LAUNCHL 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: activity_manager, android.os.BinderProxy@462ef21
+J5LAUNCHL 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: job_manager, android.os.BinderProxy@7820f46
+J5LAUNCHL 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: package_manager, android.os.BinderProxy@92c0507
+J5LAUNCHL 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: storage_manager, android.os.BinderProxy@bb07634
+J5LAUNCHL 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: user_manager, android.os.BinderProxy@e5e5c5d
+J5LAUNCHL 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: xposed_manager, android.os.BinderProxy@b3fd9d2
+J5LAUNCHL 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: account_manager, android.os.BinderProxy@8f9eaa3
+J5LAUNCHL 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: location_manager, android.os.BinderProxy@4f8c1a0
+J5LAUNCHL 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: notification_manager, android.os.BinderProxy@aa96159
+J5LAUNCHL 12-20 16:23:10.331 E/PackageSettings(  239): Failed to get SELinux context for /data/system/packages.list
+J5LAUNCHL 12-20 16:23:10.331 E/PackageSettings(  239): Failed to set packages.list SELinux context
+J5LAUNCHL 12-20 16:23:33.949 D/vaultx-launch( 2989): launchApk pkg=probe.codec
+J5LAUNCHL 12-20 16:23:33.950 D/vaultx-launch( 2989): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J5LAUNCHL 12-20 16:23:34.005 W/BootstrapClass( 3200): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHL 12-20 16:23:34.005 W/BootstrapClass( 3200): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHL 12-20 16:23:34.006 D/vaultx-codec( 3200): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 16:23:34.006 D/vaultx-codec( 3200): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 16:23:34.070 W/SettingsProvider(  239): call() with invalid method: 
+J5LAUNCHL 12-20 16:23:34.071 D/BlackBoxCore( 3200): getService: activity_manager, android.os.BinderProxy@c393fc7
+J5LAUNCHL 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: job_manager, android.os.BinderProxy@b8f9f4
+J5LAUNCHL 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: package_manager, android.os.BinderProxy@1a2f51d
+J5LAUNCHL 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: storage_manager, android.os.BinderProxy@a7f6392
+J5LAUNCHL 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: user_manager, android.os.BinderProxy@d801163
+J5LAUNCHL 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: xposed_manager, android.os.BinderProxy@a65c160
+J5LAUNCHL 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: account_manager, android.os.BinderProxy@e7ec619
+J5LAUNCHL 12-20 16:23:34.073 D/BlackBoxCore( 3200): getService: location_manager, android.os.BinderProxy@cac26de
+J5LAUNCHL 12-20 16:23:34.073 D/BlackBoxCore( 3200): getService: notification_manager, android.os.BinderProxy@6d860bf
+J5LAUNCHL 12-20 16:23:34.096 D/Pine    ( 3200): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
+J5LAUNCHL 12-20 16:23:34.097 D/BlackBoxLoader( 3200): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J5LAUNCHL 12-20 16:23:34.099 D/vaultx-codec( 3200): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@30655766 parent=java.lang.BootClassLoader@177250333
+J5LAUNCHL 12-20 16:23:34.099 D/vaultx-codec( 3200): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 16:23:34.100 D/vaultx-codec( 3200): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 16:23:34.100 D/vaultx-codec( 3200): injected into probe.codec: +1 element(s), now 2
+J5LAUNCHL 12-20 16:23:34.100 D/vaultx-codec( 3200): verify probe.codec: Hex loadable=true
+J5LAUNCHL 12-20 16:23:34.100 D/vaultx-codec( 3200): context loader for probe.codec=dalvik.system.PathClassLoader@201347899 hexLoadable=true
+J5LAUNCHL 12-20 16:23:34.103 D/vaultx-codec( 3200): appLoader=dalvik.system.PathClassLoader@30655766 injected=dalvik.system.PathClassLoader@30655766 same=true hexLoadable=true
+J5LAUNCHL 12-20 16:23:34.104 W/SettingsProvider(  239): call() with invalid method: 
+J5LAUNCHL 12-20 16:23:34.104 D/BlackBoxLoader( 3200): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHL 12-20 16:23:34.104 D/BlackBoxLoader( 3200): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 16:23:02.626 D/BlackBoxCore( 3010): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@2ddc78a
+J5LAUNCHF 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: activity_manager, android.os.BinderProxy@462ef21
+J5LAUNCHF 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: job_manager, android.os.BinderProxy@7820f46
+J5LAUNCHF 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: package_manager, android.os.BinderProxy@92c0507
+J5LAUNCHF 12-20 16:23:02.629 D/BlackBoxCore( 2989): getService: storage_manager, android.os.BinderProxy@bb07634
+J5LAUNCHF 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: user_manager, android.os.BinderProxy@e5e5c5d
+J5LAUNCHF 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: xposed_manager, android.os.BinderProxy@b3fd9d2
+J5LAUNCHF 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: account_manager, android.os.BinderProxy@8f9eaa3
+J5LAUNCHF 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: location_manager, android.os.BinderProxy@4f8c1a0
+J5LAUNCHF 12-20 16:23:02.630 D/BlackBoxCore( 2989): getService: notification_manager, android.os.BinderProxy@aa96159
+J5LAUNCHF 12-20 16:23:08.557 D/AndroidRuntime( 3048): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 16:23:08.560 I/AndroidRuntime( 3048): Using default boot image
+J5LAUNCHF 12-20 16:23:08.560 I/AndroidRuntime( 3048): Leaving lock profiling enabled
+J5LAUNCHF 12-20 16:23:08.638 D/AndroidRuntime( 3048): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 16:23:09.656 D/AndroidRuntime( 3048): Shutting down VM
+J5LAUNCHF 12-20 16:23:22.761 E/PackageManagerCompat( 3010): native libs extracted for probe.codec
+J5LAUNCHF 12-20 16:23:26.769 D/AndroidRuntime( 3133): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 16:23:26.772 I/AndroidRuntime( 3133): Using default boot image
+J5LAUNCHF 12-20 16:23:26.772 I/AndroidRuntime( 3133): Leaving lock profiling enabled
+J5LAUNCHF 12-20 16:23:26.848 D/AndroidRuntime( 3133): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 16:23:27.864 D/AndroidRuntime( 3133): Shutting down VM
+J5LAUNCHF 12-20 16:23:31.777 D/AndroidRuntime( 3154): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 16:23:31.780 I/AndroidRuntime( 3154): Using default boot image
+J5LAUNCHF 12-20 16:23:31.780 I/AndroidRuntime( 3154): Leaving lock profiling enabled
+J5LAUNCHF 12-20 16:23:31.857 D/AndroidRuntime( 3154): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 16:23:32.873 D/AndroidRuntime( 3154): Shutting down VM
+J5LAUNCHF 12-20 16:23:33.949 D/vaultx-launch( 2989): launchApk pkg=probe.codec
+J5LAUNCHF 12-20 16:23:33.950 D/vaultx-launch( 2989): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J5LAUNCHF 12-20 16:23:33.951 I/ActivityTaskManager(  239): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
+J5LAUNCHF 12-20 16:23:33.972 D/CoreBackPreview(  239): Window{63c9630 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
+J5LAUNCHF 12-20 16:23:33.972 D/ActivityStack( 3010): startActivityLocked : ActivityInfo{d801163 probe.Probe}
+J5LAUNCHF 12-20 16:23:33.972 D/ActivityStack( 3010): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
+J5LAUNCHF 12-20 16:23:33.973 D/BProcessManager( 3010): initProcess: probe.codec
+J5LAUNCHF 12-20 16:23:34.005 W/BootstrapClass( 3200): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHF 12-20 16:23:34.005 W/BootstrapClass( 3200): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHF 12-20 16:23:34.006 D/vaultx-codec( 3200): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 16:23:34.006 D/vaultx-codec( 3200): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHF 12-20 16:23:34.031 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +79ms
+J5LAUNCHF 12-20 16:23:34.070 D/ActivityStack( 3010): ActivityInfo{d801163 probe.Probe}, windowIsTranslucent: false
+J5LAUNCHF 12-20 16:23:34.071 I/ActivityTaskManager(  239): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+J5LAUNCHF 12-20 16:23:34.071 D/BlackBoxCore( 3200): getService: activity_manager, android.os.BinderProxy@c393fc7
+J5LAUNCHF 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: job_manager, android.os.BinderProxy@b8f9f4
+J5LAUNCHF 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: package_manager, android.os.BinderProxy@1a2f51d
+J5LAUNCHF 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: storage_manager, android.os.BinderProxy@a7f6392
+J5LAUNCHF 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: user_manager, android.os.BinderProxy@d801163
+J5LAUNCHF 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: xposed_manager, android.os.BinderProxy@a65c160
+J5LAUNCHF 12-20 16:23:34.072 D/BlackBoxCore( 3200): getService: account_manager, android.os.BinderProxy@e7ec619
+J5LAUNCHF 12-20 16:23:34.073 D/BlackBoxCore( 3200): getService: location_manager, android.os.BinderProxy@cac26de
+J5LAUNCHF 12-20 16:23:34.073 D/BlackBoxCore( 3200): getService: notification_manager, android.os.BinderProxy@6d860bf
+J5LAUNCHF 12-20 16:23:34.073 D/PackageManagerStub( 3200): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+J5LAUNCHF 12-20 16:23:34.077 D/ProxyActivityRecord( 3200): create: token=a871ec03-f529-46de-ac15-0c927aaec724 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 16:23:34.080 D/PackageManagerStub( 3200): BBX-HIDE: system-app flag for probe.codec
+J5LAUNCHF 12-20 16:23:34.090 E/StorageManagerService(  239): Couldn't find package to fixup app dir /storage/emulated/0/Android/data/probe.codec/cache
+J5LAUNCHF 12-20 16:23:34.090 E/StorageManagerService(  239): android.content.pm.PackageManager$NameNotFoundException: probe.codec
+J5LAUNCHF 12-20 16:23:34.091 D/IOCore  ( 3200): BBX-PRIV: storage-denied probe.codec
+J5LAUNCHF 12-20 16:23:34.095 D/DeviceSpoof( 3200): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+J5LAUNCHF 12-20 16:23:34.097 D/BlackBoxLoader( 3200): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J5LAUNCHF 12-20 16:23:34.097 W/ziparchive( 3200): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.dm': No such file or directory
+J5LAUNCHF 12-20 16:23:34.098 W/PackageManager(  239): Loading a package that does not exist for the calling user. package=probe.codec, user=0
+J5LAUNCHF 12-20 16:23:34.099 D/vaultx-codec( 3200): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@30655766 parent=java.lang.BootClassLoader@177250333
+J5LAUNCHF 12-20 16:23:34.099 D/vaultx-codec( 3200): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 16:23:34.100 D/vaultx-codec( 3200): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHF 12-20 16:23:34.100 W/PackageManager(  239): Loading a package that does not exist for the calling user. package=probe.codec, user=0
+J5LAUNCHF 12-20 16:23:34.100 D/vaultx-codec( 3200): injected into probe.codec: +1 element(s), now 2
+J5LAUNCHF 12-20 16:23:34.100 D/vaultx-codec( 3200): verify probe.codec: Hex loadable=true
+J5LAUNCHF 12-20 16:23:34.100 D/vaultx-codec( 3200): context loader for probe.codec=dalvik.system.PathClassLoader@201347899 hexLoadable=true
+J5LAUNCHF 12-20 16:23:34.103 D/vaultx-codec( 3200): appLoader=dalvik.system.PathClassLoader@30655766 injected=dalvik.system.PathClassLoader@30655766 same=true hexLoadable=true
+J5LAUNCHF 12-20 16:23:34.104 D/BlackBoxLoader( 3200): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 16:23:34.104 D/BlackBoxLoader( 3200): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 16:23:34.104 D/ProxyActivityRecord( 3200): create: token=a871ec03-f529-46de-ac15-0c927aaec724 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 16:23:34.106 D/ActivityStack( 3010): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 16:23:34.112 D/AppInstrumentation( 3200): callActivityOnCreate: probe.Probe
+J5LAUNCHF 12-20 16:23:34.132 D/CoreBackPreview(  239): Window{69bd8e u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$P
+J5LAUNCHF 12-20 16:23:34.133 D/ActivityStack( 3010): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 16:23:34.480 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +404ms
+J5LAUNCHF 12-20 16:23:40.022 D/AndroidRuntime( 3243): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 16:23:40.025 I/AndroidRuntime( 3243): Using default boot image
+J5LAUNCHF 12-20 16:23:40.025 I/AndroidRuntime( 3243): Leaving lock profiling enabled
+J5LAUNCHF 12-20 16:23:40.104 D/AndroidRuntime( 3243): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 16:23:41.121 D/AndroidRuntime( 3243): Shutting down VM
+J5LAUNCHS     topResumedActivity=ActivityRecord{f3f1bdb u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t10}
+SHOT J5-app bytes=34442
 ---- UI J5-app ----
  TextView text='Codec Probe' desc='' id='' click=false bounds=[32,77][262,131]
  TextView text='Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@e7db' desc='' id='' click=false bounds=[0,160][720,1184]
+Parent loader: java.lang.BootClassLoader@a90a' desc='' id='' click=false bounds=[0,160][720,1184]
 J5-app-TEXT Codec Probe | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@e7db8a9
+Parent loader: java.lang.BootClassLoader@a90a01d
 J5-HEX FOUND
-J5-FOCUS mCurrentFocus=Window{398c1a8 u0 probe.codec/probe.Probe}   mFocusedApp=ActivityRecord{fe1958d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.Proxy
-J5-TOP     topResumedActivity=ActivityRecord{fe1958d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t11} 
+J5-FOCUS mCurrentFocus=Window{69bd8e u0 probe.codec/probe.Probe}   mFocusedApp=ActivityRecord{f3f1bdb u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyA
+J5-TOP     topResumedActivity=ActivityRecord{f3f1bdb u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t10} 
 ---- UI W1-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
@@ -564,12 +557,12 @@ J5-TOP     topResumedActivity=ActivityRecord{fe1958d u0 top.niunaijun.blackboxa3
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W1-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W1-unlock-key-0 105,918
-TAP W1-unlock-key-1 275,1082
-TAP W1-unlock-key-2 445,754
-TAP W1-unlock-key-3 275,590
-TAP W1-unlock-key-4 105,590
-TAP W1-unlock-key-5 275,754
+TAP W1-unlock-key-0 445,918
+TAP W1-unlock-key-1 105,918
+TAP W1-unlock-key-2 275,918
+TAP W1-unlock-key-3 445,918
+TAP W1-unlock-key-4 105,918
+TAP W1-unlock-key-5 105,918
 TAP W1-unlock-eq 615,1082
 W1-unlock-VAULT-OPEN YES
 ---- UI W1-list0 ----
@@ -617,12 +610,12 @@ TAP W1-pick 416,501
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W1-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W1-reunlock-key-0 105,918
-TAP W1-reunlock-key-1 275,1082
-TAP W1-reunlock-key-2 445,754
-TAP W1-reunlock-key-3 275,590
-TAP W1-reunlock-key-4 105,590
-TAP W1-reunlock-key-5 275,754
+TAP W1-reunlock-key-0 445,918
+TAP W1-reunlock-key-1 105,918
+TAP W1-reunlock-key-2 275,918
+TAP W1-reunlock-key-3 445,918
+TAP W1-reunlock-key-4 105,918
+TAP W1-reunlock-key-5 105,918
 TAP W1-reunlock-eq 615,1082
 W1-reunlock-VAULT-OPEN YES
 ---- UI W1-list2 ----
@@ -638,7 +631,7 @@ W1-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Pro
 W1-IN-LIST YES
 TAP W1-launch 270,308
 W1-opened YES
-SHOT W1-app bytes=58674
+SHOT W1-app bytes=58653
 ---- UI W1-app ----
  View text='Meta Terms and Privacy Policy' desc='Meta Terms and Privacy Policy' id='' click=false bounds=[32,72][688,200]
  View text='By continuing, you agree to the Meta Terms and Privacy Polic' desc='By continuing, you agree to the Meta Ter' id='' click=false bounds=[32,200][688,370]
@@ -648,22 +641,12 @@ SHOT W1-app bytes=58674
  Button text='' desc='Continue' id='' click=true bounds=[32,1080][688,1152]
  View text='Continue' desc='Continue' id='' click=false bounds=[299,1095][421,1137]
 W1-TEXT Meta Terms and Privacy Policy | By continuing, you agree to the Meta Terms and Privacy Policy. Meta uses a service that is preinstalled to auto-update apps, which you can turn off at any time. Learn more | Meta Terms | Privacy Policy | Learn more | Continue | Continue
-W1-FOCUS mCurrentFocus=Window{54c5e09 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{3d47a14 u0 top.niunaijun.blackboxa32.v2/top.niuna
-W1-FATAL 12-20 16:05:30.364 D/AndroidRuntime( 3817): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-W1-FATAL 12-20 16:05:30.368 I/AndroidRuntime( 3817): Using default boot image
-W1-FATAL 12-20 16:05:30.368 I/AndroidRuntime( 3817): Leaving lock profiling enabled
-W1-FATAL 12-20 16:05:30.449 D/AndroidRuntime( 3817): Calling main entry com.android.commands.uiautomator.Launcher
-W1-FATAL 12-20 16:05:31.466 D/AndroidRuntime( 3817): Shutting down VM
-W1-FATAL 12-20 16:05:35.386 D/AndroidRuntime( 3838): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-W1-FATAL 12-20 16:05:35.390 I/AndroidRuntime( 3838): Using default boot image
-W1-FATAL 12-20 16:05:35.390 I/AndroidRuntime( 3838): Leaving lock profiling enabled
-W1-FATAL 12-20 16:05:35.470 D/AndroidRuntime( 3838): Calling main entry com.android.commands.uiautomator.Launcher
-W1-FATAL 12-20 16:05:36.487 D/AndroidRuntime( 3838): Shutting down VM
-W1-FATAL 12-20 16:05:54.599 D/AndroidRuntime( 4071): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-W1-FATAL 12-20 16:05:54.602 I/AndroidRuntime( 4071): Using default boot image
-W1-FATAL 12-20 16:05:54.602 I/AndroidRuntime( 4071): Leaving lock profiling enabled
-W1-FATAL 12-20 16:05:54.682 D/AndroidRuntime( 4071): Calling main entry com.android.commands.uiautomator.Launcher
-W1-FATAL 12-20 16:05:55.699 D/AndroidRuntime( 4071): Shutting down VM
+W1-FOCUS mCurrentFocus=Window{bbf1f02 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{e1c36a8 u0 top.niunaijun.blackboxa32.v2/top.niuna
+TAP W1-s0 360,1116
+SHOT W1-s0 bytes=56214
+W1-s0-TEXT Select language, English (US) | English (US) | Facebook Lite from Meta | Mobile number or email | Password | Log in | Log in | Forgot password? | Forgot password? | Create new account | Create new account
+W1-s0-FOCUS mCurrentFocus=Window{bbf1f02 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{e1c36a8 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t1
+W1-s0-FATALS 0
 ---- UI W2-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
@@ -687,12 +670,12 @@ W1-FATAL 12-20 16:05:55.699 D/AndroidRuntime( 4071): Shutting down VM
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W2-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W2-unlock-key-0 105,918
-TAP W2-unlock-key-1 275,1082
-TAP W2-unlock-key-2 445,754
-TAP W2-unlock-key-3 275,590
-TAP W2-unlock-key-4 105,590
-TAP W2-unlock-key-5 275,754
+TAP W2-unlock-key-0 445,918
+TAP W2-unlock-key-1 105,918
+TAP W2-unlock-key-2 275,918
+TAP W2-unlock-key-3 445,918
+TAP W2-unlock-key-4 105,918
+TAP W2-unlock-key-5 105,918
 TAP W2-unlock-eq 615,1082
 W2-unlock-VAULT-OPEN YES
 ---- UI W2-list0 ----
@@ -741,12 +724,12 @@ TAP W2-pick 416,373
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W2-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W2-reunlock-key-0 105,918
-TAP W2-reunlock-key-1 275,1082
-TAP W2-reunlock-key-2 445,754
-TAP W2-reunlock-key-3 275,590
-TAP W2-reunlock-key-4 105,590
-TAP W2-reunlock-key-5 275,754
+TAP W2-reunlock-key-0 445,918
+TAP W2-reunlock-key-1 105,918
+TAP W2-reunlock-key-2 275,918
+TAP W2-reunlock-key-3 445,918
+TAP W2-reunlock-key-4 105,918
+TAP W2-reunlock-key-5 105,918
 TAP W2-reunlock-eq 615,1082
 W2-reunlock-VAULT-OPEN YES
 ---- UI W2-list2 ----
@@ -763,29 +746,24 @@ W2-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Pro
 W2-IN-LIST YES
 TAP W2-launch 449,308
 W2-opened YES
-SHOT W2-app bytes=112271
+SHOT W2-app bytes=112311
 ---- UI W2-app ----
  TextView text='Alert' desc='' id='com.whatsapp:id/alertTitle' click=false bounds=[114,441][216,506]
  TextView text='You have a custom ROM installed. Custom ROMs can cause probl' desc='' id='android:id/message' click=false bounds=[66,538][654,675]
  Button text='OK' desc='' id='android:id/button2' click=true bounds=[282,703][410,799]
  Button text='More info' desc='' id='android:id/button1' click=true bounds=[410,703][606,799]
 W2-TEXT Alert | You have a custom ROM installed. Custom ROMs can cause problems with WhatsApp and are unsupported by our customer service team. | OK | More info
-W2-FOCUS mCurrentFocus=Window{6ed166d u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{a191517 u0 top.niunaijun.blackboxa32.v2/top.niunai
-W2-FATAL 12-20 16:07:36.477 D/AndroidRuntime( 4549): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-W2-FATAL 12-20 16:07:36.480 I/AndroidRuntime( 4549): Using default boot image
-W2-FATAL 12-20 16:07:36.480 I/AndroidRuntime( 4549): Leaving lock profiling enabled
-W2-FATAL 12-20 16:07:36.560 D/AndroidRuntime( 4549): Calling main entry com.android.commands.uiautomator.Launcher
-W2-FATAL 12-20 16:07:37.579 D/AndroidRuntime( 4549): Shutting down VM
-W2-FATAL 12-20 16:07:41.492 D/AndroidRuntime( 4570): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-W2-FATAL 12-20 16:07:41.496 I/AndroidRuntime( 4570): Using default boot image
-W2-FATAL 12-20 16:07:41.496 I/AndroidRuntime( 4570): Leaving lock profiling enabled
-W2-FATAL 12-20 16:07:41.575 D/AndroidRuntime( 4570): Calling main entry com.android.commands.uiautomator.Launcher
-W2-FATAL 12-20 16:07:42.592 D/AndroidRuntime( 4570): Shutting down VM
-W2-FATAL 12-20 16:08:00.709 D/AndroidRuntime( 4771): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-W2-FATAL 12-20 16:08:00.712 I/AndroidRuntime( 4771): Using default boot image
-W2-FATAL 12-20 16:08:00.712 I/AndroidRuntime( 4771): Leaving lock profiling enabled
-W2-FATAL 12-20 16:08:00.795 D/AndroidRuntime( 4771): Calling main entry com.android.commands.uiautomator.Launcher
-W2-FATAL 12-20 16:08:01.814 D/AndroidRuntime( 4771): Shutting down VM
+W2-FOCUS mCurrentFocus=Window{ab59bc u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{adca036 u0 top.niunaijun.blackboxa32.v2/top.niunaij
+TAP W2-s0 346,751
+SHOT W2-s0 bytes=103576
+W2-s0-TEXT Welcome to WhatsApp | Read our Privacy Policy. Tap "Agree and continue" to accept the Terms of Service. WhatsApp will verify your account and may send account-related SMS messages. Learn more | Privacy Policy | Terms of Service | Learn more | English | Agree and continue | More options | Accessibility
+W2-s0-FOCUS mCurrentFocus=Window{b44549c u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{adca036 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t14
+W2-s0-FATALS 0
+TAP W2-s1 360,1178
+SHOT W2-s1 bytes=91491
+W2-s1-TEXT Log into WhatsApp | Scan the QR code to link this device to an existing WhatsApp account. Learn more | 1. | Open WhatsApp on your phone | 2. | On Android tap Menu ‌ · On iPhone go to Settings | 3. | Tap Linked devices, then Link a device | 4. | Scan the QR code to confirm | 5. | Keep both apps open while your chats load | QR code | More options
+W2-s1-FOCUS mCurrentFocus=Window{966af03 u0 com.whatsapp/com.whatsapp.companionmode.registration.ui.RegisterAsCompanionActivity}   mFocusedApp=ActivityRecord{4c74514 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.
+W2-s1-FATALS 0
 K1-start
 ---- UI K1-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -810,18 +788,18 @@ K1-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 K1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP K1-key-0 105,918
-TAP K1-key-1 275,1082
-TAP K1-key-2 445,754
-TAP K1-key-3 275,590
-TAP K1-key-4 105,590
-TAP K1-key-5 275,754
+TAP K1-key-0 445,918
+TAP K1-key-1 105,918
+TAP K1-key-2 275,918
+TAP K1-key-3 445,918
+TAP K1-key-4 105,918
+TAP K1-key-5 105,918
 TAP K1-eq 615,1082
 K1-VAULT-OPEN YES
 TAP K1-settings 558,104
 K1-scroll0-TEXT Apps and permissions | WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | probe.codec
 K1-scroll1-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | probe.codec#0 → SM-A145F (a0202f74ecd64315) | com.facebook.lite#0 → SM-A145F (b3fa097a7e062e3c) | Spaces | Spaces: 1 | S
-TAP K1-newspace 360,971
+TAP K1-newspace 360,921
 ---- UI K1-after-new ----
  TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
  TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
@@ -839,7 +817,7 @@ TAP K1-newspace 360,971
  TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,1075][680,1146]
  TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,1146][680,1184]
 K1-after-new-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked
-SHOT K1-after-new bytes=76567
+SHOT K1-after-new bytes=76478
 ---- UI K1-list0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -852,5 +830,5 @@ SHOT K1-after-new bytes=76567
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | TODO
 K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | TODO
-SHOT K1-space0 bytes=47112
+SHOT K1-space0 bytes=47128
 ########## DONE ##########
