@@ -1673,6 +1673,36 @@ def media_open(tag):
     return dump(tag + "-page")
 
 
+def media_unlock(tag):
+    """Unlock the vault, dumping before every digit so a reshuffled keypad still works."""
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    r = dump(tag + "-calc")
+    if find_id(r, "btnEq") is None:
+        log(tag + "-no-keypad")
+        return dump(tag + "-v0")
+    for i, d in enumerate(PIN):
+        rd = dump(tag + "-d%d" % i)
+        h = find_id(rd, "btn" + d)
+        if h:
+            tap(h[0][0], h[0][1], tag + "-k%d" % i)
+        else:
+            log(tag + "-key%d-missing" % i)
+        time.sleep(0.6)
+    rd = dump(tag + "-pre-eq")
+    log(tag + "-display " + top_text(rd)[:140])
+    eq = find_id(rd, "btnEq")
+    if eq:
+        tap(eq[0][0], eq[0][1], tag + "-eq")
+    for w in range(10):
+        time.sleep(2)
+        if "view.main.MainActivity" in current_focus():
+            log(tag + "-VAULT-OPEN YES")
+            return dump(tag + "-vault")
+    log(tag + "-VAULT-OPEN NO focus=" + current_focus().replace("\n", " ")[:160])
+    return None
+
+
 def media_downloads(tag):
     log(tag + "-dl " + shell("ls -l /sdcard/Download").replace("\n", " ; ")[:900])
     newf = shell("ls -t /sdcard/Download | head -6").replace("\n", " ")
@@ -1709,7 +1739,11 @@ def media_test(tag="M"):
     shell("am start -n %s" % CALC)
     time.sleep(6)
     setup_pin_if_needed(tag + "-setup")
-    rv = unlock(tag + "-u")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u")
+    if rv is None:
+        rv = media_unlock(tag + "-u2")
     if rv is None:
         log(tag + "-vault-fail")
         return
