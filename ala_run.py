@@ -1106,6 +1106,10 @@ def ala43_suite():
             log("J5L " + l[:190])
         shot("J5-list-after-uninstall")
         log("J5-IN-LIST " + ("YES" if find(rv, r"codec") else "NO"))
+        lcf = shell("logcat -d -v time | grep -E 'Settings|vaultx|PmResolve|BlackBox' | tail -100")
+        save("ala-j5-filtered.txt", lcf)
+        for l in lcf.splitlines()[-60:]:
+            log("J5F " + l[:190])
         row = find(rv, r"codec")
         if row:
             tap(row[0][0], row[0][1], "J5-launch")
