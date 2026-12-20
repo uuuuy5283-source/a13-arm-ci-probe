@@ -1660,7 +1660,7 @@ def media_test(tag="M"):
     log(tag + "-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in media-test.enc -out /tmp/media.zip -pass env:CUE_KEY 2>&1").strip()[:200])
     local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip 2>&1")
     shell("mkdir -p /sdcard/Download/mediatest")
-    for f in ("index.html", "one.html", "ala-big-1600x1200.png", "ala-small-120x90.png", "ala-clip-6s.mp4"):
+    for f in ("index.html", "one.html", "hls.html", "ala-big-1600x1200.png", "ala-small-120x90.png", "ala-clip-6s.mp4", "ala-stream.m3u8", "ala-hls-0.ts"):
         run(["push", "/tmp/media/" + f, "/sdcard/Download/mediatest/" + f])
     log(tag + "-pushed " + shell("ls -l /sdcard/Download/mediatest").replace("\n", " ; ")[:300])
     log(tag + "-webview-pkgs " + shell("pm list packages | grep -i -E 'webview|chrome'").replace("package:", "").replace("\n", " ")[:200])
@@ -1723,6 +1723,29 @@ def media_test(tag="M"):
             time.sleep(8)
             shot(tag + "-one-after")
             log(tag + "-one-files " + shell("ls -t /sdcard/Download | head -4").replace("\n", " ")[:200])
+    # HLS page: fetch the playlist so the catcher can see the m3u8
+    et3 = find_class(dump(tag + "-p3"), "EditText")
+    if et3:
+        tap(et3[0][0], et3[0][1], tag + "-urlbar3")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(90):
+            shell("input keyevent 67")
+        shell("input text 'file:///sdcard/Download/mediatest/hls.html'")
+        time.sleep(1)
+        shell("input keyevent 66")
+        time.sleep(12)
+        r3 = dump(tag + "-hls")
+        log(tag + "-hls-TEXT " + top_text(r3)[:500])
+        shot(tag + "-hls")
+        b3 = badge_node(r3)
+        log(tag + "-badge-hls " + (str(b3) if b3 else "none"))
+        if b3:
+            tap(b3[0][0], b3[0][1], tag + "-badge-hls-tap")
+            time.sleep(10)
+            shot(tag + "-hls-after")
+            log(tag + "-hls-files " + shell("ls -l /sdcard/Download | tail -5").replace("\n", " ; ")[:400])
+        crashlog(tag + "-hls")
     lc2 = shell("logcat -d -v time | grep -E 'vaultx-media' | tail -60")
     save("ala-media.txt", lc2)
     for l in lc2.splitlines()[-40:]:
