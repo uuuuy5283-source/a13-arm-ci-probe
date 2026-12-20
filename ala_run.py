@@ -1598,6 +1598,11 @@ except SystemExit:
     raise
 except Exception as e:
     log("ALA-SUITE-EXC " + repr(e)[:400])
+g = shell("logcat -d -v time | grep -E 'vaultx-appops|wifi.getConnectionInfo|vaultx-codec' | tail -250")
+save("ala-greps.txt", g)
+log("G-COUNT " + str(len(g.splitlines())))
+for l in g.splitlines()[-80:]:
+    log("G " + l[:190])
 lc = shell("logcat -d -v time")
 save("ala-logcat-full.txt", lc)
 log("########## DONE ##########")
