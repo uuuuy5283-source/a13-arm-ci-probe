@@ -1086,6 +1086,29 @@ def ala43_suite():
             shell("input keyevent 4")
             time.sleep(3)
 
+        # 1b) can the imported app be launched while the original is still installed?
+        r3 = dump("J3-launch0")
+        row3 = find(r3, r"codec")
+        if row3:
+            tap(row3[0][0], row3[0][1], "J3-launch")
+            o3 = False
+            for w in range(8):
+                time.sleep(5)
+                if "view.main.MainActivity" not in current_focus():
+                    o3 = True
+                    break
+            log("J3-opened " + ("YES" if o3 else "NO"))
+            time.sleep(6)
+            shot("J3-app")
+            rp3 = dump("J3-app")
+            show(rp3, "J3-app")
+            log("J3-app-TEXT " + top_text(rp3)[:300])
+            log("J3-HEX " + ("FOUND" if find(rp3, r"FOUND") else ("MISSING" if find(rp3, r"MISSING") else "unknown")))
+            shell("input keyevent 4")
+            time.sleep(3)
+            shell("input keyevent 4")
+            time.sleep(3)
+
     # 2) uninstall the original from the device
     log("J4-uninstall: " + shell("pm uninstall probe.codec").strip()[:120])
     log("J4-still-installed: " + shell("pm list packages probe.codec | wc -l").strip())
