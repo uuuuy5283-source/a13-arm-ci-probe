@@ -2,34 +2,24 @@
 adb devices: 
 boot_completed='1'
 13 sdk=33
-########## ALA (vc41, 8 items) ##########
-ALA-install: Performing Streamed Install
+########## ALA vc42 SUITE ##########
+I0-install: Performing Streamed Install
 Success
-ALA-md5: 3d9ee951618fed8be5d6fe64cb8ef2da
-ALA-state: versionCode=42 minSdk=21 targetSdk=30 ;     versionName=2.3.5
-ALA-push: /tmp/apk/codec-probe.apk: 1 file pushed, 0 skipped. 90.4 MB/s (8615 bytes in 0.000s)
-ALA-ITEM1-start
-SHOT A1-calc bytes=29331
----- UI A1 ----
+I0-md5: 3d9ee951618fed8be5d6fe64cb8ef2da
+I0-state: versionCode=42 minSdk=21 targetSdk=30 ;     versionName=2.3.5
+I0-push-codec: /tmp/apk/codec-probe.apk: 1 file pushed, 0 skipped. 26.1 MB/s (8615 bytes in 0.000s)
+I0-push-identity: /tmp/apk/identity-probe.apk: 1 file pushed, 0 skipped. 116.3 MB/s (12711 bytes in 0.000s)
+---- UI I1-first ----
  TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
  EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
  EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
  Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
-A1-TEXT Set vault PIN | PIN (4-8 digits) | Confirm PIN | SAVE
-A1-KEYS 
-A1-FATAL 0
-ALA-ITEM2-start
----- UI A2-setup1 ----
- TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
- EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
- EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
- Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
-A2-setup1-TEXT Set vault PIN | PIN (4-8 digits) | Confirm PIN | SAVE
-TAP A2-pin1-1 360,539
-TAP A2-pin2-1 360,654
-A2-filled1-TEXT Set vault PIN | •••••• | •••••• | SAVE
-TAP A2-save-1 360,796
----- UI A2-after1 ----
+TAP I1-pin1 360,539
+TAP I1-pin2 360,654
+I1-FILLED Set vault PIN | •••••• | •••••• | SAVE
+TAP I1-save 360,796
+I1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+---- UI I1-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
@@ -51,9 +41,11 @@ TAP A2-save-1 360,796
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A2-after1-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-A2-PIN random, not logged
----- UI A1b-calc ----
+I1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+I1-ORDER-OK YES
+SHOT I1-calculator bytes=53424
+I1-FATAL 0
+---- UI I2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
@@ -75,9 +67,68 @@ A2-PIN random, not logged
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A1b-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-A1b-KEYS C,7,8,9,4,5,6,1,2,3,0,=,+,×,÷,%
----- UI A2-calc ----
+I2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP I2-key-0 445,918
+TAP I2-key-1 275,590
+TAP I2-key-2 275,590
+TAP I2-key-3 275,1082
+TAP I2-key-4 275,1082
+TAP I2-key-5 105,754
+TAP I2-eq 615,1082
+I2-VAULT-OPEN YES
+I2-VAULT OPEN
+SHOT I2-vault bytes=51510
+I2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+I3-start
+TAP I3-fab 616,1080
+---- UI I3-picker ----
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
+ TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
+ TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
+ TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
+ TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
+I3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2
+---- UI I3-p0 ----
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
+ TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
+ TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
+ TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
+ TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
+---- UI I3-p1 ----
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
+ TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
+ TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
+ TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
+ TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
+---- UI I3-p2 ----
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
+ TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
+ TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
+ TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
+ TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
+---- UI I3-p3 ----
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
+ TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
+ TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
+ TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
+ TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
+SHOT I3-after-import bytes=34354
+---- UI I3-after-import ----
+ ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
+ TextView text='Installed App' desc='' id='' click=false bounds=[144,77][385,131]
+ TextView text='CHOOSE' desc='' id='top.niunaijun.blackboxa32.v2:id/list_choose' click=true bounds=[467,56][624,152]
+ TextView text='' desc='Filter' id='top.niunaijun.blackboxa32.v2:id/list_search' click=true bounds=[624,56][720,152]
+ TextView text='الآلة ٢' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[128,183][704,226]
+ TextView text='top.niunaijun.blackboxa32.v2' desc='' id='top.niunaijun.blackboxa32.v2:id/packageName' click=false bounds=[128,226][704,264]
+I3-after-import-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2
+I3: probe row not in list
+I7-start
+---- UI I7-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
@@ -99,80 +150,18 @@ A1b-KEYS C,7,8,9,4,5,6,1,2,3,0,=,+,×,÷,%
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A2-calc-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP A2-key-0 445,590
-TAP A2-key-1 105,918
-TAP A2-key-2 445,590
-TAP A2-key-3 275,590
-TAP A2-key-4 275,918
-TAP A2-key-5 105,918
-A2-typed-TEXT 919821 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP A2-eq 615,1082
-A2-LOGCAT-LINES 83
-A2L 12-20 04:21:38.158 D/AndroidRuntime( 2245): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 04:21:39.173 D/AndroidRuntime( 2245): Shutting down VM
-A2L 12-20 04:21:40.167 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-A2L 12-20 04:21:44.470 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-A2L 12-20 04:21:45.545 D/AndroidRuntime( 2313): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 04:21:45.548 I/AndroidRuntime( 2313): Using default boot image
-A2L 12-20 04:21:45.548 I/AndroidRuntime( 2313): Leaving lock profiling enabled
-A2L 12-20 04:21:45.624 D/AndroidRuntime( 2313): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 04:21:46.703 D/AndroidRuntime( 2313): Shutting down VM
-A2L 12-20 04:21:47.564 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 10077
-A2L 12-20 04:21:47.837 D/CoreBackPreview(  239): Window{4606e6 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity}: Setting back callback OnBackInvokedCallback
-A2L 12-20 04:21:47.921 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity: +357ms
-A2L 12-20 04:21:48.565 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback null
-A2L 12-20 04:21:48.566 W/InputManager-JNI(  239): Input channel object '9da4676 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity (client)' was disposed without fi
-A2L 12-20 04:21:55.978 W/.blackboxa32.v2( 1928): Cleared Reference was only reachable from finalizer (only reported once)
-A2L 12-20 04:21:56.630 D/AndroidRuntime( 2367): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 04:21:56.633 I/AndroidRuntime( 2367): Using default boot image
-A2L 12-20 04:21:56.633 I/AndroidRuntime( 2367): Leaving lock profiling enabled
-A2L 12-20 04:21:56.710 D/AndroidRuntime( 2367): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 04:21:57.725 D/AndroidRuntime( 2367): Shutting down VM
-A2L 12-20 04:21:58.632 D/AndroidRuntime( 2388): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 04:21:58.635 I/AndroidRuntime( 2388): Using default boot image
-A2L 12-20 04:21:58.635 I/AndroidRuntime( 2388): Leaving lock profiling enabled
-A2L 12-20 04:21:58.712 D/AndroidRuntime( 2388): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 04:21:59.728 D/AndroidRuntime( 2388): Shutting down VM
-A2L 12-20 04:22:00.579 I/ActivityTaskManager(  239): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
-A2L 12-20 04:22:07.655 D/AndroidRuntime( 2420): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 04:22:07.658 I/AndroidRuntime( 2420): Using default boot image
-A2L 12-20 04:22:07.658 I/AndroidRuntime( 2420): Leaving lock profiling enabled
-A2L 12-20 04:22:07.734 D/AndroidRuntime( 2420): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 04:22:08.749 D/AndroidRuntime( 2420): Shutting down VM
-A2L 12-20 04:22:22.791 D/AndroidRuntime( 2481): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-A2L 12-20 04:22:22.794 I/AndroidRuntime( 2481): Using default boot image
-A2L 12-20 04:22:22.794 I/AndroidRuntime( 2481): Leaving lock profiling enabled
-A2L 12-20 04:22:22.870 D/AndroidRuntime( 2481): Calling main entry com.android.commands.uiautomator.Launcher
-A2L 12-20 04:22:23.887 D/AndroidRuntime( 2481): Shutting down VM
-A2L 12-20 04:22:24.742 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.WelcomeActivity} from uid 10077
-A2L 12-20 04:22:24.771 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} from uid 10077
-A2L 12-20 04:22:24.792 D/CoreBackPreview(  239): Window{e904df1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{m
-A2L 12-20 04:22:25.170 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity: +427ms
-A2-ACT   mFocusedApp=ActivityRecord{8cb0b0a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t7} 
-SHOT A2-vault bytes=51680
----- UI A2-vault ----
- TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
- TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
- TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
- TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
- ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
- ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-A2-vault-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-A2-FOCUS mCurrentFocus=Window{e904df1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{8cb0b0a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t7}
-A2-USER0 YES
-A2-VAULT-CHECK0 focus=mCurrentFocus=Window{e904df1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{8cb0b0a u0 top.niunaij
-SHOT VAULT-OPEN bytes=51680
-VAULT-OPEN-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-A2-VAULT-OPEN YES
-A2-ITEM2-done
-ALA-ITEM3-start
-A3: no add/import control found
-A3: probe not in the list
-ALA-ITEM7-start
-TAP A7-eq 615,1082
----- UI A7-vault ----
+I7-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP I7-key-0 445,918
+TAP I7-key-1 275,590
+TAP I7-key-2 275,590
+TAP I7-key-3 275,1082
+TAP I7-key-4 275,1082
+TAP I7-key-5 105,754
+TAP I7-eq 615,1082
+I7-VAULT-OPEN YES
+I7-rows Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+I7: no row to long-press
+---- UI I7b-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
@@ -194,13 +183,22 @@ TAP A7-eq 615,1082
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A7-vault-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-A7: no app row to long-press
-ALA-ITEM58-start
-A58-uninstall: Failure [DELETE_FAILED_INTERNAL_ERROR]
-A58-installed: 0
-TAP A58-eq 615,1082
----- UI A58-vault ----
+I7b-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP I7b-key-0 445,918
+TAP I7b-key-1 275,590
+TAP I7b-key-2 275,590
+TAP I7b-key-3 275,1082
+TAP I7b-key-4 275,1082
+TAP I7b-key-5 105,754
+TAP I7b-eq 615,1082
+I7b-VAULT-OPEN YES
+SHOT I7-after-restart bytes=51765
+I7-after-restart-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+I7-PERSIST NO
+I6-start
+I6-uninstall: Failure [DELETE_FAILED_INTERNAL_ERROR]
+I6-installed: 0
+---- UI I6-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
  Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
@@ -222,35 +220,63 @@ TAP A58-eq 615,1082
  Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-A58-vault-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-A58: app row gone from the list
-ALA-ITEM4-start
-A4: no settings control found
-ALA-LOG 46 lines
-ALAL 12-20 04:21:18.283 D/MediaProvider( 1121): Deleted 0 Android/media items belonging to top.niunaijun.blackboxa32.v2 on /data/user/0/com.android.providers.media.module/databases/external.db
-ALAL 12-20 04:21:19.267 I/ActivityTaskManager(  239): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity} from uid 2000
-ALAL 12-20 04:21:19.272 V/SplashScreenExceptionList(  239): SplashScreen checking exception for package top.niunaijun.blackboxa32.v2 (target sdk:30) -> false
-ALAL 12-20 04:21:19.281 D/CoreBackPreview(  239): Window{c89eda7 u0 Splash Screen top.niunaijun.blackboxa32.v2}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackIn
-ALAL 12-20 04:21:19.286 I/ActivityManager(  239): Start proc 1928:top.niunaijun.blackboxa32.v2/u0a77 for next-top-activity {top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.Calcula
-ALAL 12-20 04:21:19.331 E/vold    (   31): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/: Operation not supported on transport endpoint
-ALAL 12-20 04:21:19.331 E/vold    (   31): Failed to set project id on /data/media/0/Android/data/top.niunaijun.blackboxa32.v2/files/: Operation not supported on transport endpoint
-ALAL 12-20 04:21:19.337 I/ActivityManager(  239): Start proc 1950:top.niunaijun.blackboxa32.v2:black/u0a77 for content provider {top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.core.system.Sy
-ALAL 12-20 04:21:19.354 V/GraphicsEnvironment( 1950): ANGLE Developer option for 'top.niunaijun.blackboxa32.v2' set to: 'default'
-ALAL 12-20 04:21:19.354 V/GraphicsEnvironment( 1950): ANGLE GameManagerService for top.niunaijun.blackboxa32.v2: false
-ALAL 12-20 04:21:19.358 E/StorageManager( 1121): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
-ALAL 12-20 04:21:19.358 W/MediaProvider( 1121): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 04:21:19.358 W/MediaProvider( 1121): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 04:21:19.359 E/StorageManager( 1121): Failed to set extended attributes for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt to set project id.: Operation not suppo
-ALAL 12-20 04:21:19.359 W/MediaProvider( 1121): Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 04:21:19.359 W/MediaProvider( 1121): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-ALAL 12-20 04:21:19.359 W/boxa32.v2:black( 1950): DexFile /data/user/0/top.niunaijun.blackboxa32.v2/code_cache/1797740479359.dex is in boot class path but is not in a known location
-ALAL 12-20 04:21:19.423 D/ActivityThread( 1950): Loading provider top.niunaijun.blackboxa32.v2.blackbox.SystemCallProvider: top.niunaijun.blackbox.core.system.SystemCallProvider
-ALAL 12-20 04:21:19.438 I/ActivityTaskManager(  239): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity} from uid 10077
-ALAL 12-20 04:21:19.464 D/CoreBackPreview(  239): Window{9da4676 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity}: Setting back callback OnBackInvokedCallbackI
-ALAL 12-20 04:21:19.508 D/vulkan  ( 1928): searching for layers in '/data/app/~~jHnbigpqMIDEEP5mNNAmqg==/top.niunaijun.blackboxa32.v2-V6FE2SBsVRXqY1iGSJK7ng==/lib/arm'
-ALAL 12-20 04:21:19.508 D/vulkan  ( 1928): searching for layers in '/data/app/~~jHnbigpqMIDEEP5mNNAmqg==/top.niunaijun.blackboxa32.v2-V6FE2SBsVRXqY1iGSJK7ng==/base.apk!/lib/armeabi-v7a'
-ALAL 12-20 04:21:20.106 I/ActivityTaskManager(  239): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.PinSetupActivity: +827ms
-ALAL 12-20 04:21:20.564 D/CoreBackPreview(  239): Window{c89eda7 u0 Splash Screen top.niunaijun.blackboxa32.v2 EXITING}: Setting back callback null
-ALAL 12-20 04:21:20.564 W/InputManager-JNI(  239): Input channel object 'c89eda7 Splash Screen top.niunaijun.blackboxa32.v2 (client)' was disposed without first being removed with the input manag
-########## ALA done ##########
+I6-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP I6-key-0 445,918
+TAP I6-key-1 275,590
+TAP I6-key-2 275,590
+TAP I6-key-3 275,1082
+TAP I6-key-4 275,1082
+TAP I6-key-5 105,754
+TAP I6-eq 615,1082
+I6-VAULT-OPEN YES
+I6: no row
+I4-start
+---- UI I4-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+I4-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP I4-key-0 445,918
+TAP I4-key-1 275,590
+TAP I4-key-2 275,590
+TAP I4-key-3 275,1082
+TAP I4-key-4 275,1082
+TAP I4-key-5 105,754
+TAP I4-eq 615,1082
+I4-VAULT-OPEN YES
+TAP I4-setting 558,104
+---- UI I4-setting ----
+ TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
+ TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
+ Button text='CHANGE VAULT PIN' desc='' id='' click=true bounds=[40,314][680,410]
+ TextView text='Apps and permissions' desc='' id='' click=false bounds=[40,410][680,523]
+ TextView text='No apps imported yet. Add one from the vault list with the +' desc='' id='' click=false bounds=[40,523][680,594]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,594][680,707]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,707][680,745]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,745][680,858]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,858][680,929]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,929][680,1000]
+ TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,1000][680,1071]
+ TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1071][680,1142]
+ TextView text='Spaces' desc='' id='' click=false bounds=[40,1142][680,1184]
+I4-setting-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+SHOT I4-setting bytes=88333
 ########## DONE ##########
