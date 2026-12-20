@@ -58,7 +58,7 @@ jobs:
           sudo docker version --format '{{.Server.Version}}'
           : > /tmp/chosen
           try_one () {
-            name="$1"; img="$2"; shift 2
+            name="$1"; img="$2"; waitsecs="$3"; shift 3
             for attempt in 1 2; do
               sudo docker rm -f redroid >/dev/null 2>&1
               sleep 3
@@ -69,13 +69,15 @@ jobs:
               echo "    status: $st"
               sudo docker inspect redroid --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}} err={{.State.Error}}' 2>&1
               case "$st" in
-                Exited*) echo "    container exited, retrying"; sudo docker logs redroid 2>&1 | tail -15; continue ;;
+                Exited*) echo "    container exited, retrying"; sudo docker logs redroid 2>&1 | tail -10; continue ;;
                 *) break ;;
               esac
             done
             adb kill-server >/dev/null 2>&1
             adb start-server >/dev/null 2>&1
-            for k in $(seq 1 18); do
+            n=$((waitsecs / 5))
+            for k in $(seq 1 $n); do
+              adb disconnect localhost:5555 >/dev/null 2>&1
               adb connect localhost:5555 >/dev/null 2>&1
               st2=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
               echo "  $name try$k boot='$st2' devs=$(adb devices | tail -n +2 | tr '\n' ' ')"
@@ -84,11 +86,10 @@ jobs:
             done
             echo "--- end $name chosen=$(cat /tmp/chosen)"
           }
-          try_one A13guest redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
-          [ -s /tmp/chosen ] || try_one B13plain redroid/redroid:13.0.0-latest
-          [ -s /tmp/chosen ] || try_one E14guest redroid/redroid:14.0.0-latest androidboot.redroid_gpu_mode=guest
-          [ -s /tmp/chosen ] || try_one F15guest redroid/redroid:15.0.0-latest androidboot.redroid_gpu_mode=guest
-          [ -s /tmp/chosen ] || try_one A13guest2 redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+          try_one A13guest redroid/redroid:13.0.0-latest 90 androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one E14guest redroid/redroid:14.0.0-latest 180 androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one F15guest redroid/redroid:15.0.0-latest 180 androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one A13guest2 redroid/redroid:13.0.0-latest 120 androidboot.redroid_gpu_mode=guest
           echo "FINAL chosen=$(cat /tmp/chosen)"
           sudo docker rm -f redroid >/dev/null 2>&1
       - name: start redroid
