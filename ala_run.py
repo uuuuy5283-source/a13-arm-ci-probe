@@ -1883,6 +1883,7 @@ def media_test(tag="M"):
             media_downloads(tag + "-after-download")
             log(tag + "-after-download-TEXT " + top_text(dump(tag + "-after-download"))[:400])
             log(tag + "-notif " + shell("dumpsys notification --noredact | grep -iE 'com.alamedia|vaultx|download' | head -12").replace("\n", " ; ")[:600])
+            log(tag + "-save " + shell("logcat -d -v time | grep -E 'vaultx-save' | tail -20").replace("\n", " ; ")[:900])
         crashlog(tag + "-tap")
     # HLS: tap the blue link at the top of page 2
     shell("input tap 360 108")
@@ -1907,7 +1908,8 @@ def media_test(tag="M"):
             log(tag + "-hls-after-TEXT " + top_text(dump(tag + "-hls-after"))[:500])
             media_downloads(tag + "-hls-after")
             log(tag + "-hls-notif " + shell("dumpsys notification --noredact | grep -iE 'com.alamedia|vaultx|download' | head -12").replace("\n", " ; ")[:600])
-    lc = shell("logcat -d -v time | grep -E 'vaultx-media' | tail -120")
+            log(tag + "-hls-save " + shell("logcat -d -v time | grep -E 'vaultx-save' | tail -20").replace("\n", " ; ")[:900])
+    lc = shell("logcat -d -v time | grep -E 'vaultx-media|vaultx-save' | tail -140")
     save("ala-media.txt", lc)
     for l in lc.splitlines()[-40:]:
         log(tag + "-MEDIA " + l[:190])
