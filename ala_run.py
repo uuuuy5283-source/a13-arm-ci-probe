@@ -1951,32 +1951,47 @@ def media_open(tag):
 
 
 def media_unlock(tag):
-    """Unlock the vault, dumping before every digit so a reshuffled keypad still works."""
+    """Unlock the vault: dump before every digit, check the display length, retry up to 3 times."""
     shell("am start -n %s" % CALC)
     time.sleep(6)
     r = dump(tag + "-calc")
     if find_id(r, "btnEq") is None:
         log(tag + "-no-keypad")
         return dump(tag + "-v0")
-    for i, d in enumerate(PIN):
-        rd = dump(tag + "-d%d" % i)
-        h = find_id(rd, "btn" + d)
-        if h:
-            tap(h[0][0], h[0][1], tag + "-k%d" % i)
-        else:
-            log(tag + "-key%d-missing" % i)
-        time.sleep(0.6)
-    rd = dump(tag + "-pre-eq")
-    log(tag + "-display " + top_text(rd)[:140])
-    eq = find_id(rd, "btnEq")
-    if eq:
-        tap(eq[0][0], eq[0][1], tag + "-eq")
-    for w in range(10):
-        time.sleep(2)
-        if "view.main.MainActivity" in current_focus():
-            log(tag + "-VAULT-OPEN YES")
-            return dump(tag + "-vault")
-    log(tag + "-VAULT-OPEN NO focus=" + current_focus().replace("\n", " ")[:160])
+    for attempt in range(3):
+        for i, d in enumerate(PIN):
+            rd = dump(tag + "-a%d-d%d" % (attempt, i))
+            h = find_id(rd, "btn" + d)
+            if h:
+                tap(h[0][0], h[0][1], tag + "-a%d-k%d" % (attempt, i))
+            else:
+                log(tag + "-a%d-key%d-missing" % (attempt, i))
+            time.sleep(0.6)
+        rd = dump(tag + "-a%d-pre" % attempt)
+        disp = find_id(rd, "display")
+        shown = (disp[1] if disp else "") or ""
+        digits = "".join(ch for ch in shown if ch.isdigit())
+        log(tag + "-a%d-display %s len=%d" % (attempt, shown, len(digits)))
+        if len(digits) != len(PIN):
+            c = find_id(rd, "btnC")
+            if c:
+                tap(c[0][0], c[0][1], tag + "-a%d-clear" % attempt)
+                time.sleep(1)
+            continue
+        eq = find_id(rd, "btnEq")
+        if eq:
+            tap(eq[0][0], eq[0][1], tag + "-a%d-eq" % attempt)
+        for w in range(8):
+            time.sleep(2)
+            if "view.main.MainActivity" in current_focus():
+                log(tag + "-VAULT-OPEN YES")
+                return dump(tag + "-vault")
+        log(tag + "-a%d-open-NO focus=%s" % (attempt, current_focus().replace("\n", " ")[:140]))
+        c = find_id(dump(tag + "-a%d-after" % attempt), "btnC")
+        if c:
+            tap(c[0][0], c[0][1], tag + "-a%d-clear2" % attempt)
+            time.sleep(1)
+    log(tag + "-VAULT-OPEN NO")
     return None
 
 
