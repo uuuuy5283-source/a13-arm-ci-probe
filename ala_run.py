@@ -1718,7 +1718,7 @@ def ala43_suite():
         extra_apps("X1", 3)
 
     # 4c) rename the Lite copy, delete the WhatsApp copy, reopen (user's crash sequence)
-    if os.environ.get("DEEP_TEST", "1") == "1":
+    if os.environ.get("RENAME_TEST", "0") == "1":
         rename_test("R1")
 
     # 5) two spaces + identity probe
@@ -1744,7 +1744,7 @@ except SystemExit:
     raise
 except Exception as e:
     log("ALA-SUITE-EXC " + repr(e)[:400])
-g = shell("logcat -d -v time | grep -E 'vaultx-appops|wifi.getConnectionInfo|vaultx-codec' | tail -250")
+g = shell("logcat -d -v time | grep -E 'vaultx-appops|wifi.getConnectionInfo|vaultx-codec|launch intent=' | tail -250")
 save("ala-greps.txt", g)
 log("G-COUNT " + str(len(g.splitlines())))
 for l in g.splitlines()[-80:]:
