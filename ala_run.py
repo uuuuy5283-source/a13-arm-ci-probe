@@ -963,6 +963,77 @@ def ala42_suite():
 
 
 
+
+def import_app(rv, tag, pattern):
+    """Import an installed app into the vault through the + picker."""
+    fab = find_id(rv, "fab")
+    if not fab:
+        log(tag + ": no fab")
+        return None
+    tap(fab[0][0], fab[0][1], tag + "-fab")
+    time.sleep(5)
+    r = dump(tag + "-picker")
+    log(tag + "-picker-TEXT " + top_text(r)[:300])
+    row = find(r, pattern)
+    if not row:
+        log(tag + ": app not listed in the picker")
+        return None
+    tap(row[0][0], row[0][1], tag + "-pick")
+    time.sleep(2)
+    ch = find_id(r, "list_choose")
+    if ch:
+        tap(ch[0][0], ch[0][1], tag + "-choose")
+        time.sleep(8)
+    ra = dump(tag + "-after-choose")
+    log(tag + "-after-choose-TEXT " + top_text(ra)[:400])
+    if find_id(ra, "list_choose"):
+        log(tag + ": still on the picker, tapping CHOOSE again")
+        tap(ch[0][0], ch[0][1], tag + "-choose2")
+        time.sleep(8)
+    shell("input keyevent 4")
+    time.sleep(4)
+    return vault_list(tag + "-list")
+
+
+def spaces_test(tag):
+    """Create a second space and read the identity probe inside each space."""
+    log(tag + "-start")
+    shell("am force-stop %s" % APKG)
+    time.sleep(2)
+    rv = unlock(tag)
+    if rv is None:
+        log(tag + ": vault did not open")
+        return
+    st = find_id(rv, "main_setting")
+    if not st:
+        log(tag + ": no settings button")
+        return
+    tap(st[0][0], st[0][1], tag + "-settings")
+    time.sleep(3)
+    ns = None
+    for sc in range(3):
+        shell("input swipe 360 900 360 380 300")
+        time.sleep(2)
+        r = dump(tag + "-scroll%d" % sc)
+        log(tag + "-scroll%d-TEXT " % sc + top_text(r)[:400])
+        ns = find(r, r"NEW SPACE")
+        if ns:
+            break
+    if not ns:
+        log(tag + ": no NEW SPACE button")
+        return
+    tap(ns[0][0], ns[0][1], tag + "-newspace")
+    time.sleep(5)
+    r2 = dump(tag + "-after-new")
+    show(r2, tag + "-after-new")
+    log(tag + "-after-new-TEXT " + top_text(r2)[:400])
+    shot(tag + "-after-new")
+    shell("input keyevent 4")
+    time.sleep(3)
+    rl = vault_list(tag + "-list0")
+    log(tag + "-list0-TEXT " + top_text(rl)[:300])
+    shot(tag + "-space0")
+
 def ala43_suite():
     log("########## ALA vc43 SUITE (test 19) ##########")
     log("J0-install: " + run(["install", "-r", ALA]).strip()[-300:])
@@ -996,41 +1067,13 @@ def ala43_suite():
 
     # 1) import probe.codec
     log("J3-import-start")
-    ok_import = False
     if rv is not None:
-        fab = find_id(rv, "fab")
-        if fab:
-            tap(fab[0][0], fab[0][1], "J3-fab")
-            time.sleep(5)
-            r = dump("J3-picker")
-            show(r, "J3-picker")
-            log("J3-picker-TEXT " + top_text(r)[:300])
-            prow = find(r, r"codec")
-            if prow:
-                tap(prow[0][0], prow[0][1], "J3-pick")
-                time.sleep(2)
-                ch = find_id(r, "list_choose")
-                if ch:
-                    tap(ch[0][0], ch[0][1], "J3-choose")
-                    time.sleep(8)
-                    ra = dump("J3-after-choose")
-                    show(ra, "J3-after-choose")
-                    log("J3-after-choose-TEXT " + top_text(ra)[:500])
-                    log("J3-after-choose-FOCUS " + current_focus().replace("\n", " ")[:160])
-                    if find_id(ra, "list_choose"):
-                        log("J3: still on the picker, tapping CHOOSE again")
-                        tap(ch[0][0], ch[0][1], "J3-choose2")
-                        time.sleep(8)
-                    ok_import = True
-            else:
-                log("J3: codec app not listed")
-        shell("input keyevent 4")
-        time.sleep(4)
-        rl = vault_list("J3-list")
-        shot("J3-list-after-import")
-        log("J3-IN-LIST " + ("YES" if find(rl, r"codec") else "NO"))
-        st3 = find_id(rl, "main_setting")
-        if st3 and not find(rl, r"codec"):
+        rl = import_app(rv, "J3", r"codec")
+        if rl is not None:
+            shot("J3-list-after-import")
+            log("J3-IN-LIST " + ("YES" if find(rl, r"codec") else "NO"))
+        st3 = find_id(rl, "main_setting") if rl is not None else None
+        if st3 and rl is not None and not find(rl, r"codec"):
             tap(st3[0][0], st3[0][1], "J3-settings")
             time.sleep(4)
             rs = dump("J3-settings")
@@ -1066,30 +1109,8 @@ def ala43_suite():
         else:
             log("J5: app missing from the vault list after uninstalling the original")
 
-    # 4) spaces screen (learn the flow for the two-space test)
-    log("J6-spaces-start")
-    shell("am force-stop %s" % APKG)
-    time.sleep(2)
-    rv = unlock("J6")
-    if rv is not None:
-        st = find_id(rv, "main_setting")
-        if st:
-            tap(st[0][0], st[0][1], "J6-setting")
-            time.sleep(4)
-            r4 = dump("J6-setting")
-            log("J6-setting-TEXT " + top_text(r4)[:500])
-            for sc in range(4):
-                shell("input swipe 360 900 360 380 300")
-                time.sleep(2)
-                r4 = dump("J6-scroll%d" % sc)
-                show(r4, "J6-scroll%d" % sc)
-                log("J6-scroll%d-TEXT " % sc + top_text(r4)[:600])
-                if find(r4, r"space"):
-                    shot("J6-spaces")
-                    break
-        else:
-            log("J6: no setting button")
-
+    # 4) two spaces + identity probe
+    spaces_test("K1")
 
 # ---------------------------------------------------------------- main
 log("########## ALA-ONLY RUN ##########")
