@@ -1608,7 +1608,7 @@ def cue_phase():
             local("curl -sL --max-time 900 -o %s '%s%s'" % (pth, CUE_URL, f))
         log("C0-size %s %s" % (f, local("ls -l %s 2>/dev/null | awk '{print $5}'" % pth).strip()))
         paths.append(pth)
-    log("C0-install " + shell("adb install-multiple -r " + " ".join(paths), timeout=600).strip()[-400:])
+    log("C0-install " + run(["install-multiple", "-r"] + paths, timeout=600).strip()[-400:])
     log("C0-pkg " + shell("pm list packages ai.manus.agents").strip())
     if "ai.manus.agents" not in shell("pm list packages ai.manus.agents"):
         log("C0: not installed, stop")
