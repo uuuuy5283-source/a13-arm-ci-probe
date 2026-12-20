@@ -1112,14 +1112,25 @@ def ala43_suite():
             log("J5F " + l[:190])
         row = find(rv, r"codec")
         if row:
-            tap(row[0][0], row[0][1], "J5-launch")
-            time.sleep(20)
+            opened = False
+            for lname, dy in (("J5-launch", 0), ("J5-launch2", -40), ("J5-launch3", -65)):
+                tap(row[0][0], row[0][1] + dy, lname)
+                for w in range(6):
+                    time.sleep(5)
+                    if "view.main.MainActivity" not in current_focus():
+                        opened = True
+                        break
+                if opened:
+                    break
+            log("J5-opened " + ("YES" if opened else "NO"))
+            time.sleep(10)
             shot("J5-app")
             rp = dump("J5-app")
             show(rp, "J5-app")
             log("J5-app-TEXT " + top_text(rp)[:400])
             log("J5-HEX " + ("FOUND" if find(rp, r"FOUND") else ("MISSING" if find(rp, r"MISSING") else "unknown")))
             log("J5-FOCUS " + current_focus().replace("\n", " ")[:160])
+            log("J5-TOP " + shell("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3").replace("\n", " ")[:300])
         else:
             log("J5: app missing from the vault list after uninstalling the original")
 
