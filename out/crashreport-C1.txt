@@ -1,8 +1,8 @@
 الآلة - تقرير خطأ
-الوقت: 2026-12-20 19:16:22
+الوقت: 2026-12-20 19:56:09
 الحزمة: top.niunaijun.blackboxa32.v2
 العملية: probe.codec
-الإصدار: 2.5.5 (62)
+الإصدار: 2.5.9.1 (66)
 أندرويد: 13 / SDK 33
 الجهاز: samsung SM-A145F
 الخيط: main
@@ -34,66 +34,72 @@ Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw o
 
 --- آخر 100 سطر من اللوج ---
 --------- beginning of main
-12-20 19:16:22.126  2472  2520 W Parcel  : Expecting binder but got null!
-12-20 19:16:22.128  2472  2866 D vaultx-launch: launchApk pkg=probe.codec
-12-20 19:16:22.129  2498  2515 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 19:16:22.130  2498  2515 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:16:22.130  2498  2515 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 19:16:22.130  2472  2866 D vaultx-launch: launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
-12-20 19:16:22.138  2472  3330 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x78ca213b
-12-20 19:16:22.138  2498  2512 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 19:16:22.139  2498  2512 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:16:22.139  2498  2512 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 19:16:22.141  2498  2512 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 19:16:22.142  2498  2512 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:16:22.142  2498  2512 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 19:16:22.142  2498  2512 D ActivityStack: startActivityLocked : ActivityInfo{4c50d63 probe.Probe}
-12-20 19:16:22.142  2472  2520 W Parcel  : Expecting binder but got null!
-12-20 19:16:22.143  2498  2512 D ActivityStack: BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-12-20 19:16:22.143  2498  2512 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 19:16:22.144  2498  2512 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:16:22.144  2498  2512 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 19:16:22.145  2498  2512 D ActivityStack: ActivityInfo{4c50d63 probe.Probe}, windowIsTranslucent: false
-12-20 19:16:22.146  2472  2520 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 19:16:22.146  2472  2520 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 19:16:22.146  2472  2520 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 19:16:22.146  2472  2520 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 19:16:22.146  2472  2520 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-20 19:16:22.146  2472  2520 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 19:16:22.146  2472  2520 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-20 19:16:22.146  2472  2520 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-20 19:16:22.151  2472  2520 E OpenGLRenderer: Unable to match the desired swap behavior.
-12-20 19:16:22.157  3077  3077 D ProxyActivityRecord: create: token=07ba84c4-a751-4c97-8930-0ecb47848e45 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-12-20 19:16:22.159  2498  2512 D ActivityStack: onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-12-20 19:16:22.160  3077  3333 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x78ca213b
-12-20 19:16:22.160  3077  3077 D AppInstrumentation: callActivityOnCreate: probe.Probe
-12-20 19:16:22.163  2498  2512 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-12-20 19:16:22.163  2498  2512 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-12-20 19:16:22.163  2498  2512 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
-12-20 19:16:22.167  3077  3077 D AndroidRuntime: Shutting down VM
+12-20 19:56:09.419  2486  2530 W Parcel  : Expecting binder but got null!
+12-20 19:56:09.421  2486  2879 D vaultx-launch: launchApk pkg=probe.codec
+12-20 19:56:09.422  2507  2523 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 19:56:09.423  2507  2523 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 19:56:09.423  2507  2523 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:56:09.423  2486  2879 D vaultx-launch: launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.Probe } component=ComponentInfo{probe.codec/probe.Probe} pkg=probe.codec
+12-20 19:56:09.429  2486  2486 I Pine    : handleBridge: artMethod=0x718ac920 originExtras=0xeac8f790 extras=0xeac9be50 sp=0xff7f0730
+12-20 19:56:09.429  2486  2486 D Pine    : handleCall for method protected void android.app.Activity.onPause()
+12-20 19:56:09.431  2486  3345 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x2e3edbe3
+12-20 19:56:09.433  2507  2523 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 19:56:09.433  2507  2523 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 19:56:09.433  2507  2523 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:56:09.436  2486  2486 I Pine    : handleBridge: artMethod=0x718acb30 originExtras=0xeac8fa30 extras=0xeacbe2f0 sp=0xff7f0720
+12-20 19:56:09.436  2486  2486 D Pine    : handleCall for method protected void android.app.Activity.onResume()
+12-20 19:56:09.436  2507  2523 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 19:56:09.436  2486  2530 W Parcel  : Expecting binder but got null!
+12-20 19:56:09.436  2507  2523 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 19:56:09.436  2507  2523 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:56:09.436  2507  2523 D ActivityStack: startActivityLocked : ActivityInfo{67b7418 probe.Probe}
+12-20 19:56:09.438  2507  2523 D ActivityStack: BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
+12-20 19:56:09.438  2507  2523 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 19:56:09.439  2507  2523 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 19:56:09.439  2507  2523 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:56:09.439  2507  2523 D ActivityStack: ActivityInfo{67b7418 probe.Probe}, windowIsTranslucent: false
+12-20 19:56:09.440  2486  2530 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 19:56:09.440  2486  2530 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 19:56:09.440  2486  2530 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 19:56:09.440  2486  2530 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 19:56:09.440  2486  2530 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-20 19:56:09.440  2486  2530 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 19:56:09.440  2486  2530 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-20 19:56:09.440  2486  2530 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-20 19:56:09.445  2486  2530 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-20 19:56:09.449  2486  2486 I Pine    : handleBridge: artMethod=0x718ac920 originExtras=0xeac8f790 extras=0xeacacdd0 sp=0xff7f0730
+12-20 19:56:09.449  2486  2486 D Pine    : handleCall for method protected void android.app.Activity.onPause()
+12-20 19:56:09.452  3092  3092 D ProxyActivityRecord: create: token=de4edb34-a014-46e3-b8cf-e89481544254 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+12-20 19:56:09.453  2507  2525 D ActivityStack: onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+12-20 19:56:09.454  3092  3348 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x2e3edbe3
+12-20 19:56:09.454  3092  3092 D AppInstrumentation: callActivityOnCreate: probe.Probe
+12-20 19:56:09.457  2507  2525 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-20 19:56:09.458  2507  2525 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+12-20 19:56:09.458  2507  2525 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null splitNames=null
+12-20 19:56:09.462  3092  3092 D AndroidRuntime: Shutting down VM
 --------- beginning of crash
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: FATAL EXCEPTION: main
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: Process: probe.codec, PID: 3077
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3644)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7918)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at probe.Probe.onCreate(Probe.java:10)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8342)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8321)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.callActivityOnCreate(BaseInstrumentationDelegate.java:240)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.callActivityOnCreate(AppInstrumentation.java:134)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
-12-20 19:16:22.167  3077  3077 E AndroidRuntime: 	... 12 more
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: FATAL EXCEPTION: main
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: Process: probe.codec, PID: 3092
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3644)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at probe.Probe.onCreate(Probe.java:10)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8342)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8321)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.callActivityOnCreate(BaseInstrumentationDelegate.java:240)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.callActivityOnCreate(AppInstrumentation.java:134)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
+12-20 19:56:09.462  3092  3092 E AndroidRuntime: 	... 12 more

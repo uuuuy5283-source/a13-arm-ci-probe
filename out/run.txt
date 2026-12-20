@@ -6,8 +6,8 @@ MODE cue_on=False cue_only=False devbox_only=False
 ########## ALA vc43 SUITE (test 19) ##########
 J0-install: Performing Streamed Install
 Success
-J0-md5: 5f3fbc19379ebea4b3b60a66e1853c61
-J0-state: versionCode=62 minSdk=21 targetSdk=30 ;     versionName=2.5.5
+J0-md5: b57285d1a53b9201d1efe0a4db3e4f3f
+J0-state: versionCode=66 minSdk=21 targetSdk=30 ;     versionName=2.5.9.1
 J0-install-codec: Performing Streamed Install
 Success
 J0-install-identity: Performing Streamed Install
@@ -27,7 +27,7 @@ TAP J1-save 360,796
 J1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 J1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
 J1-ORDER-OK YES
-SHOT J1-calculator bytes=53500
+SHOT J1-calculator bytes=53910
 J1-FATAL 0
 ---- UI J2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -52,16 +52,16 @@ J1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J2-key-0 105,918
-TAP J2-key-1 105,918
+TAP J2-key-0 445,754
+TAP J2-key-1 105,754
 TAP J2-key-2 105,918
-TAP J2-key-3 105,918
-TAP J2-key-4 445,590
-TAP J2-key-5 275,754
+TAP J2-key-3 105,590
+TAP J2-key-4 275,754
+TAP J2-key-5 445,918
 TAP J2-eq 615,1082
 J2-VAULT-OPEN YES
 J2-VAULT OPEN
-SHOT J2-vault bytes=51598
+SHOT J2-vault bytes=51981
 J2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 J3-import-start
 TAP J3-fab 616,1080
@@ -78,209 +78,209 @@ J3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissi
  TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
-SHOT J3-list-after-import bytes=37308
+SHOT J3-list-after-import bytes=37240
 J3-IN-LIST YES
 J3-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J3L 12-20 19:14:29.711 D/AndroidRuntime( 2801): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 19:14:29.714 I/AndroidRuntime( 2801): Using default boot image
-J3L 12-20 19:14:29.714 I/AndroidRuntime( 2801): Leaving lock profiling enabled
-J3L 12-20 19:14:29.789 D/AndroidRuntime( 2801): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 19:14:30.805 D/AndroidRuntime( 2801): Shutting down VM
-J3L 12-20 19:14:47.903 D/AndroidRuntime( 2885): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 19:14:47.906 I/AndroidRuntime( 2885): Using default boot image
-J3L 12-20 19:14:47.906 I/AndroidRuntime( 2885): Leaving lock profiling enabled
-J3L 12-20 19:14:47.981 D/AndroidRuntime( 2885): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 19:14:48.998 D/AndroidRuntime( 2885): Shutting down VM
-J3L 12-20 19:14:57.042 D/AndroidRuntime( 2923): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 19:14:57.044 I/AndroidRuntime( 2923): Using default boot image
-J3L 12-20 19:14:57.044 I/AndroidRuntime( 2923): Leaving lock profiling enabled
-J3L 12-20 19:14:57.121 D/AndroidRuntime( 2923): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 19:14:58.138 D/AndroidRuntime( 2923): Shutting down VM
-J3L 12-20 19:15:13.092 D/AndroidRuntime( 2982): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 19:15:13.095 I/AndroidRuntime( 2982): Using default boot image
-J3L 12-20 19:15:13.095 I/AndroidRuntime( 2982): Leaving lock profiling enabled
-J3L 12-20 19:15:13.171 D/AndroidRuntime( 2982): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 19:15:14.483 D/AndroidRuntime( 2982): Shutting down VM
-J3L 12-20 19:15:22.408 D/AndroidRuntime( 3012): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 19:15:22.410 I/AndroidRuntime( 3012): Using default boot image
-J3L 12-20 19:15:22.410 I/AndroidRuntime( 3012): Leaving lock profiling enabled
-J3L 12-20 19:15:22.486 D/AndroidRuntime( 3012): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 19:15:23.503 D/AndroidRuntime( 3012): Shutting down VM
+J3L 12-20 19:54:16.800 D/AndroidRuntime( 2812): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 19:54:16.803 I/AndroidRuntime( 2812): Using default boot image
+J3L 12-20 19:54:16.803 I/AndroidRuntime( 2812): Leaving lock profiling enabled
+J3L 12-20 19:54:16.878 D/AndroidRuntime( 2812): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 19:54:17.894 D/AndroidRuntime( 2812): Shutting down VM
+J3L 12-20 19:54:35.014 D/AndroidRuntime( 2897): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 19:54:35.017 I/AndroidRuntime( 2897): Using default boot image
+J3L 12-20 19:54:35.017 I/AndroidRuntime( 2897): Leaving lock profiling enabled
+J3L 12-20 19:54:35.095 D/AndroidRuntime( 2897): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 19:54:36.113 D/AndroidRuntime( 2897): Shutting down VM
+J3L 12-20 19:54:44.180 D/AndroidRuntime( 2934): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 19:54:44.183 I/AndroidRuntime( 2934): Using default boot image
+J3L 12-20 19:54:44.183 I/AndroidRuntime( 2934): Leaving lock profiling enabled
+J3L 12-20 19:54:44.262 D/AndroidRuntime( 2934): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 19:54:45.279 D/AndroidRuntime( 2934): Shutting down VM
+J3L 12-20 19:55:00.248 D/AndroidRuntime( 2993): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 19:55:00.251 I/AndroidRuntime( 2993): Using default boot image
+J3L 12-20 19:55:00.251 I/AndroidRuntime( 2993): Leaving lock profiling enabled
+J3L 12-20 19:55:00.329 D/AndroidRuntime( 2993): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 19:55:01.644 D/AndroidRuntime( 2993): Shutting down VM
+J3L 12-20 19:55:09.587 D/AndroidRuntime( 3023): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 19:55:09.591 I/AndroidRuntime( 3023): Using default boot image
+J3L 12-20 19:55:09.591 I/AndroidRuntime( 3023): Leaving lock profiling enabled
+J3L 12-20 19:55:09.669 D/AndroidRuntime( 3023): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 19:55:10.685 D/AndroidRuntime( 3023): Shutting down VM
 TAP J3-launch 89,308
-J3LA 12-20 19:15:26.768 E/GraphicBufferAllocator( 3077): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-J3LA 12-20 19:15:26.768 E/AHardwareBuffer( 3077): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-J3LA 12-20 19:15:26.768 E/GraphicBufferAllocator( 3077): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-J3LA 12-20 19:15:26.768 E/AHardwareBuffer( 3077): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-J3LA 12-20 19:15:26.772 E/OpenGLRenderer( 3077): Unable to match the desired swap behavior.
-J3LA 12-20 19:15:26.808 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a888203d0
-J3LA 12-20 19:15:26.873 D/hwcomposer(   85): VSYNC event status:0
-J3LA 12-20 19:15:27.058 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-J3LA 12-20 19:15:27.058 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
-J3LA 12-20 19:15:27.067 I/ActivityTaskManager(  234): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +438ms
-J3LA 12-20 19:15:27.077 D/AutofillManager( 2472): Fill dialog is enabled:false, hints=[]
-J3LA 12-20 19:15:27.141 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a8883a470
-J3LA 12-20 19:15:27.141 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a8882dc90
-J3LA 12-20 19:15:27.141 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a888372f0
-J3LA 12-20 19:15:27.141 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a8882ec50
-J3LA 12-20 19:15:27.141 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a88831230
-J3LA 12-20 19:15:27.141 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a88823fd0
-J3LA 12-20 19:15:27.141 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 19:15:27.208 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 19:15:27.274 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 19:15:27.341 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 19:15:27.408 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 19:15:27.474 E/CompositionEngine(  107): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
-J3LA 12-20 19:15:27.674 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a88828a10
-J3LA 12-20 19:15:27.674 W/TransactionTracing(  107): Could not find layer handle 0xb400ff7a88828a10
+J3LA 12-20 19:55:14.063 E/AHardwareBuffer( 3092): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 19:55:14.063 E/GraphicBufferAllocator( 3092): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 19:55:14.063 E/AHardwareBuffer( 3092): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 19:55:14.063 E/GraphicBufferAllocator( 3092): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+J3LA 12-20 19:55:14.063 E/AHardwareBuffer( 3092): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 19:55:14.063 E/GraphicBufferAllocator( 3092): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 19:55:14.063 E/AHardwareBuffer( 3092): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 19:55:14.068 E/OpenGLRenderer( 3092): Unable to match the desired swap behavior.
+J3LA 12-20 19:55:14.099 D/hwcomposer(   86): VSYNC event status:0
+J3LA 12-20 19:55:14.167 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc36b10
+J3LA 12-20 19:55:14.167 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc3f870
+J3LA 12-20 19:55:14.358 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+J3LA 12-20 19:55:14.358 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+J3LA 12-20 19:55:14.383 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +522ms
+J3LA 12-20 19:55:14.438 D/AutofillManager( 2486): Fill dialog is enabled:false, hints=[]
+J3LA 12-20 19:55:14.501 E/CompositionEngine(  109): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 19:55:14.567 E/CompositionEngine(  109): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 19:55:14.634 E/CompositionEngine(  109): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 19:55:14.701 E/CompositionEngine(  109): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 19:55:14.767 E/CompositionEngine(  109): [DefaultTaskDisplayArea#7] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+J3LA 12-20 19:55:14.901 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc317d0
+J3LA 12-20 19:55:14.901 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc38550
+J3LA 12-20 19:55:14.901 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc38550
+J3LA 12-20 19:55:14.901 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc317d0
+J3LA 12-20 19:55:15.034 W/TransactionTracing(  109): Could not find layer handle 0xb400e98ccfc28650
 J3-opened YES
-J3LAUNCHL 12-20 19:15:03.359 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:03.359 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:08.366 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:08.366 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:08.368 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:08.368 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:13.372 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:13.372 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:13.374 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:13.374 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:15.353 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:15.353 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:16.012 D/CoreBackPreview(  234): Window{bc469a0 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-J3LAUNCHL 12-20 19:15:16.012 W/InputManager-JNI(  234): Input channel object 'bc469a0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
-J3LAUNCHL 12-20 19:15:26.514 D/vaultx-launch( 2472): launchApk pkg=probe.codec
-J3LAUNCHL 12-20 19:15:26.516 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.516 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.516 D/vaultx-launch( 2472): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J3LAUNCHL 12-20 19:15:26.526 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.526 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.530 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.530 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.531 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.531 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.559 W/BootstrapClass( 3077): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J3LAUNCHL 12-20 19:15:26.559 W/BootstrapClass( 3077): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J3LAUNCHL 12-20 19:15:26.560 D/vaultx-codec( 3077): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.561 D/vaultx-codec( 3077): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHL 12-20 19:15:26.622 W/SettingsProvider(  234): call() with invalid method: 
-J3LAUNCHL 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: activity_manager, android.os.BinderProxy@6eb8534
-J3LAUNCHL 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: job_manager, android.os.BinderProxy@f15bf5d
-J3LAUNCHL 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: package_manager, android.os.BinderProxy@b7f00d2
-J3LAUNCHL 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: storage_manager, android.os.BinderProxy@bbf85a3
-J3LAUNCHL 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: user_manager, android.os.BinderProxy@a55c0a0
-J3LAUNCHL 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: xposed_manager, android.os.BinderProxy@2f3f459
-J3LAUNCHL 12-20 19:15:26.625 D/BlackBoxCore( 3077): getService: account_manager, android.os.BinderProxy@c28581e
-J3LAUNCHL 12-20 19:15:26.625 D/BlackBoxCore( 3077): getService: location_manager, android.os.BinderProxy@d3ad8ff
-J3LAUNCHL 12-20 19:15:26.625 D/BlackBoxCore( 3077): getService: notification_manager, android.os.BinderProxy@46646cc
-J3LAUNCHL 12-20 19:15:26.680 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.680 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.682 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.682 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.686 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.686 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.698 D/Pine    ( 3077): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
-J3LAUNCHL 12-20 19:15:26.699 D/BlackBoxLoader( 3077): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J3LAUNCHL 12-20 19:15:26.707 D/vaultx-codec( 3077): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@134381142 parent=java.lang.BootClassLoader@206819282
-J3LAUNCHL 12-20 19:15:26.707 D/vaultx-codec( 3077): already visible to probe.codec, nothing to do
-J3LAUNCHL 12-20 19:15:26.708 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.708 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.710 D/vaultx-codec( 3077): appLoader=dalvik.system.PathClassLoader@134381142 injected=null same=false hexLoadable=true
-J3LAUNCHL 12-20 19:15:26.711 W/SettingsProvider(  234): call() with invalid method: 
-J3LAUNCHL 12-20 19:15:26.711 D/BlackBoxLoader( 3077): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHL 12-20 19:15:26.711 D/BlackBoxLoader( 3077): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHL 12-20 19:15:26.719 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.719 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.720 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.720 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHL 12-20 19:15:26.725 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHL 12-20 19:15:26.725 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:13.374 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:14.483 D/AndroidRuntime( 2982): Shutting down VM
-J3LAUNCHF 12-20 19:15:15.353 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:15.353 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:22.408 D/AndroidRuntime( 3012): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3LAUNCHF 12-20 19:15:22.410 I/AndroidRuntime( 3012): Using default boot image
-J3LAUNCHF 12-20 19:15:22.410 I/AndroidRuntime( 3012): Leaving lock profiling enabled
-J3LAUNCHF 12-20 19:15:22.486 D/AndroidRuntime( 3012): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 19:15:23.503 D/AndroidRuntime( 3012): Shutting down VM
-J3LAUNCHF 12-20 19:15:24.562 D/AndroidRuntime( 3050): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3LAUNCHF 12-20 19:15:24.566 I/AndroidRuntime( 3050): Using default boot image
-J3LAUNCHF 12-20 19:15:24.566 I/AndroidRuntime( 3050): Leaving lock profiling enabled
-J3LAUNCHF 12-20 19:15:24.639 D/AndroidRuntime( 3050): Calling main entry com.android.commands.uiautomator.Launcher
-J3LAUNCHF 12-20 19:15:25.654 D/AndroidRuntime( 3050): Shutting down VM
-J3LAUNCHF 12-20 19:15:26.514 D/vaultx-launch( 2472): launchApk pkg=probe.codec
-J3LAUNCHF 12-20 19:15:26.516 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.516 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.516 D/vaultx-launch( 2472): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J3LAUNCHF 12-20 19:15:26.517 I/ActivityTaskManager(  234): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
-J3LAUNCHF 12-20 19:15:26.526 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.526 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.530 D/CoreBackPreview(  234): Window{57cdb4a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
-J3LAUNCHF 12-20 19:15:26.530 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.530 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.530 D/ActivityStack( 2498): startActivityLocked : ActivityInfo{a2f4501 probe.Probe}
-J3LAUNCHF 12-20 19:15:26.530 D/ActivityStack( 2498): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-J3LAUNCHF 12-20 19:15:26.531 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.531 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.532 D/BProcessManager( 2498): initProcess: probe.codec
-J3LAUNCHF 12-20 19:15:26.556 I/ActivityTaskManager(  234): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +38ms
-J3LAUNCHF 12-20 19:15:26.559 W/BootstrapClass( 3077): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J3LAUNCHF 12-20 19:15:26.559 W/BootstrapClass( 3077): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J3LAUNCHF 12-20 19:15:26.560 D/vaultx-codec( 3077): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.561 D/vaultx-codec( 3077): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J3LAUNCHF 12-20 19:15:26.561 D/vaultx-crash( 3077): crash handler installed
-J3LAUNCHF 12-20 19:15:26.623 D/ActivityStack( 2498): ActivityInfo{a2f4501 probe.Probe}, windowIsTranslucent: false
-J3LAUNCHF 12-20 19:15:26.623 I/ActivityTaskManager(  234): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
-J3LAUNCHF 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: activity_manager, android.os.BinderProxy@6eb8534
-J3LAUNCHF 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: job_manager, android.os.BinderProxy@f15bf5d
-J3LAUNCHF 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: package_manager, android.os.BinderProxy@b7f00d2
-J3LAUNCHF 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: storage_manager, android.os.BinderProxy@bbf85a3
-J3LAUNCHF 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: user_manager, android.os.BinderProxy@a55c0a0
-J3LAUNCHF 12-20 19:15:26.624 D/BlackBoxCore( 3077): getService: xposed_manager, android.os.BinderProxy@2f3f459
-J3LAUNCHF 12-20 19:15:26.625 D/BlackBoxCore( 3077): getService: account_manager, android.os.BinderProxy@c28581e
-J3LAUNCHF 12-20 19:15:26.625 D/BlackBoxCore( 3077): getService: location_manager, android.os.BinderProxy@d3ad8ff
-J3LAUNCHF 12-20 19:15:26.625 D/BlackBoxCore( 3077): getService: notification_manager, android.os.BinderProxy@46646cc
-J3LAUNCHF 12-20 19:15:26.625 D/PackageManagerStub( 3077): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
-J3LAUNCHF 12-20 19:15:26.678 D/ProxyActivityRecord( 3077): create: token=2bc2c89b-68c5-4504-8b6e-f8998b644c14 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 19:15:26.680 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.680 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.682 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.682 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.682 D/PackageManagerStub( 3077): BBX-HIDE: system-app flag for probe.codec
-J3LAUNCHF 12-20 19:15:26.686 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.686 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.693 D/IOCore  ( 3077): BBX-PRIV: storage-denied probe.codec
-J3LAUNCHF 12-20 19:15:26.698 D/DeviceSpoof( 3077): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
-J3LAUNCHF 12-20 19:15:26.699 D/BlackBoxLoader( 3077): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J3LAUNCHF 12-20 19:15:26.704 W/ziparchive( 3077): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
-J3LAUNCHF 12-20 19:15:26.705 W/ziparchive( 3077): Unable to open '/data/app/~~k69Qd5QUhjUIlJZFkkbIPg==/probe.codec-LUg5CUw_8p4bKLT12-67kQ==/base.dm': No such file or directory
-J3LAUNCHF 12-20 19:15:26.705 W/ziparchive( 3077): Unable to open '/data/app/~~k69Qd5QUhjUIlJZFkkbIPg==/probe.codec-LUg5CUw_8p4bKLT12-67kQ==/base.dm': No such file or directory
-J3LAUNCHF 12-20 19:15:26.707 D/vaultx-codec( 3077): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@134381142 parent=java.lang.BootClassLoader@206819282
-J3LAUNCHF 12-20 19:15:26.707 D/vaultx-codec( 3077): already visible to probe.codec, nothing to do
-J3LAUNCHF 12-20 19:15:26.708 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.708 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.710 D/vaultx-codec( 3077): appLoader=dalvik.system.PathClassLoader@134381142 injected=null same=false hexLoadable=true
-J3LAUNCHF 12-20 19:15:26.711 D/BlackBoxLoader( 3077): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHF 12-20 19:15:26.711 D/BlackBoxLoader( 3077): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J3LAUNCHF 12-20 19:15:26.712 D/ProxyActivityRecord( 3077): create: token=2bc2c89b-68c5-4504-8b6e-f8998b644c14 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 19:15:26.713 D/ActivityStack( 2498): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 19:15:26.716 D/AppInstrumentation( 3077): callActivityOnCreate: probe.Probe
-J3LAUNCHF 12-20 19:15:26.719 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.719 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.720 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.720 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.725 D/vaultx-codec( 2498): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J3LAUNCHF 12-20 19:15:26.725 D/vaultx-codec( 2498): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J3LAUNCHF 12-20 19:15:26.740 D/CoreBackPreview(  234): Window{8fed638 u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
-J3LAUNCHF 12-20 19:15:26.740 D/ActivityStack( 2498): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
-J3LAUNCHF 12-20 19:15:27.067 I/ActivityTaskManager(  234): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +438ms
-J3LAUNCHS     topResumedActivity=ActivityRecord{1df9f52 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t9}
-SHOT J3-app bytes=34411
+J3LAUNCHL 12-20 19:54:50.508 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:54:50.527 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +291ms
+J3LAUNCHL 12-20 19:54:55.514 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:54:55.514 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:54:55.516 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:54:55.516 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:00.519 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:00.519 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:00.521 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:00.522 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:02.519 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:02.519 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:03.172 D/CoreBackPreview(  231): Window{d46910e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J3LAUNCHL 12-20 19:55:03.172 W/InputManager-JNI(  231): Input channel object 'd46910e top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J3LAUNCHL 12-20 19:55:13.723 D/vaultx-launch( 2486): launchApk pkg=probe.codec
+J3LAUNCHL 12-20 19:55:13.724 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.724 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.725 D/vaultx-launch( 2486): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J3LAUNCHL 12-20 19:55:13.736 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.736 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.739 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.740 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.741 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.741 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.769 W/BootstrapClass( 3092): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHL 12-20 19:55:13.769 W/BootstrapClass( 3092): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHL 12-20 19:55:13.771 D/vaultx-codec( 3092): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.771 D/vaultx-codec( 3092): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 19:55:13.839 W/SettingsProvider(  231): call() with invalid method: 
+J3LAUNCHL 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: activity_manager, android.os.BinderProxy@9745e35
+J3LAUNCHL 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: job_manager, android.os.BinderProxy@d3e72ca
+J3LAUNCHL 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: package_manager, android.os.BinderProxy@ccc9c3b
+J3LAUNCHL 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: storage_manager, android.os.BinderProxy@b5aaf58
+J3LAUNCHL 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: user_manager, android.os.BinderProxy@d19a8b1
+J3LAUNCHL 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: xposed_manager, android.os.BinderProxy@f38f196
+J3LAUNCHL 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: account_manager, android.os.BinderProxy@4dec117
+J3LAUNCHL 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: location_manager, android.os.BinderProxy@776904
+J3LAUNCHL 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: notification_manager, android.os.BinderProxy@1ef1eed
+J3LAUNCHL 12-20 19:55:13.907 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.907 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.909 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.909 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.913 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.914 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.923 D/Pine    ( 3092): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
+J3LAUNCHL 12-20 19:55:13.924 D/BlackBoxLoader( 3092): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J3LAUNCHL 12-20 19:55:13.939 D/vaultx-codec( 3092): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@231697903 parent=java.lang.BootClassLoader@262562278
+J3LAUNCHL 12-20 19:55:13.939 D/vaultx-codec( 3092): already visible to probe.codec, nothing to do
+J3LAUNCHL 12-20 19:55:13.940 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.941 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.942 D/vaultx-codec( 3092): appLoader=dalvik.system.PathClassLoader@231697903 injected=null same=false hexLoadable=true
+J3LAUNCHL 12-20 19:55:13.943 W/SettingsProvider(  231): call() with invalid method: 
+J3LAUNCHL 12-20 19:55:13.943 D/BlackBoxLoader( 3092): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHL 12-20 19:55:13.944 D/BlackBoxLoader( 3092): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHL 12-20 19:55:13.952 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.952 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.954 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.954 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHL 12-20 19:55:13.958 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 19:55:13.959 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.769 W/BootstrapClass( 3092): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHF 12-20 19:55:13.771 D/vaultx-codec( 3092): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.771 D/vaultx-codec( 3092): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHF 12-20 19:55:13.771 D/vaultx-crash( 3092): crash handler installed
+J3LAUNCHF 12-20 19:55:13.774 D/vaultx-media( 3092): pine ready
+J3LAUNCHF 12-20 19:55:13.775 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.setDataSource(java.lang.String) throws java.io.IOException,java.lang.IllegalArgumentException,java.
+J3LAUNCHF 12-20 19:55:13.775 D/vaultx-media( 3092): hooked android.media.MediaPlayer.setDataSource/1
+J3LAUNCHF 12-20 19:55:13.775 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.setDataSource(android.content.Context,android.net.Uri) throws java.io.IOException,java.lang.Illegal
+J3LAUNCHF 12-20 19:55:13.775 D/vaultx-media( 3092): hooked android.media.MediaPlayer.setDataSource/2
+J3LAUNCHF 12-20 19:55:13.775 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.setDataSource(android.content.Context,android.net.Uri,java.util.Map) throws java.io.IOException,jav
+J3LAUNCHF 12-20 19:55:13.775 D/vaultx-media( 3092): hooked android.media.MediaPlayer.setDataSource/3
+J3LAUNCHF 12-20 19:55:13.775 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.start() throws java.lang.IllegalStateException with callback vaultx.MediaWatcher$4@7fb1002
+J3LAUNCHF 12-20 19:55:13.775 D/vaultx-media( 3092): hooked android.media.MediaPlayer.start/0
+J3LAUNCHF 12-20 19:55:13.775 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.stop() throws java.lang.IllegalStateException with callback vaultx.MediaWatcher$5@8529d13
+J3LAUNCHF 12-20 19:55:13.775 D/vaultx-media( 3092): hooked android.media.MediaPlayer.stop/0
+J3LAUNCHF 12-20 19:55:13.775 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.reset() with callback vaultx.MediaWatcher$6@6badb50
+J3LAUNCHF 12-20 19:55:13.775 D/vaultx-media( 3092): hooked android.media.MediaPlayer.reset/0
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method public void android.media.MediaPlayer.release() with callback vaultx.MediaWatcher$7@c41f149
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked android.media.MediaPlayer.release/0
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method public java.net.URLConnection java.net.URL.openConnection() throws java.io.IOException with callback vaultx.MediaWatcher$8@70e2a4e
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked java.net.URL.openConnection/0
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method public void android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient) with callback vaultx.MediaWatcher$10@83ff76f
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked android.webkit.WebView.setWebViewClient/1
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method public void android.webkit.WebView.setWebChromeClient(android.webkit.WebChromeClient) with callback vaultx.MediaWatcher$11@f7a5c7c
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked android.webkit.WebView.setWebChromeClient/1
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method protected void android.app.Activity.onResume() with callback vaultx.MediaWatcher$17@32f5905
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked android.app.Activity.onResume/0
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method protected void android.app.Activity.onPause() with callback vaultx.MediaWatcher$18@7269d5a
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked android.app.Activity.onPause/0
+J3LAUNCHF 12-20 19:55:13.776 D/Pine    ( 3092): Hooking method protected void android.app.Activity.onDestroy() with callback vaultx.MediaWatcher$19@cfe9b8b
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): hooked android.app.Activity.onDestroy/0
+J3LAUNCHF 12-20 19:55:13.776 D/vaultx-media( 3092): installed
+J3LAUNCHF 12-20 19:55:13.783 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +57ms
+J3LAUNCHF 12-20 19:55:13.840 D/ActivityStack( 2507): ActivityInfo{4693e1e probe.Probe}, windowIsTranslucent: false
+J3LAUNCHF 12-20 19:55:13.840 I/ActivityTaskManager(  231): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+J3LAUNCHF 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: activity_manager, android.os.BinderProxy@9745e35
+J3LAUNCHF 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: job_manager, android.os.BinderProxy@d3e72ca
+J3LAUNCHF 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: package_manager, android.os.BinderProxy@ccc9c3b
+J3LAUNCHF 12-20 19:55:13.842 D/BlackBoxCore( 3092): getService: storage_manager, android.os.BinderProxy@b5aaf58
+J3LAUNCHF 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: user_manager, android.os.BinderProxy@d19a8b1
+J3LAUNCHF 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: xposed_manager, android.os.BinderProxy@f38f196
+J3LAUNCHF 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: account_manager, android.os.BinderProxy@4dec117
+J3LAUNCHF 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: location_manager, android.os.BinderProxy@776904
+J3LAUNCHF 12-20 19:55:13.843 D/BlackBoxCore( 3092): getService: notification_manager, android.os.BinderProxy@1ef1eed
+J3LAUNCHF 12-20 19:55:13.843 D/PackageManagerStub( 3092): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+J3LAUNCHF 12-20 19:55:13.905 D/ProxyActivityRecord( 3092): create: token=c0aa9c04-7bf9-4369-9b76-59f39e2d2bdc stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 19:55:13.907 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.907 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.909 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.909 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.909 D/PackageManagerStub( 3092): BBX-HIDE: system-app flag for probe.codec
+J3LAUNCHF 12-20 19:55:13.913 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.914 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.921 D/IOCore  ( 3092): BBX-PRIV: storage-denied probe.codec
+J3LAUNCHF 12-20 19:55:13.923 D/DeviceSpoof( 3092): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+J3LAUNCHF 12-20 19:55:13.924 D/BlackBoxLoader( 3092): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J3LAUNCHF 12-20 19:55:13.935 W/ziparchive( 3092): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
+J3LAUNCHF 12-20 19:55:13.937 W/ziparchive( 3092): Unable to open '/data/app/~~9YYYtkzgGZKeRzAnlqFBOQ==/probe.codec-rgcgrveWKVpZMAPwPIBY6g==/base.dm': No such file or directory
+J3LAUNCHF 12-20 19:55:13.937 W/ziparchive( 3092): Unable to open '/data/app/~~9YYYtkzgGZKeRzAnlqFBOQ==/probe.codec-rgcgrveWKVpZMAPwPIBY6g==/base.dm': No such file or directory
+J3LAUNCHF 12-20 19:55:13.939 D/vaultx-codec( 3092): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@231697903 parent=java.lang.BootClassLoader@262562278
+J3LAUNCHF 12-20 19:55:13.939 D/vaultx-codec( 3092): already visible to probe.codec, nothing to do
+J3LAUNCHF 12-20 19:55:13.940 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.941 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.942 D/vaultx-codec( 3092): appLoader=dalvik.system.PathClassLoader@231697903 injected=null same=false hexLoadable=true
+J3LAUNCHF 12-20 19:55:13.943 D/BlackBoxLoader( 3092): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 19:55:13.944 D/BlackBoxLoader( 3092): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 19:55:13.944 D/ProxyActivityRecord( 3092): create: token=c0aa9c04-7bf9-4369-9b76-59f39e2d2bdc stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 19:55:13.945 D/ActivityStack( 2507): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 19:55:13.950 D/AppInstrumentation( 3092): callActivityOnCreate: probe.Probe
+J3LAUNCHF 12-20 19:55:13.952 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.952 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.954 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.954 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.958 D/vaultx-codec( 2507): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 19:55:13.959 D/vaultx-codec( 2507): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J3LAUNCHF 12-20 19:55:13.970 D/vaultx-media( 3092): badge attached to probe.Probe
+J3LAUNCHF 12-20 19:55:13.976 D/CoreBackPreview(  231): Window{d4ce4fd u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
+J3LAUNCHF 12-20 19:55:13.977 D/ActivityStack( 2507): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 19:55:14.383 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +522ms
+J3LAUNCHS     topResumedActivity=ActivityRecord{9023e8d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t9}
+SHOT J3-app bytes=33072
 ---- UI J3-app ----
  TextView text='Codec Probe' desc='' id='' click=false bounds=[32,77][262,131]
  TextView text='Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53c' desc='' id='' click=false bounds=[0,160][720,1184]
+Parent loader: java.lang.BootClassLoader@fa66' desc='' id='' click=false bounds=[0,160][720,1184]
 J3-app-TEXT Codec Probe | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53cfd2
+Parent loader: java.lang.BootClassLoader@fa661e6
 J3-HEX FOUND
 C1-start
 ---- UI C1-unlock0-calc ----
@@ -306,12 +306,12 @@ C1-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 C1-unlock0-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP C1-unlock0-key-0 105,918
-TAP C1-unlock0-key-1 105,918
+TAP C1-unlock0-key-0 445,754
+TAP C1-unlock0-key-1 105,754
 TAP C1-unlock0-key-2 105,918
-TAP C1-unlock0-key-3 105,918
-TAP C1-unlock0-key-4 445,590
-TAP C1-unlock0-key-5 275,754
+TAP C1-unlock0-key-3 105,590
+TAP C1-unlock0-key-4 275,754
+TAP C1-unlock0-key-5 445,918
 TAP C1-unlock0-eq 615,1082
 C1-unlock0-VAULT-OPEN YES
 ---- UI C1-list0 ----
@@ -324,20 +324,20 @@ C1-unlock0-VAULT-OPEN YES
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 C1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 TAP C1-launch0 89,308
-SHOT C1-after0 bytes=37414
-C1-CRASHLINE 12-20 19:16:22.167 E/AndroidRuntime( 3077): FATAL EXCEPTION: main
-C1-CRASHLINE 12-20 19:16:22.167 E/AndroidRuntime( 3077): java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: gue
-C1-CRASHLINE 12-20 19:16:22.167 E/AndroidRuntime( 3077): Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
+SHOT C1-after0 bytes=37774
+C1-CRASHLINE 12-20 19:56:09.462 E/AndroidRuntime( 3092): FATAL EXCEPTION: main
+C1-CRASHLINE 12-20 19:56:09.462 E/AndroidRuntime( 3092): java.lang.RuntimeException: Unable to start activity ComponentInfo{probe.codec/probe.Probe}: java.lang.RuntimeException: ALA deliberate crash: gue
+C1-CRASHLINE 12-20 19:56:09.462 E/AndroidRuntime( 3092): Caused by: java.lang.RuntimeException: ALA deliberate crash: guest probe threw on purpose (open #2)
 C1-CRASHHIT YES
-C1-FOCUS mCurrentFocus=Window{4c1f97e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{846dd83 u0 top.niunaij
-C1-CRASHDIR total 20 ; drwx------ 2 u0_a77 u0_a77  4096 2026-12-20 19:16 . ; drwxrwx--x 5 u0_a77 u0_a77  4096 2026-12-20 19:16 .. ; -rw------- 1 u0_a77 u0_a77 10022 2026-12-20 19:16 crash-20261220-191622.txt ; 
-C1-CRASHFILE crash-20261220-191622.txt
-C1-REPORT-LEN 9944
+C1-FOCUS mCurrentFocus=Window{b33d62b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{b6bf09c u0 top.niunaij
+C1-CRASHDIR total 20 ; drwx------ 2 u0_a77 u0_a77  4096 2026-12-20 19:56 . ; drwxrwx--x 5 u0_a77 u0_a77  4096 2026-12-20 19:56 .. ; -rw------- 1 u0_a77 u0_a77 10760 2026-12-20 19:56 crash-20261220-195609.txt ; 
+C1-CRASHFILE crash-20261220-195609.txt
+C1-REPORT-LEN 10682
 C1-REPORT الآلة - تقرير خطأ
-C1-REPORT الوقت: 2026-12-20 19:16:22
+C1-REPORT الوقت: 2026-12-20 19:56:09
 C1-REPORT الحزمة: top.niunaijun.blackboxa32.v2
 C1-REPORT العملية: probe.codec
-C1-REPORT الإصدار: 2.5.5 (62)
+C1-REPORT الإصدار: 2.5.9.1 (66)
 C1-REPORT أندرويد: 13 / SDK 33
 C1-REPORT الجهاز: samsung SM-A145F
 C1-REPORT الخيط: main
@@ -369,15 +369,15 @@ C1-REPORT 	... 12 more
 C1-REPORT 
 C1-REPORT --- آخر 100 سطر من اللوج ---
 C1-REPORT --------- beginning of main
-C1-REPORT 12-20 19:16:22.126  2472  2520 W Parcel  : Expecting binder but got null!
-C1-REPORT 12-20 19:16:22.128  2472  2866 D vaultx-launch: launchApk pkg=probe.codec
-C1-REPORT 12-20 19:16:22.129  2498  2515 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-C1-REPORT 12-20 19:16:22.130  2498  2515 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-C1-REPORT 12-20 19:16:22.130  2498  2515 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null 
-C1-REPORT 12-20 19:16:22.130  2472  2866 D vaultx-launch: launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/pr
-C1-REPORT 12-20 19:16:22.138  2472  3330 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x78ca213b
-C1-REPORT 12-20 19:16:22.138  2498  2512 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
-C1-REPORT 12-20 19:16:22.139  2498  2512 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+C1-REPORT 12-20 19:56:09.419  2486  2530 W Parcel  : Expecting binder but got null!
+C1-REPORT 12-20 19:56:09.421  2486  2879 D vaultx-launch: launchApk pkg=probe.codec
+C1-REPORT 12-20 19:56:09.422  2507  2523 W boxa32.v2:black: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+C1-REPORT 12-20 19:56:09.423  2507  2523 D vaultx-codec: dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+C1-REPORT 12-20 19:56:09.423  2507  2523 D vaultx-codec: codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null 
+C1-REPORT 12-20 19:56:09.423  2486  2879 D vaultx-launch: launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/pr
+C1-REPORT 12-20 19:56:09.429  2486  2486 I Pine    : handleBridge: artMethod=0x718ac920 originExtras=0xeac8f790 extras=0xeac9be50 sp=0xff7f0730
+C1-REPORT 12-20 19:56:09.429  2486  2486 D Pine    : handleCall for method protected void android.app.Activity.onPause()
+C1-REPORT 12-20 19:56:09.431  2486  3345 D libEGL  : dlopen (libGLESv2_angle.so) success at 0x2e3edbe3
 C1-HIT YES
 ---- UI C1-unlock2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -402,12 +402,12 @@ C1-HIT YES
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 C1-unlock2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP C1-unlock2-key-0 105,918
-TAP C1-unlock2-key-1 105,918
+TAP C1-unlock2-key-0 445,754
+TAP C1-unlock2-key-1 105,754
 TAP C1-unlock2-key-2 105,918
-TAP C1-unlock2-key-3 105,918
-TAP C1-unlock2-key-4 445,590
-TAP C1-unlock2-key-5 275,754
+TAP C1-unlock2-key-3 105,590
+TAP C1-unlock2-key-4 275,754
+TAP C1-unlock2-key-5 445,918
 TAP C1-unlock2-eq 615,1082
 C1-unlock2-VAULT-OPEN YES
 ---- UI C1-list2 ----
@@ -437,24 +437,23 @@ TAP C1-settings 558,104
  TextView text='Spaces' desc='' id='' click=false bounds=[40,1167][680,1184]
 C1-settings-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 ---- UI C1-settings2 ----
- TextView text='Codec Probe' desc='' id='' click=false bounds=[40,48][388,55]
- Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,48][680,83]
- TextView text='Active grants' desc='' id='' click=false bounds=[40,83][680,196]
- TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,196][680,234]
- TextView text='Privacy' desc='' id='' click=false bounds=[40,234][680,347]
- TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,347][680,418]
- TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,418][680,489]
- TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,489][680,560]
- TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,560][680,631]
- TextView text='Spaces' desc='' id='' click=false bounds=[40,631][680,744]
- TextView text='Spaces: 1' desc='' id='' click=false bounds=[40,744][680,782]
- TextView text='Space 0 · 1' desc='' id='' click=false bounds=[40,809][504,850]
- Button text='Rename' desc='' id='' click=true bounds=[504,782][680,878]
- Button text='NEW SPACE' desc='' id='' click=true bounds=[40,878][680,974]
- TextView text='Copies' desc='' id='' click=false bounds=[40,974][680,1087]
- TextView text='Each copy is a separate app (vault1, vault2, vault3) with it' desc='' id='' click=false bounds=[40,1087][680,1158]
- TextView text='الأعطال' desc='' id='' click=false bounds=[40,1158][680,1184]
-C1-settings2-TEXT Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 1 | Space 0 · 1 | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال
+ TextView text='Codec Probe' desc='' id='' click=false bounds=[40,48][388,85]
+ Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,48][680,113]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,113][680,226]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,226][680,264]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,264][680,377]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,377][680,448]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,448][680,519]
+ TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,519][680,590]
+ TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,590][680,661]
+ TextView text='Spaces' desc='' id='' click=false bounds=[40,661][680,774]
+ TextView text='Spaces: 1' desc='' id='' click=false bounds=[40,774][680,812]
+ TextView text='Space 0 · 1' desc='' id='' click=false bounds=[40,839][504,880]
+ Button text='Rename' desc='' id='' click=true bounds=[504,812][680,908]
+ Button text='NEW SPACE' desc='' id='' click=true bounds=[40,908][680,1004]
+ TextView text='Copies' desc='' id='' click=false bounds=[40,1004][680,1117]
+ TextView text='Each copy is a separate app (vault1, vault2, vault3) with it' desc='' id='' click=false bounds=[40,1117][680,1184]
+C1-settings2-TEXT Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 1 | Space 0 · 1 | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates.
 C1-no-button
 J4-uninstall: Success
 J4-still-installed: 0
@@ -482,12 +481,12 @@ J5-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J5-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J5-key-0 105,918
-TAP J5-key-1 105,918
+TAP J5-key-0 445,754
+TAP J5-key-1 105,754
 TAP J5-key-2 105,918
-TAP J5-key-3 105,918
-TAP J5-key-4 445,590
-TAP J5-key-5 275,754
+TAP J5-key-3 105,590
+TAP J5-key-4 275,754
+TAP J5-key-5 445,918
 TAP J5-eq 615,1082
 J5-VAULT-OPEN YES
 ---- UI J5-list ----
@@ -500,227 +499,256 @@ J5-VAULT-OPEN YES
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J5-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 J5-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J5L 12-20 19:17:05.641 D/AndroidRuntime( 3488): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 19:17:05.644 I/AndroidRuntime( 3488): Using default boot image
-J5L 12-20 19:17:05.644 I/AndroidRuntime( 3488): Leaving lock profiling enabled
-J5L 12-20 19:17:05.719 D/AndroidRuntime( 3488): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 19:17:06.735 D/AndroidRuntime( 3488): Shutting down VM
-J5L 12-20 19:17:13.655 D/AndroidRuntime( 3523): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 19:17:13.658 I/AndroidRuntime( 3523): Using default boot image
-J5L 12-20 19:17:13.658 I/AndroidRuntime( 3523): Leaving lock profiling enabled
-J5L 12-20 19:17:13.732 D/AndroidRuntime( 3523): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 19:17:14.748 D/AndroidRuntime( 3523): Shutting down VM
-J5L 12-20 19:17:19.019 D/AndroidRuntime( 3554): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 19:17:19.023 I/AndroidRuntime( 3554): Using default boot image
-J5L 12-20 19:17:19.023 I/AndroidRuntime( 3554): Leaving lock profiling enabled
-J5L 12-20 19:17:19.098 D/AndroidRuntime( 3554): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 19:17:20.115 D/AndroidRuntime( 3554): Shutting down VM
-J5L 12-20 19:17:31.205 D/AndroidRuntime( 3692): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 19:17:31.208 I/AndroidRuntime( 3692): Using default boot image
-J5L 12-20 19:17:31.208 I/AndroidRuntime( 3692): Leaving lock profiling enabled
-J5L 12-20 19:17:31.281 D/AndroidRuntime( 3692): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 19:17:32.297 D/AndroidRuntime( 3692): Shutting down VM
-J5L 12-20 19:17:49.387 D/AndroidRuntime( 3776): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 19:17:49.390 I/AndroidRuntime( 3776): Using default boot image
-J5L 12-20 19:17:49.390 I/AndroidRuntime( 3776): Leaving lock profiling enabled
-J5L 12-20 19:17:49.462 D/AndroidRuntime( 3776): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 19:17:50.478 D/AndroidRuntime( 3776): Shutting down VM
-J5L 12-20 19:17:54.381 D/AndroidRuntime( 3798): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 19:17:54.383 I/AndroidRuntime( 3798): Using default boot image
-J5L 12-20 19:17:54.383 I/AndroidRuntime( 3798): Leaving lock profiling enabled
-J5L 12-20 19:17:54.456 D/AndroidRuntime( 3798): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 19:17:55.472 D/AndroidRuntime( 3798): Shutting down VM
-SHOT J5-list-after-uninstall bytes=36838
+J5L 12-20 19:56:52.981 D/AndroidRuntime( 3498): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 19:56:52.985 I/AndroidRuntime( 3498): Using default boot image
+J5L 12-20 19:56:52.985 I/AndroidRuntime( 3498): Leaving lock profiling enabled
+J5L 12-20 19:56:53.064 D/AndroidRuntime( 3498): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 19:56:54.082 D/AndroidRuntime( 3498): Shutting down VM
+J5L 12-20 19:57:01.017 D/AndroidRuntime( 3533): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 19:57:01.020 I/AndroidRuntime( 3533): Using default boot image
+J5L 12-20 19:57:01.020 I/AndroidRuntime( 3533): Leaving lock profiling enabled
+J5L 12-20 19:57:01.097 D/AndroidRuntime( 3533): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 19:57:02.114 D/AndroidRuntime( 3533): Shutting down VM
+J5L 12-20 19:57:06.385 D/AndroidRuntime( 3564): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 19:57:06.389 I/AndroidRuntime( 3564): Using default boot image
+J5L 12-20 19:57:06.389 I/AndroidRuntime( 3564): Leaving lock profiling enabled
+J5L 12-20 19:57:06.469 D/AndroidRuntime( 3564): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 19:57:07.485 D/AndroidRuntime( 3564): Shutting down VM
+J5L 12-20 19:57:18.592 D/AndroidRuntime( 3701): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 19:57:18.595 I/AndroidRuntime( 3701): Using default boot image
+J5L 12-20 19:57:18.595 I/AndroidRuntime( 3701): Leaving lock profiling enabled
+J5L 12-20 19:57:18.673 D/AndroidRuntime( 3701): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 19:57:19.690 D/AndroidRuntime( 3701): Shutting down VM
+J5L 12-20 19:57:36.803 D/AndroidRuntime( 3785): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 19:57:36.806 I/AndroidRuntime( 3785): Using default boot image
+J5L 12-20 19:57:36.806 I/AndroidRuntime( 3785): Leaving lock profiling enabled
+J5L 12-20 19:57:36.882 D/AndroidRuntime( 3785): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 19:57:37.900 D/AndroidRuntime( 3785): Shutting down VM
+J5L 12-20 19:57:41.813 D/AndroidRuntime( 3806): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 19:57:41.816 I/AndroidRuntime( 3806): Using default boot image
+J5L 12-20 19:57:41.816 I/AndroidRuntime( 3806): Leaving lock profiling enabled
+J5L 12-20 19:57:41.893 D/AndroidRuntime( 3806): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 19:57:42.911 D/AndroidRuntime( 3806): Shutting down VM
+SHOT J5-list-after-uninstall bytes=37206
 J5-IN-LIST YES
-J5F 12-20 19:17:07.609 I/ActivityTaskManager(  234): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
-J5F 12-20 19:17:07.688 D/CoreBackPreview(  234): Window{2332d18 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
-J5F 12-20 19:17:07.757 I/ActivityTaskManager(  234): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +148ms
-J5F 12-20 19:17:21.612 D/CoreBackPreview(  234): Window{2332d18 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
-J5F 12-20 19:17:21.612 W/InputManager-JNI(  234): Input channel object '2332d18 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
-J5F 12-20 19:17:23.002 E/PackageSettings(  234): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 19:17:23.002 E/PackageSettings(  234): Failed to set packages.list SELinux context
-J5F 12-20 19:17:25.191 W/BootstrapClass( 3648): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5F 12-20 19:17:25.191 W/BootstrapClass( 3648): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5F 12-20 19:17:25.192 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5F 12-20 19:17:25.192 D/vaultx-codec( 3648): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5F 12-20 19:17:25.192 D/vaultx-crash( 3648): crash handler installed
-J5F 12-20 19:17:25.260 D/Settings( 3648): loaded Package: probe.codec
-J5F 12-20 19:17:25.261 D/BlackBoxCore( 3648): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@2a4ce3b
-J5F 12-20 19:17:25.263 D/BlackBoxCore( 3629): getService: activity_manager, android.os.BinderProxy@eee1886
-J5F 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: job_manager, android.os.BinderProxy@47d7547
-J5F 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: package_manager, android.os.BinderProxy@f10c174
-J5F 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: storage_manager, android.os.BinderProxy@8cbe69d
-J5F 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: user_manager, android.os.BinderProxy@9833712
-J5F 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: xposed_manager, android.os.BinderProxy@1921ee3
-J5F 12-20 19:17:25.265 D/BlackBoxCore( 3629): getService: account_manager, android.os.BinderProxy@73280e0
-J5F 12-20 19:17:25.265 D/BlackBoxCore( 3629): getService: location_manager, android.os.BinderProxy@1054f99
-J5F 12-20 19:17:25.265 D/BlackBoxCore( 3629): getService: notification_manager, android.os.BinderProxy@6d9b25e
-J5F 12-20 19:17:33.003 E/PackageSettings(  234): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 19:17:33.003 E/PackageSettings(  234): Failed to set packages.list SELinux context
-J5F 12-20 19:17:45.416 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5F 12-20 19:17:45.416 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5F 12-20 19:17:45.418 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5F 12-20 19:17:45.418 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5F 12-20 19:56:54.969 I/ActivityTaskManager(  231): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J5F 12-20 19:56:55.049 D/CoreBackPreview(  231): Window{58c3a34 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J5F 12-20 19:56:55.117 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +148ms
+J5F 12-20 19:57:08.971 D/CoreBackPreview(  231): Window{58c3a34 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J5F 12-20 19:57:08.972 W/InputManager-JNI(  231): Input channel object '58c3a34 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J5F 12-20 19:57:10.380 E/PackageSettings(  231): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 19:57:10.380 E/PackageSettings(  231): Failed to set packages.list SELinux context
+J5F 12-20 19:57:12.588 W/BootstrapClass( 3656): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5F 12-20 19:57:12.588 W/BootstrapClass( 3656): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5F 12-20 19:57:12.589 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5F 12-20 19:57:12.590 D/vaultx-codec( 3656): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5F 12-20 19:57:12.590 D/vaultx-crash( 3656): crash handler installed
+J5F 12-20 19:57:12.593 D/vaultx-media( 3656): pine ready
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.setDataSource(java.lang.String) throws java.io.IOException,java.lang.IllegalArgumentException,java.
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.setDataSource/1
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.setDataSource(android.content.Context,android.net.Uri) throws java.io.IOException,java.lang.Illegal
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.setDataSource/2
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.setDataSource(android.content.Context,android.net.Uri,java.util.Map) throws java.io.IOException,jav
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.setDataSource/3
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.start() throws java.lang.IllegalStateException with callback vaultx.MediaWatcher$4@7fb1002
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.start/0
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.stop() throws java.lang.IllegalStateException with callback vaultx.MediaWatcher$5@8529d13
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.stop/0
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.reset() with callback vaultx.MediaWatcher$6@6badb50
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.reset/0
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.media.MediaPlayer.release() with callback vaultx.MediaWatcher$7@c41f149
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.media.MediaPlayer.release/0
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public java.net.URLConnection java.net.URL.openConnection() throws java.io.IOException with callback vaultx.MediaWatcher$8@70e2a4e
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked java.net.URL.openConnection/0
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder
+J5F 12-20 19:57:12.594 D/Pine    ( 3656): Hooking method public void android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient) with callback vaultx.MediaWatcher$10@83ff76f
+J5F 12-20 19:57:12.594 D/vaultx-media( 3656): hooked android.webkit.WebView.setWebViewClient/1
+J5F 12-20 19:57:12.595 D/Pine    ( 3656): Hooking method public void android.webkit.WebView.setWebChromeClient(android.webkit.WebChromeClient) with callback vaultx.MediaWatcher$11@f7a5c7c
+J5F 12-20 19:57:12.595 D/vaultx-media( 3656): hooked android.webkit.WebView.setWebChromeClient/1
+J5F 12-20 19:57:12.595 D/Pine    ( 3656): Hooking method protected void android.app.Activity.onResume() with callback vaultx.MediaWatcher$17@32f5905
+J5F 12-20 19:57:12.595 D/vaultx-media( 3656): hooked android.app.Activity.onResume/0
+J5F 12-20 19:57:12.595 D/Pine    ( 3656): Hooking method protected void android.app.Activity.onPause() with callback vaultx.MediaWatcher$18@7269d5a
+J5F 12-20 19:57:12.595 D/vaultx-media( 3656): hooked android.app.Activity.onPause/0
+J5F 12-20 19:57:12.595 D/Pine    ( 3656): Hooking method protected void android.app.Activity.onDestroy() with callback vaultx.MediaWatcher$19@cfe9b8b
+J5F 12-20 19:57:12.595 D/vaultx-media( 3656): hooked android.app.Activity.onDestroy/0
+J5F 12-20 19:57:12.595 D/vaultx-media( 3656): installed
+J5F 12-20 19:57:12.661 D/Settings( 3656): loaded Package: probe.codec
+J5F 12-20 19:57:12.663 D/BlackBoxCore( 3656): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@9b5cb10
+J5F 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: activity_manager, android.os.BinderProxy@8439a5f
+J5F 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: job_manager, android.os.BinderProxy@24bdcac
+J5F 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: package_manager, android.os.BinderProxy@918d75
+J5F 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: storage_manager, android.os.BinderProxy@491110a
+J5F 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: user_manager, android.os.BinderProxy@cb17d7b
+J5F 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: xposed_manager, android.os.BinderProxy@3f01798
+J5F 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: account_manager, android.os.BinderProxy@bfa8bf1
+J5F 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: location_manager, android.os.BinderProxy@db733d6
+J5F 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: notification_manager, android.os.BinderProxy@6507657
+J5F 12-20 19:57:20.381 E/PackageSettings(  231): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 19:57:20.382 E/PackageSettings(  231): Failed to set packages.list SELinux context
+J5F 12-20 19:57:32.783 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5F 12-20 19:57:32.783 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5F 12-20 19:57:32.785 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5F 12-20 19:57:32.785 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
 TAP J5-launch 89,308
 ---- UI J5-pin ----
  TextView text='Codec Probe' desc='' id='' click=false bounds=[32,77][262,131]
  TextView text='Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53c' desc='' id='' click=false bounds=[0,160][720,1184]
+Parent loader: java.lang.BootClassLoader@fa66' desc='' id='' click=false bounds=[0,160][720,1184]
 J5-pin-TEXT Codec Probe | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53cfd2
+Parent loader: java.lang.BootClassLoader@fa661e6
 J5-pin-edit none
 J5-opened YES
-J5LAUNCHL 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: job_manager, android.os.BinderProxy@47d7547
-J5LAUNCHL 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: package_manager, android.os.BinderProxy@f10c174
-J5LAUNCHL 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: storage_manager, android.os.BinderProxy@8cbe69d
-J5LAUNCHL 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: user_manager, android.os.BinderProxy@9833712
-J5LAUNCHL 12-20 19:17:25.264 D/BlackBoxCore( 3629): getService: xposed_manager, android.os.BinderProxy@1921ee3
-J5LAUNCHL 12-20 19:17:25.265 D/BlackBoxCore( 3629): getService: account_manager, android.os.BinderProxy@73280e0
-J5LAUNCHL 12-20 19:17:25.265 D/BlackBoxCore( 3629): getService: location_manager, android.os.BinderProxy@1054f99
-J5LAUNCHL 12-20 19:17:25.265 D/BlackBoxCore( 3629): getService: notification_manager, android.os.BinderProxy@6d9b25e
-J5LAUNCHL 12-20 19:17:33.003 E/PackageSettings(  234): Failed to get SELinux context for /data/system/packages.list
-J5LAUNCHL 12-20 19:17:33.003 E/PackageSettings(  234): Failed to set packages.list SELinux context
-J5LAUNCHL 12-20 19:17:45.416 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:45.416 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:45.418 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:45.418 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.518 D/vaultx-launch( 3629): launchApk pkg=probe.codec
-J5LAUNCHL 12-20 19:17:56.520 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.520 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.520 D/vaultx-launch( 3629): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J5LAUNCHL 12-20 19:17:56.530 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.530 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.535 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.535 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.537 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.537 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.566 W/BootstrapClass( 3843): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5LAUNCHL 12-20 19:17:56.566 W/BootstrapClass( 3843): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5LAUNCHL 12-20 19:17:56.568 D/vaultx-codec( 3843): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.568 D/vaultx-codec( 3843): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHL 12-20 19:17:56.627 W/SettingsProvider(  234): call() with invalid method: 
-J5LAUNCHL 12-20 19:17:56.628 D/BlackBoxCore( 3843): getService: activity_manager, android.os.BinderProxy@6eb8534
-J5LAUNCHL 12-20 19:17:56.628 D/BlackBoxCore( 3843): getService: job_manager, android.os.BinderProxy@f15bf5d
-J5LAUNCHL 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: package_manager, android.os.BinderProxy@b7f00d2
-J5LAUNCHL 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: storage_manager, android.os.BinderProxy@bbf85a3
-J5LAUNCHL 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: user_manager, android.os.BinderProxy@a55c0a0
-J5LAUNCHL 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: xposed_manager, android.os.BinderProxy@2f3f459
-J5LAUNCHL 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: account_manager, android.os.BinderProxy@c28581e
-J5LAUNCHL 12-20 19:17:56.630 D/BlackBoxCore( 3843): getService: location_manager, android.os.BinderProxy@d3ad8ff
-J5LAUNCHL 12-20 19:17:56.630 D/BlackBoxCore( 3843): getService: notification_manager, android.os.BinderProxy@46646cc
-J5LAUNCHL 12-20 19:17:56.679 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.679 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.681 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.681 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.685 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.685 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.694 D/Pine    ( 3843): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
-J5LAUNCHL 12-20 19:17:56.695 D/BlackBoxLoader( 3843): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J5LAUNCHL 12-20 19:17:56.698 D/vaultx-codec( 3843): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@135409367 parent=java.lang.BootClassLoader@206819282
-J5LAUNCHL 12-20 19:17:56.698 D/vaultx-codec( 3843): already visible to probe.codec, nothing to do
-J5LAUNCHL 12-20 19:17:56.700 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.700 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.701 D/vaultx-codec( 3843): appLoader=dalvik.system.PathClassLoader@135409367 injected=null same=false hexLoadable=true
-J5LAUNCHL 12-20 19:17:56.702 W/SettingsProvider(  234): call() with invalid method: 
-J5LAUNCHL 12-20 19:17:56.702 D/BlackBoxLoader( 3843): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHL 12-20 19:17:56.702 D/BlackBoxLoader( 3843): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHL 12-20 19:17:56.716 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.716 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.717 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.717 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHL 12-20 19:17:56.721 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHL 12-20 19:17:56.721 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:49.390 I/AndroidRuntime( 3776): Leaving lock profiling enabled
-J5LAUNCHF 12-20 19:17:49.462 D/AndroidRuntime( 3776): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 19:17:50.478 D/AndroidRuntime( 3776): Shutting down VM
-J5LAUNCHF 12-20 19:17:54.381 D/AndroidRuntime( 3798): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5LAUNCHF 12-20 19:17:54.383 I/AndroidRuntime( 3798): Using default boot image
-J5LAUNCHF 12-20 19:17:54.383 I/AndroidRuntime( 3798): Leaving lock profiling enabled
-J5LAUNCHF 12-20 19:17:54.456 D/AndroidRuntime( 3798): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 19:17:55.472 D/AndroidRuntime( 3798): Shutting down VM
-J5LAUNCHF 12-20 19:17:56.518 D/vaultx-launch( 3629): launchApk pkg=probe.codec
-J5LAUNCHF 12-20 19:17:56.520 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.520 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.520 D/vaultx-launch( 3629): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
-J5LAUNCHF 12-20 19:17:56.521 I/ActivityTaskManager(  234): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
-J5LAUNCHF 12-20 19:17:56.530 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.530 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.535 D/CoreBackPreview(  234): Window{e0670c2 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
-J5LAUNCHF 12-20 19:17:56.535 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.535 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.535 D/ActivityStack( 3648): startActivityLocked : ActivityInfo{a55c0a0 probe.Probe}
-J5LAUNCHF 12-20 19:17:56.536 D/ActivityStack( 3648): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
-J5LAUNCHF 12-20 19:17:56.537 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.537 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.537 D/BProcessManager( 3648): initProcess: probe.codec
-J5LAUNCHF 12-20 19:17:56.556 I/ActivityTaskManager(  234): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +34ms
-J5LAUNCHF 12-20 19:17:56.566 W/BootstrapClass( 3843): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5LAUNCHF 12-20 19:17:56.566 W/BootstrapClass( 3843): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5LAUNCHF 12-20 19:17:56.568 D/vaultx-codec( 3843): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.568 D/vaultx-codec( 3843): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5LAUNCHF 12-20 19:17:56.568 D/vaultx-crash( 3843): crash handler installed
-J5LAUNCHF 12-20 19:17:56.627 D/ActivityStack( 3648): ActivityInfo{a55c0a0 probe.Probe}, windowIsTranslucent: false
-J5LAUNCHF 12-20 19:17:56.628 I/ActivityTaskManager(  234): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
-J5LAUNCHF 12-20 19:17:56.628 D/BlackBoxCore( 3843): getService: activity_manager, android.os.BinderProxy@6eb8534
-J5LAUNCHF 12-20 19:17:56.628 D/BlackBoxCore( 3843): getService: job_manager, android.os.BinderProxy@f15bf5d
-J5LAUNCHF 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: package_manager, android.os.BinderProxy@b7f00d2
-J5LAUNCHF 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: storage_manager, android.os.BinderProxy@bbf85a3
-J5LAUNCHF 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: user_manager, android.os.BinderProxy@a55c0a0
-J5LAUNCHF 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: xposed_manager, android.os.BinderProxy@2f3f459
-J5LAUNCHF 12-20 19:17:56.629 D/BlackBoxCore( 3843): getService: account_manager, android.os.BinderProxy@c28581e
-J5LAUNCHF 12-20 19:17:56.630 D/BlackBoxCore( 3843): getService: location_manager, android.os.BinderProxy@d3ad8ff
-J5LAUNCHF 12-20 19:17:56.630 D/BlackBoxCore( 3843): getService: notification_manager, android.os.BinderProxy@46646cc
-J5LAUNCHF 12-20 19:17:56.630 D/PackageManagerStub( 3843): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
-J5LAUNCHF 12-20 19:17:56.678 D/ProxyActivityRecord( 3843): create: token=61f70ad1-f9ce-4ceb-b73f-12a6d9a6d441 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 19:17:56.679 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.679 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.681 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.681 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.681 D/PackageManagerStub( 3843): BBX-HIDE: system-app flag for probe.codec
-J5LAUNCHF 12-20 19:17:56.685 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.685 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.689 E/StorageManagerService(  234): Couldn't find package to fixup app dir /storage/emulated/0/Android/data/probe.codec/cache
-J5LAUNCHF 12-20 19:17:56.689 E/StorageManagerService(  234): android.content.pm.PackageManager$NameNotFoundException: probe.codec
-J5LAUNCHF 12-20 19:17:56.690 D/IOCore  ( 3843): BBX-PRIV: storage-denied probe.codec
-J5LAUNCHF 12-20 19:17:56.694 D/DeviceSpoof( 3843): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
-J5LAUNCHF 12-20 19:17:56.695 D/BlackBoxLoader( 3843): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
-J5LAUNCHF 12-20 19:17:56.696 W/ziparchive( 3843): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.dm': No such file or directory
-J5LAUNCHF 12-20 19:17:56.697 W/PackageManager(  234): Loading a package that does not exist for the calling user. package=probe.codec, user=0
-J5LAUNCHF 12-20 19:17:56.698 D/vaultx-codec( 3843): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@135409367 parent=java.lang.BootClassLoader@206819282
-J5LAUNCHF 12-20 19:17:56.698 D/vaultx-codec( 3843): already visible to probe.codec, nothing to do
-J5LAUNCHF 12-20 19:17:56.700 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.700 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.701 D/vaultx-codec( 3843): appLoader=dalvik.system.PathClassLoader@135409367 injected=null same=false hexLoadable=true
-J5LAUNCHF 12-20 19:17:56.702 D/BlackBoxLoader( 3843): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHF 12-20 19:17:56.702 D/BlackBoxLoader( 3843): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
-J5LAUNCHF 12-20 19:17:56.702 D/ProxyActivityRecord( 3843): create: token=61f70ad1-f9ce-4ceb-b73f-12a6d9a6d441 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 19:17:56.703 D/ActivityStack( 3648): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 19:17:56.713 D/AppInstrumentation( 3843): callActivityOnCreate: probe.Probe
-J5LAUNCHF 12-20 19:17:56.716 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.716 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.717 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.717 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.721 D/vaultx-codec( 3648): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5LAUNCHF 12-20 19:17:56.721 D/vaultx-codec( 3648): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-J5LAUNCHF 12-20 19:17:56.735 D/CoreBackPreview(  234): Window{30ab2b3 u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
-J5LAUNCHF 12-20 19:17:56.735 D/ActivityStack( 3648): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
-J5LAUNCHF 12-20 19:17:57.060 I/ActivityTaskManager(  234): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +426ms
-J5LAUNCHF 12-20 19:18:02.581 D/AndroidRuntime( 3886): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5LAUNCHF 12-20 19:18:02.584 I/AndroidRuntime( 3886): Using default boot image
-J5LAUNCHF 12-20 19:18:02.584 I/AndroidRuntime( 3886): Leaving lock profiling enabled
-J5LAUNCHF 12-20 19:18:02.658 D/AndroidRuntime( 3886): Calling main entry com.android.commands.uiautomator.Launcher
-J5LAUNCHF 12-20 19:18:03.675 D/AndroidRuntime( 3886): Shutting down VM
-J5LAUNCHS     topResumedActivity=ActivityRecord{b8f79ca u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t12}
-SHOT J5-app bytes=35109
+J5LAUNCHL 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: job_manager, android.os.BinderProxy@24bdcac
+J5LAUNCHL 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: package_manager, android.os.BinderProxy@918d75
+J5LAUNCHL 12-20 19:57:12.665 D/BlackBoxCore( 3638): getService: storage_manager, android.os.BinderProxy@491110a
+J5LAUNCHL 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: user_manager, android.os.BinderProxy@cb17d7b
+J5LAUNCHL 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: xposed_manager, android.os.BinderProxy@3f01798
+J5LAUNCHL 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: account_manager, android.os.BinderProxy@bfa8bf1
+J5LAUNCHL 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: location_manager, android.os.BinderProxy@db733d6
+J5LAUNCHL 12-20 19:57:12.666 D/BlackBoxCore( 3638): getService: notification_manager, android.os.BinderProxy@6507657
+J5LAUNCHL 12-20 19:57:20.381 E/PackageSettings(  231): Failed to get SELinux context for /data/system/packages.list
+J5LAUNCHL 12-20 19:57:20.382 E/PackageSettings(  231): Failed to set packages.list SELinux context
+J5LAUNCHL 12-20 19:57:32.783 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:32.783 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:32.785 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:32.785 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:43.985 D/vaultx-launch( 3638): launchApk pkg=probe.codec
+J5LAUNCHL 12-20 19:57:43.987 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:43.987 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:43.987 D/vaultx-launch( 3638): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J5LAUNCHL 12-20 19:57:44.000 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.000 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.004 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.004 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.006 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.006 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.038 W/BootstrapClass( 3851): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHL 12-20 19:57:44.038 W/BootstrapClass( 3851): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHL 12-20 19:57:44.039 D/vaultx-codec( 3851): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.039 D/vaultx-codec( 3851): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 19:57:44.107 W/SettingsProvider(  231): call() with invalid method: 
+J5LAUNCHL 12-20 19:57:44.110 D/BlackBoxCore( 3851): getService: activity_manager, android.os.BinderProxy@9745e35
+J5LAUNCHL 12-20 19:57:44.110 D/BlackBoxCore( 3851): getService: job_manager, android.os.BinderProxy@d3e72ca
+J5LAUNCHL 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: package_manager, android.os.BinderProxy@ccc9c3b
+J5LAUNCHL 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: storage_manager, android.os.BinderProxy@b5aaf58
+J5LAUNCHL 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: user_manager, android.os.BinderProxy@d19a8b1
+J5LAUNCHL 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: xposed_manager, android.os.BinderProxy@f38f196
+J5LAUNCHL 12-20 19:57:44.112 D/BlackBoxCore( 3851): getService: account_manager, android.os.BinderProxy@4dec117
+J5LAUNCHL 12-20 19:57:44.112 D/BlackBoxCore( 3851): getService: location_manager, android.os.BinderProxy@776904
+J5LAUNCHL 12-20 19:57:44.112 D/BlackBoxCore( 3851): getService: notification_manager, android.os.BinderProxy@1ef1eed
+J5LAUNCHL 12-20 19:57:44.173 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.174 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.175 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.175 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.180 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.180 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.187 D/Pine    ( 3851): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
+J5LAUNCHL 12-20 19:57:44.188 D/BlackBoxLoader( 3851): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J5LAUNCHL 12-20 19:57:44.191 D/vaultx-codec( 3851): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@178966780 parent=java.lang.BootClassLoader@262562278
+J5LAUNCHL 12-20 19:57:44.191 D/vaultx-codec( 3851): already visible to probe.codec, nothing to do
+J5LAUNCHL 12-20 19:57:44.192 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.192 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.194 D/vaultx-codec( 3851): appLoader=dalvik.system.PathClassLoader@178966780 injected=null same=false hexLoadable=true
+J5LAUNCHL 12-20 19:57:44.195 W/SettingsProvider(  231): call() with invalid method: 
+J5LAUNCHL 12-20 19:57:44.195 D/BlackBoxLoader( 3851): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHL 12-20 19:57:44.195 D/BlackBoxLoader( 3851): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHL 12-20 19:57:44.203 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.203 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.205 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.205 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHL 12-20 19:57:44.210 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 19:57:44.210 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.setDataSource/1
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public void android.media.MediaPlayer.setDataSource(android.content.Context,android.net.Uri) throws java.io.IOException,java.lang.Illegal
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.setDataSource/2
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public void android.media.MediaPlayer.setDataSource(android.content.Context,android.net.Uri,java.util.Map) throws java.io.IOException,jav
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.setDataSource/3
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public void android.media.MediaPlayer.start() throws java.lang.IllegalStateException with callback vaultx.MediaWatcher$4@7fb1002
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.start/0
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public void android.media.MediaPlayer.stop() throws java.lang.IllegalStateException with callback vaultx.MediaWatcher$5@8529d13
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.stop/0
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public void android.media.MediaPlayer.reset() with callback vaultx.MediaWatcher$6@6badb50
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.reset/0
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public void android.media.MediaPlayer.release() with callback vaultx.MediaWatcher$7@c41f149
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked android.media.MediaPlayer.release/0
+J5LAUNCHF 12-20 19:57:44.044 D/Pine    ( 3851): Hooking method public java.net.URLConnection java.net.URL.openConnection() throws java.io.IOException with callback vaultx.MediaWatcher$8@70e2a4e
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): hooked java.net.URL.openConnection/0
+J5LAUNCHF 12-20 19:57:44.044 D/vaultx-media( 3851): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder
+J5LAUNCHF 12-20 19:57:44.045 D/Pine    ( 3851): Hooking method public void android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient) with callback vaultx.MediaWatcher$10@83ff76f
+J5LAUNCHF 12-20 19:57:44.045 D/vaultx-media( 3851): hooked android.webkit.WebView.setWebViewClient/1
+J5LAUNCHF 12-20 19:57:44.045 D/Pine    ( 3851): Hooking method public void android.webkit.WebView.setWebChromeClient(android.webkit.WebChromeClient) with callback vaultx.MediaWatcher$11@f7a5c7c
+J5LAUNCHF 12-20 19:57:44.045 D/vaultx-media( 3851): hooked android.webkit.WebView.setWebChromeClient/1
+J5LAUNCHF 12-20 19:57:44.045 D/Pine    ( 3851): Hooking method protected void android.app.Activity.onResume() with callback vaultx.MediaWatcher$17@32f5905
+J5LAUNCHF 12-20 19:57:44.045 D/vaultx-media( 3851): hooked android.app.Activity.onResume/0
+J5LAUNCHF 12-20 19:57:44.045 D/Pine    ( 3851): Hooking method protected void android.app.Activity.onPause() with callback vaultx.MediaWatcher$18@7269d5a
+J5LAUNCHF 12-20 19:57:44.045 D/vaultx-media( 3851): hooked android.app.Activity.onPause/0
+J5LAUNCHF 12-20 19:57:44.045 D/Pine    ( 3851): Hooking method protected void android.app.Activity.onDestroy() with callback vaultx.MediaWatcher$19@cfe9b8b
+J5LAUNCHF 12-20 19:57:44.045 D/vaultx-media( 3851): hooked android.app.Activity.onDestroy/0
+J5LAUNCHF 12-20 19:57:44.045 D/vaultx-media( 3851): installed
+J5LAUNCHF 12-20 19:57:44.049 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +61ms
+J5LAUNCHF 12-20 19:57:44.108 D/ActivityStack( 3656): ActivityInfo{d19a8b1 probe.Probe}, windowIsTranslucent: false
+J5LAUNCHF 12-20 19:57:44.109 I/ActivityTaskManager(  231): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+J5LAUNCHF 12-20 19:57:44.110 D/BlackBoxCore( 3851): getService: activity_manager, android.os.BinderProxy@9745e35
+J5LAUNCHF 12-20 19:57:44.110 D/BlackBoxCore( 3851): getService: job_manager, android.os.BinderProxy@d3e72ca
+J5LAUNCHF 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: package_manager, android.os.BinderProxy@ccc9c3b
+J5LAUNCHF 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: storage_manager, android.os.BinderProxy@b5aaf58
+J5LAUNCHF 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: user_manager, android.os.BinderProxy@d19a8b1
+J5LAUNCHF 12-20 19:57:44.111 D/BlackBoxCore( 3851): getService: xposed_manager, android.os.BinderProxy@f38f196
+J5LAUNCHF 12-20 19:57:44.112 D/BlackBoxCore( 3851): getService: account_manager, android.os.BinderProxy@4dec117
+J5LAUNCHF 12-20 19:57:44.112 D/BlackBoxCore( 3851): getService: location_manager, android.os.BinderProxy@776904
+J5LAUNCHF 12-20 19:57:44.112 D/BlackBoxCore( 3851): getService: notification_manager, android.os.BinderProxy@1ef1eed
+J5LAUNCHF 12-20 19:57:44.112 D/PackageManagerStub( 3851): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+J5LAUNCHF 12-20 19:57:44.171 D/ProxyActivityRecord( 3851): create: token=173c4af1-8af4-4705-b4f2-253df51d61eb stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 19:57:44.173 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.174 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.175 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.175 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.176 D/PackageManagerStub( 3851): BBX-HIDE: system-app flag for probe.codec
+J5LAUNCHF 12-20 19:57:44.180 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.180 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.183 E/StorageManagerService(  231): Couldn't find package to fixup app dir /storage/emulated/0/Android/data/probe.codec/cache
+J5LAUNCHF 12-20 19:57:44.183 E/StorageManagerService(  231): android.content.pm.PackageManager$NameNotFoundException: probe.codec
+J5LAUNCHF 12-20 19:57:44.185 D/IOCore  ( 3851): BBX-PRIV: storage-denied probe.codec
+J5LAUNCHF 12-20 19:57:44.186 D/DeviceSpoof( 3851): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+J5LAUNCHF 12-20 19:57:44.188 D/BlackBoxLoader( 3851): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J5LAUNCHF 12-20 19:57:44.189 W/ziparchive( 3851): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.dm': No such file or directory
+J5LAUNCHF 12-20 19:57:44.190 W/PackageManager(  231): Loading a package that does not exist for the calling user. package=probe.codec, user=0
+J5LAUNCHF 12-20 19:57:44.191 D/vaultx-codec( 3851): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@178966780 parent=java.lang.BootClassLoader@262562278
+J5LAUNCHF 12-20 19:57:44.191 D/vaultx-codec( 3851): already visible to probe.codec, nothing to do
+J5LAUNCHF 12-20 19:57:44.192 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.192 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.194 D/vaultx-codec( 3851): appLoader=dalvik.system.PathClassLoader@178966780 injected=null same=false hexLoadable=true
+J5LAUNCHF 12-20 19:57:44.195 D/BlackBoxLoader( 3851): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 19:57:44.195 D/BlackBoxLoader( 3851): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 19:57:44.196 D/ProxyActivityRecord( 3851): create: token=173c4af1-8af4-4705-b4f2-253df51d61eb stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 19:57:44.197 D/ActivityStack( 3656): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 19:57:44.201 D/AppInstrumentation( 3851): callActivityOnCreate: probe.Probe
+J5LAUNCHF 12-20 19:57:44.203 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.203 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.205 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.205 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.210 D/vaultx-codec( 3656): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 19:57:44.210 D/vaultx-codec( 3656): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+J5LAUNCHF 12-20 19:57:44.220 D/vaultx-media( 3851): badge attached to probe.Probe
+J5LAUNCHF 12-20 19:57:44.226 D/CoreBackPreview(  231): Window{5cc005e u0 probe.codec/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
+J5LAUNCHF 12-20 19:57:44.226 D/ActivityStack( 3656): onActivityResumed : ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 19:57:44.565 I/ActivityTaskManager(  231): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0: +451ms
+J5LAUNCHF 12-20 19:57:50.059 D/AndroidRuntime( 3896): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 19:57:50.063 I/AndroidRuntime( 3896): Using default boot image
+J5LAUNCHF 12-20 19:57:50.063 I/AndroidRuntime( 3896): Leaving lock profiling enabled
+J5LAUNCHF 12-20 19:57:50.141 D/AndroidRuntime( 3896): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 19:57:51.157 D/AndroidRuntime( 3896): Shutting down VM
+J5LAUNCHS     topResumedActivity=ActivityRecord{c2ebec8 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t12}
+SHOT J5-app bytes=34264
 ---- UI J5-app ----
  TextView text='Codec Probe' desc='' id='' click=false bounds=[32,77][262,131]
  TextView text='Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53c' desc='' id='' click=false bounds=[0,160][720,1184]
+Parent loader: java.lang.BootClassLoader@fa66' desc='' id='' click=false bounds=[0,160][720,1184]
 J5-app-TEXT Codec Probe | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53cfd2
+Parent loader: java.lang.BootClassLoader@fa661e6
 J5-HEX FOUND
-J5-FOCUS mCurrentFocus=Window{30ab2b3 u0 probe.codec/probe.Probe}   mFocusedApp=ActivityRecord{b8f79ca u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.Proxy
-J5-TOP     topResumedActivity=ActivityRecord{b8f79ca u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t12} 
+J5-FOCUS mCurrentFocus=Window{5cc005e u0 probe.codec/probe.Probe}   mFocusedApp=ActivityRecord{c2ebec8 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.Proxy
+J5-TOP     topResumedActivity=ActivityRecord{c2ebec8 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t12} 
 ---- UI W1-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
@@ -744,12 +772,12 @@ J5-TOP     topResumedActivity=ActivityRecord{b8f79ca u0 top.niunaijun.blackboxa3
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W1-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W1-unlock-key-0 105,918
-TAP W1-unlock-key-1 105,918
+TAP W1-unlock-key-0 445,754
+TAP W1-unlock-key-1 105,754
 TAP W1-unlock-key-2 105,918
-TAP W1-unlock-key-3 105,918
-TAP W1-unlock-key-4 445,590
-TAP W1-unlock-key-5 275,754
+TAP W1-unlock-key-3 105,590
+TAP W1-unlock-key-4 275,754
+TAP W1-unlock-key-5 445,918
 TAP W1-unlock-eq 615,1082
 W1-unlock-VAULT-OPEN YES
 ---- UI W1-list0 ----
@@ -797,12 +825,12 @@ TAP W1-pick 416,501
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W1-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W1-reunlock-key-0 105,918
-TAP W1-reunlock-key-1 105,918
+TAP W1-reunlock-key-0 445,754
+TAP W1-reunlock-key-1 105,754
 TAP W1-reunlock-key-2 105,918
-TAP W1-reunlock-key-3 105,918
-TAP W1-reunlock-key-4 445,590
-TAP W1-reunlock-key-5 275,754
+TAP W1-reunlock-key-3 105,590
+TAP W1-reunlock-key-4 275,754
+TAP W1-reunlock-key-5 445,918
 TAP W1-reunlock-eq 615,1082
 W1-reunlock-VAULT-OPEN YES
 ---- UI W1-list2 ----
@@ -818,7 +846,7 @@ W1-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Pro
 W1-IN-LIST YES
 TAP W1-launch 270,308
 W1-opened YES
-SHOT W1-app bytes=58657
+SHOT W1-app bytes=58521
 ---- UI W1-app ----
  View text='Meta Terms and Privacy Policy' desc='Meta Terms and Privacy Policy' id='' click=false bounds=[32,72][688,200]
  View text='By continuing, you agree to the Meta Terms and Privacy Polic' desc='By continuing, you agree to the Meta Ter' id='' click=false bounds=[32,200][688,370]
@@ -828,19 +856,19 @@ SHOT W1-app bytes=58657
  Button text='' desc='Continue' id='' click=true bounds=[32,1080][688,1152]
  View text='Continue' desc='Continue' id='' click=false bounds=[299,1095][421,1137]
 W1-TEXT Meta Terms and Privacy Policy | By continuing, you agree to the Meta Terms and Privacy Policy. Meta uses a service that is preinstalled to auto-update apps, which you can turn off at any time. Learn more | Meta Terms | Privacy Policy | Learn more | Continue | Continue
-W1-FOCUS mCurrentFocus=Window{4fdff43 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{95ca671 u0 top.niunaijun.blackboxa32.v2/top.niuna
+W1-FOCUS mCurrentFocus=Window{d026b5c u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{e4299a3 u0 top.niunaijun.blackboxa32.v2/top.niuna
 TAP W1-s0 360,1116
-SHOT W1-s0 bytes=56159
+SHOT W1-s0 bytes=56051
 W1-s0-TEXT Select language, English (US) | English (US) | Facebook Lite from Meta | Mobile number or email | Password | Log in | Log in | Forgot password? | Forgot password? | Create new account | Create new account
-W1-s0-FOCUS mCurrentFocus=Window{4fdff43 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{95ca671 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t1
-W1-s0-LOGBYTES full=28885 crash=0
+W1-s0-FOCUS mCurrentFocus=Window{d026b5c u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{e4299a3 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t1
+W1-s0-LOGBYTES full=29231 crash=0
 W1-s0-CRASH NO
 TAP W1-login-field 222,458
-SHOT W1-login-typed bytes=74575
+SHOT W1-login-typed bytes=74550
 W1-login-TYPED-TEXT Mobile number or email | uuuuy5283@gmail.com | Clear Mobile number or email text | Password | Log in | Log in | Forgot password? | Forgot password?
-W1-login-typed-LOGBYTES full=50103 crash=0
+W1-login-typed-LOGBYTES full=50612 crash=0
 W1-login-typed-CRASH NO
-W1-post-LOGBYTES full=50103 crash=0
+W1-post-LOGBYTES full=50612 crash=0
 W1-post-CRASH NO
 ---- UI W2-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -865,12 +893,12 @@ W1-post-CRASH NO
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W2-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W2-unlock-key-0 105,918
-TAP W2-unlock-key-1 105,918
+TAP W2-unlock-key-0 445,754
+TAP W2-unlock-key-1 105,754
 TAP W2-unlock-key-2 105,918
-TAP W2-unlock-key-3 105,918
-TAP W2-unlock-key-4 445,590
-TAP W2-unlock-key-5 275,754
+TAP W2-unlock-key-3 105,590
+TAP W2-unlock-key-4 275,754
+TAP W2-unlock-key-5 445,918
 TAP W2-unlock-eq 615,1082
 W2-unlock-VAULT-OPEN YES
 ---- UI W2-list0 ----
@@ -919,12 +947,12 @@ TAP W2-pick 416,373
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W2-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W2-reunlock-key-0 105,918
-TAP W2-reunlock-key-1 105,918
+TAP W2-reunlock-key-0 445,754
+TAP W2-reunlock-key-1 105,754
 TAP W2-reunlock-key-2 105,918
-TAP W2-reunlock-key-3 105,918
-TAP W2-reunlock-key-4 445,590
-TAP W2-reunlock-key-5 275,754
+TAP W2-reunlock-key-3 105,590
+TAP W2-reunlock-key-4 275,754
+TAP W2-reunlock-key-5 445,918
 TAP W2-reunlock-eq 615,1082
 W2-reunlock-VAULT-OPEN YES
 ---- UI W2-list2 ----
@@ -941,28 +969,28 @@ W2-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Pro
 W2-IN-LIST YES
 TAP W2-launch 449,308
 W2-opened YES
-SHOT W2-app bytes=111810
+SHOT W2-app bytes=112418
 ---- UI W2-app ----
  TextView text='Alert' desc='' id='com.whatsapp:id/alertTitle' click=false bounds=[114,441][216,506]
  TextView text='You have a custom ROM installed. Custom ROMs can cause probl' desc='' id='android:id/message' click=false bounds=[66,538][654,675]
  Button text='OK' desc='' id='android:id/button2' click=true bounds=[282,703][410,799]
  Button text='More info' desc='' id='android:id/button1' click=true bounds=[410,703][606,799]
 W2-TEXT Alert | You have a custom ROM installed. Custom ROMs can cause problems with WhatsApp and are unsupported by our customer service team. | OK | More info
-W2-FOCUS mCurrentFocus=Window{5ce72cd u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{dbac0b9 u0 top.niunaijun.blackboxa32.v2/top.niunai
+W2-FOCUS mCurrentFocus=Window{89c32a u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{e25e523 u0 top.niunaijun.blackboxa32.v2/top.niunaij
 TAP W2-s0 346,751
-SHOT W2-s0 bytes=103882
+SHOT W2-s0 bytes=103759
 W2-s0-TEXT Welcome to WhatsApp | Read our Privacy Policy. Tap "Agree and continue" to accept the Terms of Service. WhatsApp will verify your account and may send account-related SMS messages. Learn more | Privacy Policy | Terms of Service | Learn more | English | Agree and continue | More options | Accessibility
-W2-s0-FOCUS mCurrentFocus=Window{503fe37 u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{dbac0b9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t16
-W2-s0-LOGBYTES full=8711 crash=0
+W2-s0-FOCUS mCurrentFocus=Window{9a04bf1 u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{e25e523 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t16
+W2-s0-LOGBYTES full=8676 crash=0
 W2-s0-CRASH NO
 TAP W2-s1 360,1178
-SHOT W2-s1 bytes=91418
+SHOT W2-s1 bytes=91737
 W2-s1-TEXT Log into WhatsApp | Scan the QR code to link this device to an existing WhatsApp account. Learn more | 1. | Open WhatsApp on your phone | 2. | On Android tap Menu ‌ · On iPhone go to Settings | 3. | Tap Linked devices, then Link a device | 4. | Scan the QR code to confirm | 5. | Keep both apps open while your chats load | QR code | More options
-W2-s1-FOCUS mCurrentFocus=Window{c467f08 u0 com.whatsapp/com.whatsapp.companionmode.registration.ui.RegisterAsCompanionActivity}   mFocusedApp=ActivityRecord{5e96d25 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.
-W2-s1-LOGBYTES full=23487 crash=0
+W2-s1-FOCUS mCurrentFocus=Window{f14aacb u0 com.whatsapp/com.whatsapp.companionmode.registration.ui.RegisterAsCompanionActivity}   mFocusedApp=ActivityRecord{954f6bc u0 top.niunaijun.blackboxa32.v2/top.niunaijun.
+W2-s1-LOGBYTES full=24204 crash=0
 W2-s1-CRASH NO
 W2-phone-FIELD-NOTFOUND registration_phone|Phone number|Enter your phone number
-W2-post-LOGBYTES full=30565 crash=0
+W2-post-LOGBYTES full=31282 crash=0
 W2-post-CRASH NO
 ---- UI L1-pad ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -993,7 +1021,7 @@ TAP L1-d2 105,918
 L1-typed-TEXT 111 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 TAP L1-eq 615,1082
 L1-after-eq-TEXT 111 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-SHOT L1-after-eq bytes=52470
+SHOT L1-after-eq bytes=53177
 L1-del found
 TAP L1-del0 275,426
 L1-after-del0-TEXT 11 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
@@ -1003,8 +1031,8 @@ TAP L1-del2 275,426
 L1-after-del2-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 TAP L1-del3 275,426
 L1-after-del3-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-SHOT L1-after-del bytes=53882
-L1-del-LOGBYTES full=114341 crash=0
+SHOT L1-after-del bytes=54180
+L1-del-LOGBYTES full=117228 crash=0
 L1-del-CRASH NO
 ---- UI L1-real-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -1029,12 +1057,12 @@ L1-del-CRASH NO
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 L1-real-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP L1-real-key-0 105,918
-TAP L1-real-key-1 105,918
+TAP L1-real-key-0 445,754
+TAP L1-real-key-1 105,754
 TAP L1-real-key-2 105,918
-TAP L1-real-key-3 105,918
-TAP L1-real-key-4 445,590
-TAP L1-real-key-5 275,754
+TAP L1-real-key-3 105,590
+TAP L1-real-key-4 275,754
+TAP L1-real-key-5 445,918
 TAP L1-real-eq 615,1082
 L1-real-VAULT-OPEN YES
 L1-unlock OK
@@ -1061,12 +1089,12 @@ L1-unlock OK
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 SO1-u-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP SO1-u-key-0 105,918
-TAP SO1-u-key-1 105,918
+TAP SO1-u-key-0 445,754
+TAP SO1-u-key-1 105,754
 TAP SO1-u-key-2 105,918
-TAP SO1-u-key-3 105,918
-TAP SO1-u-key-4 445,590
-TAP SO1-u-key-5 275,754
+TAP SO1-u-key-3 105,590
+TAP SO1-u-key-4 275,754
+TAP SO1-u-key-5 445,918
 TAP SO1-u-eq 615,1082
 SO1-u-VAULT-OPEN YES
 ---- UI SO1-list ----
@@ -1099,7 +1127,7 @@ TAP SO1-settings 558,104
  TextView text='الأعطال' desc='' id='' click=false bounds=[40,973][680,1048]
  Button text='تقرير آخر خطأ' desc='' id='' click=true bounds=[40,1048][680,1144]
 SO1-spaces-TEXT Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | probe.codec#0 → SM-A145F (a0202f74ecd64315) | com.facebook.lite#0 → SM-A145F (b3fa097a7e062e3c) | Spaces | Spaces: 1 | Space 0 · 3 | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
-SHOT SO1-spaces bytes=115870
+SHOT SO1-spaces bytes=116147
 SO1-no-move-control
 ---- UI SO1-re-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -1124,12 +1152,12 @@ SO1-no-move-control
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 SO1-re-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP SO1-re-key-0 105,918
-TAP SO1-re-key-1 105,918
+TAP SO1-re-key-0 445,754
+TAP SO1-re-key-1 105,754
 TAP SO1-re-key-2 105,918
-TAP SO1-re-key-3 105,918
-TAP SO1-re-key-4 445,590
-TAP SO1-re-key-5 275,754
+TAP SO1-re-key-3 105,590
+TAP SO1-re-key-4 275,754
+TAP SO1-re-key-5 445,918
 TAP SO1-re-eq 615,1082
 SO1-re-VAULT-OPEN YES
 ---- UI SO1-list2 ----
@@ -1146,8 +1174,8 @@ SO1-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Pr
 SO1-after-reopen-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | TODO
 TAP SO1-settings2 558,104
 SO1-spaces2-TEXT Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | probe.codec#0 → SM-A145F (a0202f74ecd64315) | com.facebook.lite#0 → SM-A145F (b3fa097a7e062e3c) | Spaces | Spaces: 1 | Space 0 · 3 | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
-SHOT SO1-spaces2 bytes=115909
-SO1-reopen-LOGBYTES full=275512 crash=0
+SHOT SO1-spaces2 bytes=116217
+SO1-reopen-LOGBYTES full=282318 crash=0
 SO1-reopen-CRASH NO
 X1-PKGS android android.ext.services android.ext.shared com.android.adservices.api com.android.backupconfirm com.android.bips com.android.bluetooth com.android.bluetoothmidiservice com.android.bookmarkprovider com.android.calendar com.android.camera2 com.android.cameraextensions com.android.captiveportallogin com.android.certinstaller com.android.companiondevicemanager com.android.connectivity.resources com.android.contacts com.android.cts.ctsshim com.android.cts.priv.ctsshim com.android.deskclock com.android.documentsui com.android.dreams.basic com.android.dreams.phototable com.android.dynsystem com.android.egg com.android.externalstorage com.android.gallery3d com.android.hotspot2.osulogin com.android.htmlviewer com.android.inputdevices com.android.inputmethod.latin com.android.intentresolver com.android.internal.display.cutout.emulation.corner com.android.internal.display.cutout.emulation.doub
 X1-SKIP com.google.android.youtube not installed
@@ -1159,7 +1187,7 @@ X1-SKIP com.google.android.apps.photos not installed
 SP1-start
 SP1-decrypt 
 SP1-install Success
-SP1-paths package:/data/app/~~IIvTakmNDouB9YoHSc9AyA==/probe.split-PR11sognLjXfvD1lcUjFbw==/base.apk ; package:/data/app/~~IIvTakmNDouB9YoHSc9AyA==/probe.split-PR11sognLjXfvD1lcUjFbw==/split_config.s1.apk ; 
+SP1-paths package:/data/app/~~BY5pu5ojQJSqGWTPK73bbw==/probe.split-32I_2NYUk4HXnFEnaNQR9w==/base.apk ; package:/data/app/~~BY5pu5ojQJSqGWTPK73bbw==/probe.split-32I_2NYUk4HXnFEnaNQR9w==/split_config.s1.apk ; 
 SP1-pathcount 2
 ---- UI SP1-v-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -1184,12 +1212,12 @@ SP1-pathcount 2
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 SP1-v-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP SP1-v-unlock-key-0 105,918
-TAP SP1-v-unlock-key-1 105,918
+TAP SP1-v-unlock-key-0 445,754
+TAP SP1-v-unlock-key-1 105,754
 TAP SP1-v-unlock-key-2 105,918
-TAP SP1-v-unlock-key-3 105,918
-TAP SP1-v-unlock-key-4 445,590
-TAP SP1-v-unlock-key-5 275,754
+TAP SP1-v-unlock-key-3 105,590
+TAP SP1-v-unlock-key-4 275,754
+TAP SP1-v-unlock-key-5 445,918
 TAP SP1-v-unlock-eq 615,1082
 SP1-v-unlock-VAULT-OPEN YES
 ---- UI SP1-v-list0 ----
@@ -1241,12 +1269,12 @@ TAP SP1-v-pick 416,501
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 SP1-v-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP SP1-v-reunlock-key-0 105,918
-TAP SP1-v-reunlock-key-1 105,918
+TAP SP1-v-reunlock-key-0 445,754
+TAP SP1-v-reunlock-key-1 105,754
 TAP SP1-v-reunlock-key-2 105,918
-TAP SP1-v-reunlock-key-3 105,918
-TAP SP1-v-reunlock-key-4 445,590
-TAP SP1-v-reunlock-key-5 275,754
+TAP SP1-v-reunlock-key-3 105,590
+TAP SP1-v-reunlock-key-4 275,754
+TAP SP1-v-reunlock-key-5 445,918
 TAP SP1-v-reunlock-eq 615,1082
 SP1-v-reunlock-VAULT-OPEN YES
 ---- UI SP1-v-list2 ----
@@ -1264,39 +1292,39 @@ SP1-v-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec 
 SP1-v-IN-LIST YES
 TAP SP1-v-launch 630,308
 SP1-v-opened YES
-SHOT SP1-v-app bytes=34825
+SHOT SP1-v-app bytes=33300
 ---- UI SP1-v-app ----
  TextView text='Split Probe' desc='' id='' click=false bounds=[32,77][227,131]
  TextView text='Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53c' desc='' id='' click=false bounds=[0,160][720,1184]
+Parent loader: java.lang.BootClassLoader@fa66' desc='' id='' click=false bounds=[0,160][720,1184]
 SP1-v-TEXT Split Probe | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@c53cfd2
-SP1-v-FOCUS mCurrentFocus=Window{2a3061a u0 probe.split/probe.Probe}   mFocusedApp=ActivityRecord{2eed0d1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.Proxy
-SP1-LOG 12-20 19:28:19.181 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
-SP1-LOG 12-20 19:28:19.184 D/BlackBoxLoader( 7243): beforeApplicationOnCreate: pkg probe.split, processName probe.split
-SP1-LOG 12-20 19:28:19.184 D/BlackBoxLoader( 7243): afterApplicationOnCreate: pkg probe.split, processName probe.split
-SP1-LOG 12-20 19:28:19.184 D/ProxyActivityRecord( 7243): create: token=3bee36ac-f3c3-4afb-90b0-23a03ecc31a6 stashHit=true target=ComponentInfo{probe.split/probe.Probe}
-SP1-LOG 12-20 19:28:19.185 D/ActivityStack( 7066): onActivityCreated : ComponentInfo{probe.split/probe.Probe}
-SP1-LOG 12-20 19:28:19.191 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-SP1-LOG 12-20 19:28:19.191 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
-SP1-LOG 12-20 19:28:19.191 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
-SP1-LOG 12-20 19:28:19.193 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-SP1-LOG 12-20 19:28:19.193 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
-SP1-LOG 12-20 19:28:19.193 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
-SP1-LOG 12-20 19:28:19.197 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-SP1-LOG 12-20 19:28:19.197 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
-SP1-LOG 12-20 19:28:19.197 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
-SP1-LOG 12-20 19:28:19.211 D/CoreBackPreview(  234): Window{2a3061a u0 probe.split/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
-SP1-LOG 12-20 19:28:19.212 D/ActivityStack( 7066): onActivityResumed : ComponentInfo{probe.split/probe.Probe}
-SP1-LOG 12-20 19:28:38.226 D/ActivityStack( 7066): onFinishActivity : ComponentInfo{probe.split/probe.Probe}
-SP1-LOG 12-20 19:28:38.288 D/vaultx-codec( 7066): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-SP1-LOG 12-20 19:28:38.289 D/vaultx-codec( 7066): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-SP1-LOG 12-20 19:28:38.290 D/vaultx-codec( 7066): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-SP1-LOG 12-20 19:28:38.290 D/vaultx-splits( 7066): probe.split: split already present, names repaired to 2
-SP1-LOG 12-20 19:28:38.290 D/vaultx-splits( 7066): probe.split: 0 split(s) added | dirs=2 names=2
-SP1-LOG 12-20 19:28:38.292 D/vaultx-codec( 7066): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-SP1-LOG 12-20 19:28:38.945 D/CoreBackPreview(  234): Window{2a3061a u0 probe.split/probe.Probe}: Setting back callback null
-SP1-LOG 12-20 19:28:38.945 W/InputManager-JNI(  234): Input channel object '2a3061a probe.split/probe.Probe (client)' was disposed without first being removed with the input manager!
+Parent loader: java.lang.BootClassLoader@fa661e6
+SP1-v-FOCUS mCurrentFocus=Window{5c70d5b u0 probe.split/probe.Probe}   mFocusedApp=ActivityRecord{bcabc9d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.Proxy
+SP1-LOG 12-20 20:08:08.265 D/vaultx-splits( 7094): probe.split: 0 split(s) added | dirs=2 names=2
+SP1-LOG 12-20 20:08:08.268 D/BlackBoxLoader( 7269): beforeApplicationOnCreate: pkg probe.split, processName probe.split
+SP1-LOG 12-20 20:08:08.268 D/BlackBoxLoader( 7269): afterApplicationOnCreate: pkg probe.split, processName probe.split
+SP1-LOG 12-20 20:08:08.268 D/ProxyActivityRecord( 7269): create: token=56b0e5d9-e04c-4061-a799-fe2f3bfb18dd stashHit=true target=ComponentInfo{probe.split/probe.Probe}
+SP1-LOG 12-20 20:08:08.270 D/ActivityStack( 7094): onActivityCreated : ComponentInfo{probe.split/probe.Probe}
+SP1-LOG 12-20 20:08:08.276 D/vaultx-codec( 7094): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+SP1-LOG 12-20 20:08:08.276 D/vaultx-splits( 7094): probe.split: split already present, names repaired to 2
+SP1-LOG 12-20 20:08:08.276 D/vaultx-splits( 7094): probe.split: 0 split(s) added | dirs=2 names=2
+SP1-LOG 12-20 20:08:08.278 D/vaultx-codec( 7094): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+SP1-LOG 12-20 20:08:08.278 D/vaultx-splits( 7094): probe.split: split already present, names repaired to 2
+SP1-LOG 12-20 20:08:08.278 D/vaultx-splits( 7094): probe.split: 0 split(s) added | dirs=2 names=2
+SP1-LOG 12-20 20:08:08.283 D/vaultx-codec( 7094): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+SP1-LOG 12-20 20:08:08.283 D/vaultx-splits( 7094): probe.split: split already present, names repaired to 2
+SP1-LOG 12-20 20:08:08.283 D/vaultx-splits( 7094): probe.split: 0 split(s) added | dirs=2 names=2
+SP1-LOG 12-20 20:08:08.297 D/CoreBackPreview(  231): Window{5c70d5b u0 probe.split/probe.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$
+SP1-LOG 12-20 20:08:08.297 D/ActivityStack( 7094): onActivityResumed : ComponentInfo{probe.split/probe.Probe}
+SP1-LOG 12-20 20:08:27.320 D/ActivityStack( 7094): onFinishActivity : ComponentInfo{probe.split/probe.Probe}
+SP1-LOG 12-20 20:08:27.447 D/vaultx-codec( 7094): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+SP1-LOG 12-20 20:08:27.448 D/vaultx-codec( 7094): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+SP1-LOG 12-20 20:08:27.450 D/vaultx-codec( 7094): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+SP1-LOG 12-20 20:08:27.450 D/vaultx-splits( 7094): probe.split: split already present, names repaired to 2
+SP1-LOG 12-20 20:08:27.450 D/vaultx-splits( 7094): probe.split: 0 split(s) added | dirs=2 names=2
+SP1-LOG 12-20 20:08:27.451 D/vaultx-codec( 7094): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+SP1-LOG 12-20 20:08:28.105 D/CoreBackPreview(  231): Window{5c70d5b u0 probe.split/probe.Probe}: Setting back callback null
+SP1-LOG 12-20 20:08:28.105 W/InputManager-JNI(  231): Input channel object '5c70d5b probe.split/probe.Probe (client)' was disposed without first being removed with the input manager!
 K1-start
 ---- UI K1-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -1321,18 +1349,18 @@ K1-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 K1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP K1-key-0 105,918
-TAP K1-key-1 105,918
+TAP K1-key-0 445,754
+TAP K1-key-1 105,754
 TAP K1-key-2 105,918
-TAP K1-key-3 105,918
-TAP K1-key-4 445,590
-TAP K1-key-5 275,754
+TAP K1-key-3 105,590
+TAP K1-key-4 275,754
+TAP K1-key-5 445,918
 TAP K1-eq 615,1082
 K1-VAULT-OPEN YES
 TAP K1-settings 558,104
-K1-scroll0-TEXT Apps and permissions | WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Split Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | probe.split#0 → SM-A145F (
-K1-scroll1-TEXT APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | probe.split#0 → SM-A145F (8cdfb2ebdb953bcb) | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | probe.codec#0 → SM-A145F (a0202f74ecd64315) | com.facebo
-TAP K1-newspace 360,1053
+K1-scroll0-TEXT WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Split Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | probe.split#0 → SM-A145F (8cdfb2ebdb953bcb) | com
+K1-scroll1-TEXT No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | probe.split#0 → SM-A145F (8cdfb2ebdb953bcb) | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | probe.codec#0 → SM-A145F (a0202f74ecd64315) | com.facebook.lite#0 → SM-A145F (b3fa097a7e06
+TAP K1-newspace 360,916
 ---- UI K1-after-new ----
  TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
  TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
@@ -1351,7 +1379,7 @@ TAP K1-newspace 360,1053
  TextView text='Privacy' desc='' id='' click=false bounds=[40,1058][680,1171]
  TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,1171][680,1184]
 K1-after-new-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Split Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on
-SHOT K1-after-new bytes=70675
+SHOT K1-after-new bytes=70971
 ---- UI K1-list0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -1365,86 +1393,86 @@ SHOT K1-after-new bytes=70675
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | Split Probe | TODO
 K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | Split Probe | TODO
-SHOT K1-space0 bytes=49559
+SHOT K1-space0 bytes=49816
 G-COUNT 142
-G 12-20 19:29:17.910 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:17.910 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:17.911 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:17.911 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:17.913 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:17.913 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:17.914 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:17.914 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:22.943 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.943 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:22.944 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.944 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:22.946 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.946 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:22.947 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.947 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:22.950 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.950 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:22.951 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.951 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:22.952 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.953 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:22.954 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:22.954 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:26.570 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.571 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:26.572 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.572 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:26.573 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.573 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:26.574 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.574 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:26.577 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.577 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:26.578 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.579 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:26.580 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.580 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:26.581 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.581 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:26.615 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.615 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:26.616 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.616 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:26.617 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.617 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:26.618 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.618 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:26.621 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.621 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:26.623 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.623 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:26.624 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.624 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:26.625 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:26.625 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:31.631 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.631 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:31.633 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.633 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:31.634 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.634 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:31.635 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.635 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:31.638 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.638 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:31.639 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.639 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:31.640 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.641 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:31.642 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:31.642 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
-G 12-20 19:29:35.458 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:35.458 D/vaultx-codec( 7394): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
-G 12-20 19:29:35.459 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:35.459 D/vaultx-codec( 7394): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
-G 12-20 19:29:35.460 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:35.460 D/vaultx-codec( 7394): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
-G 12-20 19:29:35.462 D/vaultx-codec( 7394): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 19:29:35.462 D/vaultx-codec( 7394): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:07.073 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:07.073 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:07.074 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:07.074 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:07.076 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:07.076 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:07.077 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:07.077 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:12.105 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.105 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:12.106 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.106 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:12.108 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.108 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:12.109 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.109 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:12.112 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.112 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:12.113 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.113 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:12.115 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.115 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:12.116 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:12.116 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:15.799 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.799 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:15.800 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.800 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:15.802 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.802 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:15.803 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.803 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:15.806 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.806 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:15.807 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.807 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:15.809 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.809 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:15.810 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.810 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:15.841 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.841 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:15.842 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.842 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:15.844 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.844 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:15.845 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.845 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:15.848 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.848 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:15.849 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.849 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:15.851 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.851 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:15.852 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:15.852 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:20.858 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.858 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:20.859 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.859 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:20.860 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.860 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:20.861 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.861 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:20.865 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.865 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:20.866 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.866 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:20.867 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.867 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:20.868 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:20.868 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
+G 12-20 20:09:24.717 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:24.717 D/vaultx-codec( 7419): codec apk for com.whatsapp -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null spli
+G 12-20 20:09:24.718 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:24.718 D/vaultx-codec( 7419): codec apk for probe.codec -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null split
+G 12-20 20:09:24.719 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:24.719 D/vaultx-codec( 7419): codec apk for probe.split -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=2 splitNam
+G 12-20 20:09:24.721 D/vaultx-codec( 7419): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 20:09:24.721 D/vaultx-codec( 7419): codec apk for com.facebook.lite -> /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.apk | sharedLibraryFiles 1->2 | splitSourceDirs=null
 ########## DONE ##########
