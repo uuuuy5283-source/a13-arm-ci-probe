@@ -329,6 +329,13 @@ def launchlog(tag):
     save("ala-logcat-%s.txt" % tag, lc)
     for l in lc.splitlines()[-60:]:
         log(tag.upper().replace("-", "") + "L " + l[:190])
+    lcf = shell("logcat -d -v time | grep -E 'AndroidRuntime|FATAL|probe|ProxyActivity|LauncherActivity|BlackBox|vaultx' | tail -80")
+    save("ala-logcat-%s-full.txt" % tag, lcf)
+    for l in lcf.splitlines()[-80:]:
+        log(tag.upper().replace("-", "") + "F " + l[:190])
+    st = shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity|mResumedActivity' | head -12")
+    for l in st.splitlines()[:12]:
+        log(tag.upper().replace("-", "") + "S " + l[:190])
 
 
 def pick_file(tag, name="codec-probe"):
