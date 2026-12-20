@@ -39,11 +39,13 @@ jobs:
           md5sum /tmp/apk/fm46.apk
           GOT=$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)
           echo "GOT=$GOT"
+          SZ=$(stat -c%s /tmp/apk/fm46.apk)
+          echo "SIZE=$SZ"
           if [ "$GOT" != "2233c04d6dc0f04f3d3f8df4aaf6c06c" ]; then
-            echo "APK MISMATCH: expected fm54 2233c04d..., got $GOT"
-          else
-            echo "APK OK fm54"
+            echo "APK MISMATCH: expected fm54 2233c04d..., got $GOT size=$SZ"
+            exit 1
           fi
+          echo "APK OK fm54 $GOT size=$SZ"
       - name: adb and kernel modules
         run: |
           set +e
