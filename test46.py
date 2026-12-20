@@ -422,7 +422,15 @@ def ala_suite():
     eq = find(r, r"^=$")
     if eq:
         tap(eq[0][0], eq[0][1], "A2-eq")
-    time.sleep(7)
+    time.sleep(4)
+    lc2 = shell("logcat -d -v time")
+    save("ala-logcat-2.txt", lc2)
+    fat2 = [l for l in lc2.splitlines() if "FATAL EXCEPTION" in l or "AndroidRuntime" in l or "blackboxa" in l.lower()]
+    log("A2-LOGCAT-LINES %d" % len(fat2))
+    for l in fat2[-40:]:
+        log("A2L " + l[:190])
+    log("A2-ACT " + shell("dumpsys activity activities | grep -m3 -E 'mResumedActivity|mFocusedApp'").replace("\n", " ")[:300])
+    time.sleep(3)
     shot("A2-vault")
     r = dump("A2-vault")
     show(r, "A2-vault")
@@ -746,14 +754,14 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" +
     shell("getprop ro.build.version.sdk").strip())
 log(run(["install", "-r", "/tmp/apk/fm46.apk"]).strip()[-400:])
-_fp = sorted(glob.glob("/tmp/apk/fm53.part.*")) or sorted(glob.glob("/tmp/apk/fm52.part.*"))
+_fp = sorted(glob.glob("/tmp/apk/fm54.part.*")) or sorted(glob.glob("/tmp/apk/fm53.part.*"))
 if _fp:
-    with open("/tmp/apk/fm53.apk", "wb") as _f:
+    with open("/tmp/apk/fm54.apk", "wb") as _f:
         for _x in _fp:
             _f.write(open(_x, "rb").read())
     import hashlib as _hh
-    log("F-md5: " + _hh.md5(open("/tmp/apk/fm53.apk", "rb").read()).hexdigest())
-    log("F-install: " + run(["install", "-r", "/tmp/apk/fm53.apk"]).strip()[-300:])
+    log("F-md5: " + _hh.md5(open("/tmp/apk/fm54.apk", "rb").read()).hexdigest())
+    log("F-install: " + run(["install", "-r", "/tmp/apk/fm54.apk"]).strip()[-300:])
     log("F-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % FMPKG).strip().replace("\n", " ; "))
 log(shell("appops set %s REQUEST_INSTALL_PACKAGES allow" % FMPKG).strip())
 log("appops: " + shell("appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % FMPKG).strip())
