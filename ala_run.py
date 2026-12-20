@@ -1634,8 +1634,14 @@ def link_phase(tag="L"):
     if not btn:
         return
     tap(btn[0][0], btn[0][1], tag + "-go")
-    time.sleep(25)
-    rs = dump(tag + "-result")
+    rs = None
+    for w in range(14):
+        time.sleep(5)
+        rs = dump(tag + "-poll%d" % w)
+        txt = top_text(rs) or ""
+        log(tag + "-poll%d %s" % (w, txt[:220]))
+        if ("\u0646\u0632" in txt) or ("\u0645\u064a\u062c\u0627" in txt) or ("\u0627\u0644\u0648\u0633\u0627\u0626\u0637" in txt):
+            break
     log(tag + "-result-TEXT " + top_text(rs)[:700])
     shot(tag + "-result")
     crashlog(tag + "-result")
