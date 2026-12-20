@@ -2108,6 +2108,10 @@ def ala43_suite():
     if os.environ.get("RENAME_TEST", "0") == "1":
         rename_test("R1")
 
+    # 4d) an app that actually has splits (base + config split), installed side by side
+    if os.environ.get("DEEP_TEST", "1") == "1":
+        splits_test("SP1")
+
     # 5) two spaces + identity probe
     spaces_test("K1")
 
