@@ -1052,6 +1052,12 @@ def vault_import_and_open(label, tag, pkgpat=None):
         time.sleep(8)
         rl = dump(tag + "-list1b")
         row2 = find(rl, label)
+    if not row2:
+        shell("am force-stop %s" % APKG)
+        time.sleep(3)
+        if unlock(tag + "-reunlock") is not None:
+            rl = vault_list(tag + "-list2")
+            row2 = find(rl, label)
     log(tag + "-IN-LIST " + ("YES" if row2 else "NO"))
     if not row2:
         return
