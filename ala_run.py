@@ -1629,12 +1629,12 @@ def link_phase(tag="L"):
     rp2 = dump(tag + "-filled")
     log(tag + "-filled-TEXT " + top_text(rp2)[:400])
     shot(tag + "-filled")
-    btn = find(rp2, "\u062a\u062d\u0645\u064a\u0644|\u062c\u0644\u0628|\u0646\u0632\u0644|download|fetch|GET|\u0627\u0628\u062f\u0623")
+    btn = find(rp2, "^\u062a\u062d\u0645\u064a\u0644$") or find(rp2, "\u062c\u0644\u0628|download|fetch|GET")
     log(tag + "-paste-btn " + (str(btn) if btn else "none"))
     if not btn:
         return
     tap(btn[0][0], btn[0][1], tag + "-go")
-    time.sleep(22)
+    time.sleep(25)
     rs = dump(tag + "-result")
     log(tag + "-result-TEXT " + top_text(rs)[:700])
     shot(tag + "-result")
