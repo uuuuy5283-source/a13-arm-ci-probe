@@ -23,7 +23,7 @@ TAP J1-save 360,796
 J1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 J1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
 J1-ORDER-OK YES
-SHOT J1-calculator bytes=53412
+SHOT J1-calculator bytes=54165
 J1-FATAL 0
 ---- UI J2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -48,16 +48,16 @@ J1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J2-key-0 275,590
-TAP J2-key-1 275,590
-TAP J2-key-2 275,590
-TAP J2-key-3 105,918
-TAP J2-key-4 445,918
-TAP J2-key-5 275,754
+TAP J2-key-0 105,918
+TAP J2-key-1 275,918
+TAP J2-key-2 445,590
+TAP J2-key-3 445,590
+TAP J2-key-4 275,754
+TAP J2-key-5 275,590
 TAP J2-eq 615,1082
 J2-VAULT-OPEN YES
 J2-VAULT OPEN
-SHOT J2-vault bytes=51494
+SHOT J2-vault bytes=52265
 J2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 J3-import-start
 TAP J3-fab 616,1080
@@ -75,6 +75,22 @@ TAP J3-fab 616,1080
 J3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | Codec Probe | probe.codec | Identity Probe | probe.identity
 TAP J3-pick 416,332
 TAP J3-choose 545,104
+---- UI J3-after-choose ----
+ TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
+ TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
+ Button text='CHANGE VAULT PIN' desc='' id='' click=true bounds=[40,314][680,410]
+ TextView text='Apps and permissions' desc='' id='' click=false bounds=[40,410][680,523]
+ TextView text='No apps imported yet. Add one from the vault list with the +' desc='' id='' click=false bounds=[40,523][680,594]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,594][680,707]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,707][680,745]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,745][680,858]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,858][680,929]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,929][680,1000]
+ TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,1000][680,1071]
+ TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1071][680,1142]
+ TextView text='Spaces' desc='' id='' click=false bounds=[40,1142][680,1184]
+J3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+J3-after-choose-FOCUS mCurrentFocus=Window{7d0a568 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}   mFocusedApp=ActivityRecord{8075605 u0 t
 ---- UI J3-list ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -84,8 +100,10 @@ TAP J3-choose 545,104
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-SHOT J3-list-after-import bytes=52037
+SHOT J3-list-after-import bytes=52151
 J3-IN-LIST NO
+TAP J3-settings 558,104
+J3-settings-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 J4-uninstall: Success
 J4-still-installed: 0
 J5-start
@@ -112,12 +130,12 @@ J5-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J5-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J5-key-0 275,590
-TAP J5-key-1 275,590
-TAP J5-key-2 275,590
-TAP J5-key-3 105,918
-TAP J5-key-4 445,918
-TAP J5-key-5 275,754
+TAP J5-key-0 105,918
+TAP J5-key-1 275,918
+TAP J5-key-2 445,590
+TAP J5-key-3 445,590
+TAP J5-key-4 275,754
+TAP J5-key-5 275,590
 TAP J5-eq 615,1082
 J5-VAULT-OPEN YES
 ---- UI J5-list ----
@@ -129,7 +147,7 @@ J5-VAULT-OPEN YES
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J5-list-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-SHOT J5-list-after-uninstall bytes=52037
+SHOT J5-list-after-uninstall bytes=52151
 J5-IN-LIST NO
 J5: app missing from the vault list after uninstalling the original
 J6-spaces-start
@@ -156,12 +174,12 @@ J6-spaces-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J6-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J6-key-0 275,590
-TAP J6-key-1 275,590
-TAP J6-key-2 275,590
-TAP J6-key-3 105,918
-TAP J6-key-4 445,918
-TAP J6-key-5 275,754
+TAP J6-key-0 105,918
+TAP J6-key-1 275,918
+TAP J6-key-2 445,590
+TAP J6-key-3 445,590
+TAP J6-key-4 275,754
+TAP J6-key-5 275,590
 TAP J6-eq 615,1082
 J6-VAULT-OPEN YES
 TAP J6-setting 558,104
@@ -182,5 +200,5 @@ J6-setting-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions |
  TextView text='Copies' desc='' id='' click=false bounds=[40,960][680,1073]
  TextView text='Each copy is a separate app (vault1, vault2, vault3) with it' desc='' id='' click=false bounds=[40,1073][680,1144]
 J6-scroll0-TEXT Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates.
-SHOT J6-spaces bytes=104837
+SHOT J6-spaces bytes=105432
 ########## DONE ##########
