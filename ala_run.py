@@ -1530,6 +1530,66 @@ def space_sweep(tag):
     time.sleep(2)
 
 
+def update_phase(tag="U"):
+    """Install the old build (vc41), set it up with data, then update to the current build and check nothing is lost."""
+    log(tag + "-start")
+    if os.path.exists("ala41c.enc"):
+        log(tag + "-old-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala41c.enc -out /tmp/apk/ala41.apk -pass env:CUE_KEY 2>&1").strip()[:150])
+    log(tag + "-old-size " + local("ls -l /tmp/apk/ala41.apk 2>/dev/null | awk '{print $5}'").strip())
+    log(tag + "-codec-install " + run(["install", "-r", PROBE]).strip()[-120:])
+    log(tag + "-old-install " + run(["install", "-r", "/tmp/apk/ala41.apk"]).strip()[-200:])
+    log(tag + "-old-version " + shell("dumpsys package %s | grep -E 'versionName|versionCode' | head -2" % APKG).replace("\n", " ; ")[:200])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u")
+    if rv is None:
+        rv = media_unlock(tag + "-u2")
+    if rv is None:
+        log(tag + "-old-vault-fail")
+        return
+    rl = vault_list(tag + "-list0")
+    if not find(rl, r"Codec Probe|Probe"):
+        rl = import_app(rl, tag + "-imp", r"Codec Probe|Probe") or rl
+    log(tag + "-before-TEXT " + top_text(rl)[:500])
+    log(tag + "-before-has-app " + ("YES" if find(rl, r"Codec Probe|Probe") else "NO"))
+    shot(tag + "-before")
+    # update to the current build over the old one
+    log(tag + "-new-install " + run(["install", "-r", ALA]).strip()[-200:])
+    log(tag + "-new-version " + shell("dumpsys package %s | grep -E 'versionName|versionCode' | head -2" % APKG).replace("\n", " ; ")[:200])
+    shell("am start -n %s" % CALC)
+    time.sleep(8)
+    rv2 = media_unlock(tag + "-u3")
+    if rv2 is None:
+        rv2 = media_unlock(tag + "-u4")
+    log(tag + "-after-unlock " + ("YES" if rv2 is not None else "NO"))
+    if rv2 is None:
+        shot(tag + "-after-fail")
+        crashlog(tag + "-after-fail")
+        return
+    rl2 = vault_list(tag + "-after")
+    log(tag + "-after-TEXT " + top_text(rl2)[:500])
+    log(tag + "-data-kept " + ("YES" if find(rl2, r"Codec Probe|Probe") else "NO"))
+    shot(tag + "-after")
+    bb = badge_node(rl2)
+    log(tag + "-vault-badge " + (str(bb) if bb else "none"))
+    row = find(rl2, r"Codec Probe|Probe")
+    if row:
+        shell("logcat -c")
+        tap(row[0][0], row[0][1], tag + "-open")
+        time.sleep(15)
+        ra = dump(tag + "-app")
+        log(tag + "-app-TEXT " + top_text(ra)[:300])
+        log(tag + "-app-HEX " + ("FOUND" if "FOUND" in top_text(ra) else "MISSING"))
+        shot(tag + "-app")
+        crashlog(tag + "-open")
+    lc = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in' | head -10")
+    for l in lc.splitlines()[:10]:
+        log(tag + "-FATAL " + l[:190])
+
+
 def stress_phase(tag="S"):
     """Try hard to break the vault: 10 apps, renames, open/close cycles, spaces, settings, deletes, rotate."""
     log(tag + "-start")
@@ -2377,11 +2437,13 @@ CUE_ONLY = os.path.exists("cue-only")
 DEVBOX_ONLY = os.path.exists("devbox-only")
 STRESS_ONLY = os.path.exists("stress-only")
 SPLITS_ONLY = os.path.exists("splits-only")
+UPDATE_ONLY = os.path.exists("update-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
     DEVBOX_ONLY = ROUND == "devbox"
     STRESS_ONLY = ROUND == "stress"
+    UPDATE_ONLY = ROUND == "update"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -2392,6 +2454,17 @@ if MEDIA_ONLY:
         raise
     except Exception as e:
         log("MEDIA-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if UPDATE_ONLY:
+    try:
+        update_phase("U")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("UPDATE-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
     log("########## DONE ##########")
