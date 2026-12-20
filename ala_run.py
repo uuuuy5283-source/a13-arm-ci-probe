@@ -1009,6 +1009,63 @@ def import_app(rv, tag, pattern):
     return vault_list(tag + "-list")
 
 
+def vault_import_and_open(label, tag):
+    rv = unlock(tag + "-unlock")
+    if rv is None:
+        log(tag + ": vault did not open")
+        return
+    rv = vault_list(tag + "-list0")
+    fab = find_id(rv, "fab")
+    if not fab:
+        log(tag + ": no fab")
+        return
+    tap(fab[0][0], fab[0][1], tag + "-fab")
+    time.sleep(4)
+    rp = dump(tag + "-picker")
+    show(rp, tag + "-picker")
+    row = find(rp, label)
+    if not row:
+        log(tag + ": app not in picker")
+        shell("input keyevent 4")
+        time.sleep(2)
+        return
+    tap(row[0][0], row[0][1], tag + "-pick")
+    time.sleep(3)
+    rp2 = dump(tag + "-picker2")
+    ch = find(rp2, r"^CHOOSE$")
+    if ch:
+        tap(ch[0][0], ch[0][1], tag + "-choose")
+    time.sleep(5)
+    shell("input keyevent 4")
+    time.sleep(3)
+    rl = dump(tag + "-list1")
+    log(tag + "-IN-LIST " + ("YES" if find(rl, label) else "NO"))
+    row2 = find(rl, label)
+    if not row2:
+        return
+    tap(row2[0][0], row2[0][1], tag + "-launch")
+    opened = False
+    for w in range(10):
+        time.sleep(5)
+        if "view.main.MainActivity" not in current_focus():
+            opened = True
+            break
+    log(tag + "-opened " + ("YES" if opened else "NO"))
+    time.sleep(10)
+    shot(tag + "-app")
+    ra = dump(tag + "-app")
+    show(ra, tag + "-app")
+    log(tag + "-TEXT " + top_text(ra)[:400])
+    log(tag + "-FOCUS " + current_focus().replace("\n", " ")[:160])
+    lc = shell("logcat -d -v time | grep -E 'FATAL|AndroidRuntime' | tail -15")
+    for l in lc.splitlines()[-15:]:
+        log(tag + "-FATAL " + l[:190])
+    shell("input keyevent 4")
+    time.sleep(3)
+    shell("input keyevent 4")
+    time.sleep(3)
+
+
 def spaces_test(tag):
     """Create a second space and read the identity probe inside each space."""
     log(tag + "-start")
@@ -1058,6 +1115,12 @@ def ala43_suite():
         log("J0-install-codec: " + run(["install", "-r", PROBE]).strip()[-160:])
     if os.path.exists(IDENT):
         log("J0-install-identity: " + run(["install", "-r", IDENT]).strip()[-160:])
+    WA = "/tmp/apk/whatsapp.apk"
+    if not os.path.exists(WA):
+        shell("curl -sL --max-time 600 -o %s 'https://www.whatsapp.com/android/current/WhatsApp.apk'" % WA)
+    log("W0-wa-size: " + shell("ls -l %s 2>/dev/null | awk '{print $5}'" % WA).strip())
+    if os.path.exists(WA):
+        log("W0-install-wa: " + run(["install", "-r", WA], timeout=600).strip()[-200:])
     shell("pm clear %s" % APKG)
     shell("logcat -c")
     time.sleep(1)
@@ -1123,7 +1186,7 @@ def ala43_suite():
             rp3 = dump("J3-app")
             show(rp3, "J3-app")
             log("J3-app-TEXT " + top_text(rp3)[:300])
-            log("J3-HEX " + ("FOUND" if find(rp3, r"Hex:\\s*FOUND") else ("MISSING" if find(rp3, r"Hex:\\s*MISSING") else "unknown")))
+            log("J3-HEX " + ("FOUND" if find(rp3, r"Hex:\s*FOUND") else ("MISSING" if find(rp3, r"Hex:\s*MISSING") else "unknown")))
             if not o3:
                 long_press(row3[0][0], row3[0][1], 900, "J3-longpress")
                 d3 = dump("J3-longpress")
@@ -1197,13 +1260,23 @@ def ala43_suite():
             rp = dump("J5-app")
             show(rp, "J5-app")
             log("J5-app-TEXT " + top_text(rp)[:400])
-            log("J5-HEX " + ("FOUND" if find(rp, r"Hex:\\s*FOUND") else ("MISSING" if find(rp, r"Hex:\\s*MISSING") else "unknown")))
+            log("J5-HEX " + ("FOUND" if find(rp, r"Hex:\s*FOUND") else ("MISSING" if find(rp, r"Hex:\s*MISSING") else "unknown")))
             log("J5-FOCUS " + current_focus().replace("\n", " ")[:160])
             log("J5-TOP " + shell("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3").replace("\n", " ")[:300])
         else:
             log("J5: app missing from the vault list after uninstalling the original")
 
-    # 4) two spaces + identity probe
+    # 4) third-party apps inside the vault
+    if shell("pm list packages com.facebook.lite").strip():
+        vault_import_and_open("Facebook Lite", "W1")
+    else:
+        log("W1: com.facebook.lite not installed")
+    if shell("pm list packages com.whatsapp").strip():
+        vault_import_and_open("WhatsApp", "W2")
+    else:
+        log("W2: com.whatsapp not installed")
+
+    # 5) two spaces + identity probe
     spaces_test("K1")
 
 # ---------------------------------------------------------------- main
