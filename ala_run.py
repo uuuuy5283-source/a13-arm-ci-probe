@@ -34,6 +34,14 @@ def shell(cmd, timeout=300):
     return run(["shell", cmd], timeout)
 
 
+def local(cmd, timeout=900):
+    try:
+        r = subprocess.run(cmd, shell=True, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return "TIMEOUT"
+    return r.stdout.decode("utf-8", "replace")
+
+
 def save(name, text):
     with open(os.path.join(OUT, name), "w") as f:
         f.write(text)
@@ -1009,7 +1017,7 @@ def import_app(rv, tag, pattern):
     return vault_list(tag + "-list")
 
 
-def vault_import_and_open(label, tag):
+def vault_import_and_open(label, tag, pkgpat=None):
     rv = unlock(tag + "-unlock")
     if rv is None:
         log(tag + ": vault did not open")
@@ -1023,7 +1031,7 @@ def vault_import_and_open(label, tag):
     time.sleep(4)
     rp = dump(tag + "-picker")
     show(rp, tag + "-picker")
-    row = find(rp, label)
+    row = find(rp, pkgpat or label)
     if not row:
         log(tag + ": app not in picker")
         shell("input keyevent 4")
@@ -1105,6 +1113,113 @@ def spaces_test(tag):
     log(tag + "-list0-TEXT " + top_text(rl)[:300])
     shot(tag + "-space0")
 
+
+CUE_URL = "https://dl.androidpot.net/apk/ai.manus.agents/466/decc7ee4/files/"
+CUE_FILES = ["ai.manus.agents-466.apk",
+             "ai.manus.agents-466-config.arm64_v8a.apk",
+             "ai.manus.agents-466-config.xxhdpi.apk"]
+
+
+def cue_phase():
+    log("C0-start")
+    paths = []
+    for f in CUE_FILES:
+        pth = "/tmp/apk/" + f
+        if (not os.path.exists(pth)) or os.path.getsize(pth) < 100000:
+            local("curl -sL --max-time 900 -o %s '%s%s'" % (pth, CUE_URL, f))
+        log("C0-size %s %s" % (f, local("ls -l %s 2>/dev/null | awk '{print $5}'" % pth).strip()))
+        paths.append(pth)
+    log("C0-install " + shell("adb install-multiple -r " + " ".join(paths), timeout=600).strip()[-400:])
+    log("C0-pkg " + shell("pm list packages ai.manus.agents").strip())
+    if "ai.manus.agents" not in shell("pm list packages ai.manus.agents"):
+        log("C0: not installed, stop")
+        return
+    shell("monkey -p ai.manus.agents -c android.intent.category.LAUNCHER 1")
+    time.sleep(15)
+    shot("C1-open")
+    r = dump("C1-open")
+    show(r, "C1-open")
+    log("C1-TEXT " + top_text(r)[:400])
+    tgt = find(r, r"[Ee]nt(er|ering).{0,20}email") or find(r, r"email address") or find(r, r"[Ee]mail")
+    if not tgt:
+        log("C1: no email option found")
+        return
+    tap(tgt[0][0], tgt[0][1], "C1-email-opt")
+    time.sleep(8)
+    shot("C2-form")
+    r = dump("C2-form")
+    show(r, "C2-form")
+    log("C2-TEXT " + top_text(r)[:400])
+    et = None
+    for n, b, c in items(r):
+        if "EditText" in (n.get("class") or "") and c:
+            et = (c, n.get("text", ""))
+            break
+    if not et:
+        log("C2: no email field")
+        return
+    tap(et[0][0], et[0][1], "C2-field")
+    time.sleep(1)
+    shell("input text uuuuy5283@gmail.com")
+    time.sleep(2)
+    shell("input keyevent 4")
+    time.sleep(2)
+    shot("C2-filled")
+    r2 = dump("C2-filled")
+    show(r2, "C2-filled")
+    log("C2-filled-TEXT " + top_text(r2)[:300])
+    btn = find(r2, r"^(Continue|Next|Sign in|Send code|Submit)$", clickable=True) or find(r2, r"Continue|Next|Send")
+    if btn:
+        tap(btn[0][0], btn[0][1], "C2-submit")
+    time.sleep(10)
+    shot("C3-after-submit")
+    r3 = dump("C3-after-submit")
+    show(r3, "C3-after-submit")
+    log("C3-TEXT " + top_text(r3)[:400])
+    code = ""
+    for i in range(48):
+        local("git fetch -q origin main 2>/dev/null")
+        c = local("git show origin/main:out/ota.txt 2>/dev/null").strip()
+        if c and re.match(r"^[0-9]{4,8}$", c.splitlines()[0].strip()):
+            code = c.splitlines()[0].strip()
+            break
+        if i % 4 == 0:
+            log("C3-wait %d" % i)
+        time.sleep(15)
+    log("C3-code " + ("got" if code else "timeout"))
+    if not code:
+        shot("C3-nocode")
+        return
+    et2 = None
+    r4 = dump("C4-codescreen")
+    show(r4, "C4-codescreen")
+    for n, b, c in items(r4):
+        if "EditText" in (n.get("class") or "") and c:
+            et2 = (c, n.get("text", ""))
+            break
+    if not et2:
+        log("C4: no code field")
+        return
+    tap(et2[0][0], et2[0][1], "C4-field")
+    time.sleep(1)
+    shell("input text %s" % code)
+    time.sleep(2)
+    shell("input keyevent 4")
+    time.sleep(2)
+    btn2 = find(r4, r"^(Continue|Next|Verify|Submit|Done)$", clickable=True) or find(r4, r"Verify|Continue")
+    if btn2:
+        tap(btn2[0][0], btn2[0][1], "C4-submit")
+    time.sleep(15)
+    shot("C5-after-code")
+    r5 = dump("C5-after-code")
+    show(r5, "C5-after-code")
+    log("C5-TEXT " + top_text(r5)[:400])
+    log("C5-FOCUS " + current_focus().replace("\n", " ")[:160])
+    lc = shell("logcat -d -v time | grep -E 'FATAL|AndroidRuntime' | tail -15")
+    for l in lc.splitlines()[-15:]:
+        log("C5-FATAL " + l[:190])
+
+
 def ala43_suite():
     log("########## ALA vc43 SUITE (test 19) ##########")
     log("J0-install: " + run(["install", "-r", ALA]).strip()[-300:])
@@ -1116,9 +1231,9 @@ def ala43_suite():
     if os.path.exists(IDENT):
         log("J0-install-identity: " + run(["install", "-r", IDENT]).strip()[-160:])
     WA = "/tmp/apk/whatsapp.apk"
-    if not os.path.exists(WA):
-        shell("curl -sL --max-time 600 -o %s 'https://www.whatsapp.com/android/current/WhatsApp.apk'" % WA)
-    log("W0-wa-size: " + shell("ls -l %s 2>/dev/null | awk '{print $5}'" % WA).strip())
+    if (not os.path.exists(WA)) or os.path.getsize(WA) < 1000000:
+        local("curl -sL --max-time 900 -o %s 'https://www.whatsapp.com/android/current/WhatsApp.apk'" % WA)
+    log("W0-wa-size: " + local("ls -l %s 2>/dev/null | awk '{print $5}'" % WA).strip())
     if os.path.exists(WA):
         log("W0-install-wa: " + run(["install", "-r", WA], timeout=600).strip()[-200:])
     shell("pm clear %s" % APKG)
@@ -1268,16 +1383,20 @@ def ala43_suite():
 
     # 4) third-party apps inside the vault
     if shell("pm list packages com.facebook.lite").strip():
-        vault_import_and_open("Facebook Lite", "W1")
+        vault_import_and_open("Lite", "W1", "com.facebook.lite")
     else:
         log("W1: com.facebook.lite not installed")
     if shell("pm list packages com.whatsapp").strip():
-        vault_import_and_open("WhatsApp", "W2")
+        vault_import_and_open("WhatsApp", "W2", "com.whatsapp")
     else:
         log("W2: com.whatsapp not installed")
 
     # 5) two spaces + identity probe
     spaces_test("K1")
+
+    # 6) Cue (ai.manus.agents) install + email sign-in
+    if os.environ.get("CUE_TEST", "0") == "1":
+        cue_phase()
 
 # ---------------------------------------------------------------- main
 log("########## ALA-ONLY RUN ##########")
