@@ -1314,6 +1314,87 @@ def cue_phase():
         log("C5-FATAL " + l[:190])
 
 
+def settings_crash_report(tag):
+    """Open the vault settings and tap the last-crash-report button."""
+    rv = unlock(tag + "-unlock2")
+    if rv is None:
+        log(tag + "-unlock2-fail")
+        return
+    rl = vault_list(tag + "-list2")
+    st = find_id(rl, "main_setting")
+    if not st:
+        log(tag + "-no-settings")
+        return
+    tap(st[0][0], st[0][1], tag + "-settings")
+    time.sleep(4)
+    rs = dump(tag + "-settings")
+    show(rs, tag + "-settings")
+    log(tag + "-settings-TEXT " + top_text(rs)[:600])
+    btn = find(rs, r"\u0622\u062e\u0631 \u062e\u0637\u0623|\u062a\u0642\u0631\u064a\u0631|crash|report", clickable=True)
+    if not btn:
+        btn = find(rs, r"\u0622\u062e\u0631 \u062e\u0637\u0623|\u062a\u0642\u0631\u064a\u0631|crash|report")
+    if not btn:
+        log(tag + "-no-button")
+        shell("input keyevent 4")
+        time.sleep(2)
+        return
+    log(tag + "-button " + str(btn[1])[:80])
+    tap(btn[0][0], btn[0][1], tag + "-report-btn")
+    time.sleep(4)
+    shot(tag + "-report")
+    rr = dump(tag + "-report")
+    show(rr, tag + "-report")
+    log(tag + "-report-TEXT " + top_text(rr)[:800])
+    shell("input keyevent 4")
+    time.sleep(2)
+    shell("input keyevent 4")
+    time.sleep(2)
+
+
+def crash_test(tag):
+    """Open the codec probe a second time: it throws on purpose so the vault's crash catcher writes a report."""
+    log(tag + "-start")
+    hit = False
+    for attempt in range(2):
+        rv = unlock("%s-unlock%d" % (tag, attempt))
+        if rv is None:
+            log("%s-unlock-fail%d" % (tag, attempt))
+            return
+        rl = vault_list("%s-list%d" % (tag, attempt))
+        row = find(rl, r"codec")
+        if not row:
+            log("%s-no-row%d" % (tag, attempt))
+            return
+        shell("logcat -c")
+        tap(row[0][0], row[0][1], "%s-launch%d" % (tag, attempt))
+        time.sleep(12)
+        shot("%s-after%d" % (tag, attempt))
+        lc = shell("logcat -d -v time")
+        save("logcat-%s-%d.txt" % (tag, attempt), lc)
+        lines = [x for x in lc.splitlines() if "ALA deliberate crash" in x or "FATAL EXCEPTION" in x]
+        for l in lines[:25]:
+            log("%s-CRASHLINE %s" % (tag, l[:190]))
+        log("%s-CRASHHIT %s" % (tag, "YES" if lines else "NO"))
+        log("%s-FOCUS %s" % (tag, current_focus().replace("\n", " ")[:160]))
+        if lines:
+            hit = True
+            break
+        shell("input keyevent 4")
+        time.sleep(3)
+    d = shell("su 0 ls -la /data/user/0/%s/files/crash 2>&1" % APKG)
+    log(tag + "-CRASHDIR " + d.replace("\n", " ; ")[:600])
+    f = shell("su 0 sh -c 'ls -t /data/user/0/%s/files/crash 2>/dev/null | head -1'" % APKG).strip()
+    log(tag + "-CRASHFILE " + f[:120])
+    if f and "/" not in f:
+        rep = shell("su 0 cat /data/user/0/%s/files/crash/%s" % (APKG, f))
+        save("crashreport-%s.txt" % tag, rep)
+        log("%s-REPORT-LEN %d" % (tag, len(rep)))
+        for l in rep.splitlines()[:45]:
+            log("%s-REPORT %s" % (tag, l[:190]))
+    log("%s-HIT %s" % (tag, "YES" if hit else "NO"))
+    settings_crash_report(tag)
+
+
 def ala43_suite():
     log("########## ALA vc43 SUITE (test 19) ##########")
     log("J0-install: " + run(["install", "-r", ALA]).strip()[-300:])
@@ -1405,6 +1486,9 @@ def ala43_suite():
             time.sleep(3)
             shell("input keyevent 4")
             time.sleep(3)
+
+    # 1c) deliberate crash + the crash catcher's report
+    crash_test("C1")
 
     # 2) uninstall the original from the device
     log("J4-uninstall: " + shell("pm uninstall probe.codec").strip()[:120])
