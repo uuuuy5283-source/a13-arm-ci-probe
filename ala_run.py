@@ -1414,6 +1414,191 @@ def devbox_smoke():
     time.sleep(2)
 
 
+STRESS_APPS = [("Lite", r"Lite"), ("WhatsApp", r"WhatsApp"), ("Codec", r"Codec Probe"),
+               ("S1", r"Probe S1"), ("S2", r"Probe S2"), ("S3", r"Probe S3"),
+               ("S4", r"Probe S4"), ("S5", r"Probe S5"), ("S6", r"Probe S6")]
+
+
+def rotate(tag, mode):
+    shell("settings put system accelerometer_rotation 0")
+    shell("settings put system user_rotation %d" % mode)
+    time.sleep(3)
+    shot(tag + "-rot%d" % mode)
+    crashlog(tag + "-rot%d" % mode)
+    shell("settings put system user_rotation 0")
+    time.sleep(2)
+
+
+def scroll_sweep(tag):
+    shell("input swipe 360 1000 360 300 250")
+    time.sleep(2)
+    shell("input swipe 360 300 360 1000 250")
+    time.sleep(2)
+    crashlog(tag + "-scroll")
+
+
+def settings_sweep(tag):
+    rv = unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+        return
+    rl = vault_list(tag + "-list")
+    st = find_id(rl, "main_setting")
+    if not st:
+        log(tag + "-no-settings")
+        return
+    tap(st[0][0], st[0][1], tag + "-settings")
+    time.sleep(4)
+    rs = dump(tag + "-settings")
+    show(rs, tag + "-settings")
+    log(tag + "-settings-TEXT " + top_text(rs)[:1500])
+    n = 0
+    for node, b, c in list(items(rs)):
+        if not c:
+            continue
+        cls = (node.get("class") or "")
+        txt = (node.get("text") or node.get("content-desc") or "").strip()
+        if not txt:
+            continue
+        if ("Switch" in cls) or ("Button" in cls) or node.get("checkable") == "true" or ("TextView" in cls and node.get("clickable") == "true"):
+            tap(c[0], c[1], "%s-t%d" % (tag, n))
+            time.sleep(2)
+            n += 1
+            if n >= 10:
+                break
+    shot(tag + "-toggles")
+    crashlog(tag + "-toggles")
+    scroll_sweep(tag)
+    shell("input keyevent 4")
+    time.sleep(2)
+
+
+def space_sweep(tag):
+    rv = unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+        return
+    rl = vault_list(tag + "-list")
+    st = find_id(rl, "main_setting")
+    if not st:
+        log(tag + "-no-settings")
+        return
+    tap(st[0][0], st[0][1], tag + "-settings")
+    time.sleep(4)
+    shell("input swipe 360 1000 360 300 250")
+    time.sleep(3)
+    rs = dump(tag + "-settings2")
+    show(rs, tag + "-settings2")
+    log(tag + "-settings2-TEXT " + top_text(rs)[:1200])
+    new = find(rs, r"NEW SPACE|\u0645\u0633\u0627\u062d\u0629 \u062c\u062f\u064a\u062f\u0629", clickable=True) or find(rs, r"NEW SPACE")
+    if not new:
+        log(tag + "-no-new-space")
+        shell("input keyevent 4")
+        return
+    tap(new[0][0], new[0][1], tag + "-newspace")
+    time.sleep(6)
+    shot(tag + "-newspace")
+    r2 = dump(tag + "-newspace")
+    show(r2, tag + "-newspace")
+    log(tag + "-newspace-TEXT " + top_text(r2)[:800])
+    crashlog(tag + "-newspace")
+    ren = find(r2, r"Rename|\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629", clickable=True) or find(r2, r"Rename")
+    if ren:
+        tap(ren[0][0], ren[0][1], tag + "-rename-space")
+        time.sleep(3)
+        rd = dump(tag + "-rename-space")
+        log(tag + "-rename-space-TEXT " + top_text(rd)[:400])
+        et = find_class(rd, "EditText")
+        if et:
+            tap(et[0][0], et[0][1], tag + "-field")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(30):
+                shell("input keyevent 67")
+            shell("input text 'SPACE%s'" % tag)
+            ok = find(rd, OK_PAT, clickable=True) or find(rd, OK_PAT)
+            if ok:
+                tap(ok[0][0], ok[0][1], tag + "-ok")
+                time.sleep(4)
+        crashlog(tag + "-rename-space")
+    shell("input keyevent 4")
+    time.sleep(2)
+    r3 = dump(tag + "-after-space")
+    log(tag + "-after-space-TEXT " + top_text(r3)[:800])
+    crashlog(tag + "-after-space")
+    shell("input keyevent 4")
+    time.sleep(2)
+
+
+def stress_phase(tag="S"):
+    """Try hard to break the vault: 10 apps, renames, open/close cycles, spaces, settings, deletes, rotate."""
+    log(tag + "-start")
+    if os.path.exists("stress-apks.enc"):
+        local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in stress-apks.enc -out /tmp/stress.zip -pass env:CUE_KEY 2>&1")
+        local("rm -rf /tmp/stress && mkdir -p /tmp/stress && cd /tmp/stress && unzip -o -q /tmp/stress.zip 2>&1")
+        for i in range(1, 7):
+            p = "/tmp/stress/sv%d-final.apk" % i
+            if os.path.exists(p):
+                log("%s-install sv%d %s" % (tag, i, run(["install", "-r", p]).strip()[-200:]))
+    log(tag + "-pkgs " + shell("pm list packages probe").replace("\n", " ")[:400])
+
+    # 1) ten apps in one space
+    for label, pat in STRESS_APPS:
+        rv = unlock("%s-u-%s" % (tag, label))
+        if rv is None:
+            log("%s-import-%s: vault did not open" % (tag, label))
+            continue
+        rl = vault_list("%s-l-%s" % (tag, label))
+        if find(rl, pat):
+            log("%s-import-%s already there" % (tag, label))
+            continue
+        import_app(rl, "%s-i-%s" % (tag, label), pat)
+        crashlog("%s-i-%s" % (tag, label))
+    rl = vault_list(tag + "-ten")
+    log(tag + "-ten-TEXT " + top_text(rl)[:900])
+    shot(tag + "-ten")
+    crashlog(tag + "-ten")
+
+    # 2) rename every one of them
+    for i, (label, pat) in enumerate(STRESS_APPS):
+        rename_copy("%s-r%d" % (tag, i), pat, "APP%d" % (i + 1))
+        crashlog("%s-r%d" % (tag, i))
+
+    # 3) open each three times, closing in between
+    for i in range(len(STRESS_APPS)):
+        for k in range(3):
+            open_row("%s-o%d-%d" % (tag, i, k), r"APP%d" % (i + 1))
+
+    # 4) close and reopen the vault five times
+    for k in range(5):
+        shell("am force-stop %s" % APKG)
+        time.sleep(3)
+        rv = unlock("%s-reopen%d" % (tag, k))
+        log("%s-reopen%d %s" % (tag, k, "OK" if rv is not None else "FAILED"))
+        crashlog("%s-reopen%d" % (tag, k))
+
+    # 5) spaces: new space, rename, switch, delete
+    space_sweep(tag + "-space")
+
+    # 6) settings: every switch, scrolls, in and out
+    settings_sweep(tag + "-set1")
+    settings_sweep(tag + "-set2")
+
+    # 7) delete the ten apps one by one
+    for i in range(len(STRESS_APPS)):
+        delete_copy("%s-d%d" % (tag, i), r"APP%d" % (i + 1))
+        crashlog("%s-d%d" % (tag, i))
+
+    # 8) scroll everywhere and rotate
+    rv = unlock(tag + "-last")
+    if rv is not None:
+        vault_list(tag + "-last-list")
+        scroll_sweep(tag + "-last")
+        rotate(tag + "-last", 1)
+        rotate(tag + "-last", 3)
+    log(tag + "-done")
+
+
 def cue_phase():
     log("C0-start")
     paths = []
@@ -1814,7 +1999,23 @@ log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop
 CUE_ON = os.environ.get("CUE_TEST", "0") == "1" or os.path.exists("cue-on") or os.path.exists("cue-only")
 CUE_ONLY = os.path.exists("cue-only")
 DEVBOX_ONLY = os.path.exists("devbox-only")
+STRESS_ONLY = os.path.exists("stress-only")
 log("MODE cue_on=%s cue_only=%s devbox_only=%s" % (CUE_ON, CUE_ONLY, DEVBOX_ONLY))
+if STRESS_ONLY:
+    try:
+        stress_phase("S")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("STRESS-EXC " + repr(e)[:400])
+    g = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in|VerifyError' | tail -200")
+    save("ala-stress-crashes.txt", g)
+    for l in g.splitlines()[-60:]:
+        log("SC " + l[:190])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
 if DEVBOX_ONLY:
     try:
         devbox_smoke()
