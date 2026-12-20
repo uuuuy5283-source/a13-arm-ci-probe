@@ -767,8 +767,10 @@ def ala42_suite():
     log("I0-md5: " + _h.md5(open(ALA, "rb").read()).hexdigest())
     log("I0-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % APKG).strip().replace("\n", " ; "))
     if os.path.exists(PROBE):
+        log("I0-install-codec: " + run(["install", "-r", PROBE]).strip()[-200:])
         log("I0-push-codec: " + run(["push", PROBE, "/sdcard/Download/codec-probe.apk"]).strip()[-100:])
     if os.path.exists(IDENT):
+        log("I0-install-identity: " + run(["install", "-r", IDENT]).strip()[-200:])
         log("I0-push-identity: " + run(["push", IDENT, "/sdcard/Download/identity-probe.apk"]).strip()[-100:])
     shell("pm clear %s" % APKG)
     shell("logcat -c")
@@ -808,7 +810,16 @@ def ala42_suite():
             r = dump("I3-picker")
             show(r, "I3-picker")
             log("I3-picker-TEXT " + top_text(r)[:400])
-            pick_file("I3", "codec-probe")
+            prow = find(r, r"codec|probe")
+            if prow:
+                tap(prow[0][0], prow[0][1], "I3-pick-app")
+                time.sleep(2)
+                ch = find_id(r, "list_choose")
+                if ch:
+                    tap(ch[0][0], ch[0][1], "I3-choose")
+                    time.sleep(10)
+            else:
+                log("I3: probe app not listed in the picker")
             time.sleep(8)
             shot("I3-after-import")
             r = dump("I3-after-import")
@@ -903,6 +914,16 @@ def ala42_suite():
     if rv is None:
         log("I4: vault did not open")
     else:
+        mo = find(rv, r"More options")
+        if mo:
+            tap(mo[0][0], mo[0][1], "I4-overflow")
+            time.sleep(3)
+            rmo = dump("I4-overflow")
+            show(rmo, "I4-overflow")
+            log("I4-overflow-TEXT " + top_text(rmo)[:400])
+            shell("input keyevent 4")
+            time.sleep(2)
+            rv = dump("I4-back")
         st = find_id(rv, "main_setting")
         if st:
             tap(st[0][0], st[0][1], "I4-setting")
