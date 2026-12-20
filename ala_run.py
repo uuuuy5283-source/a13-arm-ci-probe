@@ -1013,6 +1013,14 @@ def ala43_suite():
                 if ch:
                     tap(ch[0][0], ch[0][1], "J3-choose")
                     time.sleep(8)
+                    ra = dump("J3-after-choose")
+                    show(ra, "J3-after-choose")
+                    log("J3-after-choose-TEXT " + top_text(ra)[:500])
+                    log("J3-after-choose-FOCUS " + current_focus().replace("\n", " ")[:160])
+                    if find_id(ra, "list_choose"):
+                        log("J3: still on the picker, tapping CHOOSE again")
+                        tap(ch[0][0], ch[0][1], "J3-choose2")
+                        time.sleep(8)
                     ok_import = True
             else:
                 log("J3: codec app not listed")
@@ -1021,6 +1029,14 @@ def ala43_suite():
         rl = vault_list("J3-list")
         shot("J3-list-after-import")
         log("J3-IN-LIST " + ("YES" if find(rl, r"codec") else "NO"))
+        st3 = find_id(rl, "main_setting")
+        if st3 and not find(rl, r"codec"):
+            tap(st3[0][0], st3[0][1], "J3-settings")
+            time.sleep(4)
+            rs = dump("J3-settings")
+            log("J3-settings-TEXT " + top_text(rs)[:500])
+            shell("input keyevent 4")
+            time.sleep(3)
 
     # 2) uninstall the original from the device
     log("J4-uninstall: " + shell("pm uninstall probe.codec").strip()[:120])
