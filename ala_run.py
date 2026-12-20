@@ -1017,7 +1017,31 @@ def import_app(rv, tag, pattern):
     return vault_list(tag + "-list")
 
 
-def vault_import_and_open(label, tag, pkgpat=None):
+def step(tag, i, lbl, pat, wait):
+    """Tap one follow-on control inside an app opened in the vault, then look at what happened."""
+    name = "%s-s%d" % (tag, i)
+    r = dump(name + "a")
+    t = find(r, pat, clickable=True) or find(r, pat)
+    if not t:
+        log("%s-NOTFOUND %s" % (name, lbl))
+        return False
+    shell("logcat -c")
+    tap(t[0][0], t[0][1], name)
+    time.sleep(wait)
+    shot(name)
+    rr = dump(name + "b")
+    log("%s-TEXT %s" % (name, top_text(rr)[:400]))
+    log("%s-FOCUS %s" % (name, current_focus().replace("\n", " ")[:200]))
+    lc = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in' | head -12")
+    n = 0
+    for l in lc.splitlines()[:12]:
+        log("%s-FATAL %s" % (name, l[:190]))
+        n += 1
+    log("%s-FATALS %d" % (name, n))
+    return True
+
+
+def vault_import_and_open(label, tag, pkgpat=None, steps=()):
     rv = unlock(tag + "-unlock")
     if rv is None:
         log(tag + ": vault did not open")
@@ -1075,9 +1099,11 @@ def vault_import_and_open(label, tag, pkgpat=None):
     show(ra, tag + "-app")
     log(tag + "-TEXT " + top_text(ra)[:400])
     log(tag + "-FOCUS " + current_focus().replace("\n", " ")[:160])
-    lc = shell("logcat -d -v time | grep -E 'FATAL|AndroidRuntime' | tail -15")
-    for l in lc.splitlines()[-15:]:
+    lc = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in' | head -12")
+    for l in lc.splitlines()[:12]:
         log(tag + "-FATAL " + l[:190])
+    for i, (lbl, pat, wait) in enumerate(steps):
+        step(tag, i, lbl, pat, wait)
     shell("input keyevent 4")
     time.sleep(3)
     shell("input keyevent 4")
@@ -1393,11 +1419,11 @@ def ala43_suite():
 
     # 4) third-party apps inside the vault
     if shell("pm list packages com.facebook.lite").strip():
-        vault_import_and_open("Lite", "W1", "com.facebook.lite")
+        vault_import_and_open("Lite", "W1", "com.facebook.lite", [("continue", r"^Continue$", 15)])
     else:
         log("W1: com.facebook.lite not installed")
     if shell("pm list packages com.whatsapp").strip():
-        vault_import_and_open("WhatsApp", "W2", "com.whatsapp")
+        vault_import_and_open("WhatsApp", "W2", "com.whatsapp", [("ok", r"^OK$", 4), ("agree", r"Agree and continue", 20)])
     else:
         log("W2: com.whatsapp not installed")
 
