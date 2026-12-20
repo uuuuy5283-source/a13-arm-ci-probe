@@ -7,7 +7,7 @@ M-start
 M-unpack ala-big-1600x1200.png ala-clip-6s.mp4 ala-extra.png ala-hls-0.ts ala-small-120x90.png ala-stream.m3u8 hls.html index.html one.html page2.html
 M-assets total 124 ; -rw-r--r-- 1 runner runner 13309 Dec 20 19:06 ala-big-1600x1200.png ; -rw-r--r-- 1 runner runner 40669 Dec 20 19:06 ala-clip-6s.mp4 ; -rw-r--r-- 1 runner runner   281 Dec 20 20:14 ala-extra.png ; -rw-r--r-- 1 runner runner 38728 Dec 20 19:07 ala-hls-0.ts ; -rw-r--r-- 1 runner runner   281 Dec 20 19:06 ala-small-120x90.png ; -rw-r--r-- 1 runner runner   119 Dec 20 19:07 ala-stream.m3u8 ; -rw-r--r-- 1 runner runner   361 Dec 20 20:14 hls.html ; -rw-r--r-- 1 runner runner   621 Dec 20 21:26 index.html ; -rw-r--r-- 1 runner runner   151 Dec 20 19:06 one.html ; -rw-r--r-- 1 runner runne
 M-srv 200
-M-srv-log 127.0.0.1 - - [20/Dec/2026 21:27:50] "GET /index.html HTTP/1.1" 200 -
+M-srv-log 127.0.0.1 - - [20/Dec/2026 21:38:31] "GET /index.html HTTP/1.1" 200 -
 M-reverse 8080
 M-reverse-list host-13 tcp:8080 tcp:8080
 M-ala-install Performing Streamed Install
@@ -27,17 +27,17 @@ TAP M-setup-pin2 360,654
 M-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
 TAP M-setup-save 360,796
 M-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP M-u-k0 105,754
-TAP M-u-k1 105,590
-TAP M-u-k2 275,1082
-TAP M-u-k3 275,918
-TAP M-u-k4 445,590
-TAP M-u-k5 445,754
-M-u-display 470296 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+TAP M-u-k0 275,754
+TAP M-u-k1 105,754
+TAP M-u-k2 275,590
+TAP M-u-k3 445,918
+TAP M-u-k4 445,918
+TAP M-u-k5 105,754
+M-u-display 548334 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 TAP M-u-eq 615,1082
 M-u-VAULT-OPEN YES
 M-vault-badge none
-SHOT M-vault bytes=51985
+SHOT M-vault bytes=52100
 ---- UI M-list0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -82,12 +82,12 @@ TAP M-pick 416,332
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 M-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP M-reunlock-key-0 105,754
-TAP M-reunlock-key-1 105,590
-TAP M-reunlock-key-2 275,1082
-TAP M-reunlock-key-3 275,918
-TAP M-reunlock-key-4 445,590
-TAP M-reunlock-key-5 445,754
+TAP M-reunlock-key-0 275,754
+TAP M-reunlock-key-1 105,754
+TAP M-reunlock-key-2 275,590
+TAP M-reunlock-key-3 445,918
+TAP M-reunlock-key-4 445,918
+TAP M-reunlock-key-5 105,754
 TAP M-reunlock-eq 615,1082
 M-reunlock-VAULT-OPEN YES
 ---- UI M-list2 ----
@@ -110,47 +110,79 @@ M-IN-LIST YES
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 M-p1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO
 TAP M-p1-launch 89,308
-SHOT M-page bytes=38023
+SHOT M-page bytes=37526
 ---- UI M-page ----
  TextView text='٣' desc='' id='' click=true bounds=[636,108][704,176]
 M-page-TEXT ٣
-M-focus mCurrentFocus=Window{265b6b8 u0 com.alamedia/com.alamedia.MainActivity}   mFocusedApp=ActivityRecord{4bb8eb9 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.black
+M-focus mCurrentFocus=Window{4b8f297 u0 com.alamedia/com.alamedia.MainActivity}   mFocusedApp=ActivityRecord{9ee0ecc u0 top.niunaijun.blackboxa32.v2/top.niunaijun.black
 M-badge ((670, 142), '٣')
-SHOT M-badge bytes=37758
-M-p2-TEXT ALA Media Page 2 | ALA Media Page 2 | ala-extra | page two | ٤
+SHOT M-badge bytes=37421
+M-p2-TEXT ALA Media Page 2 | HLS PAGE | HLS PAGE | ALA Media Page 2 | ala-extra | page two | ٤
 M-badge-nav ((670, 142), '٤')
-SHOT M-nav bytes=20547
+SHOT M-nav bytes=25366
 TAP M-badge-tap 670,142
-SHOT M-after-tap bytes=41942
-M-after-tap-dl total 108 ; -rw-rw---- 1 u0_a73 media_rw 110592 2026-12-20 21:30 top.niunaijun.blackboxa32.v2_logcat.txt ; 
-M-after-tap-new-files top.niunaijun.blackboxa32.v2_logcat.txt 
-M-after-tap-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 110592 2026-12-20 21:30 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-M-notif       AppSettings: com.android.providers.downloads (10017) importance=DEFAULT userSet=false ;       AppSettings: com.alamedia (10078) importance=NONE userSet=false ;     mConsolidatedPolicy=NotificationManager.Policy[priorityCategories=PRIORITY_CATEGORY_ALARMS,PRIORITY_CATEGORY_MEDIA,PRIORITY_CATEGORY_MESSAGES,PRIORITY_CATEGORY_CALLS,PRIORITY_CATEGORY_REPEAT_CALLERS,PRIORITY_CATEGORY_CONVERSATIONS
-M-tap-LOGBYTES full=129206 crash=0
+M-sheet-TEXT الوسائط اللي لقيتها | 1. صورة | 2. صورة | 3. فيديو | 4. صورة | إلغاء | نزّل الكل
+SHOT M-sheet bytes=45384
+M-sheet-dl ((579, 861), 'نزّل الكل')
+TAP M-dl-all 579,861
+SHOT M-after-download bytes=25642
+M-after-download-dl total 108 ; -rw-rw---- 1 u0_a73 media_rw 114688 2026-12-20 21:41 top.niunaijun.blackboxa32.v2_logcat.txt ; 
+M-after-download-new-files top.niunaijun.blackboxa32.v2_logcat.txt 
+M-after-download-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 114688 2026-12-20 21:41 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+M-after-download-TEXT ALA Media Page 2 | HLS PAGE | HLS PAGE | ALA Media Page 2 | ala-extra | page two | ٤
+M-notif       AppSettings: com.android.providers.downloads (10017) importance=DEFAULT userSet=false ;       AppSettings: com.alamedia (10078) importance=NONE userSet=false ; 
+M-tap-LOGBYTES full=156729 crash=0
 M-tap-CRASH NO
-M-hls-swap 200
----- UI M-p3-list ----
- WebView text='ALA Media Page 2' desc='' id='' click=false bounds=[0,48][720,1184]
- TextView text='ALA Media Page 2' desc='' id='' click=false bounds=[12,64][708,102]
- Image text='ala-extra' desc='' id='' click=false bounds=[12,106][252,286]
- TextView text='page two' desc='' id='' click=false bounds=[12,326][708,364]
- TextView text='٤' desc='' id='' click=true bounds=[636,108][704,176]
-M-p3-list-TEXT ALA Media Page 2 | ALA Media Page 2 | ala-extra | page two | ٤
-TAP M-p3-launch 360,616
-SHOT M-hls bytes=20334
----- UI M-hls ----
- WebView text='ALA Media Page 2' desc='' id='' click=false bounds=[0,48][720,1184]
- TextView text='ALA Media Page 2' desc='' id='' click=false bounds=[12,64][708,102]
- Image text='ala-extra' desc='' id='' click=false bounds=[12,106][252,286]
- TextView text='page two' desc='' id='' click=false bounds=[12,326][708,364]
- TextView text='٤' desc='' id='' click=true bounds=[636,108][704,176]
-M-hls-TEXT ALA Media Page 2 | ALA Media Page 2 | ala-extra | page two | ٤
-M-badge-hls ((670, 142), '٤')
+SHOT M-hls bytes=48474
+M-hls-TEXT ALA HLS Page | ALA HLS Page | play | unmute | enter full screen | show more media controls | elapsed time: 0:01, video time scrubber | hls stream page | ٥
+M-badge-hls ((670, 142), '٥')
 TAP M-badge-hls-tap 670,142
-SHOT M-hls-after bytes=41942
-M-hls-after-dl total 108 ; -rw-rw---- 1 u0_a73 media_rw 114688 2026-12-20 21:31 top.niunaijun.blackboxa32.v2_logcat.txt ; 
-M-hls-after-new-files top.niunaijun.blackboxa32.v2_logcat.txt 
-M-hls-after-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 114688 2026-12-20 21:31 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
-M-hls-after-TEXT الوسائط اللي لقيتها | 1. صورة | 2. صورة | 3. فيديو | 4. صورة | إلغاء | نزّل الكل
+M-hls-sheet-TEXT الوسائط اللي لقيتها | 1. صورة | 2. صورة | 3. فيديو | 4. صورة | 5. فيديو | إلغاء | نزّل الكل
+SHOT M-hls-sheet bytes=50297
+M-hls-sheet-dl ((579, 909), 'نزّل الكل')
+TAP M-hls-dl-all 579,909
+SHOT M-hls-after bytes=60225
+M-hls-after-TEXT ALA HLS Page | ALA HLS Page | play | unmute | enter full screen | show more media controls | elapsed time: 0:01, video time scrubber | hls stream page | ٦
+M-hls-after-dl total 164 ; -rwxrwx--- 1 u0_a73 media_rw  38728 2026-12-20 21:42 ala-stream-5.ts ; -rw-rw---- 1 u0_a73 media_rw 131072 2026-12-20 21:42 top.niunaijun.blackboxa32.v2_logcat.txt ; 
+M-hls-after-new-files ala-stream-5.ts top.niunaijun.blackboxa32.v2_logcat.txt 
+M-hls-after-file ala-stream-5.ts -rwxrwx--- 1 u0_a73 media_rw 38728 2026-12-20 21:42 /sdcard/Download/ala-stream-5.ts
+M-hls-after-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 131072 2026-12-20 21:42 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+M-hls-notif     TextToastRecord{a50126b 3321:top.niunaijun.blackboxa32.v2/u0a77 isSystemToast=false token=android.os.BinderProxy@376a1c8 text=خلص التحميل، الملف في Download duration=1} ;         NotificationChannel{mId='vaultx_download@black-0', mName=تحميل الفيديوهات, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttribu
+M-MEDIA 12-20 21:41:04.889 D/vaultx-media( 3321): pine ready
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.setDataSource/1
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.setDataSource/2
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.setDataSource/3
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.start/0
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.stop/0
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.reset/0
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked android.media.MediaPlayer.release/0
+M-MEDIA 12-20 21:41:04.891 D/vaultx-media( 3321): hooked java.net.URL.openConnection/0
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): hooked android.webkit.WebView.setWebViewClient/1
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): hooked android.webkit.WebView.setWebChromeClient/1
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): hooked android.app.Activity.onResume/0
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): hooked android.app.Activity.onPause/0
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): hooked android.app.Activity.onDestroy/0
+M-MEDIA 12-20 21:41:04.892 D/vaultx-media( 3321): installed
+M-MEDIA 12-20 21:41:05.160 D/vaultx-media( 3321): hooked android.webkit.WebViewClient.shouldInterceptRequest/2
+M-MEDIA 12-20 21:41:05.161 D/vaultx-media( 3321): hook onReceivedTitle/2 not found on android.webkit.WebChromeClient
+M-MEDIA 12-20 21:41:05.161 D/vaultx-media( 3321): hooked android.webkit.WebChromeClient.onShowCustomView/2
+M-MEDIA 12-20 21:41:05.161 D/vaultx-media( 3321): hooked android.webkit.WebChromeClient.onHideCustomView/0
+M-MEDIA 12-20 21:41:05.171 D/vaultx-media( 3321): badge attached to com.alamedia.MainActivity
+M-MEDIA 12-20 21:41:05.223 D/vaultx-media( 3321): media #1 image size=-1 http://127.0.0.1:8080/ala-big-1600x1200.png
+M-MEDIA 12-20 21:41:05.224 D/vaultx-media( 3321): media #2 image size=-1 http://127.0.0.1:8080/ala-small-120x90.png
+M-MEDIA 12-20 21:41:05.442 D/vaultx-media( 3321): media #3 video size=-1 http://127.0.0.1:8080/ala-clip-6s.mp4
+M-MEDIA 12-20 21:41:24.175 D/vaultx-media( 3321): media #4 image size=-1 http://127.0.0.1:8080/ala-extra.png
+M-MEDIA 12-20 21:41:44.698 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:41:44.700 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:41:44.702 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:41:44.704 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:42:04.687 D/vaultx-media( 3321): media #5 video size=-1 http://127.0.0.1:8080/ala-stream.m3u8
+M-MEDIA 12-20 21:42:27.082 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:42:27.083 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:42:27.085 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:42:27.086 D/vaultx-media( 3321): download failed: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.Bundle android.content.ContentProviderClient.call(java
+M-MEDIA 12-20 21:42:27.087 D/vaultx-media( 3321): hls download: http://127.0.0.1:8080/ala-stream.m3u8 as ala-stream-5.m3u8
+M-MEDIA 12-20 21:42:27.097 D/vaultx-media( 3321): media #6 video size=-1 http://127.0.0.1:8080/ala-hls-0.ts
 M-done
 ########## DONE ##########
