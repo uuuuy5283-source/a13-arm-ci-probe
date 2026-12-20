@@ -1660,7 +1660,7 @@ def media_test(tag="M"):
     log(tag + "-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in media-test.enc -out /tmp/media.zip -pass env:CUE_KEY 2>&1").strip()[:200])
     local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip 2>&1")
     shell("mkdir -p /sdcard/Download/mediatest")
-    for f in ("index.html", "one.html", "big.png", "small.png", "clip.mp4"):
+    for f in ("index.html", "one.html", "ala-big-1600x1200.png", "ala-small-120x90.png", "ala-clip-6s.mp4"):
         run(["push", "/tmp/media/" + f, "/sdcard/Download/mediatest/" + f])
     log(tag + "-pushed " + shell("ls -l /sdcard/Download/mediatest").replace("\n", " ; ")[:300])
     log(tag + "-webview-pkgs " + shell("pm list packages | grep -i -E 'webview|chrome'").replace("package:", "").replace("\n", " ")[:200])
