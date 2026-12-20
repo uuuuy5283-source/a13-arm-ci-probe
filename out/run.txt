@@ -6,39 +6,57 @@ MODE cue_on=False cue_only=False devbox_only=False
 M-start
 M-unpack ala-big-1600x1200.png ala-clip-6s.mp4 ala-extra.png ala-hls-0.ts ala-small-120x90.png ala-stream.m3u8 hls.html index.html one.html page2.html
 M-assets total 124 ; -rw-r--r-- 1 runner runner 13309 Dec 20 19:06 ala-big-1600x1200.png ; -rw-r--r-- 1 runner runner 40669 Dec 20 19:06 ala-clip-6s.mp4 ; -rw-r--r-- 1 runner runner   281 Dec 20 20:14 ala-extra.png ; -rw-r--r-- 1 runner runner 38728 Dec 20 19:07 ala-hls-0.ts ; -rw-r--r-- 1 runner runner   281 Dec 20 19:06 ala-small-120x90.png ; -rw-r--r-- 1 runner runner   119 Dec 20 19:07 ala-stream.m3u8 ; -rw-r--r-- 1 runner runner   361 Dec 20 20:14 hls.html ; -rw-r--r-- 1 runner runner   521 Dec 20 20:14 index.html ; -rw-r--r-- 1 runner runner   151 Dec 20 19:06 one.html ; -rw-r--r-- 1 runner runne
-M-srv 
+M-srv 200
+M-srv-log 127.0.0.1 - - [20/Dec/2026 20:34:40] "GET /index.html HTTP/1.1" 200 -
 M-reverse 8080
-M-reverse-list host-15 tcp:8080 tcp:8080
+M-reverse-list host-13 tcp:8080 tcp:8080
+M-ala-install Performing Streamed Install
+Success
+M-ala-pkg package:top.niunaijun.blackboxa32.v2
 M-app-install Performing Streamed Install
 Success
 M-app-pkg package:com.alamedia
 M-dl-before total 0 ; 
 ---- UI M-setup-first ----
- AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
- TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
- View text='' desc='Home' id='' click=false bounds=[0,48][720,1184]
- TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
- TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
- TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
-M-setup-PIN-ALREADY-SET
+ TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
+ EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
+ EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
+ Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
+TAP M-setup-pin1 360,539
+TAP M-setup-pin2 360,654
+M-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
+TAP M-setup-save 360,796
+M-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 ---- UI M-u-calc ----
- AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
- TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
- View text='' desc='Home' id='' click=false bounds=[0,48][720,1184]
- TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
- TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
- TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
-M-u-no-keypad focus=mCurrentFocus=Window{e268b4 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{4b5ef69 u0 com.android.la
-M-vault-badge none
-SHOT M-vault bytes=654065
----- UI M-list0 ----
- AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
- TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
- View text='' desc='Home' id='' click=false bounds=[0,48][720,1184]
- TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
- TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
- TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
-M-list0-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-M-IN-LIST NO
-M-stop-no-app
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+M-u-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP M-u-key-0 275,1082
+TAP M-u-key-1 275,754
+TAP M-u-key-2 105,918
+TAP M-u-key-3 275,1082
+TAP M-u-key-4 105,918
+TAP M-u-key-5 105,590
+TAP M-u-eq 615,1082
+M-u-VAULT-OPEN NO focus=mCurrentFocus=Window{8224e0b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.CalculatorActivity}   mFocusedApp=ActivityRecord{6d954fc u0 top.niunaijun.blackboxa32.v2/top.niunaijun.b
+M-vault-fail
 ########## DONE ##########
