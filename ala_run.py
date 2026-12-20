@@ -1561,6 +1561,99 @@ def open3(tag, pat, times=3):
     return txt
 
 
+def link_phase(tag="L"):
+    """The download-from-link flow: open the paste screen, paste a URL, fetch, capture the sheet."""
+    import base64 as _b64
+    import subprocess as _sp
+    log(tag + "-start")
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-160:])
+    os.makedirs("/tmp/media", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/index.html").strip()[:20])
+    log(tag + "-reverse " + run(["reverse", "tcp:8080", "tcp:8080"]).strip()[:100])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+        return
+    rl = vault_list(tag + "-list")
+    shot(tag + "-list")
+    # first the overflow menu (More options), then the + fab, whichever carries the link entry
+    opt = None
+    more = find(rl, "More options|\u062e\u064a\u0627\u0631\u0627\u062a")
+    log(tag + "-more " + (str(more) if more else "none"))
+    if more:
+        tap(more[0][0], more[0][1], tag + "-more")
+        time.sleep(3)
+        rm = dump(tag + "-moremenu")
+        log(tag + "-moremenu-TEXT " + top_text(rm)[:600])
+        shot(tag + "-moremenu")
+        opt = find(rm, "\u062a\u062d\u0645\u064a\u0644 \u0645\u0646 \u0631\u0627\u0628\u0637|\u0631\u0627\u0628\u0637|link|paste|URL")
+        log(tag + "-moremenu-link " + (str(opt) if opt else "none"))
+    if not opt:
+        fab = find_id(rl, "fab")
+        if not fab:
+            log(tag + "-no-fab")
+            return
+        tap(fab[0][0], fab[0][1], tag + "-fab")
+        time.sleep(4)
+        rm = dump(tag + "-fabmenu")
+        log(tag + "-fabmenu-TEXT " + top_text(rm)[:600])
+        shot(tag + "-fabmenu")
+        opt = find(rm, "\u062a\u062d\u0645\u064a\u0644 \u0645\u0646 \u0631\u0627\u0628\u0637|\u0631\u0627\u0628\u0637|link|paste|URL")
+        log(tag + "-fabmenu-link " + (str(opt) if opt else "none"))
+    if not opt:
+        return
+    tap(opt[0][0], opt[0][1], tag + "-open-link")
+    time.sleep(5)
+    rp = dump(tag + "-paste")
+    log(tag + "-paste-TEXT " + top_text(rp)[:600])
+    shot(tag + "-paste")
+    et = find_class(rp, "EditText")
+    if not et:
+        log(tag + "-no-field")
+        return
+    tap(et[0][0], et[0][1], tag + "-field")
+    time.sleep(1)
+    shell("input text 'http://127.0.0.1:8080/index.html'")
+    time.sleep(2)
+    rp2 = dump(tag + "-filled")
+    log(tag + "-filled-TEXT " + top_text(rp2)[:400])
+    shot(tag + "-filled")
+    btn = find(rp2, "\u062a\u062d\u0645\u064a\u0644|\u062c\u0644\u0628|\u0646\u0632\u0644|download|fetch|GET|\u0627\u0628\u062f\u0623")
+    log(tag + "-paste-btn " + (str(btn) if btn else "none"))
+    if not btn:
+        return
+    tap(btn[0][0], btn[0][1], tag + "-go")
+    time.sleep(22)
+    rs = dump(tag + "-result")
+    log(tag + "-result-TEXT " + top_text(rs)[:700])
+    shot(tag + "-result")
+    crashlog(tag + "-result")
+    dl = find(rs, "\u0646\u0632\u0651\u0644|\u0646\u0632\u0644")
+    log(tag + "-result-dl " + (str(dl) if dl else "none"))
+    if dl:
+        tap(dl[0][0], dl[0][1], tag + "-dl-all")
+        time.sleep(16)
+        shot(tag + "-downloaded")
+        media_downloads(tag + "-downloaded")
+        crashlog(tag + "-downloaded")
+    lc = shell("logcat -d -v time | grep -E 'vaultx-media|vaultx-save|vaultx-link' | tail -60")
+    save("ala-link.txt", lc)
+    for l in lc.splitlines()[-30:]:
+        log(tag + "-LOG " + l[:190])
+    log(tag + "-done")
+
+
 def stress2_phase(tag="T"):
     """Short stress round: 3 opens per app, the per-app update button, deletes, then reopen the vault."""
     log(tag + "-start")
@@ -2555,6 +2648,7 @@ STRESS_ONLY = os.path.exists("stress-only")
 SPLITS_ONLY = os.path.exists("splits-only")
 UPDATE_ONLY = os.path.exists("update-only")
 STRESS2_ONLY = os.path.exists("stress2-only")
+LINK_ONLY = os.path.exists("link-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -2562,6 +2656,7 @@ if ROUND:
     STRESS_ONLY = ROUND == "stress"
     UPDATE_ONLY = ROUND == "update"
     STRESS2_ONLY = ROUND == "stress2"
+    LINK_ONLY = ROUND == "link"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -2572,6 +2667,17 @@ if MEDIA_ONLY:
         raise
     except Exception as e:
         log("MEDIA-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if LINK_ONLY:
+    try:
+        link_phase("L")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
     log("########## DONE ##########")
