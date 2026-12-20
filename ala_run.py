@@ -1356,6 +1356,52 @@ CUE_FILES = ["ai.manus.agents-466.apk",
              "ai.manus.agents-466-config.xxhdpi.apk"]
 
 
+def devbox_smoke():
+    """Install the devbox assistant APK (shipped encrypted in the repo) and look at its first screen."""
+    log("D0-start")
+    enc = "devbox.enc"
+    apk = "/tmp/apk/devbox.apk"
+    if not os.path.exists(enc):
+        log("D0-no-enc")
+        return
+    log("D0-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in %s -out %s -pass env:CUE_KEY 2>&1" % (enc, apk)).strip()[:200])
+    log("D0-size " + local("ls -l %s 2>/dev/null | awk '{print $5}'" % apk).strip())
+    before = shell("pm list packages -3").split()
+    log("D0-install " + run(["install", "-r", apk], timeout=300).strip()[-300:])
+    after = shell("pm list packages -3").split()
+    new = [x.replace("package:", "") for x in after if x not in before]
+    log("D0-newpkgs " + " ".join(new)[:200])
+    if not new:
+        log("D0: nothing new installed, stop")
+        return
+    pkg = new[0]
+    log("D0-pkg " + pkg)
+    log("D0-perms " + shell("dumpsys package %s | grep -E 'android.permission' | head -20" % pkg).replace("\n", " ; ")[:600])
+    log("D0-granted " + shell("dumpsys package %s | grep -E 'granted=true' | head -20" % pkg).replace("\n", " ; ")[:400])
+    uid = shell("dumpsys package %s | grep -m1 userId= | tr -d ' '" % pkg).strip()
+    log("D0-uid " + uid[:60])
+    shell("logcat -c")
+    shell("monkey -p %s -c android.intent.category.LAUNCHER 1" % pkg)
+    time.sleep(12)
+    shot("D1-first")
+    r = dump("D1-first")
+    show(r, "D1-first")
+    txt = top_text(r)
+    log("D1-TEXT " + txt[:600])
+    log("D1-FOCUS " + current_focus().replace("\n", " ")[:160])
+    latin = re.findall(r"[A-Za-z]{2,}", txt)
+    log("D1-LATIN " + ("NONE" if not latin else " ".join(sorted(set(latin)))[:200]))
+    crashlog("D1")
+    log("D1-CONN " + shell("su 0 ss -tnp 2>/dev/null | grep -F '%s' | head -10" % (uid.split("=")[-1] if uid else "-1")).replace("\n", " ; ")[:400])
+    lc = shell("logcat -d -v time | grep -iE 'http|connect|socket|okhttp|volley' | tail -20")
+    save("devbox-netlog.txt", lc)
+    log("D1-NETLINES %d" % len(lc.splitlines()))
+    for l in lc.splitlines()[-15:]:
+        log("D1-NET " + l[:190])
+    shell("input keyevent 4")
+    time.sleep(2)
+
+
 def cue_phase():
     log("C0-start")
     paths = []
@@ -1412,15 +1458,24 @@ def cue_phase():
     r3 = dump("C3-after-submit")
     show(r3, "C3-after-submit")
     log("C3-TEXT " + top_text(r3)[:400])
-    code = ""
+    # The one-time code never sits in the repo in clear: it arrives as ciphertext
+    # (out/ota.enc) and is decrypted here with CUE_KEY, which only lives in repo secrets.
+    code = (os.environ.get("CUE_CODE") or "").strip()
+    if code:
+        log("C3-code from env")
     for i in range(48):
-        local("git fetch -q origin main 2>/dev/null")
-        c = local("git show origin/main:out/ota.txt 2>/dev/null").strip()
-        if c and re.match(r"^[0-9]{4,8}$", c.splitlines()[0].strip()):
-            code = c.splitlines()[0].strip()
+        if code:
             break
         if i % 4 == 0:
             log("C3-wait %d" % i)
+        local("git fetch -q origin main 2>/dev/null")
+        if local("git show origin/main:out/ota.enc 2>/dev/null | wc -c").strip() not in ("", "0"):
+            local("git show origin/main:out/ota.enc > /tmp/ota.enc 2>/dev/null")
+            dec = local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in /tmp/ota.enc -pass env:CUE_KEY 2>/dev/null").strip()
+            if dec and re.match(r"^[0-9]{4,8}$", dec.splitlines()[0].strip()):
+                code = dec.splitlines()[0].strip()
+                log("C3-code decrypted from out/ota.enc")
+                break
         time.sleep(15)
     log("C3-code " + ("got" if code else "timeout"))
     if not code:
@@ -1738,7 +1793,19 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
 CUE_ON = os.environ.get("CUE_TEST", "0") == "1" or os.path.exists("cue-on") or os.path.exists("cue-only")
 CUE_ONLY = os.path.exists("cue-only")
-log("MODE cue_on=%s cue_only=%s" % (CUE_ON, CUE_ONLY))
+DEVBOX_ONLY = os.path.exists("devbox-only")
+log("MODE cue_on=%s cue_only=%s devbox_only=%s" % (CUE_ON, CUE_ONLY, DEVBOX_ONLY))
+if DEVBOX_ONLY:
+    try:
+        devbox_smoke()
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("DEVBOX-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
 if not CUE_ONLY:
     try:
         ala43_suite()
