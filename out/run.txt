@@ -1,5 +1,106 @@
 ########## SETUP ##########
 adb devices: 
-boot_completed=''
-DEVICE NOT AVAILABLE - the emulator did not come up on this runner
-########## DONE ##########
+boot_completed='1'
+13 sdk=33
+Performing Streamed Install
+Success
+
+appops: 
+appops get: Uid mode: MANAGE_EXTERNAL_STORAGE: allow
+/tmp/apk/fm46.apk: 1 file pushed, 0 skipped. 736.0 MB/s (31908037 bytes in 0.041s)
+########## B: share -> file manager with save-here ##########
+BACK B-pre 0
+BACK B-pre 1
+BACK B-pre 2
+BACK B-pre 3
+BACK B-pre 4
+BACK B-pre 5
+B-movies-before: 
+INTENT am start -a android.intent.action.SEND -t application/vnd.android.package-archive -d content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk -n local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn --eu android.intent.extra.STREAM content://local.camerafiles.merged2.plus2.fmfiles/storage/emulated/0/Download/fm46.apk
+Starting: Intent { act=android.intent.action.SEND dat=content://local.camerafiles.merged2.plus2.fmfiles/... typ=application/vnd.android.package-archive cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.SaveIn (has extras) }
+SHOT B1-file-manager bytes=67009
+---- UI B1 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='File Manager +' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][380,128]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[45,338][232,381]
+ TextView text='198 GB / 310 GB' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,381][245,414]
+ TextView text='SD card' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[304,338][415,381]
+ TextView text='Not available' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,381][466,414]
+ TextView text='Images' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[527,338][633,381]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,381][687,414]
+ TextView text='Audio' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[97,580][180,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,623][245,656]
+ TextView text='Videos' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[310,580][408,623]
+ TextView text='0 B' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,623][466,656]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[498,580][662,623]
+ TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[474,623][687,656]
+ TextView text='Apps' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[101,822][175,865]
+ TextView text='31.9 MB (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[32,865][245,898]
+ TextView text='New files' desc='' id='local.camerafiles.merged2.plus2:id/name' click=false bounds=[293,822][425,865]
+ TextView text='0 B (1)' desc='' id='local.camerafiles.merged2.plus2:id/info' click=false bounds=[253,865][466,898]
+B1-FOCUS mCurrentFocus=Window{3d0ebe6 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}   mFocusedApp=ActivityRecord{7295199 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t7}
+B1-TEXT Open navigation drawer | File Manager + | More options | Main storage | 198 GB / 310 GB | SD card | Not available | Images | 0 B | Audio | 0 B | Videos | 0 B | Documents | 0 B (1) | Apps | 31.9 MB (1) | New files | 0 B (1)
+B-SAVEHERE-LOG --------- beginning of main || 12-20 02:21:07.056  2133  2133 I SaveHere: forward armed, name=Intent { cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity }
+TAP B1-storage 138,359
+---- UI B1c ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[409,56][505,152]
+ Button text='حفظ هنا' desc='' id='' click=true bounds=[505,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ LinearLayout text='' desc='Analyze' id='local.camerafiles.merged2.plus2:id/button_action' click=true bounds=[503,162][712,246]
+ TextView text='64% USED' desc='' id='local.camerafiles.merged2.plus2:id/button_action_text' click=false bounds=[563,162][692,246]
+ TextView text='Alarms' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,392][144,463]
+ TextView text='Android' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,392][284,463]
+ TextView text='Audiobooks' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,392][424,463]
+ TextView text='backups' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,392][564,463]
+ TextView text='DCIM' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,392][704,463]
+ TextView text='Documents' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,603][144,674]
+ TextView text='Download' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,603][284,674]
+ TextView text='Movies' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,603][424,674]
+ TextView text='Music' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,603][564,674]
+ TextView text='Notifications' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,603][704,674]
+ TextView text='Pictures' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[16,814][144,885]
+ TextView text='Podcasts' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[156,814][284,885]
+ TextView text='Recordings' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[296,814][424,885]
+ TextView text='Ringtones' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[436,814][564,885]
+ TextView text='ui.xml' desc='' id='local.camerafiles.merged2.plus2:id/filename' click=false bounds=[576,814][704,885]
+B1c-TEXT Open navigation drawer | Main storage | ✓ | حفظ هنا | More options | Home | Root folder | Analyze | 64% USED | Alarms | Android | Audiobooks | backups | DCIM | Documents | Download | Movies | Music | Notifications | Pictures | Podcasts | Recordings | Ringtones | ui.xml
+TAP B1-target-folder 360,638
+SHOT B2-in-download bytes=32167
+---- UI B2 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[409,56][505,152]
+ Button text='حفظ هنا' desc='' id='' click=true bounds=[505,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ TextView text='Movies' desc='' id='local.camerafiles.merged2.plus2:id/button' click=true bounds=[236,160][384,248]
+ ImageButton text='' desc='Navigate up' id='local.camerafiles.merged2.plus2:id/button_up' click=true bounds=[628,160][716,248]
+ TextView text='Empty folder' desc='' id='local.camerafiles.merged2.plus2:id/main_message' click=false bounds=[235,662][484,721]
+B2-TEXT Open navigation drawer | Main storage | ✓ | حفظ هنا | More options | Home | Root folder | Movies | Navigate up | Empty folder
+SHOT B3-save-here-found bytes=32167
+TAP B3-save 572,104
+SHOT B4-after-save bytes=32167
+---- UI B4 ----
+ ImageButton text='' desc='Open navigation drawer' id='' click=true bounds=[0,48][112,160]
+ TextView text='Main storage' desc='' id='local.camerafiles.merged2.plus2:id/title' click=false bounds=[144,79][353,128]
+ Button text='✓' desc='' id='' click=true bounds=[409,56][505,152]
+ Button text='حفظ هنا' desc='' id='' click=true bounds=[505,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='' desc='Home' id='local.camerafiles.merged2.plus2:id/home' click=true bounds=[12,160][108,248]
+ TextView text='' desc='Root folder' id='local.camerafiles.merged2.plus2:id/root' click=true bounds=[124,160][220,248]
+ TextView text='Movies' desc='' id='local.camerafiles.merged2.plus2:id/button' click=true bounds=[236,160][384,248]
+ ImageButton text='' desc='Navigate up' id='local.camerafiles.merged2.plus2:id/button_up' click=true bounds=[628,160][716,248]
+ TextView text='Empty folder' desc='' id='local.camerafiles.merged2.plus2:id/main_message' click=false bounds=[235,662][484,721]
+B4-TEXT Open navigation drawer | Main storage | ✓ | حفظ هنا | More options | Home | Root folder | Movies | Navigate up | Empty folder
+B4-FOCUS mCurrentFocus=Window{3d0ebe6 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity}   mFocusedApp=ActivityRecord{7295199 u0 local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity} t7}
+B-SAVEHERE-LOG2 --------- beginning of main || 12-20 02:21:07.056  2133  2133 I SaveHere: forward armed, name=Intent { cmp=local.camerafiles.merged2.plus2/local.camerafiles.merged.activity.MainActivity } || 12-20 02:21:33.825  2133  2133 I SaveHere: /storage/emulated/0/Movies / fm46.apk
+B-movies-after: total 0
+B-dl-after: -rw-rw---- 1 u0_a73 media_rw 31908037 2026-12-20 02:19 fm46.apk
+B-any: 
+########## DONE (quick save-flow run) ##########
