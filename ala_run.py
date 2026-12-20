@@ -27,7 +27,7 @@ def log(m):
 
 def run(args, timeout=300, binary=False):
     try:
-        r = subprocess.run(S + args, capture_output=True, timeout=timeout)
+        r = subprocess.run(S + args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
     except subprocess.TimeoutExpired:
         log("TIMEOUT adb " + " ".join(args))
         return b""
@@ -1028,7 +1028,19 @@ def crashlog(tag, ctx=50):
     full = shell("logcat -d -v time")
     save("logcat-%s.txt" % tag, full)
     log("%s-LOGBYTES full=%d crash=%d" % (tag, len(full), len(cb)))
-    bad = ("FATAL EXCEPTION" in full) or ("VerifyError" in full) or ("ANR in" in full) or ("Fatal signal" in full)
+    ours = [APKG, "probe.codec", "com.facebook.lite", "com.whatsapp", "ai.manus.agents", "devbox"]
+    bad = False
+    procs = [l for l in full.splitlines() if "Process: " in l or "ANR in " in l]
+    if any(any(o in l for o in ours) for l in procs):
+        bad = True
+        log("%s-OURS java" % tag)
+    tombstones = [l for l in full.splitlines() if "Cmdline: " in l]
+    mine = [l for l in tombstones if any(o in l for o in ours)]
+    if mine:
+        bad = True
+        log("%s-OURS native %s" % (tag, mine[-1].split("Cmdline: ")[-1][:80]))
+    if not bad and ("FATAL EXCEPTION" in full or "Fatal signal" in full):
+        log("%s-IGNORED foreign crash (not ours)" % tag)
     if bad:
         shot(tag + "-crash")
         block = shell("logcat -d -v time | grep -n -B%d -A40 -E 'FATAL EXCEPTION|ANR in|VerifyError|Fatal signal' | head -220" % ctx)
