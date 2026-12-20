@@ -23,7 +23,7 @@ TAP J1-save 360,796
 J1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 J1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
 J1-ORDER-OK YES
-SHOT J1-calculator bytes=54019
+SHOT J1-calculator bytes=54187
 J1-FATAL 0
 ---- UI J2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -48,16 +48,16 @@ J1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J2-key-0 105,754
-TAP J2-key-1 275,918
-TAP J2-key-2 445,754
-TAP J2-key-3 275,590
-TAP J2-key-4 105,590
+TAP J2-key-0 445,918
+TAP J2-key-1 445,918
+TAP J2-key-2 445,590
+TAP J2-key-3 105,590
+TAP J2-key-4 275,590
 TAP J2-key-5 445,754
 TAP J2-eq 615,1082
 J2-VAULT-OPEN YES
 J2-VAULT OPEN
-SHOT J2-vault bytes=52108
+SHOT J2-vault bytes=52388
 J2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 J3-import-start
 TAP J3-fab 616,1080
@@ -74,34 +74,34 @@ J3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissi
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 J3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-SHOT J3-list-after-import bytes=52861
+SHOT J3-list-after-import bytes=52794
 J3-IN-LIST NO
 J3-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J3L 12-20 08:01:26.975 D/AndroidRuntime( 2457): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 08:01:26.978 I/AndroidRuntime( 2457): Using default boot image
-J3L 12-20 08:01:26.978 I/AndroidRuntime( 2457): Leaving lock profiling enabled
-J3L 12-20 08:01:27.052 D/AndroidRuntime( 2457): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 08:01:28.068 D/AndroidRuntime( 2457): Shutting down VM
-J3L 12-20 08:01:45.168 D/AndroidRuntime( 2541): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 08:01:45.171 I/AndroidRuntime( 2541): Using default boot image
-J3L 12-20 08:01:45.171 I/AndroidRuntime( 2541): Leaving lock profiling enabled
-J3L 12-20 08:01:45.246 D/AndroidRuntime( 2541): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 08:01:46.262 D/AndroidRuntime( 2541): Shutting down VM
-J3L 12-20 08:01:54.317 D/AndroidRuntime( 2579): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 08:01:54.320 I/AndroidRuntime( 2579): Using default boot image
-J3L 12-20 08:01:54.320 I/AndroidRuntime( 2579): Leaving lock profiling enabled
-J3L 12-20 08:01:54.397 D/AndroidRuntime( 2579): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 08:01:55.414 D/AndroidRuntime( 2579): Shutting down VM
-J3L 12-20 08:02:10.366 D/AndroidRuntime( 2638): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 08:02:10.369 I/AndroidRuntime( 2638): Using default boot image
-J3L 12-20 08:02:10.369 I/AndroidRuntime( 2638): Leaving lock profiling enabled
-J3L 12-20 08:02:10.444 D/AndroidRuntime( 2638): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 08:02:11.713 D/AndroidRuntime( 2638): Shutting down VM
-J3L 12-20 08:02:19.637 D/AndroidRuntime( 2668): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 08:02:19.640 I/AndroidRuntime( 2668): Using default boot image
-J3L 12-20 08:02:19.640 I/AndroidRuntime( 2668): Leaving lock profiling enabled
-J3L 12-20 08:02:19.715 D/AndroidRuntime( 2668): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 08:02:20.731 D/AndroidRuntime( 2668): Shutting down VM
+J3L 12-20 08:34:00.645 D/AndroidRuntime( 2421): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 08:34:00.648 I/AndroidRuntime( 2421): Using default boot image
+J3L 12-20 08:34:00.648 I/AndroidRuntime( 2421): Leaving lock profiling enabled
+J3L 12-20 08:34:00.723 D/AndroidRuntime( 2421): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 08:34:01.737 D/AndroidRuntime( 2421): Shutting down VM
+J3L 12-20 08:34:18.831 D/AndroidRuntime( 2506): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 08:34:18.834 I/AndroidRuntime( 2506): Using default boot image
+J3L 12-20 08:34:18.834 I/AndroidRuntime( 2506): Leaving lock profiling enabled
+J3L 12-20 08:34:18.907 D/AndroidRuntime( 2506): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 08:34:19.925 D/AndroidRuntime( 2506): Shutting down VM
+J3L 12-20 08:34:27.980 D/AndroidRuntime( 2543): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 08:34:27.984 I/AndroidRuntime( 2543): Using default boot image
+J3L 12-20 08:34:27.984 I/AndroidRuntime( 2543): Leaving lock profiling enabled
+J3L 12-20 08:34:28.059 D/AndroidRuntime( 2543): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 08:34:29.076 D/AndroidRuntime( 2543): Shutting down VM
+J3L 12-20 08:34:44.030 D/AndroidRuntime( 2599): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 08:34:44.033 I/AndroidRuntime( 2599): Using default boot image
+J3L 12-20 08:34:44.033 I/AndroidRuntime( 2599): Leaving lock profiling enabled
+J3L 12-20 08:34:44.109 D/AndroidRuntime( 2599): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 08:34:45.391 D/AndroidRuntime( 2599): Shutting down VM
+J3L 12-20 08:34:53.318 D/AndroidRuntime( 2629): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 08:34:53.321 I/AndroidRuntime( 2629): Using default boot image
+J3L 12-20 08:34:53.321 I/AndroidRuntime( 2629): Leaving lock profiling enabled
+J3L 12-20 08:34:53.397 D/AndroidRuntime( 2629): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 08:34:54.414 D/AndroidRuntime( 2629): Shutting down VM
 TAP J3-settings 558,104
 J3-settings-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 J4-uninstall: Success
@@ -114,7 +114,7 @@ J5-start
  TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
  TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
-J5-no-keypad focus=mCurrentFocus=Window{a4b9dd8 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{69fcdf4 u0 com.android.l
+J5-no-keypad focus=mCurrentFocus=Window{2e79a53 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{e40a1c8 u0 com.android.l
 ---- UI J5-list ----
  AppWidgetHostView text='' desc='Search' id='com.android.launcher3:id/qsb_widget' click=false bounds=[16,70][704,305]
  TextView text='Gallery' desc='Gallery' id='' click=true bounds=[188,775][360,1010]
@@ -124,37 +124,37 @@ J5-no-keypad focus=mCurrentFocus=Window{a4b9dd8 u0 com.android.launcher3/com.and
  TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
 J5-list-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
 J5-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at java.lang.reflect.Method.invoke(Native Method)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.IBinder android.os.Bundle.getBinder(java.lang.String)' on 
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackbox.utils.compat.BundleCompat.getBinder(BundleCompat.java:13)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackbox.BlackBoxCore.getService(BlackBoxCore.java:357)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackbox.core.system.ServiceManager.initBlackManager(ServiceManager.java:73)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackbox.BlackBoxCore.doCreate(BlackBoxCore.java:168)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.doOnCreate(BlackBoxLoader.kt:128)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackboxa.app.AppManager.doOnCreate(AppManager.kt:33)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at top.niunaijun.blackboxa.app.App.onCreate(App.kt:36)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1277)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6805)
-J5L 12-20 08:02:38.105 E/AndroidRuntime( 2792): 	... 9 more
-J5L 12-20 08:02:41.000 D/AndroidRuntime( 3043): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 08:02:41.003 I/AndroidRuntime( 3043): Using default boot image
-J5L 12-20 08:02:41.003 I/AndroidRuntime( 3043): Leaving lock profiling enabled
-J5L 12-20 08:02:41.078 D/AndroidRuntime( 3043): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 08:02:42.413 D/AndroidRuntime( 3043): Shutting down VM
-J5L 12-20 08:02:43.344 D/AndroidRuntime( 3070): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 08:02:43.347 I/AndroidRuntime( 3070): Using default boot image
-J5L 12-20 08:02:43.347 I/AndroidRuntime( 3070): Leaving lock profiling enabled
-J5L 12-20 08:02:43.421 D/AndroidRuntime( 3070): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 08:02:44.547 D/AndroidRuntime( 3070): Shutting down VM
-J5L 12-20 08:02:48.459 D/AndroidRuntime( 3096): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 08:02:48.462 I/AndroidRuntime( 3096): Using default boot image
-J5L 12-20 08:02:48.462 I/AndroidRuntime( 3096): Leaving lock profiling enabled
-J5L 12-20 08:02:48.538 D/AndroidRuntime( 3096): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 08:02:49.553 D/AndroidRuntime( 3096): Shutting down VM
-SHOT J5-list-after-uninstall bytes=654527
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at java.lang.reflect.Method.invoke(Native Method)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.os.IBinder android.os.Bundle.getBinder(java.lang.String)' on 
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackbox.utils.compat.BundleCompat.getBinder(BundleCompat.java:13)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackbox.BlackBoxCore.getService(BlackBoxCore.java:357)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackbox.core.system.ServiceManager.initBlackManager(ServiceManager.java:73)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackbox.BlackBoxCore.doCreate(BlackBoxCore.java:168)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.doOnCreate(BlackBoxLoader.kt:128)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackboxa.app.AppManager.doOnCreate(AppManager.kt:33)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at top.niunaijun.blackboxa.app.App.onCreate(App.kt:36)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1277)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6805)
+J5L 12-20 08:35:11.765 E/AndroidRuntime( 2749): 	... 9 more
+J5L 12-20 08:35:14.672 D/AndroidRuntime( 2998): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 08:35:14.675 I/AndroidRuntime( 2998): Using default boot image
+J5L 12-20 08:35:14.675 I/AndroidRuntime( 2998): Leaving lock profiling enabled
+J5L 12-20 08:35:14.748 D/AndroidRuntime( 2998): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 08:35:16.091 D/AndroidRuntime( 2998): Shutting down VM
+J5L 12-20 08:35:17.021 D/AndroidRuntime( 3025): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 08:35:17.024 I/AndroidRuntime( 3025): Using default boot image
+J5L 12-20 08:35:17.024 I/AndroidRuntime( 3025): Leaving lock profiling enabled
+J5L 12-20 08:35:17.097 D/AndroidRuntime( 3025): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 08:35:18.224 D/AndroidRuntime( 3025): Shutting down VM
+J5L 12-20 08:35:22.132 D/AndroidRuntime( 3051): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 08:35:22.135 I/AndroidRuntime( 3051): Using default boot image
+J5L 12-20 08:35:22.136 I/AndroidRuntime( 3051): Leaving lock profiling enabled
+J5L 12-20 08:35:22.211 D/AndroidRuntime( 3051): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 08:35:23.226 D/AndroidRuntime( 3051): Shutting down VM
+SHOT J5-list-after-uninstall bytes=654636
 J5-IN-LIST NO
 J5: app missing from the vault list after uninstalling the original
 K1-start
@@ -165,6 +165,6 @@ K1-start
  TextView text='Contacts' desc='Contacts' id='' click=true bounds=[16,1060][188,1182]
  TextView text='WebView Browser Tester' desc='WebView Browser Tester' id='' click=true bounds=[360,1060][532,1182]
  TextView text='Camera' desc='Camera' id='' click=true bounds=[532,1060][704,1182]
-K1-no-keypad focus=mCurrentFocus=Window{a4b9dd8 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{69fcdf4 u0 com.android.l
+K1-no-keypad focus=mCurrentFocus=Window{2e79a53 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{e40a1c8 u0 com.android.l
 K1: no settings button
 ########## DONE ##########
