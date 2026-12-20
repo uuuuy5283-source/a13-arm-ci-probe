@@ -962,6 +962,119 @@ def ala42_suite():
             log("I4: no setting button")
 
 
+
+def ala43_suite():
+    log("########## ALA vc43 SUITE (test 19) ##########")
+    log("J0-install: " + run(["install", "-r", ALA]).strip()[-300:])
+    import hashlib as _h
+    log("J0-md5: " + _h.md5(open(ALA, "rb").read()).hexdigest())
+    log("J0-state: " + shell("dumpsys package %s | grep -E 'versionCode|versionName' | head -2" % APKG).strip().replace("\n", " ; "))
+    if os.path.exists(PROBE):
+        log("J0-install-codec: " + run(["install", "-r", PROBE]).strip()[-160:])
+    if os.path.exists(IDENT):
+        log("J0-install-identity: " + run(["install", "-r", IDENT]).strip()[-160:])
+    shell("pm clear %s" % APKG)
+    shell("logcat -c")
+    time.sleep(1)
+    shell("am start -n %s" % CALC)
+    time.sleep(8)
+    setup_pin_if_needed("J1")
+
+    r = dump("J1-calc")
+    log("J1-KEYS " + keypad_layout(r))
+    log("J1-ORDER-OK " + ("YES" if keypad_layout(r) == "C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq" else "NO"))
+    shot("J1-calculator")
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-1.txt", lc)
+    log("J1-FATAL %d" % len([l for l in lc.splitlines() if "FATAL EXCEPTION" in l]))
+
+    rv = unlock("J2")
+    log("J2-VAULT " + ("OPEN" if rv is not None else "FAILED"))
+    if rv is not None:
+        shot("J2-vault")
+        log("J2-VAULT-TEXT " + top_text(rv)[:300])
+
+    # 1) import probe.codec
+    log("J3-import-start")
+    ok_import = False
+    if rv is not None:
+        fab = find_id(rv, "fab")
+        if fab:
+            tap(fab[0][0], fab[0][1], "J3-fab")
+            time.sleep(5)
+            r = dump("J3-picker")
+            show(r, "J3-picker")
+            log("J3-picker-TEXT " + top_text(r)[:300])
+            prow = find(r, r"codec")
+            if prow:
+                tap(prow[0][0], prow[0][1], "J3-pick")
+                time.sleep(2)
+                ch = find_id(r, "list_choose")
+                if ch:
+                    tap(ch[0][0], ch[0][1], "J3-choose")
+                    time.sleep(8)
+                    ok_import = True
+            else:
+                log("J3: codec app not listed")
+        shell("input keyevent 4")
+        time.sleep(4)
+        rl = vault_list("J3-list")
+        shot("J3-list-after-import")
+        log("J3-IN-LIST " + ("YES" if find(rl, r"codec") else "NO"))
+
+    # 2) uninstall the original from the device
+    log("J4-uninstall: " + shell("pm uninstall probe.codec").strip()[:120])
+    log("J4-still-installed: " + shell("pm list packages probe.codec | wc -l").strip())
+
+    # 3) back into the vault: the app must still be there and must run
+    log("J5-start")
+    shell("am force-stop %s" % APKG)
+    time.sleep(2)
+    rv = unlock("J5")
+    if rv is None:
+        log("J5: vault did not open")
+    else:
+        rv = vault_list("J5-list")
+        shot("J5-list-after-uninstall")
+        log("J5-IN-LIST " + ("YES" if find(rv, r"codec") else "NO"))
+        row = find(rv, r"codec")
+        if row:
+            tap(row[0][0], row[0][1], "J5-launch")
+            time.sleep(20)
+            shot("J5-app")
+            rp = dump("J5-app")
+            show(rp, "J5-app")
+            log("J5-app-TEXT " + top_text(rp)[:400])
+            log("J5-HEX " + ("FOUND" if find(rp, r"FOUND") else ("MISSING" if find(rp, r"MISSING") else "unknown")))
+            log("J5-FOCUS " + current_focus().replace("\n", " ")[:160])
+        else:
+            log("J5: app missing from the vault list after uninstalling the original")
+
+    # 4) spaces screen (learn the flow for the two-space test)
+    log("J6-spaces-start")
+    shell("am force-stop %s" % APKG)
+    time.sleep(2)
+    rv = unlock("J6")
+    if rv is not None:
+        st = find_id(rv, "main_setting")
+        if st:
+            tap(st[0][0], st[0][1], "J6-setting")
+            time.sleep(4)
+            r4 = dump("J6-setting")
+            log("J6-setting-TEXT " + top_text(r4)[:500])
+            for sc in range(4):
+                shell("input swipe 360 900 360 380 300")
+                time.sleep(2)
+                r4 = dump("J6-scroll%d" % sc)
+                show(r4, "J6-scroll%d" % sc)
+                log("J6-scroll%d-TEXT " % sc + top_text(r4)[:600])
+                if find(r4, r"space"):
+                    shot("J6-spaces")
+                    break
+        else:
+            log("J6: no setting button")
+
+
 # ---------------------------------------------------------------- main
 log("########## ALA-ONLY RUN ##########")
 log("adb devices: " + shell("adb devices").strip().replace("\n", " ; "))
@@ -973,7 +1086,7 @@ if boot != "1":
     raise SystemExit(0)
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
 try:
-    ala42_suite()
+    ala43_suite()
 except SystemExit:
     raise
 except Exception as e:
