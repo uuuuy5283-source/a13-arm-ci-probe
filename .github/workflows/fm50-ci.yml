@@ -12,40 +12,29 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: fetch apk from draft release
+      - name: decrypt apk from the repo
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_PASS: ${{ secrets.APK_PASS }}
         run: |
           set +e
           mkdir -p /tmp/apk out
           exec > >(tee out/fetch.txt) 2>&1
-          echo "== releases =="
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | "\(.id) draft=\(.draft) name=\(.name) assets=\(.assets|length)"'
-          REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true) | select([.assets[].name] | index("fm54.part.0")) | select([.assets[].name] | index("fm54.part.1"))][0].id')
-          echo "REL=$REL"
-          if [ -z "$REL" ]; then
-            REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true)][0].id')
-            echo "fallback REL=$REL"
-          fi
-          gh api "repos/$GITHUB_REPOSITORY/releases/$REL/assets" --jq '.[] | "\(.id) \(.name) \(.size)"' > /tmp/assets.txt
-          cat /tmp/assets.txt
-          while read -r aid name size; do
-            echo "get $name"
-            curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$aid" -o "/tmp/apk/$name"
-          done < /tmp/assets.txt
-          ls -l /tmp/apk
-          cat /tmp/apk/fm54.part.0 /tmp/apk/fm54.part.1 > /tmp/apk/fm46.apk
+          ls -l fm54.enc.0 fm54.enc.1
+          cat fm54.enc.0 fm54.enc.1 > /tmp/fm54.apk.enc
+          md5sum /tmp/fm54.apk.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in /tmp/fm54.apk.enc -out /tmp/apk/fm46.apk -pass env:APK_PASS
+          echo "openssl_rc=$?"
           md5sum /tmp/apk/fm46.apk
           GOT=$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)
-          echo "GOT=$GOT"
           SZ=$(stat -c%s /tmp/apk/fm46.apk)
-          echo "SIZE=$SZ"
-          if [ "$GOT" != "2233c04d6dc0f04f3d3f8df4aaf6c06c" ]; then
-            echo "APK MISMATCH: expected fm54 2233c04d..., got $GOT size=$SZ"
+          echo "GOT=$GOT SIZE=$SZ"
+          if [ "$GOT" != "2233c04d6dc0f04f3d3f8df4aaf6c06c" ] || [ "$SZ" != "31908037" ]; then
+            echo "APK MISMATCH: expected fm54 2233c04d... size 31908037, got $GOT size $SZ"
             exit 1
           fi
           echo "APK OK fm54 $GOT size=$SZ"
+          split -b 16777216 -d -a 1 /tmp/apk/fm46.apk /tmp/apk/fm54.part.
+          ls -l /tmp/apk
       - name: adb and kernel modules
         run: |
           set +e
