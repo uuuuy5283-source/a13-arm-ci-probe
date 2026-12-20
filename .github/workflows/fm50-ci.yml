@@ -12,41 +12,31 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: decrypt apk from the repo
+      - name: decrypt ala apk from the repo
         env:
           APK_PASS: ${{ secrets.APK_PASS }}
         run: |
           set +e
           mkdir -p /tmp/apk out
           exec > >(tee out/fetch.txt) 2>&1
-          ls -l fm56.enc.0 fm56.enc.1
-          cat fm56.enc.0 fm56.enc.1 > /tmp/fm56.apk.enc
-          md5sum /tmp/fm56.apk.enc
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in /tmp/fm56.apk.enc -out /tmp/apk/fm46.apk -pass env:APK_PASS
-          echo "openssl_rc=$?"
-          md5sum /tmp/apk/fm46.apk
-          GOT=$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)
-          SZ=$(stat -c%s /tmp/apk/fm46.apk)
-          echo "GOT=$GOT SIZE=$SZ"
-          if [ "$GOT" != "a5b8795160c3e8e2f7bf59755a53f0a4" ] || [ "$SZ" != "31908037" ]; then
-            echo "APK MISMATCH: expected fm56 a5b87951... size 31908037, got $GOT size $SZ"
+          ls -l ala-current.enc ala-current.md5 codec.enc identity.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-current.enc -out /tmp/apk/ala.apk -pass env:APK_PASS
+          echo "ala_rc=$?"
+          md5sum /tmp/apk/ala.apk
+          GOT=$(md5sum /tmp/apk/ala.apk | cut -d' ' -f1)
+          WANT=$(tr -d ' \n\r' < ala-current.md5)
+          echo "WANT=$WANT GOT=$GOT"
+          if [ "$GOT" != "$WANT" ]; then
+            echo "ALA MISMATCH: expected $WANT got $GOT"
             exit 1
           fi
-          echo "APK OK fm56 $GOT size=$SZ"
-          split -b 16777216 -d -a 1 /tmp/apk/fm46.apk /tmp/apk/fm54.part.
-          ls -l /tmp/apk
-      - name: decrypt ala apk from the repo
-        env:
-          APK_PASS: ${{ secrets.APK_PASS }}
-        run: |
-          set +e
-          mkdir -p /tmp/apk
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala41.enc -out /tmp/apk/ala-v2-41-signed-80abbb80.apk -pass env:APK_PASS
-          echo "ala_rc=$?"
-          md5sum /tmp/apk/ala-v2-41-signed-80abbb80.apk
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in codec.enc -out /tmp/apk/codec-probe-c084c15c.apk -pass env:APK_PASS
+          echo "ALA OK $GOT"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in codec.enc -out /tmp/apk/codec-probe.apk -pass env:APK_PASS
           echo "codec_rc=$?"
-          md5sum /tmp/apk/codec-probe-c084c15c.apk
+          md5sum /tmp/apk/codec-probe.apk
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in identity.enc -out /tmp/apk/identity-probe.apk -pass env:APK_PASS
+          echo "identity_rc=$?"
+          md5sum /tmp/apk/identity-probe.apk
           ls -l /tmp/apk
       - name: adb and kernel modules
         run: |
@@ -57,24 +47,74 @@ jobs:
           sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"; echo "binder_rc=$?"
           sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
           lsmod | grep -E 'binder|ashmem'
+      - name: boot matrix
+        run: |
+          set +e
+          exec > >(tee out/probe3.txt) 2>&1
+          uname -a
+          nproc
+          free -m
+          lsmod | grep -E 'binder|ashmem'
+          sudo docker version --format '{{.Server.Version}}'
+          : > /tmp/chosen
+          try_one () {
+            name="$1"; img="$2"; shift 2
+            sudo docker rm -f redroid >/dev/null 2>&1
+            sleep 2
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img" "$@"
+            echo "--- $name run_rc=$?"
+            sleep 15
+            sudo docker ps -a --filter name=redroid --format '{{.Status}}'
+            sudo docker inspect redroid --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}} err={{.State.Error}}' 2>&1
+            sudo docker logs redroid 2>&1 | tail -25
+            adb kill-server >/dev/null 2>&1
+            adb start-server >/dev/null 2>&1
+            for k in 1 2 3 4 5 6; do
+              adb connect localhost:5555 >/dev/null 2>&1
+              st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              echo "  $name try$k boot='$st'"
+              if [ "$st" = "1" ]; then echo "$name" > /tmp/chosen; break; fi
+              sleep 5
+            done
+            echo "--- end $name chosen=$(cat /tmp/chosen)"
+          }
+          try_one A13guest redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one B13plain redroid/redroid:13.0.0-latest
+          [ -s /tmp/chosen ] || try_one C13host redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=host
+          [ -s /tmp/chosen ] || try_one E14guest redroid/redroid:14.0.0-latest androidboot.redroid_gpu_mode=guest
+          [ -s /tmp/chosen ] || try_one F15guest redroid/redroid:15.0.0-latest androidboot.redroid_gpu_mode=guest
+          echo "FINAL chosen=$(cat /tmp/chosen)"
+          sudo docker rm -f redroid >/dev/null 2>&1
       - name: start redroid
         run: |
           set +e
           mkdir -p /home/runner/redroid-data
-          sudo docker run -d --privileged --name redroid -p 5555:5555 \
-            -v /home/runner/redroid-data:/data \
-            redroid/redroid:13.0.0-latest \
-            androidboot.redroid_gpu_mode=guest
+          chosen=$(cat /tmp/chosen 2>/dev/null)
+          echo "chosen=$chosen"
+          case "$chosen" in
+            A13guest) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            B13plain) img=redroid/redroid:13.0.0-latest; extra="";;
+            C13host)  img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=host";;
+            E14guest) img=redroid/redroid:14.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            F15guest) img=redroid/redroid:15.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            *) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+          esac
+          sudo docker rm -f redroid >/dev/null 2>&1
+          if [ -n "$extra" ]; then
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img" "$extra"
+          else
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img"
+          fi
           echo "docker_rc=$?"
           sleep 20
           sudo docker ps -a
-          sudo docker logs redroid 2>&1 | tail -15
+          sudo docker logs redroid 2>&1 | tail -20
       - name: wait for boot
         run: |
           set +e
           adb kill-server
           adb start-server
-          for i in $(seq 1 60); do
+          for i in $(seq 1 36); do
             adb connect localhost:5555 >/dev/null 2>&1
             st=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             echo "t=$((i*10))s boot='$st' devs=$(adb devices | tail -n +2 | tr '\n' ' ')"
@@ -84,11 +124,11 @@ jobs:
           adb devices
           echo "boot-step done"
           exit 0
-      - name: run tests
+      - name: run ala tests
         run: |
           set +e
           mkdir -p out
-          python3 test46.py 2>&1 | tee out/run.txt
+          ALA_APK=/tmp/apk/ala.apk python3 ala_run.py 2>&1 | tee out/run.txt
       - name: push results
         if: always()
         run: |
