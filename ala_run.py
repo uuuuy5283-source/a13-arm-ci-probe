@@ -1599,6 +1599,25 @@ def stress_phase(tag="S"):
     log(tag + "-done")
 
 
+def splits_test(tag="SP"):
+    """Install a base+split pair and see whether the vault opens an app that has splits."""
+    log(tag + "-start")
+    if not os.path.exists("splits-test.enc"):
+        log(tag + "-no-enc")
+        return
+    log(tag + "-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in splits-test.enc -out /tmp/splits.zip -pass env:CUE_KEY 2>&1").strip()[:200])
+    local("rm -rf /tmp/splits && mkdir -p /tmp/splits && cd /tmp/splits && unzip -o -q /tmp/splits.zip 2>&1")
+    log(tag + "-install " + run(["install-multiple", "-r", "/tmp/splits/sb-final.apk", "/tmp/splits/ss2-final.apk"], timeout=300).strip()[-300:])
+    paths = shell("pm path probe.split")
+    log(tag + "-paths " + paths.replace("\n", " ; ")[:500])
+    log(tag + "-pathcount %d" % len([l for l in paths.splitlines() if l.strip()]))
+    vault_import_and_open("Split Probe", tag + "-v", "probe.split")
+    lc = shell("logcat -d -v time | grep -iE 'vaultx-splits|splitSourceDirs|split' | tail -40")
+    save("ala-splits.txt", lc)
+    for l in lc.splitlines()[-25:]:
+        log(tag + "-LOG " + l[:190])
+
+
 def cue_phase():
     log("C0-start")
     paths = []
@@ -2006,7 +2025,19 @@ CUE_ON = os.environ.get("CUE_TEST", "0") == "1" or os.path.exists("cue-on") or o
 CUE_ONLY = os.path.exists("cue-only")
 DEVBOX_ONLY = os.path.exists("devbox-only")
 STRESS_ONLY = os.path.exists("stress-only")
+SPLITS_ONLY = os.path.exists("splits-only")
 log("MODE cue_on=%s cue_only=%s devbox_only=%s" % (CUE_ON, CUE_ONLY, DEVBOX_ONLY))
+if SPLITS_ONLY:
+    try:
+        splits_test("SP")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SPLITS-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
 if STRESS_ONLY:
     try:
         stress_phase("S")
