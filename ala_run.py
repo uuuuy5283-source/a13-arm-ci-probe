@@ -1123,7 +1123,7 @@ def ala43_suite():
             rp3 = dump("J3-app")
             show(rp3, "J3-app")
             log("J3-app-TEXT " + top_text(rp3)[:300])
-            log("J3-HEX " + ("FOUND" if find(rp3, r"FOUND") else ("MISSING" if find(rp3, r"MISSING") else "unknown")))
+            log("J3-HEX " + ("FOUND" if find(rp3, r"Hex:\\s*FOUND") else ("MISSING" if find(rp3, r"Hex:\\s*MISSING") else "unknown")))
             if not o3:
                 long_press(row3[0][0], row3[0][1], 900, "J3-longpress")
                 d3 = dump("J3-longpress")
@@ -1197,7 +1197,7 @@ def ala43_suite():
             rp = dump("J5-app")
             show(rp, "J5-app")
             log("J5-app-TEXT " + top_text(rp)[:400])
-            log("J5-HEX " + ("FOUND" if find(rp, r"FOUND") else ("MISSING" if find(rp, r"MISSING") else "unknown")))
+            log("J5-HEX " + ("FOUND" if find(rp, r"Hex:\\s*FOUND") else ("MISSING" if find(rp, r"Hex:\\s*MISSING") else "unknown")))
             log("J5-FOCUS " + current_focus().replace("\n", " ")[:160])
             log("J5-TOP " + shell("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3").replace("\n", " ")[:300])
         else:
