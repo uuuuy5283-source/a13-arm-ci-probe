@@ -1,21 +1,87 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1126       13246          43        1849       14815
+Mem:           15941        1190       13146          44        1885       14750
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
 Unable to find image 'redroid/redroid:13.0.0-latest' locally
 13.0.0-latest: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
+4fb8aea32c9d: Verifying Checksum
 4fb8aea32c9d: Download complete
 4fb8aea32c9d: Pull complete
 Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-latest
-cc4fd111b46d9d68abfe582ceaeaeb7ee4b08faabbb1caca73739c23a2181029
+feb46332386918ad9f0a94d37d43c93fa7135c3e0bb37913c89f8834653e7631
 --- A13guest run_rc=0
+Exited (129) 12 seconds ago
+exit=129 oom=false err=
+  A13guest try1 boot=''
+  A13guest try2 boot=''
+  A13guest try3 boot=''
+  A13guest try4 boot=''
+  A13guest try5 boot=''
+  A13guest try6 boot=''
+--- end A13guest chosen=
+8f32541e119eaba40ae3a6382bf03b49ba8d7b10d1259d600c9b484c3828bf9e
+--- B13plain run_rc=0
+Exited (129) 12 seconds ago
+exit=129 oom=false err=
+  B13plain try1 boot=''
+  B13plain try2 boot=''
+  B13plain try3 boot=''
+  B13plain try4 boot=''
+  B13plain try5 boot=''
+  B13plain try6 boot=''
+--- end B13plain chosen=
+6014f5e0d73855a741f84d28e44378b2f008f3916fc90f2b06df60eb3fca9f4e
+--- C13host run_rc=0
+Exited (129) 12 seconds ago
+exit=129 oom=false err=
+  C13host try1 boot=''
+  C13host try2 boot=''
+  C13host try3 boot=''
+  C13host try4 boot=''
+  C13host try5 boot=''
+  C13host try6 boot=''
+--- end C13host chosen=
+Unable to find image 'redroid/redroid:14.0.0-latest' locally
+14.0.0-latest: Pulling from redroid/redroid
+9c8dcfd35064: Pulling fs layer
+9c8dcfd35064: Verifying Checksum
+9c8dcfd35064: Download complete
+9c8dcfd35064: Pull complete
+Digest: sha256:a3e654caad74faed03cd5ead057a989e06f507778cda678e5d3b9772e0092f1c
+Status: Downloaded newer image for redroid/redroid:14.0.0-latest
+b94e71838743d1192acf41c50463831118e45c1107402598817ffc91cf2ba056
+--- E14guest run_rc=0
 Up 15 seconds
 exit=0 oom=false err=
-  A13guest try1 boot='1'
---- end A13guest chosen=A13guest
-FINAL chosen=A13guest
+  E14guest try1 boot=''
+  E14guest try2 boot=''
+  E14guest try3 boot=''
+  E14guest try4 boot=''
+  E14guest try5 boot=''
+  E14guest try6 boot=''
+--- end E14guest chosen=
+Unable to find image 'redroid/redroid:15.0.0-latest' locally
+15.0.0-latest: Pulling from redroid/redroid
+ccef09451a09: Pulling fs layer
+ccef09451a09: Verifying Checksum
+ccef09451a09: Download complete
+ccef09451a09: Pull complete
+Digest: sha256:81889852444606824d33eb0232fa5813bce3f0993afe871785120af0d7c991ad
+Status: Downloaded newer image for redroid/redroid:15.0.0-latest
+152d7d96bd9c6735c123727066a0db6cc6f8e552ddfe3075dd8b9dbd0a558397
+--- F15guest run_rc=0
+Up 15 seconds
+exit=0 oom=false err=
+  F15guest try1 boot=''
+  F15guest try2 boot=''
+  F15guest try3 boot=''
+  F15guest try4 boot=''
+  F15guest try5 boot=''
+  F15guest try6 boot=''
+--- end F15guest chosen=
+FINAL chosen=
