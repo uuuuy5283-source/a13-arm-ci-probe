@@ -1691,9 +1691,17 @@ def media_test(tag="M"):
     open("/tmp/apk/ala-media.apk", "wb").write(_b64.b64decode(MEDIA_APK_B64))
     log(tag + "-unpack " + local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip && ls /tmp/media | tr '\\n' ' '").strip()[:300])
     log(tag + "-assets " + local("ls -l /tmp/media").replace("\n", " ; ")[:600])
-    log(tag + "-srv " + local("pkill -f 'http.server 8080' >/dev/null 2>&1; cd /tmp/media && nohup python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 & sleep 2; curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/index.html").strip()[:80])
+    import subprocess as _sp
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/index.html").strip()[:40])
+    log(tag + "-srv-log " + local("tail -3 /tmp/http.log").strip()[:200])
     log(tag + "-reverse " + run(["reverse", "tcp:8080", "tcp:8080"]).strip()[:200])
     log(tag + "-reverse-list " + run(["reverse", "--list"]).strip().replace("\n", " ; ")[:200])
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-200:])
+    log(tag + "-ala-pkg " + shell("pm list packages %s" % APKG).strip()[:120])
     log(tag + "-app-install " + run(["install", "-r", "/tmp/apk/ala-media.apk"]).strip()[-200:])
     log(tag + "-app-pkg " + shell("pm list packages com.alamedia").strip())
     log(tag + "-dl-before " + shell("ls -l /sdcard/Download").replace("\n", " ; ")[:600])
