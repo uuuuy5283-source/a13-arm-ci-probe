@@ -16,6 +16,10 @@ FMPKG = "local.camerafiles.merged2.plus2"
 AUTH = "content://local.camerafiles.merged2.plus2.fmfiles"
 APK = "/sdcard/Download/fm46.apk"
 
+EXTRA_APPS = [("com.google.android.youtube", "YouTube"), ("com.android.chrome", "Chrome"),
+              ("com.google.android.apps.maps", "Maps"), ("com.google.android.gm", "Gmail"),
+              ("com.instagram.android", "Instagram"), ("com.google.android.apps.photos", "Photos")]
+
 
 def log(m):
     print(m, flush=True)
@@ -1017,6 +1021,59 @@ def import_app(rv, tag, pattern):
     return vault_list(tag + "-list")
 
 
+def crashlog(tag, ctx=50):
+    """Save the full logcat and the crash buffer for this step, and log any crash block with context."""
+    cb = shell("logcat -b crash -d -v time")
+    save("crashbuf-%s.txt" % tag, cb)
+    full = shell("logcat -d -v time")
+    save("logcat-%s.txt" % tag, full)
+    log("%s-LOGBYTES full=%d crash=%d" % (tag, len(full), len(cb)))
+    bad = ("FATAL EXCEPTION" in full) or ("VerifyError" in full) or ("ANR in" in full) or ("Fatal signal" in full)
+    if bad:
+        shot(tag + "-crash")
+        block = shell("logcat -d -v time | grep -n -B%d -A40 -E 'FATAL EXCEPTION|ANR in|VerifyError|Fatal signal' | head -220" % ctx)
+        for l in block.splitlines()[:220]:
+            log("%s-CRASH %s" % (tag, l[:200]))
+        log("%s-CRASH YES" % tag)
+    else:
+        log("%s-CRASH NO" % tag)
+    return bad
+
+
+def type_field(tag, pat, text):
+    """Tap a text field and type into it, then capture the result."""
+    r = dump(tag + "-f")
+    t = find(r, pat, clickable=True) or find(r, pat)
+    if not t:
+        log("%s-FIELD-NOTFOUND %s" % (tag, pat))
+        return False
+    tap(t[0][0], t[0][1], tag + "-field")
+    time.sleep(2)
+    shell("input text '%s'" % text.replace(" ", "%s"))
+    time.sleep(2)
+    shot(tag + "-typed")
+    rr = dump(tag + "-typed")
+    log("%s-TYPED-TEXT %s" % (tag, top_text(rr)[:400]))
+    crashlog(tag + "-typed")
+    return True
+
+
+def extra_apps(tag, limit=3):
+    """Import and open a few more installed apps in the vault, looking for crashes."""
+    have = shell("pm list packages").split()
+    pkgs = sorted(set(x.replace("package:", "") for x in have))
+    log("%s-PKGS %s" % (tag, " ".join(pkgs)[:900]))
+    n = 0
+    for pkg, label in EXTRA_APPS:
+        if n >= limit:
+            break
+        if pkg not in pkgs:
+            log("%s-SKIP %s not installed" % (tag, pkg))
+            continue
+        vault_import_and_open(label, "%s-%s" % (tag, pkg.split(".")[-1]), pkg)
+        n += 1
+
+
 def step(tag, i, lbl, pat, wait):
     """Tap one follow-on control inside an app opened in the vault, then look at what happened."""
     name = "%s-s%d" % (tag, i)
@@ -1032,16 +1089,11 @@ def step(tag, i, lbl, pat, wait):
     rr = dump(name + "b")
     log("%s-TEXT %s" % (name, top_text(rr)[:400]))
     log("%s-FOCUS %s" % (name, current_focus().replace("\n", " ")[:200]))
-    lc = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in' | head -12")
-    n = 0
-    for l in lc.splitlines()[:12]:
-        log("%s-FATAL %s" % (name, l[:190]))
-        n += 1
-    log("%s-FATALS %d" % (name, n))
+    crashlog(name)
     return True
 
 
-def vault_import_and_open(label, tag, pkgpat=None, steps=()):
+def vault_import_and_open(label, tag, pkgpat=None, steps=(), post=None):
     rv = unlock(tag + "-unlock")
     if rv is None:
         log(tag + ": vault did not open")
@@ -1104,6 +1156,12 @@ def vault_import_and_open(label, tag, pkgpat=None, steps=()):
         log(tag + "-FATAL " + l[:190])
     for i, (lbl, pat, wait) in enumerate(steps):
         step(tag, i, lbl, pat, wait)
+    if post is not None:
+        try:
+            post(tag)
+        except Exception as e:
+            log(tag + "-POST-EXC " + repr(e)[:300])
+        crashlog(tag + "-post")
     shell("input keyevent 4")
     time.sleep(3)
     shell("input keyevent 4")
@@ -1419,13 +1477,19 @@ def ala43_suite():
 
     # 4) third-party apps inside the vault
     if shell("pm list packages com.facebook.lite").strip():
-        vault_import_and_open("Lite", "W1", "com.facebook.lite", [("continue", r"^Continue$", 15)])
+        vault_import_and_open("Lite", "W1", "com.facebook.lite", [("continue", r"^Continue$", 15)],
+                              post=lambda t: type_field(t + "-login", r"Mobile number or email|Phone number or email|Email", "uuuuy5283@gmail.com"))
     else:
         log("W1: com.facebook.lite not installed")
     if shell("pm list packages com.whatsapp").strip():
-        vault_import_and_open("WhatsApp", "W2", "com.whatsapp", [("ok", r"^OK$", 4), ("agree", r"Agree and continue", 20)])
+        vault_import_and_open("WhatsApp", "W2", "com.whatsapp", [("ok", r"^OK$", 4), ("agree", r"Agree and continue", 20)],
+                              post=lambda t: type_field(t + "-phone", r"registration_phone|Phone number|Enter your phone number", "+201211961808"))
     else:
         log("W2: com.whatsapp not installed")
+
+    # 4b) more third-party apps in the vault (crash hunt)
+    if os.environ.get("DEEP_TEST", "1") == "1":
+        extra_apps("X1", 3)
 
     # 5) two spaces + identity probe
     spaces_test("K1")
