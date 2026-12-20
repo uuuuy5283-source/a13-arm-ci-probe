@@ -1822,6 +1822,100 @@ def crash_test(tag):
     settings_crash_report(tag)
 
 
+def lockpad_test(tag="L"):
+    """Wrong PIN, press =, then clear with the backspace key digit by digit, then unlock for real."""
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    r = dump(tag + "-pad")
+    show(r, tag + "-pad")
+    log(tag + "-KEYS " + keypad_layout(r))
+    if find_id(r, "btnEq") is None:
+        log(tag + "-no-pad")
+        return
+    for i in range(3):
+        h = find_id(r, "btn1")
+        if h:
+            tap(h[0][0], h[0][1], tag + "-d%d" % i)
+    r2 = dump(tag + "-typed")
+    log(tag + "-typed-TEXT " + top_text(r2)[:200])
+    eq = find_id(r2, "btnEq")
+    if eq:
+        tap(eq[0][0], eq[0][1], tag + "-eq")
+        time.sleep(3)
+    r3 = dump(tag + "-after-eq")
+    log(tag + "-after-eq-TEXT " + top_text(r3)[:300])
+    shot(tag + "-after-eq")
+    log(tag + "-del " + ("found" if find_id(r3, "btnDel") else "missing"))
+    for i in range(4):
+        rr = dump(tag + "-pre%d" % i)
+        d = find_id(rr, "btnDel")
+        if not d:
+            log(tag + "-no-del%d" % i)
+            break
+        tap(d[0][0], d[0][1], tag + "-del%d" % i)
+        time.sleep(1)
+        ra = dump(tag + "-after-del%d" % i)
+        log(tag + "-after-del%d-TEXT %s" % (i, top_text(ra)[:200]))
+    shot(tag + "-after-del")
+    crashlog(tag + "-del")
+    rv = unlock(tag + "-real")
+    log(tag + "-unlock " + ("OK" if rv is not None else "FAILED"))
+
+
+def space_order_test(tag="SO"):
+    """Look at the space ordering controls, move a space, then close and reopen to see if the order sticks."""
+    rv = unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+        return
+    rl = vault_list(tag + "-list")
+    st = find_id(rl, "main_setting")
+    if not st:
+        log(tag + "-no-settings")
+        return
+    tap(st[0][0], st[0][1], tag + "-settings")
+    time.sleep(4)
+    for i in range(3):
+        shell("input swipe 360 1000 360 300 250")
+        time.sleep(2)
+    rs = dump(tag + "-spaces")
+    show(rs, tag + "-spaces")
+    log(tag + "-spaces-TEXT " + top_text(rs)[:1500])
+    shot(tag + "-spaces")
+    mv = find(rs, r"move|up|down|\u062a\u062d\u0631\u064a\u0643|\u0623\u0639\u0644\u0649|\u0623\u0633\u0641\u0644", clickable=True)
+    if not mv:
+        mv = find(rs, r"move|\u062a\u062d\u0631\u064a\u0643")
+    if mv:
+        tap(mv[0][0], mv[0][1], tag + "-move")
+        time.sleep(4)
+        shot(tag + "-moved")
+        r2 = dump(tag + "-moved")
+        show(r2, tag + "-moved")
+        log(tag + "-moved-TEXT " + top_text(r2)[:800])
+        crashlog(tag + "-moved")
+    else:
+        log(tag + "-no-move-control")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = unlock(tag + "-re")
+    if rv is not None:
+        rl2 = vault_list(tag + "-list2")
+        log(tag + "-after-reopen-TEXT " + top_text(rl2)[:500])
+        st2 = find_id(rl2, "main_setting")
+        if st2:
+            tap(st2[0][0], st2[0][1], tag + "-settings2")
+            time.sleep(4)
+            for i in range(3):
+                shell("input swipe 360 1000 360 300 250")
+                time.sleep(2)
+            r3 = dump(tag + "-spaces2")
+            log(tag + "-spaces2-TEXT " + top_text(r3)[:1500])
+            shot(tag + "-spaces2")
+            shell("input keyevent 4")
+            time.sleep(2)
+    crashlog(tag + "-reopen")
+
+
 def ala43_suite():
     log("########## ALA vc43 SUITE (test 19) ##########")
     log("J0-install: " + run(["install", "-r", ALA]).strip()[-300:])
@@ -1997,6 +2091,14 @@ def ala43_suite():
                               post=lambda t: type_field(t + "-phone", r"registration_phone|Phone number|Enter your phone number", "+201211961808"))
     else:
         log("W2: com.whatsapp not installed")
+
+    # 4a) lock pad: wrong PIN, =, then backspace digit by digit
+    if os.environ.get("DEEP_TEST", "1") == "1":
+        lockpad_test("L1")
+
+    # 4a2) space ordering: move a space, close, reopen, compare
+    if os.environ.get("DEEP_TEST", "1") == "1":
+        space_order_test("SO1")
 
     # 4b) more third-party apps in the vault (crash hunt)
     if os.environ.get("DEEP_TEST", "1") == "1":
