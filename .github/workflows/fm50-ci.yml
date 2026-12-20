@@ -28,9 +28,9 @@ jobs:
               "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$aid" -o "/tmp/apk/$name"
           done < /tmp/assets.txt
           ls -l /tmp/apk
-          cat /tmp/apk/fm53.part.0 /tmp/apk/fm53.part.1 > /tmp/apk/fm46.apk
+          cat /tmp/apk/fm54.part.0 /tmp/apk/fm54.part.1 > /tmp/apk/fm46.apk
           md5sum /tmp/apk/fm46.apk
-          test "$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)" = "c0237432bcd9946b7de800cbba4d32d5" || { echo "APK MISMATCH"; exit 1; }
+          test "$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)" = "2233c04d6dc0f04f3d3f8df4aaf6c06c" || { echo "APK MISMATCH"; exit 1; }
           echo "APK OK"
       - name: adb and kernel modules
         run: |
