@@ -1047,13 +1047,17 @@ def vault_import_and_open(label, tag, pkgpat=None):
     shell("input keyevent 4")
     time.sleep(3)
     rl = dump(tag + "-list1")
-    log(tag + "-IN-LIST " + ("YES" if find(rl, label) else "NO"))
     row2 = find(rl, label)
+    if not row2:
+        time.sleep(8)
+        rl = dump(tag + "-list1b")
+        row2 = find(rl, label)
+    log(tag + "-IN-LIST " + ("YES" if row2 else "NO"))
     if not row2:
         return
     tap(row2[0][0], row2[0][1], tag + "-launch")
     opened = False
-    for w in range(10):
+    for w in range(14):
         time.sleep(5)
         if "view.main.MainActivity" not in current_focus():
             opened = True
