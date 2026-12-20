@@ -1538,10 +1538,18 @@ def settings_crash_report(tag):
     time.sleep(4)
     rs = dump(tag + "-settings")
     show(rs, tag + "-settings")
-    log(tag + "-settings-TEXT " + top_text(rs)[:600])
-    btn = find(rs, r"\u0622\u062e\u0631 \u062e\u0637\u0623|\u062a\u0642\u0631\u064a\u0631|crash|report", clickable=True)
+    log(tag + "-settings-TEXT " + top_text(rs)[:1500])
+    pat = r"\u0622\u062e\u0631 \u062e\u0637\u0623|\u062a\u0642\u0631\u064a\u0631|crash|report"
+    btn = find(rs, pat, clickable=True)
     if not btn:
-        btn = find(rs, r"\u0622\u062e\u0631 \u062e\u0637\u0623|\u062a\u0642\u0631\u064a\u0631|crash|report")
+        btn = find(rs, pat)
+    if not btn:
+        shell("input swipe 360 1000 360 400 300")
+        time.sleep(3)
+        rs2 = dump(tag + "-settings2")
+        show(rs2, tag + "-settings2")
+        log(tag + "-settings2-TEXT " + top_text(rs2)[:1500])
+        btn = find(rs2, pat, clickable=True) or find(rs2, pat)
     if not btn:
         log(tag + "-no-button")
         shell("input keyevent 4")
