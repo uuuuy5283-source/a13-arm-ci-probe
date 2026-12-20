@@ -18,13 +18,13 @@ TAP L-setup-pin2 360,654
 L-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
 TAP L-setup-save 360,796
 L-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP L-u-a0-k0 275,590
-TAP L-u-a0-k1 445,918
-TAP L-u-a0-k2 105,918
-TAP L-u-a0-k3 445,754
-TAP L-u-a0-k4 275,1082
+TAP L-u-a0-k0 445,590
+TAP L-u-a0-k1 275,590
+TAP L-u-a0-k2 445,754
+TAP L-u-a0-k3 445,590
+TAP L-u-a0-k4 105,754
 TAP L-u-a0-k5 105,754
-L-u-a0-display 831604 len=6
+L-u-a0-display 986944 len=6
 TAP L-u-a0-eq 615,1082
 L-u-VAULT-OPEN YES
 ---- UI L-list ----
@@ -36,41 +36,42 @@ L-u-VAULT-OPEN YES
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 L-list-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-SHOT L-list bytes=52078
+SHOT L-list bytes=51651
 L-more ((680, 104), 'More options')
 TAP L-more 680,104
 L-moremenu-TEXT Search | Refresh Processes | ترتيب المساحات | تحميل من رابط
-SHOT L-moremenu bytes=62533
+SHOT L-moremenu bytes=62136
 L-moremenu-link ((516, 408), 'تحميل من رابط')
 TAP L-open-link 516,408
 L-paste-TEXT تحميل من رابط | الصق رابط الفيديو هنا (فيسبوك أو أي تطبيق تاني) | https://www.facebook.com/reel/... | إلغاء | تحميل
-SHOT L-paste bytes=59578
+SHOT L-paste bytes=59070
 TAP L-field 360,625
 L-filled-TEXT تحميل من رابط | الصق رابط الفيديو هنا (فيسبوك أو أي تطبيق تاني) | http://127.0.0.1:8080/index.html | إلغاء | تحميل
-SHOT L-filled bytes=85320
-L-paste-btn ((360, 227), 'تحميل من رابط')
-TAP L-go 360,227
-L-result-TEXT تحميل من رابط | الصق رابط الفيديو هنا (فيسبوك أو أي تطبيق تاني) | http://127.0.0.1:8080/index.html | إلغاء | تحميل
-SHOT L-result bytes=85320
-L-result-LOGBYTES full=1919042 crash=61791
+SHOT L-filled bytes=84514
+L-paste-btn ((582, 485), 'تحميل')
+TAP L-go 582,485
+L-result-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+SHOT L-result bytes=51331
+L-result-LOGBYTES full=1926265 crash=61791
 L-result-IGNORED foreign crash (not ours)
 L-result-CRASH NO
 L-result-dl none
-L-LOG 12-20 23:02:17.002 D/vaultx-media( 2600): pine ready
-L-LOG 12-20 23:02:17.003 D/vaultx-media( 2600): hooked android.media.MediaPlayer.setDataSource/1
-L-LOG 12-20 23:02:17.004 D/vaultx-media( 2600): hooked android.media.MediaPlayer.setDataSource/2
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.media.MediaPlayer.setDataSource/3
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.media.MediaPlayer.start/0
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.media.MediaPlayer.stop/0
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.media.MediaPlayer.reset/0
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.media.MediaPlayer.release/0
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked java.net.URL.openConnection/0
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.webkit.WebView.setWebViewClient/1
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.webkit.WebView.setWebChromeClient/1
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.app.Activity.onResume/0
-L-LOG 12-20 23:02:17.005 D/vaultx-media( 2600): hooked android.app.Activity.onPause/0
-L-LOG 12-20 23:02:17.006 D/vaultx-media( 2600): hooked android.app.Activity.onDestroy/0
-L-LOG 12-20 23:02:17.006 D/vaultx-media( 2600): installed
+L-LOG 12-20 23:12:54.609 D/vaultx-media( 2602): pine ready
+L-LOG 12-20 23:12:54.611 D/vaultx-media( 2602): hooked android.media.MediaPlayer.setDataSource/1
+L-LOG 12-20 23:12:54.611 D/vaultx-media( 2602): hooked android.media.MediaPlayer.setDataSource/2
+L-LOG 12-20 23:12:54.611 D/vaultx-media( 2602): hooked android.media.MediaPlayer.setDataSource/3
+L-LOG 12-20 23:12:54.612 D/vaultx-media( 2602): hooked android.media.MediaPlayer.start/0
+L-LOG 12-20 23:12:54.612 D/vaultx-media( 2602): hooked android.media.MediaPlayer.stop/0
+L-LOG 12-20 23:12:54.612 D/vaultx-media( 2602): hooked android.media.MediaPlayer.reset/0
+L-LOG 12-20 23:12:54.612 D/vaultx-media( 2602): hooked android.media.MediaPlayer.release/0
+L-LOG 12-20 23:12:54.612 D/vaultx-media( 2602): hooked java.net.URL.openConnection/0
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): hooked android.webkit.WebView.setWebViewClient/1
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): hooked android.webkit.WebView.setWebChromeClient/1
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): hooked android.app.Activity.onResume/0
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): hooked android.app.Activity.onPause/0
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): hooked android.app.Activity.onDestroy/0
+L-LOG 12-20 23:12:54.613 D/vaultx-media( 2602): installed
+L-LOG 12-20 23:14:09.603 D/vaultx-link( 2583): resolved url: http://127.0.0.1:8080/index.html
 L-done
 ########## DONE ##########
