@@ -1168,6 +1168,148 @@ def vault_import_and_open(label, tag, pkgpat=None, steps=(), post=None):
     time.sleep(3)
 
 
+RENAME_PAT = r"rename|\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629|\u062a\u0633\u0645\u064a\u0629|\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0627\u0633\u0645|edit name"
+DELETE_PAT = r"delete|\u0645\u0633\u062d|\u062d\u0630\u0641|remove|\u0625\u0632\u0627\u0644\u0629"
+OK_PAT = r"^(ok|\u0645\u0648\u0627\u0641\u0642|\u062d\u0641\u0638|\u062a\u0623\u0643\u064a\u062f|save|done|\u062a\u0645|yes|\u0646\u0639\u0645)$"
+
+
+def find_class(root, cls):
+    if root is None:
+        return None
+    for n, b, c in items(root):
+        if cls.lower() in (n.get("class", "") or "").lower() and c:
+            return (c, n.get("class", ""))
+    return None
+
+
+def long_press_menu(tag, label_pat):
+    unlock(tag + "-u")
+    rl = vault_list(tag + "-list")
+    if rl is None:
+        log(tag + "-no-list")
+        return None
+    row = find(rl, label_pat)
+    if not row:
+        log(tag + "-no-row")
+        return None
+    long_press(row[0][0], row[0][1], 1200, tag + "-lp")
+    time.sleep(3)
+    rm = dump(tag + "-menu")
+    show(rm, tag + "-menu")
+    log(tag + "-menu-TEXT " + top_text(rm)[:600])
+    return rm
+
+
+def rename_copy(tag, label_pat, newname):
+    """Rename an imported copy the way the user does: long-press the row, rename, confirm."""
+    rm = long_press_menu(tag, label_pat)
+    if rm is None:
+        return False
+    t = find(rm, RENAME_PAT, clickable=True) or find(rm, RENAME_PAT)
+    if not t:
+        log(tag + "-no-rename-option")
+        shell("input keyevent 4")
+        time.sleep(2)
+        return False
+    tap(t[0][0], t[0][1], tag + "-rename")
+    time.sleep(3)
+    rd = dump(tag + "-dialog")
+    show(rd, tag + "-dialog")
+    log(tag + "-dialog-TEXT " + top_text(rd)[:500])
+    et = find_class(rd, "EditText")
+    if not et:
+        log(tag + "-no-field")
+        return False
+    tap(et[0][0], et[0][1], tag + "-field")
+    time.sleep(2)
+    shell("input keyevent 123")
+    for _ in range(40):
+        shell("input keyevent 67")
+    shell("input text '%s'" % newname.replace(" ", "%s"))
+    time.sleep(2)
+    shot(tag + "-typed")
+    rd2 = dump(tag + "-dialog2")
+    log(tag + "-dialog2-TEXT " + top_text(rd2)[:500])
+    ok = find(rd2, OK_PAT, clickable=True) or find(rd2, OK_PAT)
+    if not ok:
+        log(tag + "-no-ok")
+        return False
+    tap(ok[0][0], ok[0][1], tag + "-ok")
+    time.sleep(4)
+    shot(tag + "-renamed")
+    rl = vault_list(tag + "-list2")
+    log(tag + "-renamed-IN-LIST " + ("YES" if find(rl, newname) else "NO"))
+    log(tag + "-list2-TEXT " + top_text(rl)[:400])
+    return True
+
+
+def open_row(tag, label_pat):
+    rv = unlock(tag + "-unlock")
+    if rv is None:
+        log(tag + "-vault-fail")
+        return False
+    rl = vault_list(tag + "-list")
+    row = find(rl, label_pat)
+    if not row:
+        log(tag + "-no-row")
+        log(tag + "-list-TEXT " + top_text(rl)[:400])
+        return False
+    shell("logcat -c")
+    tap(row[0][0], row[0][1], tag + "-launch")
+    time.sleep(12)
+    shot(tag + "-app")
+    ra = dump(tag + "-app")
+    show(ra, tag + "-app")
+    log(tag + "-TEXT " + top_text(ra)[:400])
+    log(tag + "-FOCUS " + current_focus().replace("\n", " ")[:160])
+    crashlog(tag)
+    shell("input keyevent 4")
+    time.sleep(3)
+    shell("input keyevent 4")
+    time.sleep(3)
+    return True
+
+
+def delete_copy(tag, label_pat):
+    rm = long_press_menu(tag, label_pat)
+    if rm is None:
+        return False
+    t = find(rm, DELETE_PAT, clickable=True) or find(rm, DELETE_PAT)
+    if not t:
+        log(tag + "-no-delete-option")
+        shell("input keyevent 4")
+        time.sleep(2)
+        return False
+    tap(t[0][0], t[0][1], tag + "-delete")
+    time.sleep(3)
+    rc = dump(tag + "-confirm")
+    show(rc, tag + "-confirm")
+    log(tag + "-confirm-TEXT " + top_text(rc)[:400])
+    ok = find(rc, OK_PAT, clickable=True) or find(rc, DELETE_PAT, clickable=True) or find(rc, OK_PAT)
+    if ok:
+        tap(ok[0][0], ok[0][1], tag + "-confirm-ok")
+        time.sleep(4)
+    shot(tag + "-after-delete")
+    rl = vault_list(tag + "-list2")
+    log(tag + "-deleted " + ("YES" if not find(rl, label_pat) else "NO"))
+    log(tag + "-list2-TEXT " + top_text(rl)[:400])
+    return True
+
+
+def rename_test(tag):
+    """The user's sequence: copy Lite, copy WhatsApp, rename the Lite copy, delete the WhatsApp copy, reopen Lite."""
+    log(tag + "-start")
+    rename_copy(tag + "-rename", r"Lite", "FB Copy")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    open_row(tag + "-afterrename", r"FB Copy|Lite")
+    delete_copy(tag + "-delwa", r"WhatsApp")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    open_row(tag + "-afterdelete", r"FB Copy|Lite")
+    log(tag + "-done")
+
+
 def spaces_test(tag):
     """Create a second space and read the identity probe inside each space."""
     log(tag + "-start")
@@ -1574,6 +1716,10 @@ def ala43_suite():
     # 4b) more third-party apps in the vault (crash hunt)
     if os.environ.get("DEEP_TEST", "1") == "1":
         extra_apps("X1", 3)
+
+    # 4c) rename the Lite copy, delete the WhatsApp copy, reopen (user's crash sequence)
+    if os.environ.get("DEEP_TEST", "1") == "1":
+        rename_test("R1")
 
     # 5) two spaces + identity probe
     spaces_test("K1")
