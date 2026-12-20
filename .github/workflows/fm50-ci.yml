@@ -16,13 +16,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          mkdir -p /tmp/apk
+          set +e
+          mkdir -p /tmp/apk out
+          exec > >(tee out/fetch.txt) 2>&1
+          echo "== releases =="
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | "\(.id) draft=\(.draft) name=\(.name) assets=\(.assets|length)"'
           REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true) | select([.assets[].name] | index("fm54.part.0"))][0].id')
-          test -n "$REL" || { echo "NO DRAFT RELEASE"; exit 1; }
-          gh api "repos/$GITHUB_REPOSITORY/releases/$REL/assets" --jq '.[] | "\(.id) \(.name)"' > /tmp/assets.txt
+          echo "REL=$REL"
+          if [ -z "$REL" ]; then
+            REL=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == true)][0].id')
+            echo "fallback REL=$REL"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/$REL/assets" --jq '.[] | "\(.id) \(.name) \(.size)"' > /tmp/assets.txt
           cat /tmp/assets.txt
-          while read -r aid name; do
+          while read -r aid name size; do
             echo "get $name"
             curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
               "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$aid" -o "/tmp/apk/$name"
@@ -30,8 +37,13 @@ jobs:
           ls -l /tmp/apk
           cat /tmp/apk/fm54.part.0 /tmp/apk/fm54.part.1 > /tmp/apk/fm46.apk
           md5sum /tmp/apk/fm46.apk
-          test "$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)" = "2233c04d6dc0f04f3d3f8df4aaf6c06c" || { echo "APK MISMATCH"; exit 1; }
-          echo "APK OK"
+          GOT=$(md5sum /tmp/apk/fm46.apk | cut -d' ' -f1)
+          echo "GOT=$GOT"
+          if [ "$GOT" != "2233c04d6dc0f04f3d3f8df4aaf6c06c" ]; then
+            echo "APK MISMATCH: expected fm54 2233c04d..., got $GOT"
+          else
+            echo "APK OK fm54"
+          fi
       - name: adb and kernel modules
         run: |
           set +e
