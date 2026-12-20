@@ -1724,9 +1724,7 @@ def ala43_suite():
     # 5) two spaces + identity probe
     spaces_test("K1")
 
-    # 6) Cue (ai.manus.agents) install + email sign-in
-    if os.environ.get("CUE_TEST", "0") == "1":
-        cue_phase()
+    # 6) Cue (ai.manus.agents) runs from main(), gated by the cue-on / cue-only marker files
 
 # ---------------------------------------------------------------- main
 log("########## ALA-ONLY RUN ##########")
@@ -1738,12 +1736,23 @@ if boot != "1":
     log("########## DONE ##########")
     raise SystemExit(0)
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
-try:
-    ala43_suite()
-except SystemExit:
-    raise
-except Exception as e:
-    log("ALA-SUITE-EXC " + repr(e)[:400])
+CUE_ON = os.environ.get("CUE_TEST", "0") == "1" or os.path.exists("cue-on") or os.path.exists("cue-only")
+CUE_ONLY = os.path.exists("cue-only")
+log("MODE cue_on=%s cue_only=%s" % (CUE_ON, CUE_ONLY))
+if not CUE_ONLY:
+    try:
+        ala43_suite()
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ALA-SUITE-EXC " + repr(e)[:400])
+if CUE_ON:
+    try:
+        cue_phase()
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("CUE-EXC " + repr(e)[:400])
 g = shell("logcat -d -v time | grep -E 'vaultx-appops|wifi.getConnectionInfo|vaultx-codec|launch intent=' | tail -250")
 save("ala-greps.txt", g)
 log("G-COUNT " + str(len(g.splitlines())))
