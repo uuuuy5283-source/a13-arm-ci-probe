@@ -1,14 +1,15 @@
 ########## ALA-ONLY RUN ##########
-adb devices: 
+adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
 MODE cue_on=False cue_only=False devbox_only=False
 ########## ALA vc43 SUITE (test 19) ##########
 J0-install: Performing Streamed Install
 Success
-J0-md5: 2e194555d20afb756951d221c0eca670
-J0-state: versionCode=57 minSdk=21 targetSdk=30 ;     versionName=2.5.0
+J0-md5: 171149c1cf85a1fbdcd3bcabfc419dc6
+J0-state: versionCode=58 minSdk=21 targetSdk=30 ;     versionName=2.5.1
 J0-install-codec: Performing Streamed Install
+Success
 J0-install-identity: Performing Streamed Install
 Success
 W0-wa-size: 176820766
@@ -26,7 +27,7 @@ TAP J1-save 360,796
 J1-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
 J1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
 J1-ORDER-OK YES
-SHOT J1-calculator bytes=53891
+SHOT J1-calculator bytes=53701
 J1-FATAL 0
 ---- UI J2-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -51,47 +52,244 @@ J1-FATAL 0
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J2-key-0 445,754
-TAP J2-key-1 445,754
-TAP J2-key-2 275,754
-TAP J2-key-3 275,918
+TAP J2-key-0 275,754
+TAP J2-key-1 275,590
+TAP J2-key-2 445,590
+TAP J2-key-3 105,754
 TAP J2-key-4 445,918
-TAP J2-key-5 275,1082
+TAP J2-key-5 275,918
 TAP J2-eq 615,1082
 J2-VAULT-OPEN YES
 J2-VAULT OPEN
-SHOT J2-vault bytes=51968
+SHOT J2-vault bytes=51808
 J2-VAULT-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 J3-import-start
 TAP J3-fab 616,1080
-J3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | WhatsApp | com.whatsapp | Lite | com.facebook.lite
-J3: app not listed in the picker
-J3-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J3L 12-20 17:01:01.247 D/AndroidRuntime( 2770): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 17:01:01.251 I/AndroidRuntime( 2770): Using default boot image
-J3L 12-20 17:01:01.251 I/AndroidRuntime( 2770): Leaving lock profiling enabled
-J3L 12-20 17:01:01.333 D/AndroidRuntime( 2770): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 17:01:02.351 D/AndroidRuntime( 2770): Shutting down VM
-J3L 12-20 17:01:03.273 D/AndroidRuntime( 2791): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 17:01:03.277 I/AndroidRuntime( 2791): Using default boot image
-J3L 12-20 17:01:03.277 I/AndroidRuntime( 2791): Leaving lock profiling enabled
-J3L 12-20 17:01:03.361 D/AndroidRuntime( 2791): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 17:01:04.380 D/AndroidRuntime( 2791): Shutting down VM
-J3L 12-20 17:01:11.513 D/AndroidRuntime( 2831): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 17:01:11.516 I/AndroidRuntime( 2831): Using default boot image
-J3L 12-20 17:01:11.516 I/AndroidRuntime( 2831): Leaving lock profiling enabled
-J3L 12-20 17:01:11.599 D/AndroidRuntime( 2831): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 17:01:12.617 D/AndroidRuntime( 2831): Shutting down VM
-J3L 12-20 17:01:29.758 D/AndroidRuntime( 2915): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 17:01:29.761 I/AndroidRuntime( 2915): Using default boot image
-J3L 12-20 17:01:29.761 I/AndroidRuntime( 2915): Leaving lock profiling enabled
-J3L 12-20 17:01:29.845 D/AndroidRuntime( 2915): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 17:01:30.862 D/AndroidRuntime( 2915): Shutting down VM
-J3L 12-20 17:01:38.956 D/AndroidRuntime( 2952): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J3L 12-20 17:01:38.960 I/AndroidRuntime( 2952): Using default boot image
-J3L 12-20 17:01:38.960 I/AndroidRuntime( 2952): Leaving lock profiling enabled
-J3L 12-20 17:01:39.043 D/AndroidRuntime( 2952): Calling main entry com.android.commands.uiautomator.Launcher
-J3L 12-20 17:01:40.062 D/AndroidRuntime( 2952): Shutting down VM
+J3-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | WhatsApp | com.whatsapp | Codec Probe | probe.codec | Lite | com.facebook.lite
+TAP J3-pick 416,460
+TAP J3-choose 545,104
+J3-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) |
+---- UI J3-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+J3-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+SHOT J3-list-after-import bytes=37755
+J3-IN-LIST YES
+J3-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
+J3L 12-20 17:17:09.880 D/AndroidRuntime( 2865): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 17:17:09.884 I/AndroidRuntime( 2865): Using default boot image
+J3L 12-20 17:17:09.884 I/AndroidRuntime( 2865): Leaving lock profiling enabled
+J3L 12-20 17:17:09.962 D/AndroidRuntime( 2865): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 17:17:10.978 D/AndroidRuntime( 2865): Shutting down VM
+J3L 12-20 17:17:28.098 D/AndroidRuntime( 2948): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 17:17:28.101 I/AndroidRuntime( 2948): Using default boot image
+J3L 12-20 17:17:28.101 I/AndroidRuntime( 2948): Leaving lock profiling enabled
+J3L 12-20 17:17:28.179 D/AndroidRuntime( 2948): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 17:17:29.196 D/AndroidRuntime( 2948): Shutting down VM
+J3L 12-20 17:17:37.262 D/AndroidRuntime( 2985): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 17:17:37.265 I/AndroidRuntime( 2985): Using default boot image
+J3L 12-20 17:17:37.265 I/AndroidRuntime( 2985): Leaving lock profiling enabled
+J3L 12-20 17:17:37.345 D/AndroidRuntime( 2985): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 17:17:38.362 D/AndroidRuntime( 2985): Shutting down VM
+J3L 12-20 17:17:53.320 D/AndroidRuntime( 3043): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 17:17:53.323 I/AndroidRuntime( 3043): Using default boot image
+J3L 12-20 17:17:53.323 I/AndroidRuntime( 3043): Leaving lock profiling enabled
+J3L 12-20 17:17:53.402 D/AndroidRuntime( 3043): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 17:17:54.663 D/AndroidRuntime( 3043): Shutting down VM
+J3L 12-20 17:18:02.597 D/AndroidRuntime( 3073): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3L 12-20 17:18:02.600 I/AndroidRuntime( 3073): Using default boot image
+J3L 12-20 17:18:02.600 I/AndroidRuntime( 3073): Leaving lock profiling enabled
+J3L 12-20 17:18:02.679 D/AndroidRuntime( 3073): Calling main entry com.android.commands.uiautomator.Launcher
+J3L 12-20 17:18:03.697 D/AndroidRuntime( 3073): Shutting down VM
+TAP J3-launch 89,308
+J3LA 12-20 17:18:07.060 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 17:18:07.060 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 17:18:07.062 W/Parcel  (  230): Expecting binder but got null!
+J3LA 12-20 17:18:07.063 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+J3LA 12-20 17:18:07.063 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 17:18:07.063 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 17:18:07.063 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 17:18:07.063 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+J3LA 12-20 17:18:07.063 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 17:18:07.063 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+J3LA 12-20 17:18:07.063 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+J3LA 12-20 17:18:07.119 D/hwcomposer(   91): VSYNC event status:0
+J3LA 12-20 17:18:07.407 W/ActivityTaskManager(  230): Activity top resumed state loss timeout for ActivityRecord{a20555d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity
+J3LA 12-20 17:18:07.587 W/TransactionTracing(  101): Could not find layer handle 0xb400ede14742c1b0
+J3LA 12-20 17:18:07.590 D/CoreBackPreview(  230): Window{f48143b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
+J3LA 12-20 17:18:07.591 W/InputManager-JNI(  230): Input channel object 'f48143b top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first bein
+J3LA 12-20 17:18:07.642 E/Netd    (  163): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+J3LA 12-20 17:18:07.642 E/TcpSocketMonitor(  163): Failed to poll TCP socket info: No such file or directory
+J3LA 12-20 17:18:07.654 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147424890
+J3LA 12-20 17:18:07.654 W/TransactionTracing(  101): Could not find layer handle 0xb400ede1474263f0
+J3LA 12-20 17:18:07.654 W/TransactionTracing(  101): Could not find layer handle 0xb400ede147424890
+J3LA 12-20 17:18:07.720 W/TransactionTracing(  101): Could not find layer handle 0xb400ede14741c910
+J3LA 12-20 17:18:08.077 E/TcpSocketTracker(  798): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+J3LA 12-20 17:18:08.077 E/TcpSocketTracker(  798): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+J3LA 12-20 17:18:10.348 E/TaskPersister(  230): File error accessing recents directory (directory doesn't exist?).
+J3-opened NO
+J3LAUNCHL 12-20 17:16:25.478 E/PackageSettings(  230): Failed to get SELinux context for /data/system/packages.list
+J3LAUNCHL 12-20 17:16:25.481 E/PackageSettings(  230): Failed to set packages.list SELinux context
+J3LAUNCHL 12-20 17:16:27.627 W/BootstrapClass( 2491): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHL 12-20 17:16:27.627 W/BootstrapClass( 2491): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHL 12-20 17:16:27.629 D/vaultx-codec( 2491): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 17:16:27.629 D/vaultx-codec( 2491): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 17:16:28.120 D/BlackBoxCore( 2491): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@b150551
+J3LAUNCHL 12-20 17:16:28.123 D/BlackBoxCore( 2467): getService: activity_manager, android.os.BinderProxy@e2ae371
+J3LAUNCHL 12-20 17:16:28.123 D/BlackBoxCore( 2467): getService: job_manager, android.os.BinderProxy@3f57556
+J3LAUNCHL 12-20 17:16:28.124 D/BlackBoxCore( 2467): getService: package_manager, android.os.BinderProxy@fc759d7
+J3LAUNCHL 12-20 17:16:28.124 D/BlackBoxCore( 2467): getService: storage_manager, android.os.BinderProxy@88af2c4
+J3LAUNCHL 12-20 17:16:28.124 D/BlackBoxCore( 2467): getService: user_manager, android.os.BinderProxy@b945ad
+J3LAUNCHL 12-20 17:16:28.124 D/BlackBoxCore( 2467): getService: xposed_manager, android.os.BinderProxy@2eb90e2
+J3LAUNCHL 12-20 17:16:28.124 D/BlackBoxCore( 2467): getService: account_manager, android.os.BinderProxy@53dbc73
+J3LAUNCHL 12-20 17:16:28.124 D/BlackBoxCore( 2467): getService: location_manager, android.os.BinderProxy@ea67730
+J3LAUNCHL 12-20 17:16:28.125 D/BlackBoxCore( 2467): getService: notification_manager, android.os.BinderProxy@4518fa9
+J3LAUNCHL 12-20 17:16:35.566 E/PackageSettings(  230): Failed to get SELinux context for /data/system/packages.list
+J3LAUNCHL 12-20 17:16:35.566 E/PackageSettings(  230): Failed to set packages.list SELinux context
+J3LAUNCHL 12-20 17:17:39.260 D/Settings( 2491): loaded Package: probe.codec
+J3LAUNCHL 12-20 17:17:43.256 I/ActivityTaskManager(  230): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J3LAUNCHL 12-20 17:17:43.457 D/CoreBackPreview(  230): Window{c5777f u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCallb
+J3LAUNCHL 12-20 17:17:43.537 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +281ms
+J3LAUNCHL 12-20 17:17:56.191 D/CoreBackPreview(  230): Window{c5777f u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J3LAUNCHL 12-20 17:17:56.191 W/InputManager-JNI(  230): Input channel object 'c5777f top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed withou
+J3LAUNCHL 12-20 17:18:06.732 D/vaultx-launch( 2467): launchApk pkg=probe.codec
+J3LAUNCHL 12-20 17:18:06.734 D/vaultx-launch( 2467): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J3LAUNCHL 12-20 17:18:06.777 W/BootstrapClass( 3140): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHL 12-20 17:18:06.777 W/BootstrapClass( 3140): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHL 12-20 17:18:06.778 D/vaultx-codec( 3140): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 17:18:06.779 D/vaultx-codec( 3140): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 17:18:06.842 W/SettingsProvider(  230): call() with invalid method: 
+J3LAUNCHL 12-20 17:18:06.843 D/BlackBoxCore( 3140): getService: activity_manager, android.os.BinderProxy@78734d8
+J3LAUNCHL 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: job_manager, android.os.BinderProxy@dbb8031
+J3LAUNCHL 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: package_manager, android.os.BinderProxy@cab316
+J3LAUNCHL 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: storage_manager, android.os.BinderProxy@1e32497
+J3LAUNCHL 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: user_manager, android.os.BinderProxy@6a6c684
+J3LAUNCHL 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: xposed_manager, android.os.BinderProxy@396ee6d
+J3LAUNCHL 12-20 17:18:06.845 D/BlackBoxCore( 3140): getService: account_manager, android.os.BinderProxy@936eaa2
+J3LAUNCHL 12-20 17:18:06.845 D/BlackBoxCore( 3140): getService: location_manager, android.os.BinderProxy@32b7333
+J3LAUNCHL 12-20 17:18:06.845 D/BlackBoxCore( 3140): getService: notification_manager, android.os.BinderProxy@30bc6f0
+J3LAUNCHL 12-20 17:18:06.878 D/Pine    ( 3140): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
+J3LAUNCHL 12-20 17:18:06.878 D/BlackBoxLoader( 3140): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J3LAUNCHL 12-20 17:18:06.880 D/vaultx-codec( 3140): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@260845402 parent=java.lang.BootClassLoader@74502678
+J3LAUNCHL 12-20 17:18:06.881 D/vaultx-codec( 3140): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHL 12-20 17:18:06.881 D/vaultx-codec( 3140): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHL 12-20 17:18:06.882 D/vaultx-codec( 3140): injected into probe.codec: +1 element(s), now 2
+J3LAUNCHL 12-20 17:18:06.883 D/vaultx-codec( 3140): verify probe.codec: Hex loadable=false
+J3LAUNCHL 12-20 17:18:06.888 D/vaultx-codec( 3140): injected into probe.codec#retry: +1 element(s), now 3
+J3LAUNCHL 12-20 17:18:06.888 D/vaultx-codec( 3140): verify probe.codec retry: Hex loadable=false
+J3LAUNCHL 12-20 17:18:06.888 D/vaultx-codec( 3140): context loader for probe.codec=dalvik.system.PathClassLoader@19114492 hexLoadable=true
+J3LAUNCHL 12-20 17:18:06.890 D/vaultx-codec( 3140): appLoader=dalvik.system.PathClassLoader@260845402 injected=dalvik.system.PathClassLoader@260845402 same=true hexLoadable=false
+J3LAUNCHL 12-20 17:18:06.891 W/SettingsProvider(  230): call() with invalid method: 
+J3LAUNCHL 12-20 17:18:06.891 D/BlackBoxLoader( 3140): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHL 12-20 17:18:06.892 D/BlackBoxLoader( 3140): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 17:18:04.771 D/AndroidRuntime( 3112): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J3LAUNCHF 12-20 17:18:04.775 I/AndroidRuntime( 3112): Using default boot image
+J3LAUNCHF 12-20 17:18:04.775 I/AndroidRuntime( 3112): Leaving lock profiling enabled
+J3LAUNCHF 12-20 17:18:04.851 D/AndroidRuntime( 3112): Calling main entry com.android.commands.uiautomator.Launcher
+J3LAUNCHF 12-20 17:18:05.868 D/AndroidRuntime( 3112): Shutting down VM
+J3LAUNCHF 12-20 17:18:06.732 D/vaultx-launch( 2467): launchApk pkg=probe.codec
+J3LAUNCHF 12-20 17:18:06.734 D/vaultx-launch( 2467): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J3LAUNCHF 12-20 17:18:06.734 I/ActivityTaskManager(  230): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
+J3LAUNCHF 12-20 17:18:06.745 D/ActivityStack( 2491): startActivityLocked : ActivityInfo{a69fa7f probe.Probe}
+J3LAUNCHF 12-20 17:18:06.745 D/ActivityStack( 2491): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
+J3LAUNCHF 12-20 17:18:06.746 D/CoreBackPreview(  230): Window{f48143b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
+J3LAUNCHF 12-20 17:18:06.746 D/BProcessManager( 2491): initProcess: probe.codec
+J3LAUNCHF 12-20 17:18:06.777 W/BootstrapClass( 3140): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J3LAUNCHF 12-20 17:18:06.777 W/BootstrapClass( 3140): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J3LAUNCHF 12-20 17:18:06.778 D/vaultx-codec( 3140): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 17:18:06.779 D/vaultx-codec( 3140): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHF 12-20 17:18:06.779 D/vaultx-crash( 3140): crash handler installed
+J3LAUNCHF 12-20 17:18:06.802 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +67ms
+J3LAUNCHF 12-20 17:18:06.842 D/ActivityStack( 2491): ActivityInfo{a69fa7f probe.Probe}, windowIsTranslucent: false
+J3LAUNCHF 12-20 17:18:06.843 I/ActivityTaskManager(  230): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+J3LAUNCHF 12-20 17:18:06.843 D/BlackBoxCore( 3140): getService: activity_manager, android.os.BinderProxy@78734d8
+J3LAUNCHF 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: job_manager, android.os.BinderProxy@dbb8031
+J3LAUNCHF 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: package_manager, android.os.BinderProxy@cab316
+J3LAUNCHF 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: storage_manager, android.os.BinderProxy@1e32497
+J3LAUNCHF 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: user_manager, android.os.BinderProxy@6a6c684
+J3LAUNCHF 12-20 17:18:06.844 D/BlackBoxCore( 3140): getService: xposed_manager, android.os.BinderProxy@396ee6d
+J3LAUNCHF 12-20 17:18:06.845 D/BlackBoxCore( 3140): getService: account_manager, android.os.BinderProxy@936eaa2
+J3LAUNCHF 12-20 17:18:06.845 D/BlackBoxCore( 3140): getService: location_manager, android.os.BinderProxy@32b7333
+J3LAUNCHF 12-20 17:18:06.845 D/BlackBoxCore( 3140): getService: notification_manager, android.os.BinderProxy@30bc6f0
+J3LAUNCHF 12-20 17:18:06.845 D/PackageManagerStub( 3140): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+J3LAUNCHF 12-20 17:18:06.858 D/ProxyActivityRecord( 3140): create: token=c6611978-4987-4e51-a135-05886e14b329 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 17:18:06.861 D/PackageManagerStub( 3140): BBX-HIDE: system-app flag for probe.codec
+J3LAUNCHF 12-20 17:18:06.872 D/IOCore  ( 3140): BBX-PRIV: storage-denied probe.codec
+J3LAUNCHF 12-20 17:18:06.877 D/DeviceSpoof( 3140): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+J3LAUNCHF 12-20 17:18:06.878 D/BlackBoxLoader( 3140): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J3LAUNCHF 12-20 17:18:06.879 W/ziparchive( 3140): Unable to open '/data/app/~~lm8ROiTjx4vVbcbtnTnm9w==/probe.codec-AslKgXokgh1XCWeLcXdMEg==/base.dm': No such file or directory
+J3LAUNCHF 12-20 17:18:06.879 W/ziparchive( 3140): Unable to open '/data/app/~~lm8ROiTjx4vVbcbtnTnm9w==/probe.codec-AslKgXokgh1XCWeLcXdMEg==/base.dm': No such file or directory
+J3LAUNCHF 12-20 17:18:06.880 D/vaultx-codec( 3140): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@260845402 parent=java.lang.BootClassLoader@74502678
+J3LAUNCHF 12-20 17:18:06.881 D/vaultx-codec( 3140): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J3LAUNCHF 12-20 17:18:06.881 D/vaultx-codec( 3140): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J3LAUNCHF 12-20 17:18:06.881 W/ziparchive( 3140): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
+J3LAUNCHF 12-20 17:18:06.882 D/vaultx-codec( 3140): injected into probe.codec: +1 element(s), now 2
+J3LAUNCHF 12-20 17:18:06.883 D/vaultx-codec( 3140): verify probe.codec: Hex loadable=false
+J3LAUNCHF 12-20 17:18:06.883 W/ziparchive( 3140): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dm': No such file or directory
+J3LAUNCHF 12-20 17:18:06.888 D/vaultx-codec( 3140): injected into probe.codec#retry: +1 element(s), now 3
+J3LAUNCHF 12-20 17:18:06.888 D/vaultx-codec( 3140): verify probe.codec retry: Hex loadable=false
+J3LAUNCHF 12-20 17:18:06.888 D/vaultx-codec( 3140): context loader for probe.codec=dalvik.system.PathClassLoader@19114492 hexLoadable=true
+J3LAUNCHF 12-20 17:18:06.890 D/vaultx-codec( 3140): appLoader=dalvik.system.PathClassLoader@260845402 injected=dalvik.system.PathClassLoader@260845402 same=true hexLoadable=false
+J3LAUNCHF 12-20 17:18:06.891 D/BlackBoxLoader( 3140): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 17:18:06.892 D/BlackBoxLoader( 3140): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J3LAUNCHF 12-20 17:18:06.892 D/ProxyActivityRecord( 3140): create: token=c6611978-4987-4e51-a135-05886e14b329 stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 17:18:06.893 D/ActivityStack( 2491): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+J3LAUNCHF 12-20 17:18:06.896 D/AndroidRuntime( 3140): Shutting down VM
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): FATAL EXCEPTION: main
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): Process: probe.codec, PID: 3140
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): java.lang.VerifyError: Verifier rejected class probe.Probe: void probe.Probe.onCreate(android.os.Bundle) failed to verify: void probe.Probe.onCrea
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at java.lang.Class.newInstance(Native Method)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.AppComponentFactory.instantiateActivity(AppComponentFactory.java:95)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.Instrumentation.newActivity(Instrumentation.java:1339)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.newActivity(BaseInstrumentationDelegate.java:235)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.newActivity(AppInstrumentation.java:145)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3537)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.os.Looper.loopOnce(Looper.java:201)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.os.Looper.loop(Looper.java:288)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at java.lang.reflect.Method.invoke(Native Method)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+J3LAUNCHF 12-20 17:18:06.896 E/AndroidRuntime( 3140): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+J3LAUNCHF 12-20 17:18:06.905 D/vaultx-crash( 3140): crash saved to /data/user/0/top.niunaijun.blackboxa32.v2/files/crash/crash-20261220-171806.txt
+J3LAUNCHF 12-20 17:18:06.907 W/ActivityTaskManager(  230):   Force finishing activity top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0
+J3LAUNCHF 12-20 17:18:06.914 D/BProcessManager( 2491): App Died: probe.codec
+J3LAUNCHF 12-20 17:18:07.407 W/ActivityTaskManager(  230): Activity top resumed state loss timeout for ActivityRecord{a20555d u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity
+J3LAUNCHF 12-20 17:18:07.590 D/CoreBackPreview(  230): Window{f48143b u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
+J3LAUNCHF 12-20 17:18:07.591 W/InputManager-JNI(  230): Input channel object 'f48143b top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first bein
+J3LAUNCHS     topResumedActivity=ActivityRecord{b00ad0e u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t8}
+SHOT J3-app bytes=37755
+---- UI J3-app ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+J3-app-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+J3-HEX unknown
+LONGPRESS J3-longpress 89,308
+---- UI J3-longpress ----
+ TextView text='Lock app' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,368][360,411]
+ TextView text='App permissions' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,464][360,507]
+ TextView text='Clear Data' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,560][360,603]
+ TextView text='Stop Running' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,656][360,699]
+ TextView text='Hot-Fix Config' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,752][360,795]
+ TextView text='Uninstall App' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,848][360,891]
+ TextView text='Create Shortcut' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,944][360,987]
+ TextView text='Rename' desc='' id='top.niunaijun.blackboxa32.v2:id/title' click=false bounds=[32,1040][360,1083]
+J3-longpress-TEXT Lock app | App permissions | Clear Data | Stop Running | Hot-Fix Config | Uninstall App | Create Shortcut | Rename
 C1-start
 ---- UI C1-unlock0-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
@@ -116,12 +314,12 @@ C1-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 C1-unlock0-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP C1-unlock0-key-0 445,754
-TAP C1-unlock0-key-1 445,754
-TAP C1-unlock0-key-2 275,754
-TAP C1-unlock0-key-3 275,918
+TAP C1-unlock0-key-0 275,754
+TAP C1-unlock0-key-1 275,590
+TAP C1-unlock0-key-2 445,590
+TAP C1-unlock0-key-3 105,754
 TAP C1-unlock0-key-4 445,918
-TAP C1-unlock0-key-5 275,1082
+TAP C1-unlock0-key-5 275,918
 TAP C1-unlock0-eq 615,1082
 C1-unlock0-VAULT-OPEN YES
 ---- UI C1-list0 ----
@@ -130,11 +328,122 @@ C1-unlock0-VAULT-OPEN YES
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-C1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-C1-no-row0
-J4-uninstall: Failure [DELETE_FAILED_INTERNAL_ERROR]
+C1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+TAP C1-launch0 89,308
+SHOT C1-after0 bytes=37618
+C1-CRASHLINE 12-20 17:19:42.758 E/AndroidRuntime( 3463): FATAL EXCEPTION: main
+C1-CRASHHIT YES
+C1-FOCUS mCurrentFocus=Window{ff14bb2 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{446bb67 u0 top.niunaij
+C1-CRASHDIR total 48 ; drwx------ 2 u0_a77 u0_a77  4096 2026-12-20 17:19 . ; drwxrwx--x 5 u0_a77 u0_a77  4096 2026-12-20 17:18 .. ; -rw------- 1 u0_a77 u0_a77 16970 2026-12-20 17:18 crash-20261220-171806.txt ; -rw------- 1 u0_a77 u0_a77 16949 2026-12-20 17:19 crash-20261220-171942.txt ; 
+C1-CRASHFILE crash-20261220-171942.txt
+C1-REPORT-LEN 16589
+C1-REPORT ���������� - ���������� ������
+C1-REPORT ����������: 2026-12-20 17:19:42
+C1-REPORT ������������: top.niunaijun.blackboxa32.v2
+C1-REPORT ��������������: probe.codec
+C1-REPORT ��������������: 2.5.1 (58)
+C1-REPORT ��������������: 13 / SDK 33
+C1-REPORT ������������: samsung SM-A145F
+C1-REPORT ����������: main
+C1-REPORT 
+C1-REPORT --- ������������������ ---
+C1-REPORT java.lang.VerifyError: Verifier rejected class probe.Probe: void probe.Probe.onCreate(android.os.Bundle) failed to verify: void probe.Probe.onCreate(android.os.Bundle): [0x47] copy1 v1<-v0 t
+C1-REPORT 	at java.lang.Class.newInstance(Native Method)
+C1-REPORT 	at android.app.AppComponentFactory.instantiateActivity(AppComponentFactory.java:95)
+C1-REPORT 	at android.app.Instrumentation.newActivity(Instrumentation.java:1339)
+C1-REPORT 	at top.niunaijun.blackbox.fake.delegate.BaseInstrumentationDelegate.newActivity(BaseInstrumentationDelegate.java:235)
+C1-REPORT 	at top.niunaijun.blackbox.fake.delegate.AppInstrumentation.newActivity(AppInstrumentation.java:145)
+C1-REPORT 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3537)
+C1-REPORT 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+C1-REPORT 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+C1-REPORT 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+C1-REPORT 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+C1-REPORT 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+C1-REPORT 	at android.os.Handler.dispatchMessage(Handler.java:106)
+C1-REPORT 	at android.os.Looper.loopOnce(Looper.java:201)
+C1-REPORT 	at android.os.Looper.loop(Looper.java:288)
+C1-REPORT 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+C1-REPORT 	at java.lang.reflect.Method.invoke(Native Method)
+C1-REPORT 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+C1-REPORT 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+C1-REPORT 
+C1-REPORT --- ������ 100 ������ ���� ���������� ---
+C1-REPORT --------- beginning of main
+C1-REPORT 12-20 17:19:42.631  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IShortcutManagerProxy@3698d96
+C1-REPORT 12-20 17:19:42.632  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.ITelephonyManagerProxy@af983b3
+C1-REPORT 12-20 17:19:42.634  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IMediaSessionManagerProxy@cbc509c
+C1-REPORT 12-20 17:19:42.635  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IFingerprintManagerProxy@351ac21
+C1-REPORT 12-20 17:19:42.636  3463  3463 D HookManager: hook error: top.niunaijun.blackbox.fake.service.IFingerprintManagerProxy@351ac21
+C1-REPORT 12-20 17:19:42.636  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IDeviceIdentifiersPolicyProxy@ebe8846
+C1-REPORT 12-20 17:19:42.637  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IMediaRouterServiceProxy@d6abfa3
+C1-REPORT 12-20 17:19:42.638  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IJobServiceProxy@c8318cc
+C1-REPORT 12-20 17:19:42.638  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IPermissionManagerProxy@42cdf91
+C1-REPORT 12-20 17:19:42.639  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IAutofillManagerProxy@6da482
+C1-REPORT 12-20 17:19:42.639  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IActivityManagerProxy@55ad793
+C1-REPORT 12-20 17:19:42.641  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.ILocationManagerProxy@211bf85
+C1-REPORT 12-20 17:19:42.642  3463  3463 D HookManager: hook: top.niunaijun.blackbox.fake.service.IStorageManagerProxy@367a1a6
+C1-HIT YES
+---- UI C1-unlock2-calc ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+C1-unlock2-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
+TAP C1-unlock2-key-0 275,754
+TAP C1-unlock2-key-1 275,590
+TAP C1-unlock2-key-2 445,590
+TAP C1-unlock2-key-3 105,754
+TAP C1-unlock2-key-4 445,918
+TAP C1-unlock2-key-5 275,918
+TAP C1-unlock2-eq 615,1082
+C1-unlock2-VAULT-OPEN YES
+---- UI C1-list2 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+C1-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+TAP C1-settings 558,104
+---- UI C1-settings ----
+ TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
+ TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
+ Button text='CHANGE VAULT PIN' desc='' id='' click=true bounds=[40,314][680,410]
+ TextView text='Apps and permissions' desc='' id='' click=false bounds=[40,410][680,523]
+ TextView text='Codec Probe' desc='' id='' click=false bounds=[40,550][388,591]
+ Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,523][680,619]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,619][680,732]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,732][680,770]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,770][680,883]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,883][680,954]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,954][680,1025]
+ TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,1025][680,1096]
+ TextView text='• Fake device per app: none yet (created the first time an a' desc='' id='' click=false bounds=[40,1096][680,1167]
+ TextView text='Spaces' desc='' id='' click=false bounds=[40,1167][680,1184]
+C1-settings-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | Codec Probe | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+C1-no-button
+J4-uninstall: Success
 J4-still-installed: 0
 J5-start
 ---- UI J5-calc ----
@@ -160,12 +469,12 @@ J5-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 J5-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP J5-key-0 445,754
-TAP J5-key-1 445,754
-TAP J5-key-2 275,754
-TAP J5-key-3 275,918
+TAP J5-key-0 275,754
+TAP J5-key-1 275,590
+TAP J5-key-2 445,590
+TAP J5-key-3 105,754
 TAP J5-key-4 445,918
-TAP J5-key-5 275,1082
+TAP J5-key-5 275,918
 TAP J5-eq 615,1082
 J5-VAULT-OPEN YES
 ---- UI J5-list ----
@@ -174,60 +483,229 @@ J5-VAULT-OPEN YES
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-J5-list-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-J5-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
-J5L 12-20 17:01:49.100 D/AndroidRuntime( 3021): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 17:01:49.103 I/AndroidRuntime( 3021): Using default boot image
-J5L 12-20 17:01:49.103 I/AndroidRuntime( 3021): Leaving lock profiling enabled
-J5L 12-20 17:01:49.187 D/AndroidRuntime( 3021): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 17:01:50.204 D/AndroidRuntime( 3021): Shutting down VM
-J5L 12-20 17:02:07.348 D/AndroidRuntime( 3098): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 17:02:07.352 I/AndroidRuntime( 3098): Using default boot image
-J5L 12-20 17:02:07.352 I/AndroidRuntime( 3098): Leaving lock profiling enabled
-J5L 12-20 17:02:07.436 D/AndroidRuntime( 3098): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 17:02:08.454 D/AndroidRuntime( 3098): Shutting down VM
-J5L 12-20 17:02:12.379 D/AndroidRuntime( 3119): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 17:02:12.383 I/AndroidRuntime( 3119): Using default boot image
-J5L 12-20 17:02:12.383 I/AndroidRuntime( 3119): Leaving lock profiling enabled
-J5L 12-20 17:02:12.469 D/AndroidRuntime( 3119): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 17:02:13.487 D/AndroidRuntime( 3119): Shutting down VM
-J5L 12-20 17:02:22.532 D/AndroidRuntime( 3232): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 17:02:22.536 I/AndroidRuntime( 3232): Using default boot image
-J5L 12-20 17:02:22.536 I/AndroidRuntime( 3232): Leaving lock profiling enabled
-J5L 12-20 17:02:22.620 D/AndroidRuntime( 3232): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 17:02:23.638 D/AndroidRuntime( 3232): Shutting down VM
-J5L 12-20 17:02:40.774 D/AndroidRuntime( 3315): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 17:02:40.777 I/AndroidRuntime( 3315): Using default boot image
-J5L 12-20 17:02:40.777 I/AndroidRuntime( 3315): Leaving lock profiling enabled
-J5L 12-20 17:02:40.861 D/AndroidRuntime( 3315): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 17:02:41.880 D/AndroidRuntime( 3315): Shutting down VM
-J5L 12-20 17:02:45.807 D/AndroidRuntime( 3336): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-J5L 12-20 17:02:45.810 I/AndroidRuntime( 3336): Using default boot image
-J5L 12-20 17:02:45.811 I/AndroidRuntime( 3336): Leaving lock profiling enabled
-J5L 12-20 17:02:45.894 D/AndroidRuntime( 3336): Calling main entry com.android.commands.uiautomator.Launcher
-J5L 12-20 17:02:46.915 D/AndroidRuntime( 3336): Shutting down VM
-SHOT J5-list-after-uninstall bytes=52301
-J5-IN-LIST NO
-J5F 12-20 17:00:38.512 E/PackageSettings(  232): Failed to get SELinux context for /data/system/packages.list
-J5F 12-20 17:00:38.512 E/PackageSettings(  232): Failed to set packages.list SELinux context
-J5F 12-20 17:02:16.531 W/BootstrapClass( 3182): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
-J5F 12-20 17:02:16.531 W/BootstrapClass( 3182): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
-J5F 12-20 17:02:16.533 D/vaultx-codec( 3182): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-J5F 12-20 17:02:16.533 D/vaultx-codec( 3182): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
-J5F 12-20 17:02:16.533 D/vaultx-crash( 3182): crash handler installed
-J5F 12-20 17:02:16.607 D/BlackBoxCore( 3182): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@fbd3691
-J5F 12-20 17:02:16.611 D/BlackBoxCore( 3163): getService: activity_manager, android.os.BinderProxy@3298eca
-J5F 12-20 17:02:16.611 D/BlackBoxCore( 3163): getService: job_manager, android.os.BinderProxy@c6f883b
-J5F 12-20 17:02:16.611 D/BlackBoxCore( 3163): getService: package_manager, android.os.BinderProxy@fa12b58
-J5F 12-20 17:02:16.611 D/BlackBoxCore( 3163): getService: storage_manager, android.os.BinderProxy@e474b1
-J5F 12-20 17:02:16.612 D/BlackBoxCore( 3163): getService: user_manager, android.os.BinderProxy@eb9cd96
-J5F 12-20 17:02:16.612 D/BlackBoxCore( 3163): getService: xposed_manager, android.os.BinderProxy@9c46d17
-J5F 12-20 17:02:16.612 D/BlackBoxCore( 3163): getService: account_manager, android.os.BinderProxy@8a9a504
-J5F 12-20 17:02:16.612 D/BlackBoxCore( 3163): getService: location_manager, android.os.BinderProxy@59aaaed
-J5F 12-20 17:02:16.612 D/BlackBoxCore( 3163): getService: notification_manager, android.os.BinderProxy@33d2d22
-J5: app missing from the vault list after uninstalling the original
+J5-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+J5-vault-apks /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/junit.apk ; /data/user/0/top.niunaijun.blackboxa32.v2/blackbox/cache/empty.apk
+J5L 12-20 17:20:21.090 D/AndroidRuntime( 3613): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 17:20:21.093 I/AndroidRuntime( 3613): Using default boot image
+J5L 12-20 17:20:21.093 I/AndroidRuntime( 3613): Leaving lock profiling enabled
+J5L 12-20 17:20:21.171 D/AndroidRuntime( 3613): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 17:20:22.189 D/AndroidRuntime( 3613): Shutting down VM
+J5L 12-20 17:20:26.099 D/AndroidRuntime( 3634): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 17:20:26.102 I/AndroidRuntime( 3634): Using default boot image
+J5L 12-20 17:20:26.102 I/AndroidRuntime( 3634): Leaving lock profiling enabled
+J5L 12-20 17:20:26.178 D/AndroidRuntime( 3634): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 17:20:27.198 D/AndroidRuntime( 3634): Shutting down VM
+J5L 12-20 17:20:34.131 D/AndroidRuntime( 3670): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 17:20:34.134 I/AndroidRuntime( 3670): Using default boot image
+J5L 12-20 17:20:34.134 I/AndroidRuntime( 3670): Leaving lock profiling enabled
+J5L 12-20 17:20:34.212 D/AndroidRuntime( 3670): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 17:20:35.229 D/AndroidRuntime( 3670): Shutting down VM
+J5L 12-20 17:20:46.327 D/AndroidRuntime( 3805): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 17:20:46.330 I/AndroidRuntime( 3805): Using default boot image
+J5L 12-20 17:20:46.330 I/AndroidRuntime( 3805): Leaving lock profiling enabled
+J5L 12-20 17:20:46.407 D/AndroidRuntime( 3805): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 17:20:47.425 D/AndroidRuntime( 3805): Shutting down VM
+J5L 12-20 17:21:04.537 D/AndroidRuntime( 3889): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 17:21:04.541 I/AndroidRuntime( 3889): Using default boot image
+J5L 12-20 17:21:04.541 I/AndroidRuntime( 3889): Leaving lock profiling enabled
+J5L 12-20 17:21:04.617 D/AndroidRuntime( 3889): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 17:21:05.634 D/AndroidRuntime( 3889): Shutting down VM
+J5L 12-20 17:21:09.543 D/AndroidRuntime( 3910): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5L 12-20 17:21:09.546 I/AndroidRuntime( 3910): Using default boot image
+J5L 12-20 17:21:09.546 I/AndroidRuntime( 3910): Leaving lock profiling enabled
+J5L 12-20 17:21:09.624 D/AndroidRuntime( 3910): Calling main entry com.android.commands.uiautomator.Launcher
+J5L 12-20 17:21:10.639 D/AndroidRuntime( 3910): Shutting down VM
+SHOT J5-list-after-uninstall bytes=37484
+J5-IN-LIST YES
+J5F 12-20 17:19:42.653 W/SettingsProvider(  230): call() with invalid method: 
+J5F 12-20 17:19:42.746 W/SettingsProvider(  230): call() with invalid method: 
+J5F 12-20 17:20:28.122 I/ActivityTaskManager(  230): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J5F 12-20 17:20:28.264 D/CoreBackPreview(  230): Window{7fa3213 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J5F 12-20 17:20:28.337 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +214ms
+J5F 12-20 17:20:36.725 D/CoreBackPreview(  230): Window{7fa3213 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J5F 12-20 17:20:36.725 W/InputManager-JNI(  230): Input channel object '7fa3213 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J5F 12-20 17:20:38.124 E/PackageSettings(  230): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 17:20:38.124 E/PackageSettings(  230): Failed to set packages.list SELinux context
+J5F 12-20 17:20:40.314 W/BootstrapClass( 3761): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5F 12-20 17:20:40.314 W/BootstrapClass( 3761): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5F 12-20 17:20:40.315 D/vaultx-codec( 3761): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5F 12-20 17:20:40.315 D/vaultx-codec( 3761): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5F 12-20 17:20:40.315 D/vaultx-crash( 3761): crash handler installed
+J5F 12-20 17:20:40.383 D/Settings( 3761): loaded Package: probe.codec
+J5F 12-20 17:20:40.385 D/BlackBoxCore( 3761): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@aea0daf
+J5F 12-20 17:20:40.387 D/BlackBoxCore( 3742): getService: activity_manager, android.os.BinderProxy@ce63a8a
+J5F 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: job_manager, android.os.BinderProxy@49928fb
+J5F 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: package_manager, android.os.BinderProxy@cd51d18
+J5F 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: storage_manager, android.os.BinderProxy@e2ae371
+J5F 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: user_manager, android.os.BinderProxy@3f57556
+J5F 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: xposed_manager, android.os.BinderProxy@fc759d7
+J5F 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: account_manager, android.os.BinderProxy@88af2c4
+J5F 12-20 17:20:40.389 D/BlackBoxCore( 3742): getService: location_manager, android.os.BinderProxy@b945ad
+J5F 12-20 17:20:40.389 D/BlackBoxCore( 3742): getService: notification_manager, android.os.BinderProxy@2eb90e2
+J5F 12-20 17:20:48.126 E/PackageSettings(  230): Failed to get SELinux context for /data/system/packages.list
+J5F 12-20 17:20:48.126 E/PackageSettings(  230): Failed to set packages.list SELinux context
+TAP J5-launch 89,308
+---- UI J5-pin ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+J5-pin-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+J5-pin-edit none
+J5-opened NO
+J5LAUNCHL 12-20 17:19:42.653 W/SettingsProvider(  230): call() with invalid method: 
+J5LAUNCHL 12-20 17:19:42.746 W/SettingsProvider(  230): call() with invalid method: 
+J5LAUNCHL 12-20 17:20:28.122 I/ActivityTaskManager(  230): START u0 {cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity} from uid 10077
+J5LAUNCHL 12-20 17:20:28.264 D/CoreBackPreview(  230): Window{7fa3213 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback OnBackInvokedCall
+J5LAUNCHL 12-20 17:20:28.337 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity: +214ms
+J5LAUNCHL 12-20 17:20:36.725 D/CoreBackPreview(  230): Window{7fa3213 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity}: Setting back callback null
+J5LAUNCHL 12-20 17:20:36.725 W/InputManager-JNI(  230): Input channel object '7fa3213 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.vault.VaultSettingsActivity (client)' was disposed witho
+J5LAUNCHL 12-20 17:20:38.124 E/PackageSettings(  230): Failed to get SELinux context for /data/system/packages.list
+J5LAUNCHL 12-20 17:20:38.124 E/PackageSettings(  230): Failed to set packages.list SELinux context
+J5LAUNCHL 12-20 17:20:40.314 W/BootstrapClass( 3761): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHL 12-20 17:20:40.314 W/BootstrapClass( 3761): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHL 12-20 17:20:40.315 D/vaultx-codec( 3761): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 17:20:40.315 D/vaultx-codec( 3761): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 17:20:40.383 D/Settings( 3761): loaded Package: probe.codec
+J5LAUNCHL 12-20 17:20:40.385 D/BlackBoxCore( 3761): getService: package_manager, top.niunaijun.blackbox.core.system.pm.BPackageManagerService@aea0daf
+J5LAUNCHL 12-20 17:20:40.387 D/BlackBoxCore( 3742): getService: activity_manager, android.os.BinderProxy@ce63a8a
+J5LAUNCHL 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: job_manager, android.os.BinderProxy@49928fb
+J5LAUNCHL 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: package_manager, android.os.BinderProxy@cd51d18
+J5LAUNCHL 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: storage_manager, android.os.BinderProxy@e2ae371
+J5LAUNCHL 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: user_manager, android.os.BinderProxy@3f57556
+J5LAUNCHL 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: xposed_manager, android.os.BinderProxy@fc759d7
+J5LAUNCHL 12-20 17:20:40.388 D/BlackBoxCore( 3742): getService: account_manager, android.os.BinderProxy@88af2c4
+J5LAUNCHL 12-20 17:20:40.389 D/BlackBoxCore( 3742): getService: location_manager, android.os.BinderProxy@b945ad
+J5LAUNCHL 12-20 17:20:40.389 D/BlackBoxCore( 3742): getService: notification_manager, android.os.BinderProxy@2eb90e2
+J5LAUNCHL 12-20 17:20:48.126 E/PackageSettings(  230): Failed to get SELinux context for /data/system/packages.list
+J5LAUNCHL 12-20 17:20:48.126 E/PackageSettings(  230): Failed to set packages.list SELinux context
+J5LAUNCHL 12-20 17:21:11.698 D/vaultx-launch( 3742): launchApk pkg=probe.codec
+J5LAUNCHL 12-20 17:21:11.700 D/vaultx-launch( 3742): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J5LAUNCHL 12-20 17:21:11.740 W/BootstrapClass( 3955): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHL 12-20 17:21:11.740 W/BootstrapClass( 3955): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHL 12-20 17:21:11.742 D/vaultx-codec( 3955): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 17:21:11.742 D/vaultx-codec( 3955): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 17:21:11.804 W/SettingsProvider(  230): call() with invalid method: 
+J5LAUNCHL 12-20 17:21:11.805 D/BlackBoxCore( 3955): getService: activity_manager, android.os.BinderProxy@78734d8
+J5LAUNCHL 12-20 17:21:11.805 D/BlackBoxCore( 3955): getService: job_manager, android.os.BinderProxy@dbb8031
+J5LAUNCHL 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: package_manager, android.os.BinderProxy@cab316
+J5LAUNCHL 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: storage_manager, android.os.BinderProxy@1e32497
+J5LAUNCHL 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: user_manager, android.os.BinderProxy@6a6c684
+J5LAUNCHL 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: xposed_manager, android.os.BinderProxy@396ee6d
+J5LAUNCHL 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: account_manager, android.os.BinderProxy@936eaa2
+J5LAUNCHL 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: location_manager, android.os.BinderProxy@32b7333
+J5LAUNCHL 12-20 17:21:11.807 D/BlackBoxCore( 3955): getService: notification_manager, android.os.BinderProxy@30bc6f0
+J5LAUNCHL 12-20 17:21:11.874 D/Pine    ( 3955): Hooking method public static java.lang.String android.provider.Settings$Secure.getString(android.content.ContentResolver,java.lang.String) with callback
+J5LAUNCHL 12-20 17:21:11.874 D/BlackBoxLoader( 3955): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J5LAUNCHL 12-20 17:21:11.876 D/vaultx-codec( 3955): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@260845402 parent=java.lang.BootClassLoader@74502678
+J5LAUNCHL 12-20 17:21:11.877 D/vaultx-codec( 3955): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHL 12-20 17:21:11.877 D/vaultx-codec( 3955): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHL 12-20 17:21:11.878 D/vaultx-codec( 3955): injected into probe.codec: +1 element(s), now 2
+J5LAUNCHL 12-20 17:21:11.878 D/vaultx-codec( 3955): verify probe.codec: Hex loadable=true
+J5LAUNCHL 12-20 17:21:11.878 D/vaultx-codec( 3955): context loader for probe.codec=dalvik.system.PathClassLoader@19114492 hexLoadable=true
+J5LAUNCHL 12-20 17:21:11.880 D/vaultx-codec( 3955): appLoader=dalvik.system.PathClassLoader@260845402 injected=dalvik.system.PathClassLoader@260845402 same=true hexLoadable=true
+J5LAUNCHL 12-20 17:21:11.881 W/SettingsProvider(  230): call() with invalid method: 
+J5LAUNCHL 12-20 17:21:11.881 D/BlackBoxLoader( 3955): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHL 12-20 17:21:11.881 D/BlackBoxLoader( 3955): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 17:20:40.389 D/BlackBoxCore( 3742): getService: location_manager, android.os.BinderProxy@b945ad
+J5LAUNCHF 12-20 17:20:40.389 D/BlackBoxCore( 3742): getService: notification_manager, android.os.BinderProxy@2eb90e2
+J5LAUNCHF 12-20 17:20:46.327 D/AndroidRuntime( 3805): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 17:20:46.330 I/AndroidRuntime( 3805): Using default boot image
+J5LAUNCHF 12-20 17:20:46.330 I/AndroidRuntime( 3805): Leaving lock profiling enabled
+J5LAUNCHF 12-20 17:20:46.407 D/AndroidRuntime( 3805): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 17:20:47.425 D/AndroidRuntime( 3805): Shutting down VM
+J5LAUNCHF 12-20 17:21:00.530 E/PackageManagerCompat( 3761): native libs extracted for probe.codec
+J5LAUNCHF 12-20 17:21:04.537 D/AndroidRuntime( 3889): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 17:21:04.541 I/AndroidRuntime( 3889): Using default boot image
+J5LAUNCHF 12-20 17:21:04.541 I/AndroidRuntime( 3889): Leaving lock profiling enabled
+J5LAUNCHF 12-20 17:21:04.617 D/AndroidRuntime( 3889): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 17:21:05.634 D/AndroidRuntime( 3889): Shutting down VM
+J5LAUNCHF 12-20 17:21:09.543 D/AndroidRuntime( 3910): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 17:21:09.546 I/AndroidRuntime( 3910): Using default boot image
+J5LAUNCHF 12-20 17:21:09.546 I/AndroidRuntime( 3910): Leaving lock profiling enabled
+J5LAUNCHF 12-20 17:21:09.624 D/AndroidRuntime( 3910): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 17:21:10.639 D/AndroidRuntime( 3910): Shutting down VM
+J5LAUNCHF 12-20 17:21:11.698 D/vaultx-launch( 3742): launchApk pkg=probe.codec
+J5LAUNCHF 12-20 17:21:11.700 D/vaultx-launch( 3742): launch intent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=probe.codec cmp=probe.codec/probe.P
+J5LAUNCHF 12-20 17:21:11.700 I/ActivityTaskManager(  230): START u0 {flg=0x10000000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (has extras)} from uid 10077
+J5LAUNCHF 12-20 17:21:11.713 D/ActivityStack( 3761): startActivityLocked : ActivityInfo{6a6c684 probe.Probe}
+J5LAUNCHF 12-20 17:21:11.714 D/ActivityStack( 3761): BBX-TASK: new task for probe.codec component=probe.Probe process=probe.codec
+J5LAUNCHF 12-20 17:21:11.714 D/CoreBackPreview(  230): Window{bd5fc49 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCal
+J5LAUNCHF 12-20 17:21:11.715 D/BProcessManager( 3761): initProcess: probe.codec
+J5LAUNCHF 12-20 17:21:11.735 I/ActivityTaskManager(  230): Displayed top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity: +34ms
+J5LAUNCHF 12-20 17:21:11.740 W/BootstrapClass( 3955): 	at top.niunaijun.blackbox.BlackBoxCore.doAttachBaseContext(BlackBoxCore.java:125)
+J5LAUNCHF 12-20 17:21:11.740 W/BootstrapClass( 3955): 	at top.niunaijun.blackboxa.view.main.BlackBoxLoader.attachBaseContext(BlackBoxLoader.kt:102)
+J5LAUNCHF 12-20 17:21:11.742 D/vaultx-codec( 3955): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 17:21:11.742 D/vaultx-codec( 3955): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHF 12-20 17:21:11.742 D/vaultx-crash( 3955): crash handler installed
+J5LAUNCHF 12-20 17:21:11.805 D/ActivityStack( 3761): ActivityInfo{6a6c684 probe.Probe}, windowIsTranslucent: false
+J5LAUNCHF 12-20 17:21:11.805 D/BlackBoxCore( 3955): getService: activity_manager, android.os.BinderProxy@78734d8
+J5LAUNCHF 12-20 17:21:11.805 I/ActivityTaskManager(  230): START u0 {flg=0x18080000 cmp=top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0 (has extras)} from uid 10077
+J5LAUNCHF 12-20 17:21:11.805 D/BlackBoxCore( 3955): getService: job_manager, android.os.BinderProxy@dbb8031
+J5LAUNCHF 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: package_manager, android.os.BinderProxy@cab316
+J5LAUNCHF 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: storage_manager, android.os.BinderProxy@1e32497
+J5LAUNCHF 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: user_manager, android.os.BinderProxy@6a6c684
+J5LAUNCHF 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: xposed_manager, android.os.BinderProxy@396ee6d
+J5LAUNCHF 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: account_manager, android.os.BinderProxy@936eaa2
+J5LAUNCHF 12-20 17:21:11.806 D/BlackBoxCore( 3955): getService: location_manager, android.os.BinderProxy@32b7333
+J5LAUNCHF 12-20 17:21:11.807 D/BlackBoxCore( 3955): getService: notification_manager, android.os.BinderProxy@30bc6f0
+J5LAUNCHF 12-20 17:21:11.807 D/PackageManagerStub( 3955): BBX-HIDE: pm-host-filter top.niunaijun.blackboxa32.v2 (guest probe.codec)
+J5LAUNCHF 12-20 17:21:11.859 D/ProxyActivityRecord( 3955): create: token=79482692-8bb6-4834-91c1-ee8e13d66bcd stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 17:21:11.861 D/PackageManagerStub( 3955): BBX-HIDE: system-app flag for probe.codec
+J5LAUNCHF 12-20 17:21:11.868 E/StorageManagerService(  230): Couldn't find package to fixup app dir /storage/emulated/0/Android/data/probe.codec/cache
+J5LAUNCHF 12-20 17:21:11.868 E/StorageManagerService(  230): android.content.pm.PackageManager$NameNotFoundException: probe.codec
+J5LAUNCHF 12-20 17:21:11.869 D/IOCore  ( 3955): BBX-PRIV: storage-denied probe.codec
+J5LAUNCHF 12-20 17:21:11.873 D/DeviceSpoof( 3955): BBX-SPOOF: probe.codec#0 -> SM-A145F (a0202f74ecd64315)
+J5LAUNCHF 12-20 17:21:11.874 D/BlackBoxLoader( 3955): beforeCreateApplication: pkg probe.codec, processName probe.codec,userID:0
+J5LAUNCHF 12-20 17:21:11.875 W/ziparchive( 3955): Unable to open '/data/user/0/top.niunaijun.blackboxa32.v2/blackbox/data/app/probe.codec/base.dm': No such file or directory
+J5LAUNCHF 12-20 17:21:11.875 W/PackageManager(  230): Loading a package that does not exist for the calling user. package=probe.codec, user=0
+J5LAUNCHF 12-20 17:21:11.876 D/vaultx-codec( 3955): install pkg=probe.codec user=0 loader=dalvik.system.PathClassLoader@260845402 parent=java.lang.BootClassLoader@74502678
+J5LAUNCHF 12-20 17:21:11.877 D/vaultx-codec( 3955): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+J5LAUNCHF 12-20 17:21:11.877 D/vaultx-codec( 3955): codec dex ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+J5LAUNCHF 12-20 17:21:11.878 W/PackageManager(  230): Loading a package that does not exist for the calling user. package=probe.codec, user=0
+J5LAUNCHF 12-20 17:21:11.878 D/vaultx-codec( 3955): injected into probe.codec: +1 element(s), now 2
+J5LAUNCHF 12-20 17:21:11.878 D/vaultx-codec( 3955): verify probe.codec: Hex loadable=true
+J5LAUNCHF 12-20 17:21:11.878 D/vaultx-codec( 3955): context loader for probe.codec=dalvik.system.PathClassLoader@19114492 hexLoadable=true
+J5LAUNCHF 12-20 17:21:11.880 D/vaultx-codec( 3955): appLoader=dalvik.system.PathClassLoader@260845402 injected=dalvik.system.PathClassLoader@260845402 same=true hexLoadable=true
+J5LAUNCHF 12-20 17:21:11.881 D/BlackBoxLoader( 3955): beforeApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 17:21:11.881 D/BlackBoxLoader( 3955): afterApplicationOnCreate: pkg probe.codec, processName probe.codec
+J5LAUNCHF 12-20 17:21:11.882 D/ProxyActivityRecord( 3955): create: token=79482692-8bb6-4834-91c1-ee8e13d66bcd stashHit=true target=ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 17:21:11.883 D/ActivityStack( 3761): onActivityCreated : ComponentInfo{probe.codec/probe.Probe}
+J5LAUNCHF 12-20 17:21:11.885 I/ackboxa32.v2:p0( 3955): Rejecting re-init on previously-failed class java.lang.Class<probe.Probe>: java.lang.VerifyError: Verifier rejected class probe.Probe: void probe
+J5LAUNCHF 12-20 17:21:11.885 D/AndroidRuntime( 3955): Shutting down VM
+J5LAUNCHF 12-20 17:21:11.885 E/AndroidRuntime( 3955): FATAL EXCEPTION: main
+J5LAUNCHF 12-20 17:21:11.885 E/AndroidRuntime( 3955): Process: probe.codec, PID: 3955
+J5LAUNCHF 12-20 17:21:11.885 E/AndroidRuntime( 3955): java.lang.VerifyError: Verifier rejected class probe.Probe: void probe.Probe.onCreate(android.os.Bundle) failed to verify: void probe.Probe.onCrea
+J5LAUNCHF 12-20 17:21:11.893 D/vaultx-crash( 3955): crash saved to /data/user/0/top.niunaijun.blackboxa32.v2/files/crash/crash-20261220-172111.txt
+J5LAUNCHF 12-20 17:21:11.895 W/ActivityTaskManager(  230):   Force finishing activity top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0
+J5LAUNCHF 12-20 17:21:11.902 D/BProcessManager( 3761): App Died: probe.codec
+J5LAUNCHF 12-20 17:21:12.395 W/ActivityTaskManager(  230): Activity top resumed state loss timeout for ActivityRecord{395b6f1 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity
+J5LAUNCHF 12-20 17:21:12.524 D/CoreBackPreview(  230): Window{bd5fc49 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity}: Setting back callback null
+J5LAUNCHF 12-20 17:21:12.524 W/InputManager-JNI(  230): Input channel object 'bd5fc49 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.app.LauncherActivity (client)' was disposed without first bein
+J5LAUNCHF 12-20 17:21:17.767 D/AndroidRuntime( 3996): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+J5LAUNCHF 12-20 17:21:17.770 I/AndroidRuntime( 3996): Using default boot image
+J5LAUNCHF 12-20 17:21:17.770 I/AndroidRuntime( 3996): Leaving lock profiling enabled
+J5LAUNCHF 12-20 17:21:17.846 D/AndroidRuntime( 3996): Calling main entry com.android.commands.uiautomator.Launcher
+J5LAUNCHF 12-20 17:21:18.864 D/AndroidRuntime( 3996): Shutting down VM
+J5LAUNCHS     topResumedActivity=ActivityRecord{628aa96 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t11}
+SHOT J5-app bytes=37349
+---- UI J5-app ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+J5-app-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
+J5-HEX unknown
+J5-FOCUS mCurrentFocus=Window{a48ebed u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{628aa96 u0 top.niunaij
+J5-TOP     topResumedActivity=ActivityRecord{628aa96 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity} t11} 
 ---- UI W1-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
@@ -251,12 +729,12 @@ J5: app missing from the vault list after uninstalling the original
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W1-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W1-unlock-key-0 445,754
-TAP W1-unlock-key-1 445,754
-TAP W1-unlock-key-2 275,754
-TAP W1-unlock-key-3 275,918
+TAP W1-unlock-key-0 275,754
+TAP W1-unlock-key-1 275,590
+TAP W1-unlock-key-2 445,590
+TAP W1-unlock-key-3 105,754
 TAP W1-unlock-key-4 445,918
-TAP W1-unlock-key-5 275,1082
+TAP W1-unlock-key-5 275,918
 TAP W1-unlock-eq 615,1082
 W1-unlock-VAULT-OPEN YES
 ---- UI W1-list0 ----
@@ -265,9 +743,9 @@ W1-unlock-VAULT-OPEN YES
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-W1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
+W1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | TODO
 TAP W1-fab 616,1080
 ---- UI W1-picker ----
  ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
@@ -304,12 +782,12 @@ TAP W1-pick 416,501
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W1-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W1-reunlock-key-0 445,754
-TAP W1-reunlock-key-1 445,754
-TAP W1-reunlock-key-2 275,754
-TAP W1-reunlock-key-3 275,918
+TAP W1-reunlock-key-0 275,754
+TAP W1-reunlock-key-1 275,590
+TAP W1-reunlock-key-2 445,590
+TAP W1-reunlock-key-3 105,754
 TAP W1-reunlock-key-4 445,918
-TAP W1-reunlock-key-5 275,1082
+TAP W1-reunlock-key-5 275,918
 TAP W1-reunlock-eq 615,1082
 W1-reunlock-VAULT-OPEN YES
 ---- UI W1-list2 ----
@@ -318,169 +796,37 @@ W1-reunlock-VAULT-OPEN YES
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[70,292][110,325]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[250,292][290,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-W1-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | TODO
+W1-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | TODO
 W1-IN-LIST YES
-TAP W1-launch 90,308
-W1-opened NO
-SHOT W1-app bytes=29222
+TAP W1-launch 270,308
+W1-opened YES
+SHOT W1-app bytes=58644
 ---- UI W1-app ----
- TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
- TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
- TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
- TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
- ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[70,292][110,325]
- ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-W1-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | TODO
-W1-FOCUS mCurrentFocus=Window{db80b24 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{3c93651 u0 top.niunaij
-W1-s0-NOTFOUND continue
-W1-login-FIELD-NOTFOUND Mobile number or email|Phone number or email|Email
-W1-post-LOGBYTES full=395418 crash=11443
-SHOT W1-post-crash bytes=29222
-W1-post-CRASH 332-12-20 17:00:29.639 E/droid.bluetooth( 2500): [1220/170029.639365:ERROR:bta_sys_main.cc(171)] bta_sys_sendmsg: do_in_main_thread failed
-W1-post-CRASH 333-12-20 17:00:29.639 I/droid.bluetooth( 2500): [1220/170029.639376:INFO:le_scanning_manager.cc(387)] RegisterCallbacks in shim layer
-W1-post-CRASH 334-12-20 17:00:29.640 D/BtGatt.AdvertiseManager( 2500): advertise manager created
-W1-post-CRASH 335-12-20 17:00:29.640 D/CompatibilityChangeReporter( 2500): Compat change id reported: 160794467; UID 1002; state: ENABLED
-W1-post-CRASH 336-12-20 17:00:29.642 D/BtGatt.SyncManager( 2500): advertise manager created
-W1-post-CRASH 337-12-20 17:00:29.642 D/BtGatt.GattService( 2500): setGattService(): set to: com.android.bluetooth.gatt.GattService@b0819d9
-W1-post-CRASH 338-12-20 17:00:29.642 I/bt_stack_manager( 2500): packages/modules/Bluetooth/system/btif/src/stack_manager.cc:283 event_start_up_stack: event_start_up_stack is bringing up the stack
-W1-post-CRASH 339-12-20 17:00:29.643 I/bt_stack_manager( 2500): packages/modules/Bluetooth/system/btif/src/stack_manager.cc:287 event_start_up_stack: event_start_up_stack Gd shim module enabled
-W1-post-CRASH 340-12-20 17:00:29.643 I/bt_core_module( 2500): packages/modules/Bluetooth/system/btcore/src/module.cc:105 module_shut_down: module_shut_down Shutting down module "gd_idle_module"
-W1-post-CRASH 341-12-20 17:00:29.643 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:89 RemovePidFile: RemovePidFile - Deleted pid file /var/run/bluetooth/bluetooth0.pid
-W1-post-CRASH 342-12-20 17:00:29.643 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:111 StopAll: Stopping Handler of Module Storage Module
-W1-post-CRASH 343-12-20 17:00:29.643 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:114 StopAll: Stopping Module Storage Module
-W1-post-CRASH 344-12-20 17:00:29.645 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:111 StopAll: Stopping Handler of Module BluetoothCounterMetrics
-W1-post-CRASH 345-12-20 17:00:29.645 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:114 StopAll: Stopping Module BluetoothCounterMetrics
-W1-post-CRASH 346-12-20 17:00:29.645 I/BluetoothCounterMetrics( 2500): packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:95 DrainBufferedCounters: Draining buffered counters
-W1-post-CRASH 347-12-20 17:00:29.645 I/BluetoothCounterMetrics( 2500): packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:49 Stop: Counter metrics canceled
-W1-post-CRASH 348-12-20 17:00:29.646 I/BtGdWakelockNative( 2500): packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:122 CleanUp: Cleaning up native wake locks
-W1-post-CRASH 349-12-20 17:00:29.646 I/BtGdWakelockNative( 2500): packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:129 CleanUp: Unlink death recipient
-W1-post-CRASH 350-12-20 17:00:29.646 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:265 Stop: Stop Successfully shut down Gd stack
-W1-post-CRASH 351-12-20 17:00:29.646 I/bt_core_module( 2500): packages/modules/Bluetooth/system/btcore/src/module.cc:110 module_shut_down: module_shut_down Shutdown of module "gd_idle_module" completed
-W1-post-CRASH 352-12-20 17:00:29.646 E/bt_osi_alarm( 2500): packages/modules/Bluetooth/system/osi/src/alarm.cc:683 timer_create_internal: timer_create_internal unable to create timer with clock 9: Operation not sup
-W1-post-CRASH 353-12-20 17:00:29.646 E/bt_osi_alarm( 2500): packages/modules/Bluetooth/system/osi/src/alarm.cc:688 timer_create_internal: The kernel might not have support for timer_create(CLOCK_BOOTTIME_ALARM): ht
-W1-post-CRASH 354-12-20 17:00:29.646 E/bt_osi_alarm( 2500): packages/modules/Bluetooth/system/osi/src/alarm.cc:692 timer_create_internal: See following patches: https://git.kernel.org/cgit/linux/kernel/git/torvalds
-W1-post-CRASH 355-12-20 17:00:29.646 I/bt_osi_thread( 2500): packages/modules/Bluetooth/system/osi/src/thread.cc:210 run_thread: run_thread: thread id 2544, thread name alarm_default_ca started
-W1-post-CRASH 356-12-20 17:00:29.646 I/bt_osi_thread( 2500): packages/modules/Bluetooth/system/osi/src/thread.cc:210 run_thread: run_thread: thread id 2545, thread name alarm_dispatcher started
-W1-post-CRASH 357-12-20 17:00:29.647 I/bt_core_module( 2500): packages/modules/Bluetooth/system/btcore/src/module.cc:86 module_start_up: module_start_up Starting module "gd_shim_module"
-W1-post-CRASH 358-12-20 17:00:29.647 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:136 StartEverything: StartEverything Starting Gd stack
-W1-post-CRASH 359-12-20 17:00:29.647 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:214 Start: Start Starting Gd stack
-W1-post-CRASH 360-12-20 17:00:29.647 I/BtGdWakelockNative( 2500): packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:79 Initialize: Initializing native wake locks
-W1-post-CRASH 361-12-20 17:00:29.648 I/BluetoothCounterMetrics( 2500): packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:40 Start: Counter metrics initialized
-W1-post-CRASH 362-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:254 SnoopLogger: Snoop Logs disabled
-W1-post-CRASH 363-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:95 delete_btsnoop_files: Deleting logs if they exist
-W1-post-CRASH 364-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:101 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W1-post-CRASH 365-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:109 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W1-post-CRASH 366-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:95 delete_btsnoop_files: Deleting logs if they exist
-W1-post-CRASH 367-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:101 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W1-post-CRASH 368-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:109 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W1-post-CRASH 369-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:91 initialize_impl: initialize_impl
-W1-post-CRASH 370-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): StartTimer()
-W1-post-CRASH 371-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:201 operator(): No test channel yet: RegisterSendResponse called
-W1-post-CRASH 372-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): Listening on: 6111 (7)
-W1-post-CRASH 373-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): Listening on: 6211 (8)
-W1-post-CRASH 374-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): Listening on: 6311 (9)
-W1-post-CRASH 375-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:354 operator(): No test channel: RegisterSendResponse called
-W1-post-CRASH 376-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:362 SetUpTestChannel: Test channel SetUp() successful
-W1-post-CRASH 377-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:314 operator(): No HCI Response channel: RegisterSendResponse call
-W1-post-CRASH 378-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:327 operator(): No LinkLayer Response channel: RegisterSendRespons
-W1-post-CRASH 379-12-20 17:00:29.650 W/bluetooth( 2500): packages/modules/Bluetooth/system/gd/storage/storage_module.cc:172 Start: cannot load config at /data/misc/bluedroid/bt_config.conf, using backup at /data/mi
-W1-post-CRASH 380-12-20 17:00:29.650 W/bluetooth( 2500): packages/modules/Bluetooth/system/gd/storage/storage_module.cc:177 Start: cannot load backup config at /data/misc/bluedroid/bt_config.bak; creating new empty
-W1-post-CRASH 381---------- beginning of crash
-W1-post-CRASH 382:12-20 17:00:29.657 F/libc    ( 2404): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2549 (bluetooth@1.1-s), pid 2404 (bluetooth@1.1-s)
-W1-post-CRASH 383-12-20 17:00:29.664 I/crash_dump64( 2553): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
-W1-post-CRASH 384-12-20 17:00:29.665 I/tombstoned(   49): received crash request for pid 2549
-W1-post-CRASH 385-12-20 17:00:29.665 I/crash_dump64( 2553): performing dump of process 2404 (target tid = 2549)
-W1-post-CRASH 386-12-20 17:00:29.675 F/DEBUG   ( 2553): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-W1-post-CRASH 387-12-20 17:00:29.675 F/DEBUG   ( 2553): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
-W1-post-CRASH 388-12-20 17:00:29.675 F/DEBUG   ( 2553): Revision: '0'
-W1-post-CRASH 389-12-20 17:00:29.675 F/DEBUG   ( 2553): ABI: 'arm64'
-W1-post-CRASH 390-12-20 17:00:29.675 F/DEBUG   ( 2553): Timestamp: 2026-12-20 17:00:29.665687359+0000
-W1-post-CRASH 391-12-20 17:00:29.675 F/DEBUG   ( 2553): Process uptime: 3s
-W1-post-CRASH 392-12-20 17:00:29.675 F/DEBUG   ( 2553): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
-W1-post-CRASH 393-12-20 17:00:29.675 F/DEBUG   ( 2553): pid: 2404, tid: 2549, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
-W1-post-CRASH 394-12-20 17:00:29.675 F/DEBUG   ( 2553): uid: 1002
-W1-post-CRASH 395-12-20 17:00:29.675 F/DEBUG   ( 2553): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-W1-post-CRASH 396-12-20 17:00:29.675 F/DEBUG   ( 2553): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
-W1-post-CRASH 397-12-20 17:00:29.675 F/DEBUG   ( 2553): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-W1-post-CRASH 398-12-20 17:00:29.675 F/DEBUG   ( 2553):     x0  0000000000000000  x1  00000000000009f5  x2  0000000000000006  x3  0000f79faf3fb400
-W1-post-CRASH 399-12-20 17:00:29.675 F/DEBUG   ( 2553):     x4  0000803d353a5f41  x5  0000803d353a5f41  x6  0000803d353a5f41  x7  60364d595dff6a62
-W1-post-CRASH 400-12-20 17:00:29.675 F/DEBUG   ( 2553):     x8  00000000000000f0  x9  0000f7a241664a00  x10 0000000000000001  x11 0000f7a2416a2de4
-W1-post-CRASH 401-12-20 17:00:29.675 F/DEBUG   ( 2553):     x12 0000000000000000  x13 00000000002af770  x14 0000000000000000  x15 b400f7a08f40718e
-W1-post-CRASH 402-12-20 17:00:29.675 F/DEBUG   ( 2553):     x16 0000f7a241707d58  x17 0000f7a2416e4c70  x18 0000f79fae700000  x19 0000000000000964
-W1-post-CRASH 403-12-20 17:00:29.675 F/DEBUG   ( 2553):     x20 00000000000009f5  x21 00000000ffffffff  x22 0000f7a24570e010  x23 0000f7a2469775e0
-W1-post-CRASH 404-12-20 17:00:29.675 F/DEBUG   ( 2553):     x24 0000c59a38863618  x25 0000c59a388638d0  x26 0000f79faf3fc000  x27 0000c59a38863890
-W1-post-CRASH 405-12-20 17:00:29.675 F/DEBUG   ( 2553):     x28 0000000000000000  x29 0000f79faf3fb480
-W1-post-CRASH 406-12-20 17:00:29.675 F/DEBUG   ( 2553):     lr  0000f7a241694968  sp  0000f79faf3fb3e0  pc  0000f7a241694994  pst 0000000000001000
-W1-post-CRASH 407-12-20 17:00:29.675 F/DEBUG   ( 2553): backtrace:
-W1-post-CRASH 408-12-20 17:00:29.675 F/DEBUG   ( 2553):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W1-post-CRASH 409-12-20 17:00:29.675 F/DEBUG   ( 2553):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
-W1-post-CRASH 410-12-20 17:00:29.675 F/DEBUG   ( 2553):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
-W1-post-CRASH 411-12-20 17:00:29.675 F/DEBUG   ( 2553):       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520
-W1-post-CRASH 412-12-20 17:00:29.675 F/DEBUG   ( 2553):       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
-W1-post-CRASH 413-12-20 17:00:29.675 F/DEBUG   ( 2553):       #05 pc 0000000000001158  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+64) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
-W1-post-CRASH 414-12-20 17:00:29.675 F/DEBUG   ( 2553):       #06 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4da
-W1-post-CRASH 415-12-20 17:00:29.675 F/DEBUG   ( 2553):       #07 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+46
-W1-post-CRASH 416-12-20 17:00:29.675 F/DEBUG   ( 2553):       #08 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualMode
-W1-post-CRASH 417-12-20 17:00:29.675 F/DEBUG   ( 2553):       #09 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<st
-W1-post-CRASH 418-12-20 17:00:29.675 F/DEBUG   ( 2553):       #10 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim
-W1-post-CRASH 419-12-20 17:00:29.675 F/DEBUG   ( 2553):       #11 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (Bui
-W1-post-CRASH 420-12-20 17:00:29.675 F/DEBUG   ( 2553):       #12 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<
-W1-post-CRASH 421-12-20 17:00:29.675 F/DEBUG   ( 2553):       #13 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W1-post-CRASH 422-12-20 17:00:29.675 F/DEBUG   ( 2553):       #14 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W1-post-CRASH 423-12-20 17:00:29.676 W/NativeCrashListener(  232): Couldn't find ProcessRecord for pid 2404
-W1-post-CRASH 424-12-20 17:00:29.677 E/tombstoned(   49): Tombstone written to: tombstone_10
-W1-post-CRASH 425-12-20 17:00:29.677 E/NativeTombstoneManager(  232): Tombstone's UID (1002) not an app, ignoring
-W1-post-CRASH 426-12-20 17:00:29.677 E/NativeTombstoneManager(  232): Tombstone's UID (1002) not an app, ignoring
-W1-post-CRASH 427-12-20 17:00:29.751 E/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/hci_hal_android_hidl.cc:50 serviceDied: Bluetooth HAL service died!
-W1-post-CRASH 428-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:58 DumpStopWatchLog: =-----------------------------------=
-W1-post-CRASH 429-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:59 DumpStopWatchLog: bluetooth stopwatch log history:
-W1-post-CRASH 430-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:84 DumpStopWatchLog: 2026-12-20 17:00:29.649: initializationComplete: took 1 us
-W1-post-CRASH 431-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:87 DumpStopWatchLog: =-----------------------------------=
-W1-post-CRASH 432:12-20 17:00:29.751 F/libc    ( 2500): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2548 (HwBinder:2500_1), pid 2500 (droid.bluetooth)
-W1-post-CRASH 433-12-20 17:00:29.757 W/TransactionTracing(  107): Could not find layer handle 0xb400e41ff801f810
-W1-post-CRASH 434-12-20 17:00:29.757 W/TransactionTracing(  107): Could not find layer handle 0xb400e41ff801e670
-W1-post-CRASH 435-12-20 17:00:29.757 W/TransactionTracing(  107): Could not find layer handle 0xb400e41ff8020410
-W1-post-CRASH 436-12-20 17:00:29.781 I/crash_dump64( 2560): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
-W1-post-CRASH 437-12-20 17:00:29.781 I/tombstoned(   49): received crash request for pid 2548
-W1-post-CRASH 438-12-20 17:00:29.781 I/crash_dump64( 2560): performing dump of process 2500 (target tid = 2548)
-W1-post-CRASH 439-12-20 17:00:29.785 E/DEBUG   ( 2560): failed to read process info: failed to open /proc/2500
-W1-post-CRASH 440-12-20 17:00:29.904 F/DEBUG   ( 2560): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-W1-post-CRASH 441-12-20 17:00:29.904 F/DEBUG   ( 2560): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
-W1-post-CRASH 442-12-20 17:00:29.904 F/DEBUG   ( 2560): Revision: '0'
-W1-post-CRASH 443-12-20 17:00:29.904 F/DEBUG   ( 2560): ABI: 'arm64'
-W1-post-CRASH 444-12-20 17:00:29.904 F/DEBUG   ( 2560): Timestamp: 2026-12-20 17:00:29.785560924+0000
-W1-post-CRASH 445-12-20 17:00:29.904 F/DEBUG   ( 2560): Process uptime: 0s
-W1-post-CRASH 446-12-20 17:00:29.904 F/DEBUG   ( 2560): Cmdline: com.android.bluetooth
-W1-post-CRASH 447-12-20 17:00:29.904 F/DEBUG   ( 2560): pid: 2500, tid: 2548, name: HwBinder:2500_1  >>> com.android.bluetooth <<<
-W1-post-CRASH 448-12-20 17:00:29.904 F/DEBUG   ( 2560): uid: 1002
-W1-post-CRASH 449-12-20 17:00:29.904 F/DEBUG   ( 2560): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-W1-post-CRASH 450-12-20 17:00:29.904 F/DEBUG   ( 2560): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
-W1-post-CRASH 451-12-20 17:00:29.904 F/DEBUG   ( 2560): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-W1-post-CRASH 452-12-20 17:00:29.904 F/DEBUG   ( 2560):     x0  0000000000000000  x1  00000000000009f4  x2  0000000000000006  x3  0000f97dc7e03770
-W1-post-CRASH 453-12-20 17:00:29.904 F/DEBUG   ( 2560):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
-W1-post-CRASH 454-12-20 17:00:29.904 F/DEBUG   ( 2560):     x8  00000000000000f0  x9  0000f98109160a00  x10 0000000000000001  x11 0000f9810919ede4
-W1-post-CRASH 455-12-20 17:00:29.904 F/DEBUG   ( 2560):     x12 0000f97dc7e01ea0  x13 0000000000000075  x14 0000f97dc7e031e8  x15 0000000000000000
-W1-post-CRASH 456-12-20 17:00:29.904 F/DEBUG   ( 2560):     x16 0000f98109203d58  x17 0000f981091e0c70  x18 0000f97db69b6008  x19 00000000000009c4
-W1-post-CRASH 457-12-20 17:00:29.904 F/DEBUG   ( 2560):     x20 00000000000009f4  x21 00000000ffffffff  x22 0000000000000000  x23 0000f97dc7e04000
-W1-post-CRASH 458-12-20 17:00:29.904 F/DEBUG   ( 2560):     x24 0000f97dc7e03980  x25 0000f97dc7e03cb0  x26 0000f97dc7e03ff8  x27 00000000000fc000
-W1-post-CRASH 459-12-20 17:00:29.904 F/DEBUG   ( 2560):     x28 00000000000fe000  x29 0000f97dc7e037f0
-W1-post-CRASH 460-12-20 17:00:29.904 F/DEBUG   ( 2560):     lr  0000f98109190968  sp  0000f97dc7e03750  pc  0000f98109190994  pst 0000000000001000
-W1-post-CRASH 461-12-20 17:00:29.904 F/DEBUG   ( 2560): backtrace:
-W1-post-CRASH 462-12-20 17:00:29.904 F/DEBUG   ( 2560):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W1-post-CRASH 463-12-20 17:00:29.904 F/DEBUG   ( 2560):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(u
-W1-post-CRASH 464-12-20 17:00:29.904 F/DEBUG   ( 2560):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder
-W1-post-CRASH 465-12-20 17:00:29.904 F/DEBUG   ( 2560):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136
-W1-post-CRASH 466-12-20 17:00:29.904 F/DEBUG   ( 2560):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
-W1-post-CRASH 467-12-20 17:00:29.904 F/DEBUG   ( 2560):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57
-W1-post-CRASH 468-12-20 17:00:29.904 F/DEBUG   ( 2560):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257db
-W1-post-CRASH 469-12-20 17:00:29.904 F/DEBUG   ( 2560):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc5
-W1-post-CRASH 470-12-20 17:00:29.904 F/DEBUG   ( 2560):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
-W1-post-CRASH 471-12-20 17:00:29.904 F/DEBUG   ( 2560):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
-W1-post-CRASH 472-12-20 17:00:29.904 F/DEBUG   ( 2560):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W1-post-CRASH YES
+ View text='Meta Terms and Privacy Policy' desc='Meta Terms and Privacy Policy' id='' click=false bounds=[32,72][688,200]
+ View text='By continuing, you agree to the Meta Terms and Privacy Polic' desc='By continuing, you agree to the Meta Ter' id='' click=false bounds=[32,200][688,370]
+ Button text='Meta Terms' desc='Meta Terms' id='' click=true bounds=[462,214][630,251]
+ Button text='Privacy Policy' desc='Privacy Policy' id='' click=true bounds=[91,251][289,288]
+ Button text='Learn more' desc='Learn more' id='' click=true bounds=[312,325][472,362]
+ Button text='' desc='Continue' id='' click=true bounds=[32,1080][688,1152]
+ View text='Continue' desc='Continue' id='' click=false bounds=[299,1095][421,1137]
+W1-TEXT Meta Terms and Privacy Policy | By continuing, you agree to the Meta Terms and Privacy Policy. Meta uses a service that is preinstalled to auto-update apps, which you can turn off at any time. Learn more | Meta Terms | Privacy Policy | Learn more | Continue | Continue
+W1-FOCUS mCurrentFocus=Window{c11c6d1 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{6cc4002 u0 top.niunaijun.blackboxa32.v2/top.niuna
+TAP W1-s0 360,1116
+SHOT W1-s0 bytes=56160
+W1-s0-TEXT Select language, English (US) | English (US) | Facebook Lite from Meta | Mobile number or email | Password | Log in | Log in | Forgot password? | Forgot password? | Create new account | Create new account
+W1-s0-FOCUS mCurrentFocus=Window{c11c6d1 u0 com.facebook.lite/com.facebook.lite.MainActivity}   mFocusedApp=ActivityRecord{6cc4002 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t1
+W1-s0-LOGBYTES full=28577 crash=0
+W1-s0-CRASH NO
+TAP W1-login-field 222,458
+SHOT W1-login-typed bytes=74681
+W1-login-TYPED-TEXT Mobile number or email | uuuuy5283@gmail.com | Clear Mobile number or email text | Password | Log in | Log in | Forgot password? | Forgot password?
+W1-login-typed-LOGBYTES full=49792 crash=0
+W1-login-typed-CRASH NO
+W1-post-LOGBYTES full=49792 crash=0
+W1-post-CRASH NO
 ---- UI W2-unlock-calc ----
  TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
  Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
@@ -504,12 +850,12 @@ W1-post-CRASH YES
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W2-unlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W2-unlock-key-0 445,754
-TAP W2-unlock-key-1 445,754
-TAP W2-unlock-key-2 275,754
-TAP W2-unlock-key-3 275,918
+TAP W2-unlock-key-0 275,754
+TAP W2-unlock-key-1 275,590
+TAP W2-unlock-key-2 445,590
+TAP W2-unlock-key-3 105,754
 TAP W2-unlock-key-4 445,918
-TAP W2-unlock-key-5 275,1082
+TAP W2-unlock-key-5 275,918
 TAP W2-unlock-eq 615,1082
 W2-unlock-VAULT-OPEN YES
 ---- UI W2-list0 ----
@@ -518,9 +864,10 @@ W2-unlock-VAULT-OPEN YES
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[70,292][110,325]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[250,292][290,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-W2-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | TODO
+W2-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | TODO
 TAP W2-fab 616,1080
 ---- UI W2-picker ----
  ImageButton text='' desc='Navigate up' id='' click=true bounds=[0,48][112,160]
@@ -557,12 +904,12 @@ TAP W2-pick 416,373
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 W2-reunlock-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP W2-reunlock-key-0 445,754
-TAP W2-reunlock-key-1 445,754
-TAP W2-reunlock-key-2 275,754
-TAP W2-reunlock-key-3 275,918
+TAP W2-reunlock-key-0 275,754
+TAP W2-reunlock-key-1 275,590
+TAP W2-reunlock-key-2 445,590
+TAP W2-reunlock-key-3 105,754
 TAP W2-reunlock-key-4 445,918
-TAP W2-reunlock-key-5 275,1082
+TAP W2-reunlock-key-5 275,918
 TAP W2-reunlock-eq 615,1082
 W2-reunlock-VAULT-OPEN YES
 ---- UI W2-list2 ----
@@ -571,172 +918,37 @@ W2-reunlock-VAULT-OPEN YES
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[70,292][110,325]
- TextView text='WhatsApp' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[215,292][324,325]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[250,292][290,325]
+ TextView text='WhatsApp' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[395,292][504,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-W2-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | WhatsApp | TODO
+W2-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | TODO
 W2-IN-LIST YES
-TAP W2-launch 269,308
-W2-opened NO
-SHOT W2-app bytes=37825
+TAP W2-launch 449,308
+W2-opened YES
+SHOT W2-app bytes=112446
 ---- UI W2-app ----
- TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
- TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
- TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
- TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
- ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[70,292][110,325]
- TextView text='WhatsApp' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[215,292][324,325]
- ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-W2-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | WhatsApp | TODO
-W2-FOCUS mCurrentFocus=Window{63fac13 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackboxa.view.main.MainActivity}   mFocusedApp=ActivityRecord{f4c87e4 u0 top.niunaij
-W2-s0-NOTFOUND ok
-W2-s1-NOTFOUND agree
+ TextView text='Alert' desc='' id='com.whatsapp:id/alertTitle' click=false bounds=[114,441][216,506]
+ TextView text='You have a custom ROM installed. Custom ROMs can cause probl' desc='' id='android:id/message' click=false bounds=[66,538][654,675]
+ Button text='OK' desc='' id='android:id/button2' click=true bounds=[282,703][410,799]
+ Button text='More info' desc='' id='android:id/button1' click=true bounds=[410,703][606,799]
+W2-TEXT Alert | You have a custom ROM installed. Custom ROMs can cause problems with WhatsApp and are unsupported by our customer service team. | OK | More info
+W2-FOCUS mCurrentFocus=Window{2a8544f u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{2ccfa8a u0 top.niunaijun.blackboxa32.v2/top.niunai
+TAP W2-s0 346,751
+SHOT W2-s0 bytes=103647
+W2-s0-TEXT Welcome to WhatsApp | Read our Privacy Policy. Tap "Agree and continue" to accept the Terms of Service. WhatsApp will verify your account and may send account-related SMS messages. Learn more | Privacy Policy | Terms of Service | Learn more | English | Agree and continue | More options | Accessibility
+W2-s0-FOCUS mCurrentFocus=Window{dd9d689 u0 com.whatsapp/com.whatsapp.registration.app.EULA}   mFocusedApp=ActivityRecord{2ccfa8a u0 top.niunaijun.blackboxa32.v2/top.niunaijun.blackbox.proxy.ProxyActivity$P0} t16
+W2-s0-LOGBYTES full=7876 crash=0
+W2-s0-CRASH NO
+TAP W2-s1 360,1178
+SHOT W2-s1 bytes=91362
+W2-s1-TEXT Log into WhatsApp | Scan the QR code to link this device to an existing WhatsApp account. Learn more | 1. | Open WhatsApp on your phone | 2. | On Android tap Menu ‌ · On iPhone go to Settings | 3. | Tap Linked devices, then Link a device | 4. | Scan the QR code to confirm | 5. | Keep both apps open while your chats load | QR code | More options
+W2-s1-FOCUS mCurrentFocus=Window{2eda95d u0 com.whatsapp/com.whatsapp.companionmode.registration.ui.RegisterAsCompanionActivity}   mFocusedApp=ActivityRecord{8c14846 u0 top.niunaijun.blackboxa32.v2/top.niunaijun.
+W2-s1-LOGBYTES full=19787 crash=0
+W2-s1-CRASH NO
 W2-phone-FIELD-NOTFOUND registration_phone|Phone number|Enter your phone number
-W2-post-LOGBYTES full=542483 crash=11443
-SHOT W2-post-crash bytes=37825
-W2-post-CRASH 332-12-20 17:00:29.639 E/droid.bluetooth( 2500): [1220/170029.639365:ERROR:bta_sys_main.cc(171)] bta_sys_sendmsg: do_in_main_thread failed
-W2-post-CRASH 333-12-20 17:00:29.639 I/droid.bluetooth( 2500): [1220/170029.639376:INFO:le_scanning_manager.cc(387)] RegisterCallbacks in shim layer
-W2-post-CRASH 334-12-20 17:00:29.640 D/BtGatt.AdvertiseManager( 2500): advertise manager created
-W2-post-CRASH 335-12-20 17:00:29.640 D/CompatibilityChangeReporter( 2500): Compat change id reported: 160794467; UID 1002; state: ENABLED
-W2-post-CRASH 336-12-20 17:00:29.642 D/BtGatt.SyncManager( 2500): advertise manager created
-W2-post-CRASH 337-12-20 17:00:29.642 D/BtGatt.GattService( 2500): setGattService(): set to: com.android.bluetooth.gatt.GattService@b0819d9
-W2-post-CRASH 338-12-20 17:00:29.642 I/bt_stack_manager( 2500): packages/modules/Bluetooth/system/btif/src/stack_manager.cc:283 event_start_up_stack: event_start_up_stack is bringing up the stack
-W2-post-CRASH 339-12-20 17:00:29.643 I/bt_stack_manager( 2500): packages/modules/Bluetooth/system/btif/src/stack_manager.cc:287 event_start_up_stack: event_start_up_stack Gd shim module enabled
-W2-post-CRASH 340-12-20 17:00:29.643 I/bt_core_module( 2500): packages/modules/Bluetooth/system/btcore/src/module.cc:105 module_shut_down: module_shut_down Shutting down module "gd_idle_module"
-W2-post-CRASH 341-12-20 17:00:29.643 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:89 RemovePidFile: RemovePidFile - Deleted pid file /var/run/bluetooth/bluetooth0.pid
-W2-post-CRASH 342-12-20 17:00:29.643 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:111 StopAll: Stopping Handler of Module Storage Module
-W2-post-CRASH 343-12-20 17:00:29.643 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:114 StopAll: Stopping Module Storage Module
-W2-post-CRASH 344-12-20 17:00:29.645 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:111 StopAll: Stopping Handler of Module BluetoothCounterMetrics
-W2-post-CRASH 345-12-20 17:00:29.645 I/BtGdModule( 2500): packages/modules/Bluetooth/system/gd/module.cc:114 StopAll: Stopping Module BluetoothCounterMetrics
-W2-post-CRASH 346-12-20 17:00:29.645 I/BluetoothCounterMetrics( 2500): packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:95 DrainBufferedCounters: Draining buffered counters
-W2-post-CRASH 347-12-20 17:00:29.645 I/BluetoothCounterMetrics( 2500): packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:49 Stop: Counter metrics canceled
-W2-post-CRASH 348-12-20 17:00:29.646 I/BtGdWakelockNative( 2500): packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:122 CleanUp: Cleaning up native wake locks
-W2-post-CRASH 349-12-20 17:00:29.646 I/BtGdWakelockNative( 2500): packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:129 CleanUp: Unlink death recipient
-W2-post-CRASH 350-12-20 17:00:29.646 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:265 Stop: Stop Successfully shut down Gd stack
-W2-post-CRASH 351-12-20 17:00:29.646 I/bt_core_module( 2500): packages/modules/Bluetooth/system/btcore/src/module.cc:110 module_shut_down: module_shut_down Shutdown of module "gd_idle_module" completed
-W2-post-CRASH 352-12-20 17:00:29.646 E/bt_osi_alarm( 2500): packages/modules/Bluetooth/system/osi/src/alarm.cc:683 timer_create_internal: timer_create_internal unable to create timer with clock 9: Operation not sup
-W2-post-CRASH 353-12-20 17:00:29.646 E/bt_osi_alarm( 2500): packages/modules/Bluetooth/system/osi/src/alarm.cc:688 timer_create_internal: The kernel might not have support for timer_create(CLOCK_BOOTTIME_ALARM): ht
-W2-post-CRASH 354-12-20 17:00:29.646 E/bt_osi_alarm( 2500): packages/modules/Bluetooth/system/osi/src/alarm.cc:692 timer_create_internal: See following patches: https://git.kernel.org/cgit/linux/kernel/git/torvalds
-W2-post-CRASH 355-12-20 17:00:29.646 I/bt_osi_thread( 2500): packages/modules/Bluetooth/system/osi/src/thread.cc:210 run_thread: run_thread: thread id 2544, thread name alarm_default_ca started
-W2-post-CRASH 356-12-20 17:00:29.646 I/bt_osi_thread( 2500): packages/modules/Bluetooth/system/osi/src/thread.cc:210 run_thread: run_thread: thread id 2545, thread name alarm_dispatcher started
-W2-post-CRASH 357-12-20 17:00:29.647 I/bt_core_module( 2500): packages/modules/Bluetooth/system/btcore/src/module.cc:86 module_start_up: module_start_up Starting module "gd_shim_module"
-W2-post-CRASH 358-12-20 17:00:29.647 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:136 StartEverything: StartEverything Starting Gd stack
-W2-post-CRASH 359-12-20 17:00:29.647 I/bt_gd_shim( 2500): packages/modules/Bluetooth/system/main/shim/stack.cc:214 Start: Start Starting Gd stack
-W2-post-CRASH 360-12-20 17:00:29.647 I/BtGdWakelockNative( 2500): packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:79 Initialize: Initializing native wake locks
-W2-post-CRASH 361-12-20 17:00:29.648 I/BluetoothCounterMetrics( 2500): packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:40 Start: Counter metrics initialized
-W2-post-CRASH 362-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:254 SnoopLogger: Snoop Logs disabled
-W2-post-CRASH 363-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:95 delete_btsnoop_files: Deleting logs if they exist
-W2-post-CRASH 364-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:101 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W2-post-CRASH 365-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:109 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W2-post-CRASH 366-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:95 delete_btsnoop_files: Deleting logs if they exist
-W2-post-CRASH 367-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:101 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W2-post-CRASH 368-12-20 17:00:29.648 I/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:109 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log
-W2-post-CRASH 369-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:91 initialize_impl: initialize_impl
-W2-post-CRASH 370-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): StartTimer()
-W2-post-CRASH 371-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:201 operator(): No test channel yet: RegisterSendResponse called
-W2-post-CRASH 372-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): Listening on: 6111 (7)
-W2-post-CRASH 373-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): Listening on: 6211 (8)
-W2-post-CRASH 374-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1-service.sim( 2404): Listening on: 6311 (9)
-W2-post-CRASH 375-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:354 operator(): No test channel: RegisterSendResponse called
-W2-post-CRASH 376-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:362 SetUpTestChannel: Test channel SetUp() successful
-W2-post-CRASH 377-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:314 operator(): No HCI Response channel: RegisterSendResponse call
-W2-post-CRASH 378-12-20 17:00:29.649 I/android.hardware.bluetooth@1.1.sim( 2404): packages/modules/Bluetooth/system/test/rootcanal/bluetooth_hci.cc:327 operator(): No LinkLayer Response channel: RegisterSendRespons
-W2-post-CRASH 379-12-20 17:00:29.650 W/bluetooth( 2500): packages/modules/Bluetooth/system/gd/storage/storage_module.cc:172 Start: cannot load config at /data/misc/bluedroid/bt_config.conf, using backup at /data/mi
-W2-post-CRASH 380-12-20 17:00:29.650 W/bluetooth( 2500): packages/modules/Bluetooth/system/gd/storage/storage_module.cc:177 Start: cannot load backup config at /data/misc/bluedroid/bt_config.bak; creating new empty
-W2-post-CRASH 381---------- beginning of crash
-W2-post-CRASH 382:12-20 17:00:29.657 F/libc    ( 2404): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2549 (bluetooth@1.1-s), pid 2404 (bluetooth@1.1-s)
-W2-post-CRASH 383-12-20 17:00:29.664 I/crash_dump64( 2553): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
-W2-post-CRASH 384-12-20 17:00:29.665 I/tombstoned(   49): received crash request for pid 2549
-W2-post-CRASH 385-12-20 17:00:29.665 I/crash_dump64( 2553): performing dump of process 2404 (target tid = 2549)
-W2-post-CRASH 386-12-20 17:00:29.675 F/DEBUG   ( 2553): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-W2-post-CRASH 387-12-20 17:00:29.675 F/DEBUG   ( 2553): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
-W2-post-CRASH 388-12-20 17:00:29.675 F/DEBUG   ( 2553): Revision: '0'
-W2-post-CRASH 389-12-20 17:00:29.675 F/DEBUG   ( 2553): ABI: 'arm64'
-W2-post-CRASH 390-12-20 17:00:29.675 F/DEBUG   ( 2553): Timestamp: 2026-12-20 17:00:29.665687359+0000
-W2-post-CRASH 391-12-20 17:00:29.675 F/DEBUG   ( 2553): Process uptime: 3s
-W2-post-CRASH 392-12-20 17:00:29.675 F/DEBUG   ( 2553): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
-W2-post-CRASH 393-12-20 17:00:29.675 F/DEBUG   ( 2553): pid: 2404, tid: 2549, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
-W2-post-CRASH 394-12-20 17:00:29.675 F/DEBUG   ( 2553): uid: 1002
-W2-post-CRASH 395-12-20 17:00:29.675 F/DEBUG   ( 2553): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-W2-post-CRASH 396-12-20 17:00:29.675 F/DEBUG   ( 2553): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
-W2-post-CRASH 397-12-20 17:00:29.675 F/DEBUG   ( 2553): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-W2-post-CRASH 398-12-20 17:00:29.675 F/DEBUG   ( 2553):     x0  0000000000000000  x1  00000000000009f5  x2  0000000000000006  x3  0000f79faf3fb400
-W2-post-CRASH 399-12-20 17:00:29.675 F/DEBUG   ( 2553):     x4  0000803d353a5f41  x5  0000803d353a5f41  x6  0000803d353a5f41  x7  60364d595dff6a62
-W2-post-CRASH 400-12-20 17:00:29.675 F/DEBUG   ( 2553):     x8  00000000000000f0  x9  0000f7a241664a00  x10 0000000000000001  x11 0000f7a2416a2de4
-W2-post-CRASH 401-12-20 17:00:29.675 F/DEBUG   ( 2553):     x12 0000000000000000  x13 00000000002af770  x14 0000000000000000  x15 b400f7a08f40718e
-W2-post-CRASH 402-12-20 17:00:29.675 F/DEBUG   ( 2553):     x16 0000f7a241707d58  x17 0000f7a2416e4c70  x18 0000f79fae700000  x19 0000000000000964
-W2-post-CRASH 403-12-20 17:00:29.675 F/DEBUG   ( 2553):     x20 00000000000009f5  x21 00000000ffffffff  x22 0000f7a24570e010  x23 0000f7a2469775e0
-W2-post-CRASH 404-12-20 17:00:29.675 F/DEBUG   ( 2553):     x24 0000c59a38863618  x25 0000c59a388638d0  x26 0000f79faf3fc000  x27 0000c59a38863890
-W2-post-CRASH 405-12-20 17:00:29.675 F/DEBUG   ( 2553):     x28 0000000000000000  x29 0000f79faf3fb480
-W2-post-CRASH 406-12-20 17:00:29.675 F/DEBUG   ( 2553):     lr  0000f7a241694968  sp  0000f79faf3fb3e0  pc  0000f7a241694994  pst 0000000000001000
-W2-post-CRASH 407-12-20 17:00:29.675 F/DEBUG   ( 2553): backtrace:
-W2-post-CRASH 408-12-20 17:00:29.675 F/DEBUG   ( 2553):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W2-post-CRASH 409-12-20 17:00:29.675 F/DEBUG   ( 2553):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
-W2-post-CRASH 410-12-20 17:00:29.675 F/DEBUG   ( 2553):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
-W2-post-CRASH 411-12-20 17:00:29.675 F/DEBUG   ( 2553):       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520
-W2-post-CRASH 412-12-20 17:00:29.675 F/DEBUG   ( 2553):       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
-W2-post-CRASH 413-12-20 17:00:29.675 F/DEBUG   ( 2553):       #05 pc 0000000000001158  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+64) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
-W2-post-CRASH 414-12-20 17:00:29.675 F/DEBUG   ( 2553):       #06 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4da
-W2-post-CRASH 415-12-20 17:00:29.675 F/DEBUG   ( 2553):       #07 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+46
-W2-post-CRASH 416-12-20 17:00:29.675 F/DEBUG   ( 2553):       #08 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualMode
-W2-post-CRASH 417-12-20 17:00:29.675 F/DEBUG   ( 2553):       #09 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<st
-W2-post-CRASH 418-12-20 17:00:29.675 F/DEBUG   ( 2553):       #10 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim
-W2-post-CRASH 419-12-20 17:00:29.675 F/DEBUG   ( 2553):       #11 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (Bui
-W2-post-CRASH 420-12-20 17:00:29.675 F/DEBUG   ( 2553):       #12 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<
-W2-post-CRASH 421-12-20 17:00:29.675 F/DEBUG   ( 2553):       #13 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W2-post-CRASH 422-12-20 17:00:29.675 F/DEBUG   ( 2553):       #14 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W2-post-CRASH 423-12-20 17:00:29.676 W/NativeCrashListener(  232): Couldn't find ProcessRecord for pid 2404
-W2-post-CRASH 424-12-20 17:00:29.677 E/tombstoned(   49): Tombstone written to: tombstone_10
-W2-post-CRASH 425-12-20 17:00:29.677 E/NativeTombstoneManager(  232): Tombstone's UID (1002) not an app, ignoring
-W2-post-CRASH 426-12-20 17:00:29.677 E/NativeTombstoneManager(  232): Tombstone's UID (1002) not an app, ignoring
-W2-post-CRASH 427-12-20 17:00:29.751 E/bluetooth( 2500): packages/modules/Bluetooth/system/gd/hal/hci_hal_android_hidl.cc:50 serviceDied: Bluetooth HAL service died!
-W2-post-CRASH 428-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:58 DumpStopWatchLog: =-----------------------------------=
-W2-post-CRASH 429-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:59 DumpStopWatchLog: bluetooth stopwatch log history:
-W2-post-CRASH 430-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:84 DumpStopWatchLog: 2026-12-20 17:00:29.649: initializationComplete: took 1 us
-W2-post-CRASH 431-12-20 17:00:29.751 I/BtStopWatch( 2500): packages/modules/Bluetooth/system/gd/common/stop_watch.cc:87 DumpStopWatchLog: =-----------------------------------=
-W2-post-CRASH 432:12-20 17:00:29.751 F/libc    ( 2500): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2548 (HwBinder:2500_1), pid 2500 (droid.bluetooth)
-W2-post-CRASH 433-12-20 17:00:29.757 W/TransactionTracing(  107): Could not find layer handle 0xb400e41ff801f810
-W2-post-CRASH 434-12-20 17:00:29.757 W/TransactionTracing(  107): Could not find layer handle 0xb400e41ff801e670
-W2-post-CRASH 435-12-20 17:00:29.757 W/TransactionTracing(  107): Could not find layer handle 0xb400e41ff8020410
-W2-post-CRASH 436-12-20 17:00:29.781 I/crash_dump64( 2560): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
-W2-post-CRASH 437-12-20 17:00:29.781 I/tombstoned(   49): received crash request for pid 2548
-W2-post-CRASH 438-12-20 17:00:29.781 I/crash_dump64( 2560): performing dump of process 2500 (target tid = 2548)
-W2-post-CRASH 439-12-20 17:00:29.785 E/DEBUG   ( 2560): failed to read process info: failed to open /proc/2500
-W2-post-CRASH 440-12-20 17:00:29.904 F/DEBUG   ( 2560): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-W2-post-CRASH 441-12-20 17:00:29.904 F/DEBUG   ( 2560): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
-W2-post-CRASH 442-12-20 17:00:29.904 F/DEBUG   ( 2560): Revision: '0'
-W2-post-CRASH 443-12-20 17:00:29.904 F/DEBUG   ( 2560): ABI: 'arm64'
-W2-post-CRASH 444-12-20 17:00:29.904 F/DEBUG   ( 2560): Timestamp: 2026-12-20 17:00:29.785560924+0000
-W2-post-CRASH 445-12-20 17:00:29.904 F/DEBUG   ( 2560): Process uptime: 0s
-W2-post-CRASH 446-12-20 17:00:29.904 F/DEBUG   ( 2560): Cmdline: com.android.bluetooth
-W2-post-CRASH 447-12-20 17:00:29.904 F/DEBUG   ( 2560): pid: 2500, tid: 2548, name: HwBinder:2500_1  >>> com.android.bluetooth <<<
-W2-post-CRASH 448-12-20 17:00:29.904 F/DEBUG   ( 2560): uid: 1002
-W2-post-CRASH 449-12-20 17:00:29.904 F/DEBUG   ( 2560): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-W2-post-CRASH 450-12-20 17:00:29.904 F/DEBUG   ( 2560): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
-W2-post-CRASH 451-12-20 17:00:29.904 F/DEBUG   ( 2560): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-W2-post-CRASH 452-12-20 17:00:29.904 F/DEBUG   ( 2560):     x0  0000000000000000  x1  00000000000009f4  x2  0000000000000006  x3  0000f97dc7e03770
-W2-post-CRASH 453-12-20 17:00:29.904 F/DEBUG   ( 2560):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
-W2-post-CRASH 454-12-20 17:00:29.904 F/DEBUG   ( 2560):     x8  00000000000000f0  x9  0000f98109160a00  x10 0000000000000001  x11 0000f9810919ede4
-W2-post-CRASH 455-12-20 17:00:29.904 F/DEBUG   ( 2560):     x12 0000f97dc7e01ea0  x13 0000000000000075  x14 0000f97dc7e031e8  x15 0000000000000000
-W2-post-CRASH 456-12-20 17:00:29.904 F/DEBUG   ( 2560):     x16 0000f98109203d58  x17 0000f981091e0c70  x18 0000f97db69b6008  x19 00000000000009c4
-W2-post-CRASH 457-12-20 17:00:29.904 F/DEBUG   ( 2560):     x20 00000000000009f4  x21 00000000ffffffff  x22 0000000000000000  x23 0000f97dc7e04000
-W2-post-CRASH 458-12-20 17:00:29.904 F/DEBUG   ( 2560):     x24 0000f97dc7e03980  x25 0000f97dc7e03cb0  x26 0000f97dc7e03ff8  x27 00000000000fc000
-W2-post-CRASH 459-12-20 17:00:29.904 F/DEBUG   ( 2560):     x28 00000000000fe000  x29 0000f97dc7e037f0
-W2-post-CRASH 460-12-20 17:00:29.904 F/DEBUG   ( 2560):     lr  0000f98109190968  sp  0000f97dc7e03750  pc  0000f98109190994  pst 0000000000001000
-W2-post-CRASH 461-12-20 17:00:29.904 F/DEBUG   ( 2560): backtrace:
-W2-post-CRASH 462-12-20 17:00:29.904 F/DEBUG   ( 2560):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W2-post-CRASH 463-12-20 17:00:29.904 F/DEBUG   ( 2560):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(u
-W2-post-CRASH 464-12-20 17:00:29.904 F/DEBUG   ( 2560):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder
-W2-post-CRASH 465-12-20 17:00:29.904 F/DEBUG   ( 2560):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136
-W2-post-CRASH 466-12-20 17:00:29.904 F/DEBUG   ( 2560):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
-W2-post-CRASH 467-12-20 17:00:29.904 F/DEBUG   ( 2560):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57
-W2-post-CRASH 468-12-20 17:00:29.904 F/DEBUG   ( 2560):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257db
-W2-post-CRASH 469-12-20 17:00:29.904 F/DEBUG   ( 2560):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc5
-W2-post-CRASH 470-12-20 17:00:29.904 F/DEBUG   ( 2560):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
-W2-post-CRASH 471-12-20 17:00:29.904 F/DEBUG   ( 2560):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
-W2-post-CRASH 472-12-20 17:00:29.904 F/DEBUG   ( 2560):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-W2-post-CRASH YES
+W2-post-LOGBYTES full=26770 crash=0
+W2-post-CRASH NO
 X1-PKGS android android.ext.services android.ext.shared com.android.adservices.api com.android.backupconfirm com.android.bips com.android.bluetooth com.android.bluetoothmidiservice com.android.bookmarkprovider com.android.calendar com.android.camera2 com.android.cameraextensions com.android.captiveportallogin com.android.certinstaller com.android.companiondevicemanager com.android.connectivity.resources com.android.contacts com.android.cts.ctsshim com.android.cts.priv.ctsshim com.android.deskclock com.android.documentsui com.android.dreams.basic com.android.dreams.phototable com.android.dynsystem com.android.egg com.android.externalstorage com.android.gallery3d com.android.hotspot2.osulogin com.android.htmlviewer com.android.inputdevices com.android.inputmethod.latin com.android.intentresolver com.android.internal.display.cutout.emulation.corner com.android.internal.display.cutout.emulation.doub
 X1-SKIP com.google.android.youtube not installed
 X1-SKIP com.android.chrome not installed
@@ -768,17 +980,18 @@ K1-start
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 K1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP K1-key-0 445,754
-TAP K1-key-1 445,754
-TAP K1-key-2 275,754
-TAP K1-key-3 275,918
+TAP K1-key-0 275,754
+TAP K1-key-1 275,590
+TAP K1-key-2 445,590
+TAP K1-key-3 105,754
 TAP K1-key-4 445,918
-TAP K1-key-5 275,1082
+TAP K1-key-5 275,918
 TAP K1-eq 615,1082
 K1-VAULT-OPEN YES
 TAP K1-settings 558,104
-K1-scroll0-TEXT Apps and permissions | WhatsApp | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 1 
-TAP K1-newspace 360,1136
+K1-scroll0-TEXT Apps and permissions | WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | com.facebook.lite#0 → SM-A145F (b3fa097a7e062e3c) | com.wh
+K1-scroll1-TEXT No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | com.facebook.lite#0 → SM-A145F (b3fa097a7e062e3c) | com.whatsapp#0 → SM-A145F (f9e185f373055d23) | Spaces | Spaces: 1 | Space 0 · 3 | Rename | NEW SPACE | Copies | Each copy is a sepa
+TAP K1-newspace 360,817
 ---- UI K1-after-new ----
  TextView text='Vault settings' desc='' id='' click=false bounds=[40,88][680,201]
  TextView text='PIN' desc='' id='' click=false bounds=[40,201][680,314]
@@ -786,29 +999,31 @@ TAP K1-newspace 360,1136
  TextView text='Apps and permissions' desc='' id='' click=false bounds=[40,410][680,523]
  TextView text='WhatsApp' desc='' id='' click=false bounds=[40,550][388,591]
  Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,523][680,619]
- TextView text='Lite' desc='' id='' click=false bounds=[40,646][388,687]
+ TextView text='Codec Probe' desc='' id='' click=false bounds=[40,646][388,687]
  Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,619][680,715]
- TextView text='Active grants' desc='' id='' click=false bounds=[40,715][680,828]
- TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,828][680,866]
- TextView text='Privacy' desc='' id='' click=false bounds=[40,866][680,979]
- TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,979][680,1050]
- TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,1050][680,1121]
- TextView text='• Ad ID and Google analytics inside the vault: blocked' desc='' id='' click=false bounds=[40,1121][680,1184]
-K1-after-new-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | WhatsApp | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked
-SHOT K1-after-new bytes=81414
+ TextView text='Lite' desc='' id='' click=false bounds=[40,742][388,783]
+ Button text='APP PERMISSIONS' desc='' id='' click=true bounds=[388,715][680,811]
+ TextView text='Active grants' desc='' id='' click=false bounds=[40,811][680,924]
+ TextView text='No active grants right now.' desc='' id='' click=false bounds=[40,924][680,962]
+ TextView text='Privacy' desc='' id='' click=false bounds=[40,962][680,1075]
+ TextView text='• The vault package is hidden from apps inside it: on' desc='' id='' click=false bounds=[40,1075][680,1146]
+ TextView text='• Shortcuts, icons and widgets from inside the vault: blocke' desc='' id='' click=false bounds=[40,1146][680,1184]
+K1-after-new-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | WhatsApp | APP PERMISSIONS | Codec Probe | APP PERMISSIONS | Lite | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked
+SHOT K1-after-new bytes=76841
 ---- UI K1-list0 ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
- TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[70,292][110,325]
- TextView text='WhatsApp' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[215,292][324,325]
+ TextView text='Codec Probe' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[20,292][159,325]
+ TextView text='Lite' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[250,292][290,325]
+ TextView text='WhatsApp' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[395,292][504,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | WhatsApp | TODO
-K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Lite | WhatsApp | TODO
-SHOT K1-space0 bytes=37398
+K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | TODO
+K1-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | Codec Probe | Lite | WhatsApp | TODO
+SHOT K1-space0 bytes=47371
 G-COUNT 2
-G 12-20 17:09:24.126 D/vaultx-codec( 4847): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
-G 12-20 17:09:24.126 D/vaultx-codec( 4847): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
+G 12-20 17:27:35.743 D/vaultx-codec( 6003): dex check: ok /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex
+G 12-20 17:27:35.743 D/vaultx-codec( 6003): prepare: ready at /data/user/0/top.niunaijun.blackboxa32.v2/files/vaultx/codec.dex (196000 bytes)
 ########## DONE ##########
