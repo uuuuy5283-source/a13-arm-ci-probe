@@ -22,13 +22,13 @@ TAP Z-setup-pin2 360,654
 Z-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
 TAP Z-setup-save 360,796
 Z-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP Z-u-a0-k0 445,754
-TAP Z-u-a0-k1 275,918
-TAP Z-u-a0-k2 445,918
-TAP Z-u-a0-k3 275,754
-TAP Z-u-a0-k4 445,590
-TAP Z-u-a0-k5 275,590
-Z-u-a0-display 623598 len=6
+TAP Z-u-a0-k0 445,590
+TAP Z-u-a0-k1 445,590
+TAP Z-u-a0-k2 275,1082
+TAP Z-u-a0-k3 275,918
+TAP Z-u-a0-k4 445,918
+TAP Z-u-a0-k5 275,1082
+Z-u-a0-display 990230 len=6
 TAP Z-u-a0-eq 615,1082
 Z-u-VAULT-OPEN YES
 ---- UI Z-l0 ----
@@ -54,7 +54,7 @@ Z-i0-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permis
  TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 Z-i0-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | TODO
-Z-i0-LOGBYTES full=1877975 crash=67751
+Z-i0-LOGBYTES full=1857506 crash=61791
 Z-i0-IGNORED foreign crash (not ours)
 Z-i0-CRASH NO
 ---- UI Z-l1 ----
@@ -81,7 +81,7 @@ Z-i1-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permis
  TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 Z-i1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | TODO
-Z-i1-LOGBYTES full=1953416 crash=67751
+Z-i1-LOGBYTES full=1933326 crash=61791
 Z-i1-IGNORED foreign crash (not ours)
 Z-i1-CRASH NO
 ---- UI Z-l2 ----
@@ -110,7 +110,7 @@ Z-i2-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permis
  TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 Z-i2-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
-Z-i2-LOGBYTES full=1951591 crash=67751
+Z-i2-LOGBYTES full=1934617 crash=61791
 Z-i2-IGNORED foreign crash (not ours)
 Z-i2-CRASH NO
 ---- UI Z-apps ----
@@ -125,11 +125,17 @@ Z-i2-CRASH NO
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 Z-apps-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
 Z-apps-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
-SHOT Z-apps bytes=40873
+SHOT Z-apps bytes=40405
 LONGPRESS Z-lp1 90,308
-Z-menu1-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
-Z-menu1-update none
-SHOT Z-menu1 bytes=40873
+Z-menu1-TEXT Lock app | App permissions | Clear Data | Stop Running | Hot-Fix Config | Uninstall App | Create Shortcut | Rename | تحديث
+Z-menu1-update ((196, 1119), 'تحديث')
+SHOT Z-menu1 bytes=72095
+TAP Z-upd 196,1119
+Z-after-upd-TEXT Large files | This week | Recent files | Grid view | Show roots | Recent | Search | More options | No items
+SHOT Z-after-upd bytes=32981
+Z-upd-LOGBYTES full=1984205 crash=61791
+Z-upd-IGNORED foreign crash (not ours)
+Z-upd-CRASH NO
 ---- UI Z-pre-del ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -142,34 +148,32 @@ SHOT Z-menu1 bytes=40873
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
 Z-pre-del-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
 LONGPRESS Z-lp3 450,308
-Z-menu3-TEXT Lock app | App permissions | Clear Data | Stop Running | Hot-Fix Config | Uninstall App | Create Shortcut | Rename | تحديث
-SHOT Z-menu3 bytes=66115
-Z-menu3-uninstall ((524, 831), 'Uninstall App')
-TAP Z-un 524,831
-Z-confirm-TEXT Uninstall App | Uninstall Probe S3, and relevant data will be cleared after uninstallation? | CANCEL | DONE
-SHOT Z-confirm bytes=57566
-Z-confirm-ok none
-Z-un-LOGBYTES full=1992052 crash=67751
-Z-un-IGNORED foreign crash (not ours)
-Z-un-CRASH NO
+Z-menu3-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
+SHOT Z-menu3 bytes=40728
+Z-menu3-uninstall none
 ---- UI Z-after ----
- TextView text='Uninstall App' desc='' id='top.niunaijun.blackboxa32.v2:id/md_text_title' click=false bounds=[112,453][349,507]
- TextView text='Uninstall Probe S3, and relevant data will be cleared after ' desc='' id='top.niunaijun.blackboxa32.v2:id/md_text_message' click=false bounds=[64,547][656,674]
- Button text='CANCEL' desc='' id='top.niunaijun.blackboxa32.v2:id/md_button_negative' click=true bounds=[341,722][511,826]
- Button text='DONE' desc='' id='top.niunaijun.blackboxa32.v2:id/md_button_positive' click=true bounds=[511,722][648,826]
-Z-after-TEXT Uninstall App | Uninstall Probe S3, and relevant data will be cleared after uninstallation? | CANCEL | DONE
-Z-after-TEXT Uninstall App | Uninstall Probe S3, and relevant data will be cleared after uninstallation? | CANCEL | DONE
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='Probe S1' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[42,292][138,325]
+ TextView text='Probe S2' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[222,292][318,325]
+ TextView text='Probe S3' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[402,292][498,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+Z-after-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
+Z-after-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
 Z-S3-gone NO
-Z-S1-kept NO
-SHOT Z-after bytes=57566
+Z-S1-kept YES
+SHOT Z-after bytes=40728
 Z-vault-badge none
-TAP Z-o0-u-a0-k0 445,754
-TAP Z-o0-u-a0-k1 275,918
-TAP Z-o0-u-a0-k2 445,918
-TAP Z-o0-u-a0-k3 275,754
-TAP Z-o0-u-a0-k4 445,590
-TAP Z-o0-u-a0-k5 275,590
-Z-o0-u-a0-display 623598 len=6
+TAP Z-o0-u-a0-k0 445,590
+TAP Z-o0-u-a0-k1 445,590
+TAP Z-o0-u-a0-k2 275,1082
+TAP Z-o0-u-a0-k3 275,918
+TAP Z-o0-u-a0-k4 445,918
+TAP Z-o0-u-a0-k5 275,1082
+Z-o0-u-a0-display 990230 len=6
 TAP Z-o0-u-a0-eq 615,1082
 Z-o0-u-VAULT-OPEN YES
 ---- UI Z-o0-list ----
@@ -185,17 +189,17 @@ Z-o0-u-VAULT-OPEN YES
 Z-o0-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
 TAP Z-o0-tap 90,308
 Z-o0-TEXT Probe S1 | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@e44a05c
-SHOT Z-o0 bytes=33738
-Z-o0-LOGBYTES full=59883 crash=0
+Parent loader: java.lang.BootClassLoader@582e34b
+SHOT Z-o0 bytes=34487
+Z-o0-LOGBYTES full=57517 crash=0
 Z-o0-CRASH NO
-TAP Z-o1-u-a0-k0 445,754
-TAP Z-o1-u-a0-k1 275,918
-TAP Z-o1-u-a0-k2 445,918
-TAP Z-o1-u-a0-k3 275,754
-TAP Z-o1-u-a0-k4 445,590
-TAP Z-o1-u-a0-k5 275,590
-Z-o1-u-a0-display 623598 len=6
+TAP Z-o1-u-a0-k0 445,590
+TAP Z-o1-u-a0-k1 445,590
+TAP Z-o1-u-a0-k2 275,1082
+TAP Z-o1-u-a0-k3 275,918
+TAP Z-o1-u-a0-k4 445,918
+TAP Z-o1-u-a0-k5 275,1082
+Z-o1-u-a0-display 990230 len=6
 TAP Z-o1-u-a0-eq 615,1082
 Z-o1-u-VAULT-OPEN YES
 ---- UI Z-o1-list ----
@@ -211,11 +215,11 @@ Z-o1-u-VAULT-OPEN YES
 Z-o1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | Probe S1 | Probe S2 | Probe S3 | TODO
 TAP Z-o1-tap 270,308
 Z-o1-TEXT Probe S2 | Hex: FOUND (?)
-Parent loader: java.lang.BootClassLoader@e44a05c
-SHOT Z-o1 bytes=33754
-Z-o1-LOGBYTES full=56227 crash=0
+Parent loader: java.lang.BootClassLoader@582e34b
+SHOT Z-o1 bytes=34933
+Z-o1-LOGBYTES full=56564 crash=0
 Z-o1-CRASH NO
-Z-end-LOGBYTES full=69374 crash=0
+Z-end-LOGBYTES full=69519 crash=0
 Z-end-CRASH NO
 Z-done
 ########## DONE ##########
