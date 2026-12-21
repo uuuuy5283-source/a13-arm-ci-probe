@@ -3614,6 +3614,84 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def netguard5_phase(tag="N"):
+    """Update path: his own APK first (2025121226, uber debug cert), then gate3 over it with a plain install -r - no uninstall, no clear."""
+    import hashlib as _hl
+    PKG = "eu.faircode.netguard"
+    HIS = "/tmp/apk/his.apk"
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    log(tag + "-decrypt-his " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/his.apk -pass env:CUE_KEY 2>&1").strip()[:160])
+    log(tag + "-his-md5 " + local("md5sum /tmp/apk/his.apk 2>&1").strip()[:90])
+    log(tag + "-his-size " + local("stat -c %s /tmp/apk/his.apk 2>&1").strip()[:20])
+    log(tag + "-upd-md5 " + local("md5sum " + ALA + " 2>&1").strip()[:90])
+    log(tag + "-upd-size " + local("stat -c %s " + ALA + " 2>&1").strip()[:20])
+
+    def sigsha():
+        line = shell("dumpsys package %s | grep -m1 'signatures=' " % PKG)
+        i = line.find('[')
+        j = line.find(']', i)
+        hexs = line[i + 1:j].strip() if i >= 0 and j > i else ""
+        if not hexs:
+            return "none"
+        try:
+            return _hl.sha256(bytes.fromhex(hexs)).hexdigest()
+        except Exception:
+            return "parse-fail:" + hexs[:40]
+
+    def vers():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    shell("pm uninstall %s" % PKG)
+    time.sleep(2)
+    log(tag + "-his-install " + run(["install", "-r", "-g", HIS]).strip()[-200:])
+    time.sleep(3)
+    log(tag + "-his-ver " + vers())
+    log(tag + "-his-sig " + sigsha())
+    log(tag + "-list-before " + shell("pm list packages | grep -i netguard").replace("\n", " ; ")[:200])
+
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-300:])
+    time.sleep(3)
+    log(tag + "-list-after " + shell("pm list packages | grep -i netguard").replace("\n", " ; ")[:200])
+    log(tag + "-count-after " + shell("pm list packages | grep -ci netguard").strip()[:6])
+    log(tag + "-ver-after " + vers())
+    log(tag + "-sig-after " + sigsha())
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-resolve " + ACT[:120])
+
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:200])
+    time.sleep(10)
+    dismiss_perm(tag + "-d0")
+    for k in range(4):
+        r = dump(tag + "-lic%d" % k)
+        btn = None
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t in ("I AGREE", "OK", u"\u0645\u0648\u0627\u0641\u0642"):
+                btn = (c, t)
+                break
+        log(tag + "-lic%d-btn " % k + (str(btn) if btn else "none"))
+        if not btn:
+            break
+        tap(btn[0][0], btn[0][1], tag + "-lic-tap%d" % k)
+        time.sleep(4)
+    r = dump(tag + "-main")
+    log(tag + "-main-TEXT " + (top_text(r) or "")[:500])
+    shot(tag + "-main")
+    crashlog(tag + "-main")
+    log(tag + "-notif " + shell("dumpsys notification --noredact | grep -iE 'netguard' | head -8").replace("\n", " ; ")[:600])
+    shell("cmd statusbar expand-notifications")
+    time.sleep(3)
+    rs = dump(tag + "-shade")
+    log(tag + "-shade-TEXT " + (top_text(rs) or "")[:400])
+    shot(tag + "-shade")
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    log(tag + "-logcat " + shell("logcat -d -v time | grep -iE 'PackageManager|PackageInstaller|netguard|Signature|INSTALL_' | tail -25").replace("\n", " ; ")[:1200])
+    log(tag + "-done")
+
+
 def netguard3_phase(tag="N"):
     """Side-by-side NetGuard Light: installs next to the old package, label, VPN service, Filter traffic, and the notification following the foreground app."""
     import base64 as _b64
@@ -5410,6 +5488,7 @@ if ROUND:
     NETGUARD_ONLY = ROUND == "netguard"
     NETGUARD2_ONLY = ROUND == "netguard2"
     NETGUARD3_ONLY = ROUND == "netguard3"
+    NETGUARD5_ONLY = ROUND == "netguard5"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5433,6 +5512,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if NETGUARD5_ONLY:
+    try:
+        netguard5_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("NETGUARD5-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if NETGUARD3_ONLY:
