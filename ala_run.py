@@ -1690,11 +1690,8 @@ def stress3_phase(tag="Z"):
     log(tag + "-apps-TEXT " + top_text(rl)[:500])
     shot(tag + "-apps")
     # 1) the update control on Probe S1
-    row = find(rl, r"Probe S1")
-    if row:
-        long_press(row[0][0], row[0][1], 900, tag + "-lp1")
-        time.sleep(2)
-        rm = dump(tag + "-menu1")
+    rm = long_press_menu(tag + "-lp1", r"Probe S1")
+    if rm is not None:
         log(tag + "-menu1-TEXT " + top_text(rm)[:400])
         up = find(rm, "^\\u062a\\u062d\\u062f\\u064a\\u062b$") or find(rm, "\\u062a\\u062d\\u062f\\u064a\\u062b")
         log(tag + "-menu1-update " + (str(up) if up else "none"))
@@ -1710,11 +1707,8 @@ def stress3_phase(tag="Z"):
             time.sleep(2)
     # 2) uninstall Probe S3
     rl = vault_list(tag + "-pre-del")
-    row3 = find(rl, r"Probe S3")
-    if row3:
-        long_press(row3[0][0], row3[0][1], 900, tag + "-lp3")
-        time.sleep(2)
-        rm3 = dump(tag + "-menu3")
+    rm3 = long_press_menu(tag + "-lp3", r"Probe S3")
+    if rm3 is not None:
         log(tag + "-menu3-TEXT " + top_text(rm3)[:400])
         shot(tag + "-menu3")
         un = find(rm3, "Uninstall App|UNINSTALL|\\u0625\\u0632\\u0627\\u0644\\u0629")
@@ -1725,7 +1719,7 @@ def stress3_phase(tag="Z"):
             rc = dump(tag + "-confirm")
             log(tag + "-confirm-TEXT " + top_text(rc)[:400])
             shot(tag + "-confirm")
-            ok = find(rc, "^(OK|\\u0645\\u0648\\u0627\\u0641\\u0642|\\u062d\\u0630\\u0641|\\u0646\\u0639\\u0645|UNINSTALL)$")
+            ok = find(rc, "^(OK|DONE|\\u0645\\u0648\\u0627\\u0641\\u0642|\\u062d\\u0630\\u0641|\\u0646\\u0639\\u0645|UNINSTALL|\\u062a\\u0645)$")
             log(tag + "-confirm-ok " + (str(ok) if ok else "none"))
             if ok:
                 tap(ok[0][0], ok[0][1], tag + "-confirm-ok")
