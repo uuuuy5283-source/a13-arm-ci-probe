@@ -3491,6 +3491,122 @@ def v24j_phase(tag="J"):
 
 
 
+def v24m_phase(tag="M"):
+    """v24m: errors-messages row as the last row, zero NPE on update, key interception after a service re-bind."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    ERR = u"\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621"
+    ADMIN = u"\u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u062c\u0647\u0627\u0632"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-old.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:120])
+
+    # 1) clean logcat, install the old build, then update over it
+    shell("logcat -c")
+    time.sleep(2)
+    log(tag + "-uninstall " + shell("pm uninstall %s" % PKG).strip()[:60])
+    time.sleep(3)
+    log(tag + "-install-old " + run(["install", "-r", "-g", OLD]).strip()[-160:])
+    log(tag + "-old-times " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:250])
+    log(tag + "-npe-before-update " + shell("logcat -d -v time | grep -c 'key == null'").strip()[:10])
+    log(tag + "-install-new " + run(["install", "-r", "-g", ALA]).strip()[-160:])
+    time.sleep(10)
+    log(tag + "-new-times " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    lcu = shell("logcat -d -v time | grep -iE 'AppsActivity|PackageWatch|LruCache|key == null|handled failure|OneUI' | tail -40")
+    save("v24m-update.txt", lcu)
+    for l in lcu.splitlines()[-25:]:
+        log(tag + "-UPDATE-LOG " + l[:190])
+    log(tag + "-NPE-COUNT " + shell("logcat -d -v time | grep -c 'key == null'").strip()[:10])
+    log(tag + "-HANDLED-COUNT " + shell("logcat -d -v time | grep -c 'handled failure'").strip()[:10])
+    log(tag + "-CRASH-COUNT " + shell("logcat -d -v time | grep -ciE 'FATAL EXCEPTION|AndroidRuntime'").strip()[:10])
+
+    # 2) re-bind the accessibility service after the install, then the app-switch key
+    comps = shell("dumpsys package %s | grep -oE '%s/[A-Za-z0-9_.]+Service' | sort -u" % (PKG, PKG)).split()
+    log(tag + "-a11y-comps " + " ".join(comps)[:300])
+    shell("settings put secure enabled_accessibility_services ''")
+    shell("settings put secure accessibility_enabled 0")
+    time.sleep(5)
+    log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -iE 'Bound services|Enabled services' | head -4").replace("\n", " ; ")[:300])
+    if comps:
+        shell("settings put secure enabled_accessibility_services %s" % ":".join(comps))
+        shell("settings put secure accessibility_enabled 1")
+        time.sleep(8)
+    log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -iE 'Bound services|Enabled services|flags=' | head -8").replace("\n", " ; ")[:600])
+    log(tag + "-a11y-filterflag " + shell("dumpsys accessibility | grep -icE 'FLAG_REQUEST_FILTER_KEY_EVENTS|filterKey'").strip()[:10])
+    log(tag + "-a11y-info " + shell("dumpsys accessibility | grep -iE 'oneuiport|GuardService' | head -6").replace("\n", " ; ")[:500])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    dismiss_any(tag + "-h")
+    log(tag + "-pre-key " + current_focus().replace("\n", " ")[:140])
+    shell("logcat -c")
+    for i in range(3):
+        shell("input keyevent 187")
+        time.sleep(5)
+        log(tag + "-sw%d-focus %s" % (i, current_focus().replace("\n", " ")[:140]))
+        log(tag + "-sw%d-act %s" % (i, shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -2").replace("\n", " ; ")[:250]))
+        shot(tag + "-switch%d" % i)
+    lck = shell("logcat -d -v time | grep -E 'OneUI|Guard' | tail -40")
+    save("v24m-guard.txt", lck)
+    for l in lck.splitlines()[-25:]:
+        log(tag + "-GUARD " + l[:190])
+    log(tag + "-GUARD-LINES %d" % len(lck.splitlines()))
+    log(tag + "-KEYLINES " + shell("logcat -d -v time | grep -ciE 'keyevent|onKeyEvent|KEYCODE_APP_SWITCH'").strip()[:10])
+    log(tag + "-SWAPCOUNT " + shell("logcat -d -v time | grep -i 'swap' | grep -viE 'OpenGLRenderer|swap behavior' | wc -l").strip()[:10])
+    log(tag + "-CRASHDLG " + shell("dumpsys window windows | grep -iE 'Application Error|AppError' | head -3").replace("\n", " ; ")[:200])
+
+    # 3) the settings list: no button-adjust row anywhere
+    shell("am start -W -n %s" % SETT)
+    time.sleep(7)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    st = top_text(rs) or ""
+    log(tag + "-settings-TEXT " + st[:900])
+    log(tag + "-TAZBET-COUNT " + str(st.count(u"\u062a\u0638\u0628\u064a\u0637")))
+    shot(tag + "-settings")
+
+    # 4) المهام: the errors row must be the last row, after the device-admin row
+    row = find(rs, u"\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-row-tap")
+        time.sleep(7)
+        dismiss_any(tag + "-t")
+        found_at = -1
+        for k in range(7):
+            rt = dump(tag + "-tk%d" % k)
+            tt = top_text(rt) or ""
+            ie = tt.find(ERR)
+            ia = tt.find(ADMIN)
+            log(tag + "-tk%d-TEXT " % k + tt[:700])
+            log(tag + "-tk%d-pos err=%d admin=%d" % (k, ie, ia))
+            lbl = find(rt, ERR)
+            log(tag + "-tk%d-err-row " % k + (str(lbl) if lbl else "none"))
+            log(tag + "-tk%d-admin-row " % k + (str(find(rt, ADMIN)) if find(rt, ADMIN) else "none"))
+            if lbl:
+                found_at = k
+                shot(tag + "-errors-row")
+                tap(lbl[0][0], lbl[0][1], tag + "-errors-tap")
+                time.sleep(9)
+                rt2 = dump(tag + "-errors-after")
+                log(tag + "-errors-after-TEXT " + (top_text(rt2) or "")[:700])
+                shot(tag + "-errors-after")
+                log(tag + "-hide-after-tap " + shell("settings get global hide_error_dialogs").strip()[:20])
+                log(tag + "-errors-log " + shell("logcat -d -v time | grep -iE 'OneUI|hide_error_dialogs|shizuku|revert|errors' | tail -12").replace("\n", " ; ")[:700])
+                crashlog(tag + "-errors")
+                break
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(3)
+        log(tag + "-ERR-FOUND-AT %d" % found_at)
+        if found_at < 0:
+            rt = dump(tag + "-tk-end")
+            log(tag + "-tk-end-TEXT " + (top_text(rt) or "")[:900])
+            shot(tag + "-tasks-end")
+    log(tag + "-final-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-done")
+
+
 def revertrow_phase(tag="R"):
     """Does the revert-errors row only appear while hide_error_dialogs is actually set?"""
     PKG = "com.oneuiport.launcher"
@@ -4350,6 +4466,7 @@ if ROUND:
     ONEUIFINAL2_ONLY = ROUND == "oneuifinal2"
     V24J_ONLY = ROUND == "v24j"
     REVERTROW_ONLY = ROUND == "revertrow"
+    V24M_ONLY = ROUND == "v24m"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4373,6 +4490,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V24M_ONLY:
+    try:
+        v24m_phase("M")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V24M-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if REVERTROW_ONLY:
