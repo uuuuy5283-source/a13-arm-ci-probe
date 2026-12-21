@@ -3084,6 +3084,230 @@ def oneuiupdate_phase(tag="W"):
 
 
 
+
+def snap_phase(tag="S"):
+    """Via SnapLite: install, open, find the capture screen, and prove a real file lands on disk."""
+    import base64 as _b64
+    import subprocess as _sp
+    PKG = "com.browserlite2"
+    URL = "http://127.0.0.1:8080/ala-clip-6s.mp4"
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("cp /tmp/media/v1.html /tmp/media/index.html")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code}' " + URL).strip()[:10])
+    log(tag + "-srv-size " + local("curl -s -o /dev/null -w '%{size_download}' " + URL).strip()[:12])
+    run(["reverse", "tcp:8080", "tcp:8080"])
+    shell("rm -rf /sdcard/Download/snaptest* /sdcard/Download/ala-clip*")
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-300:])
+    log(tag + "-launch-activity " + shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()[:120])
+    shell("monkey -p %s -c android.intent.category.LAUNCHER 1" % PKG)
+    time.sleep(10)
+    dismiss_perm(tag + "-d0")
+    log(tag + "-focus " + current_focus().replace("\n", " ")[:150])
+    r = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(r) or "")[:700])
+    node_dump(r, tag + "-home")
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    # try the browser: paste the direct video link into the first text field
+    et = find_class(r, "EditText")
+    log(tag + "-urlbar " + (str(et) if et else "none"))
+    if et:
+        tap(et[0][0], et[0][1], tag + "-urlbar-tap")
+        time.sleep(1)
+        shell("input text '%s'" % URL)
+        time.sleep(1)
+        shell("input keyevent 66")
+        time.sleep(12)
+        r2 = dump(tag + "-page")
+        log(tag + "-page-TEXT " + (top_text(r2) or "")[:700])
+        shot(tag + "-page")
+        node_dump(r2, tag + "-page")
+        crashlog(tag + "-page")
+        lc = shell("logcat -d -v time | grep -iE 'sniff|browserlite|dlm|download' | tail -40")
+        for l in lc.splitlines()[-25:]:
+            log(tag + "-LOG " + l[:180])
+        # if a picker / quality sheet appeared, take the first choice
+        pick = find(r2, "\u0627\u062e\u062a\u0627\u0631 \u0644\u0644\u062a\u062d\u0645\u064a\u0644|\u0627\u062e\u062a\u0631 \u0627\u0644\u062c\u0648\u062f\u0629|\u062a\u062d\u0645\u064a\u0644")
+        log(tag + "-pick " + (str(pick) if pick else "none"))
+        if pick:
+            tap(pick[0][0], pick[0][1], tag + "-pick-tap")
+            time.sleep(15)
+            r3 = dump(tag + "-after-pick")
+            log(tag + "-after-pick-TEXT " + (top_text(r3) or "")[:500])
+            shot(tag + "-after-pick")
+    log(tag + "-dl-before " + shell("ls -l /sdcard/Download | tail -6").replace("\n", " ; ")[:400])
+    # the download manager screen
+    dm = find(dump(tag + "-dm0"), "\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644")
+    log(tag + "-dm-entry " + (str(dm) if dm else "none"))
+    if dm:
+        tap(dm[0][0], dm[0][1], tag + "-dm-open")
+        time.sleep(6)
+        rd = dump(tag + "-dm")
+        log(tag + "-dm-TEXT " + (top_text(rd) or "")[:700])
+        node_dump(rd, tag + "-dm")
+        shot(tag + "-dm")
+        add = find(rd, "\u0625\u0636\u0627\u0641\u0629 \u0631\u0627\u0628\u0637 \u0644\u0644\u062a\u062d\u0645\u064a\u0644")
+        log(tag + "-dm-add " + (str(add) if add else "none"))
+        if add:
+            tap(add[0][0], add[0][1], tag + "-dm-add-tap")
+            time.sleep(4)
+            ra = dump(tag + "-dm-add-dlg")
+            log(tag + "-dm-add-dlg-TEXT " + (top_text(ra) or "")[:400])
+            node_dump(ra, tag + "-dm-add-dlg")
+            et2 = find_class(ra, "EditText")
+            if et2:
+                tap(et2[0][0], et2[0][1], tag + "-dm-field")
+                time.sleep(1)
+                shell("input text '%s'" % URL)
+                time.sleep(1)
+                ok = find(ra, OK_PAT) or find(ra, "\u0625\u0636\u0627\u0641\u0629|\u062a\u062d\u0645\u064a\u0644")
+                log(tag + "-dm-ok " + (str(ok) if ok else "none"))
+                if ok:
+                    tap(ok[0][0], ok[0][1], tag + "-dm-ok-tap")
+                    time.sleep(6)
+            for w in range(4):
+                time.sleep(8)
+                rdw = dump(tag + "-dmw%d" % w)
+                log(tag + "-dmw%d-TEXT " % w + (top_text(rdw) or "")[:400])
+                shot(tag + "-dmw%d" % w)
+    log(tag + "-dl-after " + shell("ls -l /sdcard/Download | tail -8").replace("\n", " ; ")[:600])
+    log(tag + "-dl-sizes " + shell("find /sdcard/Download -type f -newermt '-15 minutes' -printf '%s %p\n' 2>/dev/null | tail -10").replace("\n", " ; ")[:600])
+    log(tag + "-done")
+
+
+
+
+def dismiss_any(tag):
+    """Dismiss the Android 13 permission sheet or the deprecated-target-SDK dialog if either is on screen."""
+    for k in range(4):
+        r = dump(tag + "-d%d" % k)
+        t = (top_text(r) or "")
+        log(tag + "-d%d-TEXT " % k + t[:180])
+        hit = None
+        if "CANCEL" in t or "CONTINUE" in t:
+            hit = find(r, r"^CANCEL$")
+        if not hit and ("older version of Android" in t or "built for an older" in t):
+            hit = find(r, r"^OK$")
+        if not hit:
+            return t
+        tap(hit[0][0], hit[0][1], tag + "-d%d-tap" % k)
+        time.sleep(3)
+    return ""
+
+
+def oneuifinal_phase(tag="F"):
+    """OneUI final: settings list, the almaham screen with the revert button, the app-switch key, and the update path."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    log(tag + "-start")
+    log(tag + "-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-old.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:160])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    dismiss_any(tag + "-h")
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    # settings list
+    shell("am start -W -n %s" % SETT)
+    time.sleep(7)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    st = (top_text(rs) or "")
+    log(tag + "-settings-TEXT " + st[:1500])
+    shot(tag + "-settings")
+    log(tag + "-settings-has-adjust " + ("YES" if "\u062a\u0638\u0628\u064a\u0637" in st else "NO"))
+    node_dump(rs, tag + "-settings")
+    # the almaham screen, reached from its settings row
+    row = find(rs, "^\u0627\u0644\u0645\u0647\u0627\u0645$") or find(rs, "\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-row-tap")
+        time.sleep(7)
+        dismiss_any(tag + "-t")
+        rt = dump(tag + "-tasks")
+        tt = (top_text(rt) or "")
+        log(tag + "-tasks-TEXT " + tt[:1500])
+        shot(tag + "-tasks")
+        node_dump(rt, tag + "-tasks")
+        log(tag + "-tasks-has-adjust " + ("YES" if "\u062a\u0638\u0628\u064a\u0637" in tt else "NO"))
+        crashlog(tag + "-tasks")
+        # the revert-error-dialogs control
+        log(tag + "-hide-before " + shell("settings get global hide_error_dialogs").strip()[:40])
+        lbl = find(rt, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+        log(tag + "-revert-before " + (str(lbl) if lbl else "none"))
+        if not lbl:
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(2)
+            rt = dump(tag + "-tasks-scroll")
+            log(tag + "-tasks-scroll-TEXT " + (top_text(rt) or "")[:900])
+            shot(tag + "-tasks-scroll")
+            lbl = find(rt, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+            log(tag + "-revert-before2 " + (str(lbl) if lbl else "none"))
+        if lbl:
+            tap(lbl[0][0], lbl[0][1], tag + "-revert-tap")
+            time.sleep(8)
+            rt2 = dump(tag + "-tasks2")
+            log(tag + "-revert-after-TEXT " + (top_text(rt2) or "")[:900])
+            shot(tag + "-tasks2")
+            lbl2 = find(rt2, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+            log(tag + "-revert-after " + (str(lbl2) if lbl2 else "none"))
+            log(tag + "-hide-after " + shell("settings get global hide_error_dialogs").strip()[:40])
+            log(tag + "-revert-log " + shell("logcat -d -v time | grep -iE 'hide_error_dialogs|settings delete|shizuku' | tail -12").replace("\n", " ; ")[:700])
+            crashlog(tag + "-revert")
+    # app-switch key
+    shell("am start -W -n %s" % HOME)
+    time.sleep(6)
+    dismiss_any(tag + "-k")
+    log(tag + "-pre-key-focus " + current_focus().replace("\n", " ")[:150])
+    shell("logcat -c")
+    for i in range(3):
+        shell("input keyevent 187")
+        time.sleep(5)
+        log(tag + "-sw%d-focus %s" % (i, current_focus().replace("\n", " ")[:130]))
+        log(tag + "-sw%d-act %s" % (i, shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -2").replace("\n", " ; ")[:200]))
+        shot(tag + "-switch%d" % i)
+    lc = shell("logcat -d -v time | grep -iE 'OneUI|guard|swap|recents|RecentApps|almaham' | grep -viE 'OpenGLRenderer|swap behavior|LatencyTracker' | tail -60")
+    save("oneui-final-guard.txt", lc)
+    for l in lc.splitlines()[-40:]:
+        log(tag + "-GUARD " + l[:190])
+    log(tag + "-GUARD-LINES %d" % len(lc.splitlines()))
+    log(tag + "-SWAPCOUNT " + shell("logcat -d -v time | grep -i 'swap' | grep -viE 'OpenGLRenderer|swap behavior' | wc -l").strip()[:10])
+    log(tag + "-CRASHDLG " + shell("dumpsys window windows | grep -iE 'Application Error|AppError|DeprecatedTarget' | head -4").replace("\n", " ; ")[:300])
+    # update path
+    log(tag + "-uninstall " + shell("pm uninstall %s" % PKG).strip()[:80])
+    time.sleep(3)
+    log(tag + "-install-old " + run(["install", "-r", "-g", OLD]).strip()[-200:])
+    log(tag + "-old-times " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(7)
+    dismiss_any(tag + "-o")
+    shot(tag + "-old-home")
+    shell("am force-stop %s" % PKG)
+    time.sleep(2)
+    log(tag + "-install-new " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-new-times " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    log(tag + "-pkgs " + shell("pm list packages | grep oneuiport").strip()[:100])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(7)
+    dismiss_any(tag + "-n")
+    rh = dump(tag + "-new-home")
+    log(tag + "-new-home-TEXT " + (top_text(rh) or "")[:300])
+    shot(tag + "-new-home")
+    crashlog(tag + "-new")
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -3865,6 +4089,8 @@ ORDER6_ONLY = os.path.exists("order6-only")
 ONEUI_ONLY = os.path.exists("oneui-only")
 ONEUIUPDATE_ONLY = os.path.exists("oneuiupdate-only")
 ONEUIALL_ONLY = os.path.exists("oneuiall-only")
+SNAP_ONLY = os.path.exists("snap-only")
+ONEUIFINAL_ONLY = os.path.exists("oneuifinal-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3885,6 +4111,8 @@ if ROUND:
     ONEUI_ONLY = ROUND == "oneui"
     ONEUIUPDATE_ONLY = ROUND == "oneuiupdate"
     ONEUIALL_ONLY = ROUND == "oneuiall"
+    SNAP_ONLY = ROUND == "snap"
+    ONEUIFINAL_ONLY = ROUND == "oneuifinal"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3908,6 +4136,26 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ONEUIFINAL_ONLY:
+    try:
+        oneuifinal_phase("F")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ONEUIFINAL-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if SNAP_ONLY:
+    try:
+        snap_phase("S")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SNAP-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if ONEUIALL_ONLY:
