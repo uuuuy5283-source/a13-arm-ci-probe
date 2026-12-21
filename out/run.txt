@@ -18,13 +18,13 @@ TAP O6-setup-pin2 360,654
 O6-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
 TAP O6-setup-save 360,796
 O6-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP O6-u-a0-k0 275,590
-TAP O6-u-a0-k1 105,754
+TAP O6-u-a0-k0 445,918
+TAP O6-u-a0-k1 275,754
 TAP O6-u-a0-k2 275,1082
-TAP O6-u-a0-k3 105,918
-TAP O6-u-a0-k4 275,754
-TAP O6-u-a0-k5 275,754
-O6-u-a0-display 840155 len=6
+TAP O6-u-a0-k3 275,918
+TAP O6-u-a0-k4 105,754
+TAP O6-u-a0-k5 445,918
+O6-u-a0-display 350243 len=6
 TAP O6-u-a0-eq 615,1082
 O6-u-VAULT-OPEN YES
 ---- UI O6-a ----
@@ -53,13 +53,13 @@ O6-imp-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and perm
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
  TextView text='١ من ١' desc='' id='' click=false bounds=[312,1192][407,1236]
 O6-imp-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
-TAP O6-u2-a0-k0 275,590
-TAP O6-u2-a0-k1 105,754
+TAP O6-u2-a0-k0 445,918
+TAP O6-u2-a0-k1 275,754
 TAP O6-u2-a0-k2 275,1082
-TAP O6-u2-a0-k3 105,918
-TAP O6-u2-a0-k4 275,754
-TAP O6-u2-a0-k5 275,754
-O6-u2-a0-display 840155 len=6
+TAP O6-u2-a0-k3 275,918
+TAP O6-u2-a0-k4 105,754
+TAP O6-u2-a0-k5 445,918
+O6-u2-a0-display 350243 len=6
 TAP O6-u2-a0-eq 615,1082
 O6-u2-VAULT-OPEN YES
 ---- UI O6-b ----
@@ -73,9 +73,9 @@ O6-u2-VAULT-OPEN YES
  TextView text='١ من ١' desc='' id='' click=false bounds=[312,1192][407,1236]
 O6-b-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
 O6-p1b-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
-SHOT O6-p1-before bytes=36642
+SHOT O6-p1-before bytes=36739
 TAP O6-settings 558,104
-TAP O6-newspace 360,954
+TAP O6-newspace 360,959
 ---- UI O6-c ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -87,9 +87,9 @@ TAP O6-newspace 360,954
  TextView text='١ من ٢' desc='' id='' click=false bounds=[311,1192][409,1236]
 O6-c-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ٢
 O6-p1c-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ٢
-SHOT O6-p1-before2 bytes=36940
+SHOT O6-p1-before2 bytes=37377
 O6-p2before-TEXT Vault | User 1 | Delete space | SETTING | More options | TODO | Empty | TODO | ٢ من ٢
-SHOT O6-p2-before bytes=53850
+SHOT O6-p2-before bytes=54036
 ---- UI O6-d ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -110,8 +110,8 @@ TAP O6-done 582,836
 O6-closed Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ٢ من ٢
 O6-now-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ٢ من ٢
 O6-p1after-TEXT Vault | User 1 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
-SHOT O6-p1-after bytes=53838
+SHOT O6-p1-after bytes=54120
 O6-p2after-TEXT Vault | User 1 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
-SHOT O6-p2-after bytes=53838
+SHOT O6-p2-after bytes=54120
 O6-done
 ########## DONE ##########
