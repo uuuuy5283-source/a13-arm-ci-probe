@@ -2566,6 +2566,114 @@ def order3_phase(tag="O3"):
 
 
 
+
+def order4_phase(tag="O4"):
+    """vc98: change a space number, press the done button, then read the space name order in settings before and after."""
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-140:])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+        log(tag + "-done")
+        return
+    rl = vault_list(tag + "-list0")
+    st = find_id(rl, "main_setting")
+    if st:
+        tap(st[0][0], st[0][1], tag + "-settings")
+        time.sleep(3)
+        for i in (1, 2):
+            nw = None
+            for k in range(3):
+                rs = dump(tag + "-sp%d-%d" % (i, k))
+                nw = find(rs, r"NEW SPACE")
+                if nw:
+                    break
+                shell("input swipe 360 1000 360 400 250")
+                time.sleep(2)
+            if not nw:
+                log(tag + "-sp%d-none" % i)
+                break
+            tap(nw[0][0], nw[0][1], tag + "-sp%d-new" % i)
+            time.sleep(5)
+    rb = dump(tag + "-spaces-before")
+    log(tag + "-spaces-before-TEXT " + (top_text(rb) or "")[:600])
+    shot(tag + "-spaces-before")
+    shell("input keyevent 4")
+    time.sleep(2)
+    rl = vault_list(tag + "-list1")
+    before = screen_order(rl, tag + "-ORDER-BEFORE")
+    tap(680, 104, tag + "-more")
+    time.sleep(3)
+    rm = dump(tag + "-more")
+    od = find(rm, "\u062a\u0631\u062a\u064a\u0628")
+    log(tag + "-order-entry " + (str(od) if od else "none"))
+    if not od:
+        log(tag + "-done")
+        return
+    tap(od[0][0], od[0][1], tag + "-order-open")
+    time.sleep(4)
+    rod = dump(tag + "-order-dlg")
+    log(tag + "-order-dlg-TEXT " + (top_text(rod) or "")[:500])
+    ets = [(n, b, c) for n, b, c in items(rod) if "EditText" in (n.get("class") or "") and c]
+    log(tag + "-order-edittexts %d" % len(ets))
+    if ets:
+        n, b, c = ets[0]
+        tap(c[0], c[1], tag + "-order-field")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(6):
+            shell("input keyevent 67")
+        shell("input text '2'")
+        time.sleep(2)
+        log(tag + "-order-typed " + (top_text(dump(tag + "-order-typed")) or "")[:400])
+        shell("input keyevent 4")
+        time.sleep(2)
+        rod2 = dump(tag + "-order-after-kbd")
+        log(tag + "-order-after-kbd-TEXT " + (top_text(rod2) or "")[:400])
+        done = None
+        for n, b, c in items(rod2):
+            t = (n.get("text") or "").strip()
+            if t == "\u062a\u0645" and c:
+                done = c
+                break
+        log(tag + "-order-done-btn " + (str(done) if done else "none"))
+        if done:
+            tap(done[0], done[1], tag + "-order-done")
+        time.sleep(4)
+        rchk = dump(tag + "-order-closed")
+        log(tag + "-order-closed-TEXT " + (top_text(rchk) or "")[:400])
+        shot(tag + "-order-closed")
+        crashlog(tag + "-order")
+    st2 = find_id(dump(tag + "-list2"), "main_setting")
+    if st2:
+        tap(st2[0][0], st2[0][1], tag + "-settings2")
+        time.sleep(3)
+        ra = dump(tag + "-spaces-after")
+        log(tag + "-spaces-after-TEXT " + (top_text(ra) or "")[:600])
+        node_dump(ra, tag + "-spaces-after")
+        shot(tag + "-spaces-after")
+        shell("input keyevent 4")
+        time.sleep(2)
+    rl3 = vault_list(tag + "-list3")
+    after = screen_order(rl3, tag + "-ORDER-AFTER")
+    shot(tag + "-after")
+    log(tag + "-ORDER-CHANGED " + ("YES" if after != before else "NO"))
+    for p in (1, 2):
+        shell("input swipe 620 640 80 640 300")
+        time.sleep(3)
+        rp = dump(tag + "-page%d" % (p + 1))
+        log(tag + "-page%d-TEXT " % (p + 1) + (top_text(rp) or "")[:250])
+        shot(tag + "-page%d" % (p + 1))
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -3341,6 +3449,7 @@ SPACEORD_ONLY = os.path.exists("spaceord-only")
 VC98_ONLY = os.path.exists("vc98-only")
 VC98B_ONLY = os.path.exists("vc98b-only")
 ORDER3_ONLY = os.path.exists("order3-only")
+ORDER4_ONLY = os.path.exists("order4-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3355,6 +3464,7 @@ if ROUND:
     VC98_ONLY = ROUND == "vc98"
     VC98B_ONLY = ROUND == "vc98b"
     ORDER3_ONLY = ROUND == "order3"
+    ORDER4_ONLY = ROUND == "order4"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3378,6 +3488,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ORDER4_ONLY:
+    try:
+        order4_phase("O4")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ORDER4-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if ORDER3_ONLY:
