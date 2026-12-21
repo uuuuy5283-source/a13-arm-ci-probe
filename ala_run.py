@@ -3614,6 +3614,136 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def netguard3_phase(tag="N"):
+    """Side-by-side NetGuard Light: installs next to the old package, label, VPN service, Filter traffic, and the notification following the foreground app."""
+    import base64 as _b64
+    import subprocess as _sp
+    PKG_OLD = "eu.faircode.netguard"
+    PKG = "eu.faircode.netguard.lite"
+    OLD = "/tmp/apk/old.apk"
+    URL = "http://127.0.0.1:8080/index.html"
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("cp /tmp/media/v1.html /tmp/media/index.html")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code}' " + URL).strip()[:20])
+    run(["reverse", "tcp:8080", "tcp:8080"])
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-old.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:120])
+
+    # 1) the old package first, then a plain install -r of the side-by-side build, no uninstall anywhere
+    shell("pm uninstall %s" % PKG)
+    shell("pm uninstall %s" % PKG_OLD)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-200:])
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG_OLD).replace("\n", " ; ")[:200])
+    log(tag + "-list-before " + shell("pm list packages | grep -i netguard").replace("\n", " ; ")[:200])
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    time.sleep(3)
+    log(tag + "-list-after " + shell("pm list packages | grep -i netguard").replace("\n", " ; ")[:200])
+    log(tag + "-count-after " + shell("pm list packages | grep -ci netguard").strip()[:6])
+    log(tag + "-old-after " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG_OLD).replace("\n", " ; ")[:200])
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-vpn-service " + shell("dumpsys package %s | grep -iE 'BIND_VPN_SERVICE' | head -2" % PKG).replace("\n", " ; ")[:200])
+    log(tag + "-usage-op " + shell("appops set %s android:get_usage_stats allow; appops get %s android:get_usage_stats" % (PKG, PKG)).strip()[:120])
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-resolve " + ACT[:120])
+
+    # 2) the label in the app drawer
+    shell("input keyevent 3")
+    time.sleep(3)
+    shell("input swipe 360 1000 360 300 200")
+    time.sleep(4)
+    rd = dump(tag + "-drawer")
+    dtext = top_text(rd) or ""
+    log(tag + "-drawer-TEXT " + dtext[:500])
+    log(tag + "-LABEL " + str(("NetGuard Light" in dtext)))
+    shot(tag + "-drawer")
+    shell("input keyevent 3")
+    time.sleep(2)
+
+    # 3) launch it and get past the first-run dialogs
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:200])
+    time.sleep(9)
+    dismiss_perm(tag + "-d0")
+    for k in range(5):
+        r = dump(tag + "-lic%d" % k)
+        log(tag + "-lic%d-TEXT " % k + (top_text(r) or "")[:200])
+        btn = None
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t in ("I AGREE", "OK", u"\u0645\u0648\u0627\u0641\u0642"):
+                btn = (c, t)
+                break
+        log(tag + "-lic%d-btn " % k + (str(btn) if btn else "none"))
+        if not btn:
+            break
+        tap(btn[0][0], btn[0][1], tag + "-lic-tap%d" % k)
+        time.sleep(4)
+    r = dump(tag + "-main")
+    log(tag + "-main-TEXT " + (top_text(r) or "")[:400])
+    shot(tag + "-main")
+    crashlog(tag + "-main")
+
+    # 4) Settings -> Advanced options -> Filter traffic
+    mo = find(r, u"\u0627\u0644\u0645\u0632\u064a\u062f|More options")
+    log(tag + "-more " + (str(mo) if mo else "none"))
+    if mo:
+        tap(mo[0][0], mo[0][1], tag + "-more-tap")
+        time.sleep(4)
+        rm = dump(tag + "-menu")
+        st = find(rm, r"^Settings$")
+        log(tag + "-settings-item " + (str(st) if st else "none"))
+        if st:
+            tap(st[0][0], st[0][1], tag + "-settings-tap")
+            time.sleep(5)
+    rs = dump(tag + "-settings")
+    log(tag + "-settings-TEXT " + (top_text(rs) or "")[:400])
+    adv = find(rs, "Advanced options")
+    log(tag + "-advanced " + (str(adv) if adv else "none"))
+    if adv:
+        tap(adv[0][0], adv[0][1], tag + "-advanced-tap")
+        time.sleep(5)
+    ra = dump(tag + "-advanced")
+    log(tag + "-advanced-TEXT " + (top_text(ra) or "")[:700])
+    node_dump(ra, tag + "-advanced")
+    shot(tag + "-advanced")
+    hits = 0
+    for n, b, c in items(ra):
+        t = ((n.get("text") or "") + " " + (n.get("content-desc") or "")).strip()
+        if ("Filter" in t) or (u"\u062a\u0635\u0641\u064a\u0629" in t):
+            hits += 1
+            log(tag + "-FILTER %s | checked=%s | checkable=%s | cls=%s" % (t[:60], n.get("checked"), n.get("checkable"), (n.get("class") or "")[:40]))
+    log(tag + "-FILTER-HITS " + str(hits))
+
+    # 5) the notification follows the foreground app
+    def shade(sub):
+        shell("cmd statusbar expand-notifications")
+        time.sleep(4)
+        shot(tag + "-" + sub + "-shade")
+        log(tag + "-" + sub + "-shade-TEXT " + (top_text(dump(tag + "-" + sub + "-shade")) or "")[:300])
+        shell("cmd statusbar collapse")
+        time.sleep(2)
+    shell("am start -a android.intent.action.VIEW -d '%s'" % URL)
+    time.sleep(10)
+    dismiss_any(tag + "-br")
+    log(tag + "-browser-TEXT " + (top_text(dump(tag + "-browser")) or "")[:300])
+    log(tag + "-browser-notif " + shell("dumpsys notification --noredact | grep -i -A8 'netguard.lite' | head -20").replace("\n", " ; ")[:500])
+    shade("browser")
+    shell("input keyevent 3")
+    time.sleep(5)
+    log(tag + "-home-notif " + shell("dumpsys notification --noredact | grep -i -A8 'netguard.lite' | head -20").replace("\n", " ; ")[:500])
+    shade("home")
+    log(tag + "-crash " + shell("logcat -d -v time | grep -iE 'FATAL EXCEPTION' | tail -4").replace("\n", " ; ")[:300])
+    shot(tag + "-final")
+    crashlog(tag + "-final")
+    log(tag + "-done")
+
+
 def netguard2_phase(tag="H"):
     """NetGuard: where is "Filter traffic", and is it on after the first launch? No VPN needed."""
     PKG = "eu.faircode.netguard"
@@ -5279,6 +5409,7 @@ if ROUND:
     SNAPYT_ONLY = ROUND == "snapyt"
     NETGUARD_ONLY = ROUND == "netguard"
     NETGUARD2_ONLY = ROUND == "netguard2"
+    NETGUARD3_ONLY = ROUND == "netguard3"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5302,6 +5433,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if NETGUARD3_ONLY:
+    try:
+        netguard3_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("NETGUARD3-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if NETGUARD2_ONLY:
