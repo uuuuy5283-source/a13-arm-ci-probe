@@ -2,158 +2,130 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=oneuiall cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-U-start
-U-install Performing Streamed Install
+MODE round=oneuifinal cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+F-start
+F-decrypt 
+F-install Performing Streamed Install
 Success
-U-installed package:com.oneuiport.launcher
-U-grants 31
-U-pkg     codePath=/data/app/~~hpPk7S67KfGG-O587TizFw==/com.oneuiport.launcher-MhgG8g6DQH3ykL9v3qxBvw== ;     versionCode=1000100069 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     lastUpdateTime=2026-12-21 12:30:45 ;       firstInstallTime=2026-12-21 12:30:45 ; 
-U-services Service Resolver Table: ;         4b97fbc com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService filter f4edb45 permission android.permission.STATUS_BAR_SERVICE ;         196daf2 com.oneuiport.launcher/com.mlhg.services.ToggleTileService filter d1d2543 permission android.permission.BIND_QUICK_SETTINGS_TILE ;         b9577c0 com.oneuiport.launcher/com.mlhg.services.TaskerService filter 7a0acf9 ;       android.service.notification.NotificationListenerService: ;           Action: "android.service.notification.NotificationListenerService" ;       android.accessibilityservice.AccessibilityService: ;         37cdba8 com.oneuiport.launcher/local.battery.batch.BatteryService 
-U-d0-perm0-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-U-d1-perm0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-U-focus1 mCurrentFocus=Window{e545d32 u0 DeprecatedTargetSdkVersionDialog}   mFocusedApp=ActivityRecord{b608346 u0 com.oneuiport.launcher/.activities.LauncherA
-U-home-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-SHOT U-home bytes=44629
-U-home-LOGBYTES full=1845212 crash=67751
-U-home-IGNORED foreign crash (not ours)
-U-home-CRASH NO
-U-d2-perm0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-U-focus2 mCurrentFocus=Window{a479c23 u0 DeprecatedTargetSdkVersionDialog}   mFocusedApp=ActivityRecord{241dd4a u0 com.oneuiport.launcher/.activities.SettingsL
-U-settings-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-U-settings-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [50,428][670,803]
-U-settings-NODE LinearLayout | t= | d= | id=parentPanel | chk=false | clk=false | [50,428][670,803]
-U-settings-NODE LinearLayout | t= | d= | id=topPanel | chk=false | clk=false | [50,428][670,534]
-U-settings-NODE LinearLayout | t= | d= | id=title_template | chk=false | clk=false | [50,428][670,518]
-U-settings-NODE TextView | t=One UI Home Port 13 | d= | id=alertTitle | chk=false | clk=false | [98,464][622,518]
-U-settings-NODE View | t= | d= | id=titleDividerNoCustom | chk=false | clk=false | [50,518][670,534]
-U-settings-NODE FrameLayout | t= | d= | id=contentPanel | chk=false | clk=false | [50,534][670,691]
-U-settings-NODE ScrollView | t= | d= | id=scrollView | chk=false | clk=false | [50,534][670,691]
-U-settings-NODE TextView | t=This app was built for an older version of Android | d= | id=message | chk=false | clk=false | [50,534][670,691]
-U-settings-NODE ScrollView | t= | d= | id=buttonPanel | chk=false | clk=false | [50,691][670,803]
-U-settings-NODE Button | t=OK | d= | id=button1 | chk=false | clk=true | [518,699][646,795]
-SHOT U-settings bytes=84529
-U-settings-has-adjust NO
-U-settings-LOGBYTES full=1826798 crash=67751
-U-settings-IGNORED foreign crash (not ours)
-U-settings-CRASH NO
-U-settings2-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
-SHOT U-settings2 bytes=79397
-U-settings2-has-adjust NO
-U-d3-perm0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدم
-U-focus3 mCurrentFocus=Window{cf19e6f u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.SettingsLauncherActivity}   mFocusedApp=ActivityRecord{241dd4
-U-tasks-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
-U-tasks-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
-U-tasks-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-U-tasks-NODE FrameLayout | t= | d= | id=collapsing_app_bar | chk=false | clk=false | [0,48][720,160]
-U-tasks-NODE LinearLayout | t= | d= | id=collpasing_app_bar_title_lay | chk=false | clk=false | [0,48][720,160]
-U-tasks-NODE ViewGroup | t= | d= | id=toolbar | chk=false | clk=false | [0,48][720,160]
-U-tasks-NODE ImageButton | t= | d=Navigate up | id= | chk=false | clk=true | [0,48][112,160]
-U-tasks-NODE TextView | t=Home screen settings | d= | id= | chk=false | clk=false | [112,78][478,130]
-U-tasks-NODE LinearLayout | t= | d= | id=screen_settings | chk=false | clk=false | [0,184][720,1184]
-U-tasks-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [0,184][720,1184]
-U-tasks-NODE RecyclerView | t= | d= | id=list | chk=false | clk=false | [0,184][720,1184]
-U-tasks-NODE TextView | t=Darker | d= | id=title | chk=false | clk=false | [48,212][176,261]
-U-tasks-NODE TextView | t=تعتيم الشاشة بعد تفعيل خدمته بنفسك | d= | id=summary | chk=false | clk=false | [48,261][422,297]
-U-tasks-NODE TextView | t=عارض PDF | d= | id=title | chk=false | clk=false | [48,353][226,402]
-U-tasks-NODE TextView | t=فتح ملف PDF وحفظ نسخة منه داخل اللانشر | d= | id=summary | chk=false | clk=false | [48,402][492,438]
-U-tasks-NODE TextView | t=تفعيل الخدمات | d= | id=title | chk=false | clk=false | [48,494][265,543]
-U-tasks-NODE TextView | t=يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | d= | id=summary | chk=false | clk=false | [48,543][531,579]
-U-tasks-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,607][720,639]
-U-tasks-NODE TextView | t=المهام | d= | id=title | chk=false | clk=false | [48,667][145,716]
-U-tasks-NODE TextView | t=التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | d= | id=summary | chk=false | clk=false | [48,716][520,752]
-U-tasks-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,780][720,812]
-U-tasks-NODE TextView | t=أداة الخلفية | d= | id=title | chk=false | clk=false | [48,840][223,889]
-U-tasks-NODE TextView | t=خلفية سوداء أو صورة من المعرض للرئيسية والقفل | d= | id=summary | chk=false | clk=false | [48,889][530,925]
-U-tasks-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,953][720,985]
-U-tasks-NODE TextView | t=Home screen grid | d= | id=title | chk=false | clk=false | [48,1013][353,1062]
-U-tasks-NODE TextView | t=5X5 | d= | id=summary | chk=false | clk=false | [48,1062][118,1098]
-U-tasks-NODE TextView | t=Apps screen grid | d= | id=title | chk=false | clk=false | [48,1154][337,1184]
-U-tasks-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-U-tasks-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SHOT U-tasks bytes=79397
-U-tasks-has-adjust NO
-U-tasks-LOGBYTES full=1858737 crash=67751
-U-tasks-IGNORED foreign crash (not ours)
-U-tasks-CRASH NO
-U-hide-before null
-U-revert-before none
-U-a11y-before null
-U-a11y-comps com.oneuiport.launcher/app.backgroundguard.GuardService com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService com.oneuiport.launcher/com.mlhg.services.TaskerService com.oneuiport.launcher/com.mlhg.services.
-U-a11y-after com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService:com.oneuiport.launcher/com.mlhg.services.TaskerService:com.oneuiport.launcher/com.mlhg.services.
-U-a11y-bound      Bound services:{Service[label=المهام (اللانشر) — الطاقة والبطارية وقفل البيانات, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=100, requestA11yBtn=false],  ;      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService}, {com.oneuiport.launcher/com.mlhg.services.TaskerService}, {com.oneuiport.launcher/com.mlhg.services.ToggleTileService}, {com.oneuiport.launcher/com.mlhg.services.OverlayAccessibili
-SHOT U-a11y bytes=80148
-U-d4-perm0-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
-U-pre-key-focus mCurrentFocus=Window{235d1f9 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{b608346 u0 com
-U-focus-sw0 mCurrentFocus=Window{235d1f9 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp
-SHOT U-switch0 bytes=19587
-U-focus-sw1 mCurrentFocus=Window{235d1f9 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp
-SHOT U-switch1 bytes=11985
-U-focus-sw2 mCurrentFocus=Window{235d1f9 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp
-SHOT U-switch2 bytes=19978
-U-GUARD-WINDOWS   Window #0 Window{f284dc u0 ScreenDecorOverlayBottom}: ;   Window #1 Window{a0198ac u0 ScreenDecorOverlay}: ;   Window #2 Window{be686d6 u0 NavigationBar0}: ;   Window #3 Window{966fadf u0 NotificationShade}: ;   Window #4 Window{b2ee871 u0 StatusBar}: ;   Window #5 Window{50c40f6 u0 OneUI nav}: ;   Window #6 Window{c08115 u0 com.oneuiport.launcher}: ;   Window #7 Window{c488180 u0 ShellDropTarget}: ;   Window #8 Window{5702b67 u0 InputMethod}: ;   Window #9 Window{235d1f9 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}: ;   Window #10 Window{a78abf9 u0 com.andro
-U-GUARD-ACTIVITY     topResumedActivity=ActivityRecord{b608346 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
-U-GUARD-CRASHDLG 
-U-GUARD-SWAP 
-U-GUARD-SWAPCOUNT 0
-U-GUARD 12-21 12:32:03.933 I/LatencyTracker(  905): ACTION_TOGGLE_RECENTS latency=122
-U-GUARD 12-21 12:32:04.241 I/LatencyTracker(  228): ACTION_START_RECENTS_ANIMATION latency=121
-U-GUARD 12-21 12:32:12.265 I/LatencyTracker(  905): ACTION_TOGGLE_RECENTS latency=82
-U-GUARD 12-21 12:32:12.572 I/LatencyTracker(  228): ACTION_START_RECENTS_ANIMATION latency=85
-U-GUARD 12-21 12:32:12.695 I/OneUI   ( 2045): recents guard: alive pkg=com.android.launcher3 type=2048 err=false text= 
-U-GUARD-LINES 5
-U-CRASHLOG 12-21 12:32:04.461 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:04.527 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:04.594 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:05.394 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:05.461 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:05.527 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:05.594 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:05.661 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:05.794 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:08.128 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:08.194 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:08.261 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:08.328 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:08.395 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:08.461 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.394 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.461 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.527 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.594 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.661 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.727 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.794 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.861 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.927 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-CRASHLOG 12-21 12:32:12.994 E/CompositionEngine(  107): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#170] Invalid device requested composition type change: Client (1) --
-U-done
-W-start
-W-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(e
-W-decrypt 
-W-old-md5 f253c0278ca024467513cbdfee04a06c  /tmp/apk/old.apk
-W-old-size 5348418
-W-pre package:com.oneuiport.launcher
-W-uninstall Success
-W-install-old Performing Streamed Install
+F-ver versionCode=1000100069 minSdk=22 targetSdk=22
+F-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP F-h-d0-tap 582,747
+F-h-d1-TEXT Page 1 of 1 Default page, Home screen settings
+SHOT F-home bytes=10743
+F-home-LOGBYTES full=1839984 crash=67751
+F-home-IGNORED foreign crash (not ours)
+F-home-CRASH NO
+F-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+F-settings-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
+SHOT F-settings bytes=79397
+F-settings-has-adjust NO
+F-settings-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
+F-settings-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+F-settings-NODE FrameLayout | t= | d= | id=collapsing_app_bar | chk=false | clk=false | [0,48][720,160]
+F-settings-NODE LinearLayout | t= | d= | id=collpasing_app_bar_title_lay | chk=false | clk=false | [0,48][720,160]
+F-settings-NODE ViewGroup | t= | d= | id=toolbar | chk=false | clk=false | [0,48][720,160]
+F-settings-NODE ImageButton | t= | d=Navigate up | id= | chk=false | clk=true | [0,48][112,160]
+F-settings-NODE TextView | t=Home screen settings | d= | id= | chk=false | clk=false | [112,78][478,130]
+F-settings-NODE LinearLayout | t= | d= | id=screen_settings | chk=false | clk=false | [0,184][720,1184]
+F-settings-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [0,184][720,1184]
+F-settings-NODE RecyclerView | t= | d= | id=list | chk=false | clk=false | [0,184][720,1184]
+F-settings-NODE TextView | t=Darker | d= | id=title | chk=false | clk=false | [48,212][176,261]
+F-settings-NODE TextView | t=تعتيم الشاشة بعد تفعيل خدمته بنفسك | d= | id=summary | chk=false | clk=false | [48,261][422,297]
+F-settings-NODE TextView | t=عارض PDF | d= | id=title | chk=false | clk=false | [48,353][226,402]
+F-settings-NODE TextView | t=فتح ملف PDF وحفظ نسخة منه داخل اللانشر | d= | id=summary | chk=false | clk=false | [48,402][492,438]
+F-settings-NODE TextView | t=تفعيل الخدمات | d= | id=title | chk=false | clk=false | [48,494][265,543]
+F-settings-NODE TextView | t=يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | d= | id=summary | chk=false | clk=false | [48,543][531,579]
+F-settings-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,607][720,639]
+F-settings-NODE TextView | t=المهام | d= | id=title | chk=false | clk=false | [48,667][145,716]
+F-settings-NODE TextView | t=التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | d= | id=summary | chk=false | clk=false | [48,716][520,752]
+F-settings-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,780][720,812]
+F-settings-NODE TextView | t=أداة الخلفية | d= | id=title | chk=false | clk=false | [48,840][223,889]
+F-settings-NODE TextView | t=خلفية سوداء أو صورة من المعرض للرئيسية والقفل | d= | id=summary | chk=false | clk=false | [48,889][530,925]
+F-settings-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,953][720,985]
+F-settings-NODE TextView | t=Home screen grid | d= | id=title | chk=false | clk=false | [48,1013][353,1062]
+F-settings-NODE TextView | t=5X5 | d= | id=summary | chk=false | clk=false | [48,1062][118,1098]
+F-settings-NODE TextView | t=Apps screen grid | d= | id=title | chk=false | clk=false | [48,1154][337,1184]
+F-settings-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+F-settings-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+F-tasks-row ((96, 691), 'المهام')
+TAP F-tasks-row-tap 96,691
+F-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+F-tasks-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT F-tasks bytes=52068
+F-tasks-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+F-tasks-NODE TextView | t=00:00 | d= | id= | chk=false | clk=false | [40,48][680,155]
+F-tasks-NODE Button | t=بدء التسجيل | d= | id= | chk=false | clk=true | [40,155][680,251]
+F-tasks-NODE TextView | t=مجلد التسجيل: «Al-Maham» (افتراضي) | d= | id= | chk=false | clk=false | [40,251][680,321]
+F-tasks-NODE TextView | t=/storage/emulated/0/Download/Al-Maham | d= | id= | chk=false | clk=false | [40,321][680,378]
+F-tasks-NODE Button | t=تحديد قائمة التسجيل | d= | id= | chk=false | clk=true | [40,378][680,474]
+F-tasks-NODE TextView | t=تسجيلاتي جوه التطبيق | d= | id= | chk=false | clk=false | [40,474][680,544]
+F-tasks-NODE CheckedTextView | t=(مفيش تسجيلات) | d= | id=text1 | chk=false | clk=false | [40,544][680,640]
+F-tasks-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+F-tasks-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+F-tasks-has-adjust NO
+F-tasks-LOGBYTES full=1871415 crash=67751
+F-tasks-IGNORED foreign crash (not ours)
+F-tasks-CRASH NO
+F-hide-before null
+F-revert-before none
+F-tasks-scroll-TEXT (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية
+SHOT F-tasks-scroll bytes=43758
+F-revert-before2 none
+F-k-d0-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
+F-pre-key-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{aabdb8c u0 com
+F-sw0-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
+F-sw0-act     topResumedActivity=ActivityRecord{aabdb8c u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT F-switch0 bytes=19871
+F-sw1-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
+F-sw1-act     topResumedActivity=ActivityRecord{aabdb8c u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT F-switch1 bytes=13857
+F-sw2-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
+F-sw2-act     topResumedActivity=ActivityRecord{aabdb8c u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT F-switch2 bytes=20533
+F-GUARD 12-21 12:42:10.449 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.515 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.582 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.648 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.715 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.782 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.849 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.915 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:10.982 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:15.582 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:15.648 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:15.715 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:15.782 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:15.848 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:15.915 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:20.915 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:20.984 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.048 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.115 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.182 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.248 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.315 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.382 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.448 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD 12-21 12:42:21.515 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
+F-GUARD-LINES 25
+F-SWAPCOUNT 0
+F-CRASHDLG 
+F-uninstall Success
+F-install-old Performing Streamed Install
 Success
-W-after-old     codePath=/data/app/~~-ntD2-BizSbCcm-5QOyCyg==/com.oneuiport.launcher-K7bhyJod-tqYXBtiIfTrxg== ;     versionCode=1000100064 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     dataDir=/data/user/0/com.oneuiport.launcher ;     lastUpdateTime=2026-12-21 12:32:19 ;       firstInstallTime=2026-12-21 12:32:19 ; 
-W-old-focus mCurrentFocus=Window{6cd29d4 u0 DeprecatedTargetSdkVersionDialog}   mFocusedApp=ActivityRecord{d735712 u0 com.oneuiport.
-SHOT W-old-home bytes=49201
-W-old-datadir drwxr-x--x 7 u0_a78 u0_a78 4096 2026-12-21 12:32 /data/data/com.oneuiport.launcher ; ls: /data/data/com.oneuiport.launcher: Permission denied ; 
-W-marker-write touch: '/data/data/com.oneuiport.launcher/update-marker': Permission denied
-mark
-W-install-new Performing Streamed Install
+F-old-times     versionCode=1000100064 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 12:42:29 ;       firstInstallTime=2026-12-21 12:42:29 ; 
+F-o-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP F-o-d0-tap 582,747
+F-o-d1-TEXT Page 1 of 1 Default page, Home screen settings
+SHOT F-old-home bytes=10744
+F-install-new Performing Streamed Install
 Success
-W-after-new     codePath=/data/app/~~vSUY9qYnJoIui53MLxkaiA==/com.oneuiport.launcher-lNJYZuPho1SgcTtKS0ypOQ== ;     versionCode=1000100069 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     dataDir=/data/user/0/com.oneuiport.launcher ;     lastUpdateTime=2026-12-21 12:32:30 ;       firstInstallTime=2026-12-21 12:32:19 ; 
-W-marker-check ls: /data/data/com.oneuiport.launcher/update-marker: No such file or directory
-W-pkgs package:com.oneuiport.launcher
-W-paths package:/data/app/~~vSUY9qYnJoIui53MLxkaiA==/com.oneuiport.launcher-lNJYZuPho1SgcTtKS0ypOQ==/base.apk ; 
-W-new-focus mCurrentFocus=Window{edda58e u0 DeprecatedTargetSdkVersionDialog}   mFocusedApp=ActivityRecord{9903e30 u0 com.oneuiport.
-W-new-home-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-SHOT W-new-home bytes=44589
-W-new-LOGBYTES full=300886 crash=0
-W-new-CRASH NO
-W-crashlines 
-W-done
+F-new-times     versionCode=1000100069 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 12:42:48 ;       firstInstallTime=2026-12-21 12:42:29 ; 
+F-pkgs package:com.oneuiport.launcher
+F-n-d0-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+F-new-home-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+SHOT F-new-home bytes=671557
+F-new-LOGBYTES full=269484 crash=0
+F-new-CRASH NO
+F-done
 ########## DONE ##########
