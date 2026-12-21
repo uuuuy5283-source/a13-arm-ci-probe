@@ -1,103 +1,93 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3908: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4065: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3912: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4069: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3913: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4070: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=snapyt cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-Y-start
-Y-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
-Y-net PING www.youtube.com (142.251.157.4) 56(84) bytes of data. ;  ; --- www.youtube.com ping statistics --- ; 
-Y-install Performing Streamed Install
+MODE round=netguard cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+G-start
+G-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
+G-srv 200 525
+G-install Performing Streamed Install
 Success
-Y-ver versionCode=1021 minSdk=26 targetSdk=33
-Y-launch-activity com.browserlite2/com.browserlite.MainActivity
-Y-am-start Starting: Intent { cmp=com.browserlite2/com.browserlite.MainActivity } ; Status: ok ; LaunchState: COLD ; Activity: com.browserlite2/com.browserlite.MainActivity ; TotalTime: 931 ; WaitTime: 932 ; Complete
-Y-d0-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-Y-focus mCurrentFocus=Window{1f21b2 u0 com.browserlite2/com.browserlite.MainActivity}   mFocusedApp=ActivityRecord{7044cf7 u0 com.browserlite2/com.b
-Y-home-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT Y-home bytes=34245
-Y-home-LOGBYTES full=1780324 crash=67374
-Y-home-IGNORED foreign crash (not ours)
-Y-home-CRASH NO
-Y-dm-tab ((388, 168), 'مدير التحميل')
-TAP Y-dm-tap 388,168
-Y-yt-dm-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-Y-yt-field ((488, 314), 'android.widget.EditText')
-TAP Y-yt-field-tap 488,314
-Y-yt-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://www.youtube.com/watch?v=aqz-KE-bpKQ | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT Y-yt-typed bytes=113759
-Y-yt-go ((84, 315), 'تحميل')
-TAP Y-yt-go-tap 84,315
-Y-yt-submitted
-Y-yt-ls0 total 0
-Y-yt-w0-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls1 total 0
-Y-yt-w1-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls2 total 0
-Y-yt-w2-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls3 total 0
-Y-yt-w3-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls4 total 0
-Y-yt-w4-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls5 total 0
-Y-yt-w5-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls6 total 0
-Y-yt-w6-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls7 total 0
-Y-yt-w7-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls8 total 0
-Y-yt-w8-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls9 total 0
-Y-yt-w9-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls10 total 0
-Y-yt-w10-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls11 total 0
-Y-yt-w11-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls12 total 0
-Y-yt-w12-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls13 total 0
-Y-yt-w13-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-yt-ls14 total 0
-Y-yt-w14-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-YT-GOT nothing
-Y-yt-applog 12-21 18:32:34.672 I/AccessibilityNodeInfoDumper( 2928): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15d7d; boundsInParent: Rect(0, 0 - 154, 62); boundsInScreen: Rect(0, 375 - -462, 437); packageName: com.browserlite2; className: android.widget.TextView; text: 🔒 خاص; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false ; 12-21 18:32:42.739 I/AccessibilityNodeInfoDumper( 2964): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15240; boundsInParent: Rect(0, 0 - 140, 62); boundsInScreen: Rect(0, 375 - -53, 437); packageName: com.browserlite2; className: android.widget.TextView; text: تطبيقات; error: n
-SHOT Y-yt-fail bytes=103976
-Y-fb-dm-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. | إعادة | حذف
-Y-fb-field ((488, 314), 'android.widget.EditText')
-TAP Y-fb-field-tap 488,314
-Y-fb-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://www.facebook.com/share/r/1E3e31qtgm/ | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | فشل: يوتيوب رفض التحميل من غير تسجيل دخول (حماية من البوتات). جرّب «إعادة المحاولة» بعد شوية، أو نزّل الفيديو من المتصفح. |
-SHOT Y-fb-typed bytes=105807
-Y-fb-go ((84, 315), 'تحميل')
-TAP Y-fb-go-tap 84,315
-Y-fb-submitted
-Y-fb-ls0 total 2036 ; -rwxrwx--- 1 u0_a73 media_rw 2084131 2026-12-21 18:33 الذئب المنفرد.mp4
-Y-fb-w0-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | الذئب المنفرد.mp4 | تم  •  2.0 MB | فتح | حذف
-Y-fb-size0 2084131
-Y-FB-GOT 2084131 /sdcard/Download/الذئب المنفرد.mp4
-Y-GOT 2084131 /sdcard/Download/الذئب المنفرد.mp4
-Y-ls-final total 2036 ; -rwxrwx--- 1 u0_a73 media_rw 2084131 2026-12-21 18:33 الذئب المنفرد.mp4
-Y-path /sdcard/Download/الذئب المنفرد.mp4
-Y-stat 2084131
-Y-head-hex 00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 3b 2a 6d 6f 6f 76 00 00 00 6c 6d 76 68 64 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8
-Y-FTYP yes
-Y-tracks avc1 mp4a
-Y-tracks-raw avc1 mp4a
-SHOT Y-row bytes=104017
-Y-play-focus mCurrentFocus=Window{2ef7850 u0 ImmersiveModeConfirmation}   mFocusedApp=ActivityRecord{276a2f4 u0 com.android.gallery3d/.app.MovieActivity}
-Y-play-session     package=com.android.server.telecom ;     active=false ; 
-Y-play-audio (not logged)  AudioPlaybackConfiguration piid:1823 deviceId:0 type:android.media.SoundPool u/pid:1000/230 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 ;   AudioPlaybackConfiguration piid:1831 deviceId:0 type:android.media.SoundPool u/pid:10062/540 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 ;   AudioPlaybackConfiguration piid:1847 deviceId:2 type:android.media.MediaPlayer u/pid:10053/1649 state:s
-SHOT Y-play bytes=44530
-Y-applog 12-21 18:33:36.580 I/AccessibilityNodeInfoDumper( 3230): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15286; boundsInParent: Rect(0, 0 - 140, 62); boundsInScreen: Rect(0, 375 - -53, 437); packageName: com.browserlite2; className: android.widget.TextView; text: تطبيقات; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false ; 12-21 1
-SHOT Y-final bytes=47931
-Y-final-LOGBYTES full=2000958 crash=67374
-Y-final-IGNORED foreign crash (not ours)
-Y-final-CRASH NO
-Y-done
+G-ver versionCode=2025122131 minSdk=30 targetSdk=35
+G-pkgs package:eu.faircode.netguard
+G-usage-grant 
+G-usage-op GET_USAGE_STATS: allow
+G-vpnperm         eabba7b eu.faircode.netguard/.ServiceSinkhole filter 8121098 permission android.permission.BIND_VPN_SERVICE ;       android.permission.POST_NOTIFICATIONS ;         android.permission.POST_NOTI
+G-launch-activity eu.faircode.netguard/.ActivityMain
+G-am-start Starting: Intent { cmp=eu.faircode.netguard/.ActivityMain } ; Status: ok ; LaunchState: COLD ; Activity: eu.faircode.netguard/.ActivityMain ; TotalTime: 959 ; WaitTime: 967 ; Complete
+G-d0-perm0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SO
+G-home-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFT
+G-home-NODE FrameLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [50,80][670,1152]
+G-home-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [50,80][670,1152]
+G-home-NODE LinearLayoutCompat | t= | d= | id=parentPanel | chk=false | clk=false | [50,80][670,1152]
+G-home-NODE FrameLayout | t= | d= | id=customPanel | chk=false | clk=false | [50,80][670,1040]
+G-home-NODE FrameLayout | t= | d= | id=custom | chk=false | clk=false | [50,80][670,1040]
+G-home-NODE TextView | t=NetGuard | d= | id= | chk=false | clk=false | [194,130][384,189]
+G-home-NODE TextView | t=Great care has been taken to develop and test NetG | d= | id=tvFirst | chk=false | clk=false | [82,240][638,457]
+G-home-NODE TextView | t=THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS''  | d= | id=tvEula | chk=false | clk=false | [82,473][638,1040]
+G-home-NODE ScrollView | t= | d= | id=buttonPanel | chk=false | clk=false | [50,1040][670,1152]
+G-home-NODE Button | t=I DISAGREE | d= | id=button2 | chk=false | clk=true | [301,1048][495,1144]
+G-home-NODE Button | t=I AGREE | d= | id=button1 | chk=false | clk=true | [495,1048][646,1144]
+SHOT G-home bytes=159145
+G-home-LOGBYTES full=1786071 crash=66620
+G-home-IGNORED foreign crash (not ours)
+G-home-CRASH NO
+G-more none
+G-switch ((360, 616), 'ON')
+TAP G-switch-tap 360,616
+G-after-on-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT L
+SHOT G-after-on bytes=159145
+G-consent0 none
+G-vpn-links 
+G-vpn-conn   3: VpnNetworkProvider:0 ;   NetworkAgentInfo{network{100}  handle{432902426637}  ni{Ethernet CONNECTED extra: 5a:6a:a9:6c:41:49} Score(-2147483648 ; KeepConnected : 0 ; Policies : EVER_VALIDATED_NOT_AVOIDED_WHEN_BAD&IS_UNMETERED&IS_VALIDATED)  created everValidated lastValidated  lp{{InterfaceName: eth0 LinkAddresses: [ fe80::210d:4c6d:cffb:b8f/64,172.17.0.2/16 ] DnsAddresses: [ /8.8.8.8 ] UsePrivateDns: true ValidatedPrivateDnsAddresses: [8.8.8.8] Domains: null MTU: 0 TcpBufferSizes: 524288,1
+SHOT G-vpn-on bytes=159145
+G-vpn-on-LOGBYTES full=1807301 crash=66620
+G-vpn-on-IGNORED foreign crash (not ours)
+G-vpn-on-CRASH NO
+G-br-d0-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+G-browser-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+SHOT G-browser bytes=53004
+G-browser-NOTIF tickerText=null ; android.title=String (NetGuard ��� �������� ����������������) ; android.text=String (����������: WebView Shell)
+G-browser-NOTIFLINES 41
+G-browser-vpnlink 0
+G-browser-vpnkey 35
+G-browser-pkgup 23
+G-browser-LOGBYTES full=1827759 crash=66620
+G-browser-IGNORED foreign crash (not ours)
+G-browser-CRASH NO
+G-v-perm0-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+G-via-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+SHOT G-via bytes=52905
+G-via-NOTIF tickerText=null ; android.title=String (NetGuard ��� �������� ����������������) ; android.text=String (����������: WebView Shell)
+G-via-NOTIFLINES 40
+G-via-vpnlink 0
+G-via-vpnkey 35
+G-via-pkgup 23
+G-homestate-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+SHOT G-homestate bytes=671213
+G-home-NOTIF tickerText=null ; android.title=String (NetGuard ��� �������� ����������������) ; android.text=String (����������: (��������) ��� ���� ������������������ ������������)
+G-home-NOTIFLINES 40
+G-home-vpnlink 0
+G-home-vpnkey 35
+G-home-pkgup 21
+G-browser2-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+SHOT G-browser2 bytes=52971
+G-browser2-NOTIF tickerText=null ; android.title=String (NetGuard ��� �������� ����������������) ; android.text=String (����������: WebView Shell)
+G-browser2-NOTIFLINES 40
+G-browser2-vpnlink 0
+G-browser2-vpnkey 35
+G-browser2-pkgup 21
+G-log 12-21 18:48:25.505 I/NetGuard.Monitor( 2091): Capabilities=[ Transports: ETHERNET Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=100000Kbps LinkDnBandwidth>=100000Kbps Specifier: <EthernetNetworkSpecifier (eth0)> UnderlyingNetworks: Null] ; 12-21 18:48:25.505 I/NetGuard.Service( 2091): Start intent=Intent { cmp=eu.faircode.netguard/.ServiceSinkhole (has extras) } command=stop reason=UI vpn=false user=0 ; 12-21 18:48:25.506 I/NetGuard.Service( 2091): Executing intent=Intent { cmp=eu.faircode.netguard/.ServiceSinkhole (has extras) } command=stop reason=UI vpn=false user=0 ; 12-21 18:48:25.506 I/NetGuard.Service( 2091): Starting listening for interactive state changes ; 12-21 18:48:25.506 I/NetGuard.Monitor( 2091): New capabilities network 100 [type: Ethernet[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: 5a:6a:a9:6c:41:49, failover: false, available: true, roaming: false] ; 12-21 18:48:25.506 I/NetGuard.Monitor( 2091): Capabilities=[ Transports: ETHERNET Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=100000Kbps LinkDnBandwidth>=100000Kbps Specifier: <EthernetNetworkSpecifier (eth0)> UnderlyingNetworks: Null] ; 12-21 18:48:25.507 I/NetGuard.Service( 2091): Available network=100 ; 12-21 18:48:25.507 I/NetGuard.Service( 2091): Changed capabiliti
+G-crash 
+SHOT G-final bytes=52888
+G-final-LOGBYTES full=1838341 crash=66620
+G-final-IGNORED foreign crash (not ours)
+G-final-CRASH NO
+G-done
 ########## DONE ##########
