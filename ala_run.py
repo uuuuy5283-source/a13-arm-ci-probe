@@ -3687,8 +3687,8 @@ def snapdl_phase(tag="S2"):
     rr = dump(tag + "-before-go")
     go = None
     for n, b, c in items(rr):
-        if (n.get("text") or "").strip() == GO and b:
-            go = (b, GO)
+        if (n.get("text") or "").strip() == GO and c:
+            go = (c, GO)
             break
     log(tag + "-go " + (str(go) if go else "none"))
     if go:
