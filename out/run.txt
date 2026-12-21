@@ -2,42 +2,80 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=snap cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-S-start
-S-srv 200
-S-srv-size 40669
-S-install Performing Streamed Install
+MODE round=v24n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+N-start
+N-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
+N-decrypt-old 
+N-uninstall Failure [DELETE_FAILED_INTERNAL_ERROR]
+N-install Performing Streamed Install
 Success
-S-launch-activity com.browserlite2/com.browserlite.MainActivity
-S-d0-perm0-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-S-focus mCurrentFocus=Window{492e464 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{2f28034 u0 com
-S-home-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-S-home-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,0][720,1280]
-S-home-NODE FrameLayout | t= | d= | id=launcher | chk=false | clk=false | [0,0][720,1280]
-S-home-NODE FrameLayout | t= | d= | id=drag_layer | chk=false | clk=false | [0,0][720,1280]
-S-home-NODE View | t= | d= | id=scrim_view | chk=false | clk=false | [0,0][720,1280]
-S-home-NODE ScrollView | t= | d= | id=workspace | chk=false | clk=false | [0,0][720,1280]
-S-home-NODE FrameLayout | t= | d= | id=search_container_workspace | chk=false | clk=false | [16,70][704,305]
-S-home-NODE AppWidgetHostView | t= | d=Search | id=qsb_widget | chk=false | clk=false | [16,70][704,305]
-S-home-NODE LinearLayout | t= | d= | id=search_plate | chk=false | clk=false | [16,113][704,262]
-S-home-NODE ImageView | t= | d= | id=search_icon | chk=false | clk=true | [35,139][131,235]
-S-home-NODE TextView | t= | d= | id=search_widget_text | chk=false | clk=true | [131,144][676,231]
-S-home-NODE TextView | t=Gallery | d=Gallery | id= | chk=false | clk=true | [188,775][360,1010]
-S-home-NODE View | t= | d=Home | id= | chk=false | clk=false | [0,48][720,1184]
-S-home-NODE FrameLayout | t= | d= | id=overview_actions_view | chk=false | clk=false | [0,944][720,1280]
-S-home-NODE View | t= | d= | id=page_indicator | chk=false | clk=false | [0,1012][720,1060]
-S-home-NODE ViewGroup | t= | d= | id=hotseat | chk=false | clk=false | [0,1060][720,1280]
-S-home-NODE TextView | t=Contacts | d=Contacts | id= | chk=false | clk=true | [16,1060][188,1182]
-S-home-NODE TextView | t=WebView Browser Tester | d=WebView Browser Tester | id= | chk=false | clk=true | [360,1060][532,1182]
-S-home-NODE TextView | t=Camera | d=Camera | id= | chk=false | clk=true | [532,1060][704,1182]
-SHOT S-home bytes=654072
-S-home-LOGBYTES full=1754556 crash=66997
-S-home-IGNORED foreign crash (not ours)
-S-home-CRASH NO
-S-urlbar none
-S-dl-before total 0 ; 
-S-dm-entry none
-S-dl-after total 0 ; 
-S-dl-sizes 
-S-done
+N-ver versionCode=1000100074 minSdk=22 targetSdk=22
+N-local-sha e7c60b85b27dd1c7746578e7944447d7be3795ddaafba33639ebaded739b78ef  /tmp/apk/ala.apk
+N-pm-path package:/data/app/~~ngH-ml2nF0IqT7nWiPV0tg==/com.oneuiport.launcher-ZWy5_dOkAz_SA2WfyZEY3Q==/base.apk
+N-dev-sha e7c60b85b27dd1c7746578e7944447d7be3795ddaafba33639ebaded739b78ef  /data/app/~~ngH-ml2nF0IqT7nWiPV0tg==/com.oneuiport.launcher-ZWy5_dOkAz_SA2
+N-SHA-GOT e7c60b85b27dd1c7746578e7944447d7be3795ddaafba33639ebaded739b78ef
+N-SHA-WANT e7c60b85b27dd1c7746578e7944447d7
+N-SHA-MATCH yes
+N-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP N-h-d0-tap 582,747
+N-h-d1-TEXT Page 1 of 1 Default page, Home screen settings
+N-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+N-settings-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
+N-TAZBET-COUNT 0
+SHOT N-settings bytes=79397
+N-tasks-row ((96, 691), 'المهام')
+TAP N-tasks-row-tap 96,691
+N-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+N-tk0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+N-tk0-pos err=-1 boot=-1
+N-tk0-err-row none
+N-tk1-TEXT (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل
+N-tk1-pos err=-1 boot=-1
+N-tk1-err-row none
+N-tk2-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل)
+N-tk2-pos err=274 boot=228
+N-tk2-err-row ((360, 1149), 'إخفاء رسائل الأخطاء (تفعيل)')
+SHOT N-errors-row bytes=82463
+TAP N-errors-tap 360,1149
+N-errors-after-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل)
+SHOT N-errors-after bytes=82463
+N-hide-after-tap null
+N-errors-log 12-21 14:07:05.582 I/OneUI   ( 2130): hide_error_dialogs enable: ok=false ; 12-21 14:07:07.587 W/NotificationService(  233): Toast already killed. pkg=com.oneuiport.launcher token=android.os.BinderProxy@31a4046 ; 12-21 14:07:17.746 I/AccessibilityNodeInfoDumper( 2650): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6997e; boundsInParent: Rect(0, 0 - 640, 89); boundsInScreen: Rect(40, 48 - 680, -1073); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: المهام | Al-Maham; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: fals
+N-errors-LOGBYTES full=477305 crash=33894
+N-errors-IGNORED foreign crash (not ours)
+N-errors-CRASH NO
+N-ERR-FOUND-AT 2
+N-uninstall2 Success
+N-install-old Performing Streamed Install
+Success
+N-old-times     versionCode=1000100064 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-21 14:07:24 ; 
+N-npe-before-update 0
+N-install-new Performing Streamed Install
+Success
+N-new-times     versionCode=1000100074 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 14:07:24 ;       firstInstallTime=2026-12-21 14:07:24 ; 
+N-UPDATE-LOG 12-21 14:07:24.606 I/dex2oat32( 2777): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~qZ-G86Vy-LAihRRwjh3gow==/com.oneuiport.launcher-8
+N-UPDATE-LOG 12-21 14:07:24.985 V/installd(  157): DexInv: --- END '/data/app/~~qZ-G86Vy-LAihRRwjh3gow==/com.oneuiport.launcher-8FK4D_iTeZX9ZhMcqxC2ug==/base.apk' (success) ---
+N-UPDATE-LOG 12-21 14:07:25.001 I/ActivityManager(  233): Force stopping com.oneuiport.launcher appid=10078 user=0: pkg removed
+N-UPDATE-LOG 12-21 14:07:25.003 I/MediaProvider( 1226): Invalidating LocalCallingIdentity cache for package com.oneuiport.launcher. Reason: package android.intent.action.PACKAGE_REMOVED
+N-UPDATE-LOG 12-21 14:07:25.009 I/MediaProvider( 1226): Invalidating LocalCallingIdentity cache for package com.oneuiport.launcher. Reason: package android.intent.action.PACKAGE_ADDED
+N-UPDATE-LOG 12-21 14:07:25.013 D/CarrierSvcBindHelper(  803): onPackageUpdateFinished: com.oneuiport.launcher
+N-UPDATE-LOG 12-21 14:07:25.013 D/CarrierSvcBindHelper(  803): onPackageModified: com.oneuiport.launcher
+N-UPDATE-LOG 12-21 14:07:25.016 I/ActivityManager(  233): Start proc 2788:com.oneuiport.launcher/u0a78 for broadcast {com.oneuiport.launcher/com.almaham.app.PackageWatch}
+N-UPDATE-LOG 12-21 14:07:25.016 I/Telecom (  233): CarModeTracker: Package com.oneuiport.launcher is not tracked.: SSH.oR@AEM
+N-UPDATE-LOG 12-21 14:07:25.037 V/GraphicsEnvironment( 2788): ANGLE Developer option for 'com.oneuiport.launcher' set to: 'default'
+N-UPDATE-LOG 12-21 14:07:25.037 V/GraphicsEnvironment( 2788): ANGLE GameManagerService for com.oneuiport.launcher: false
+N-UPDATE-LOG 12-21 14:07:25.069 W/TelephonyPermissions(  233): reportAccessDeniedToReadIdentifiers:com.oneuiport.launcher:getSerial:-1
+N-UPDATE-LOG 12-21 14:07:25.082 I/OneUI   ( 2788): hide_error_dialogs: ok=false
+N-UPDATE-LOG 12-21 14:07:25.082 I/OneUI   ( 2788): hide_error_dialogs: shizuku not available, will retry next start
+N-UPDATE-LOG 12-21 14:07:25.082 I/OneUI   ( 2788): a11y notice: service off
+N-UPDATE-LOG 12-21 14:07:25.086 I/OneUI   ( 2788): a11y notice: posted
+N-UPDATE-LOG 12-21 14:07:25.087 I/AlMaham ( 2788): package event: android.intent.action.PACKAGE_REMOVED package:com.oneuiport.launcher
+N-UPDATE-LOG 12-21 14:07:25.090 I/AlMaham ( 2788): package event: android.intent.action.PACKAGE_REPLACED package:com.oneuiport.launcher
+N-UPDATE-LOG 12-21 14:07:25.091 I/OneUI   ( 2788): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+N-UPDATE-LOG 12-21 14:07:25.103 W/ActivityTaskManager(  233): Background activity start for com.oneuiport.launcher allowed because SYSTEM_ALERT_WINDOW permission is granted.
+N-NPE-COUNT 0
+N-HANDLED-COUNT 0
+N-CRASH-COUNT 0
+N-final-ver versionCode=1000100074 minSdk=22 targetSdk=22
+N-done
 ########## DONE ##########
