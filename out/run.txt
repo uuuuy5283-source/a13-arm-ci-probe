@@ -1,64 +1,110 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3891: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4495: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4040: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4644: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4926: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5530: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4930: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5534: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4931: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5535: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=snap26b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-Q-start
-Q-install Performing Streamed Install
+MODE round=v29 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+T-start
+T-decrypt-old 
+T-new-md5 5984343ee03c4d1e1b161cab8350e16d  /tmp/apk/ala.apk
+T-old-install Performing Streamed Install
 Success
-Q-ver versionCode=1027 minSdk=26 targetSdk=33
-Q-d0-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-Q-dm-tab ((388, 168), 'مدير التحميل')
-TAP Q-dm-tap 388,168
-Q-yt-field ((488, 314), 'android.widget.EditText')
-TAP Q-yt-field-tap 488,314
-Q-yt-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://www.youtube.com/watch?v=dQw4w9WgXcQ | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس
-Q-yt-go ((84, 315), 'تحميل')
-TAP Q-yt-go-tap 84,315
-Q-yt-size0 
-Q-yt-size1 
-Q-yt-size2 
-Q-yt-size3 
-Q-yt-size4 57891745 /sdcard/Download/.pending-1798494002-Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Q-YT-GOT 57891745 /sdcard/Download/.pending-1798494002-Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Q-row-final Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4 | تم  •  55.2 MB | فتح | حذف
-SHOT Q-row-final bytes=109718
-Q-path /sdcard/Download/.pending-1798494002-Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Q-stat stat: '/sdcard/Downl
-Q-tracks-head 
-Q-tracks-tail tail: /sdcard/Download/.pending-1798494002-Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4: No such file or directory
-Q-atoms-tail tail: /sdcard/Download/.pending-1798494002-Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4: No such file or directory
-Q-play-focus mCurrentFocus=Window{813b2fa u0 com.android.gallery3d/com.android.gallery3d.app.MovieActivity}   mFocusedApp=ActivityRecord{6945f9a u0 com.a
-Q-audio-started 12-21 21:40:03:605 player piid:5487 state:started DeviceId:0 ; 
-Q-audio-players 
-Q-media-session     package=com.android.server.telecom ; 
-SHOT Q-play bytes=18860
-Q-media-metrics   {audio.focus, (12-21 21:40:08.222), (com.android.gallery3d, 0, 10050), (callingPackage=com.android.gallery3d, clientName=android.media.AudioManager@fb15e4f, event#=requestAudioFocus, flags=0, focusChangeHint=AUDIOFOCUS_GAIN_TRANSIENT)} ;   {audio.focus, (12-21 21:40:08.296), (com.android.gallery3d, 0, 10050), (callingPackage=com.android.gallery3d, clientName=android.media.AudioManager@fb15e4f, e
-Q-srv 200
-Q-dm-tab ((388, 168), 'مدير التحميل')
-TAP Q-dm-tap 388,168
-Q-plain-field ((488, 314), 'android.widget.EditText')
-TAP Q-plain-field-tap 488,314
-Q-plain-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | http://127.0.0.1:8080/ala-clip-6s.mp4 | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | Rick Astley - Never Gonna Give You Up 
-Q-plain-go ((84, 315), 'تحميل')
-TAP Q-plain-go-tap 84,315
-Q-plain-size0 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Q-PLAIN-GOT 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-SHOT Q-plain-end bytes=103195
-Q-ls-final total 56576 ; -rwxrwx--- 1 u0_a73 media_rw 57891745 2026-12-21 21:40 Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4 ; -rwxrwx--- 1 u0_a73 media_rw    40669 2026-12-21 21:40 ala-clip-6s.mp4
-Q-final-LOGBYTES full=1927630 crash=67374
-Q-final-IGNORED foreign crash (not ours)
-Q-final-CRASH NO
-Q-done
+T-old-ver     versionCode=1000100077 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 23:17:41 ;       firstInstallTime=2026-12-21 23:17:41 ; 
+T-old-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
+T-upd-install Performing Streamed Install
+Success
+T-count 1
+T-new-ver     versionCode=1000100081 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 23:17:44 ;       firstInstallTime=2026-12-21 23:17:41 ; 
+T-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
+T-A-DONE
+T-shz-installed 0
+T-tasks-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+SHOT T-tasks bytes=653991
+T-HAS-SHZROW False
+T-HAS-FSROW False
+T-HAS-AUTOROW False
+T-B-DONE
+T-live com.android.calendar com.android.contacts com.android.gallery3d com.android.providers.calendar com.android.settings
+T-ps-before /system/
+T-tasks2-TEXT Camera
+SHOT T-tasks2 bytes=15998
+T-fs-row none
+T-ps-after /system/
+T-DIFF-before-after 
+T-DIFF-COUNT-before-after 0
+T-alive-protected com.android.phone com.android.settings com.android.systemui com.oneuiport.launcher
+T-C-DONE
+T-tasks3-TEXT Camera
+SHOT T-tasks3 bytes=15998
+T-auto-row none
+T-F-DONE
+T-screen-off mWakefulness=Asleep
+Failed to write while dumping service power: Broken pipe
+T-screen-on mWakefulness=Awake
+Failed to write while dumping service power: Broken pipe
+T-tasks6-TEXT Switch to Camera | Select album | Make available offline | Refresh | Settings
+SHOT T-tasks6 bytes=39596
+T-after-screenoff-TEXT Switch to Camera | Select album | Make available offline | Refresh | Settings
+T-G-DONE
+T-reboot 
+T-boot0 'adb:'
+T-boot1 'adb:'
+T-boot2 'adb:'
+T-boot3 'adb:'
+T-boot4 'adb:'
+T-boot5 'adb:'
+T-boot6 'adb:'
+T-boot7 'adb:'
+T-boot8 'adb:'
+T-boot9 'adb:'
+T-boot10 'adb:'
+T-boot11 'adb:'
+T-boot12 'adb:'
+T-boot13 'adb:'
+T-boot14 'adb:'
+T-boot15 'adb:'
+T-boot16 'adb:'
+T-boot17 'adb:'
+T-boot18 'adb:'
+T-boot19 'adb:'
+T-boot20 'adb:'
+T-boot21 'adb:'
+T-boot22 'adb:'
+T-boot23 'adb:'
+T-boot24 'adb:'
+T-boot25 'adb:'
+T-boot26 'adb:'
+T-boot27 'adb:'
+T-boot28 'adb:'
+T-boot29 'adb:'
+T-boot30 'adb:'
+T-boot31 'adb:'
+T-boot32 'adb:'
+T-boot33 'adb:'
+T-boot34 'adb:'
+T-boot35 'adb:'
+T-boot36 'adb:'
+T-boot37 'adb:'
+T-boot38 'adb:'
+T-boot39 'adb:'
+T-BOOT-OK 0
+UI DUMP FAIL T-tasks7
+T-tasks7-TEXT 
+SHOT T-tasks7 bytes=41
+T-after-reboot-TEXT 
+T-auto-after-reboot False
+T-boot-count adb: device 'localhost:5555' not found ; 
+T-end-LOGBYTES full=39 crash=39
+T-end-CRASH NO
+T-H-DONE
+T-done
 ########## DONE ##########
