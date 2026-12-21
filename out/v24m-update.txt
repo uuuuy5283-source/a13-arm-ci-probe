@@ -1,0 +1,40 @@
+12-21 13:53:14.573 W/ziparchive(  236): Unable to open '/data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog==/base.dm': No such file or directory
+12-21 13:53:14.573 I/PackageDexOptimizer(  236): Running dexopt (dexoptNeeded=1) on: /data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog==/base.apk pkg=com.oneuiport.launcher isa=arm64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+12-21 13:53:14.574 V/installd(  162): DexInv: --- BEGIN '/data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog==/base.apk' ---
+12-21 13:53:14.574 V/installd(  162): Running /apex/com.android.art/bin/dex2oat32 in=base.apk out=/data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog==/oat/arm64/base.odex
+12-21 13:53:14.588 I/dex2oat32( 2189): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/org.apache.http.legacy.jar]} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-21 13:53:14.983 V/installd(  162): DexInv: --- END '/data/app/~~grPqoPYVT4f36fdSokgOrQ==/com.oneuiport.launcher-BX3BiE9pSlT204dlw__Eog==/base.apk' (success) ---
+12-21 13:53:15.000 I/ActivityManager(  236): Force stopping com.oneuiport.launcher appid=10077 user=0: pkg removed
+12-21 13:53:15.002 I/MediaProvider( 1265): Invalidating LocalCallingIdentity cache for package com.oneuiport.launcher. Reason: package android.intent.action.PACKAGE_REMOVED
+12-21 13:53:15.007 I/MediaProvider( 1265): Invalidating LocalCallingIdentity cache for package com.oneuiport.launcher. Reason: package android.intent.action.PACKAGE_ADDED
+12-21 13:53:15.012 I/Telecom (  236): CarModeTracker: Package com.oneuiport.launcher is not tracked.: SSH.oR@ADo
+12-21 13:53:15.014 D/CarrierSvcBindHelper(  816): onPackageUpdateFinished: com.oneuiport.launcher
+12-21 13:53:15.016 D/CarrierSvcBindHelper(  816): onPackageModified: com.oneuiport.launcher
+12-21 13:53:15.022 I/ActivityManager(  236): Start proc 2201:com.oneuiport.launcher/u0a77 for broadcast {com.oneuiport.launcher/com.almaham.app.PackageWatch}
+12-21 13:53:15.044 V/GraphicsEnvironment( 2201): ANGLE Developer option for 'com.oneuiport.launcher' set to: 'default'
+12-21 13:53:15.044 V/GraphicsEnvironment( 2201): ANGLE GameManagerService for com.oneuiport.launcher: false
+12-21 13:53:15.077 W/TelephonyPermissions(  236): reportAccessDeniedToReadIdentifiers:com.oneuiport.launcher:getSerial:-1
+12-21 13:53:15.089 I/OneUI   ( 2201): hide_error_dialogs: ok=false
+12-21 13:53:15.089 I/OneUI   ( 2201): hide_error_dialogs: shizuku not available, will retry next start
+12-21 13:53:15.089 I/OneUI   ( 2201): a11y notice: service off
+12-21 13:53:15.092 I/OneUI   ( 2201): a11y notice: posted
+12-21 13:53:15.094 I/AlMaham ( 2201): package event: android.intent.action.PACKAGE_REMOVED package:com.oneuiport.launcher
+12-21 13:53:15.098 I/AlMaham ( 2201): package event: android.intent.action.PACKAGE_REPLACED package:com.oneuiport.launcher
+12-21 13:53:15.099 I/OneUI   ( 2201): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+12-21 13:53:15.100 E/OneUI   ( 2201): handled failure
+12-21 13:53:15.100 E/OneUI   ( 2201): java.lang.NullPointerException: key == null
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.util.LruCache.remove(LruCache.java:234)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.oneuiport.extras.AppsActivity.invalidate(AppsActivity.java:29)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.oneuiport.extras.AppsActivity.notePackageChange(Unknown Source:3)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.almaham.app.PackageWatch.onReceive(PackageWatch.java:22)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4306)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2152)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.os.Looper.loop(Looper.java:288)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at java.lang.reflect.Method.invoke(Native Method)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-21 13:53:15.111 W/ActivityTaskManager(  236): Background activity start for com.oneuiport.launcher allowed because SYSTEM_ALERT_WINDOW permission is granted.

@@ -2,30 +2,107 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=revertrow cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-R-start
-R-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
-R-install Performing Streamed Install
+MODE round=v24m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+M-start
+M-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
+M-decrypt-old 
+M-uninstall Failure [DELETE_FAILED_INTERNAL_ERROR]
+M-install-old Performing Streamed Install
 Success
-R-ver versionCode=1000100072 minSdk=22 targetSdk=22
-R-hide-before null
-R-set1 1
-R-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP R-h-d0-tap 582,747
-R-h-d1-TEXT Page 1 of 1 Default page, Home screen settings
-R-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-R-tasks-row ((96, 691), 'المهام')
-TAP R-tasks-row-tap 96,691
-R-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-R-r0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-R-r0-row none
-R-r1-TEXT تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة
-R-r1-row none
-R-r2-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام
-R-r2-row none
-R-r3-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
-R-r3-row none
-R-r4-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
-R-r4-row none
-R-done
+M-old-times     versionCode=1000100064 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-21 13:53:13 ; 
+M-npe-before-update 0
+M-install-new Performing Streamed Install
+Success
+M-new-times     versionCode=1000100073 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 13:53:14 ;       firstInstallTime=2026-12-21 13:53:13 ; 
+M-UPDATE-LOG 12-21 13:53:15.077 W/TelephonyPermissions(  236): reportAccessDeniedToReadIdentifiers:com.oneuiport.launcher:getSerial:-1
+M-UPDATE-LOG 12-21 13:53:15.089 I/OneUI   ( 2201): hide_error_dialogs: ok=false
+M-UPDATE-LOG 12-21 13:53:15.089 I/OneUI   ( 2201): hide_error_dialogs: shizuku not available, will retry next start
+M-UPDATE-LOG 12-21 13:53:15.089 I/OneUI   ( 2201): a11y notice: service off
+M-UPDATE-LOG 12-21 13:53:15.092 I/OneUI   ( 2201): a11y notice: posted
+M-UPDATE-LOG 12-21 13:53:15.094 I/AlMaham ( 2201): package event: android.intent.action.PACKAGE_REMOVED package:com.oneuiport.launcher
+M-UPDATE-LOG 12-21 13:53:15.098 I/AlMaham ( 2201): package event: android.intent.action.PACKAGE_REPLACED package:com.oneuiport.launcher
+M-UPDATE-LOG 12-21 13:53:15.099 I/OneUI   ( 2201): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): handled failure
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): java.lang.NullPointerException: key == null
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.util.LruCache.remove(LruCache.java:234)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.oneuiport.extras.AppsActivity.invalidate(AppsActivity.java:29)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.oneuiport.extras.AppsActivity.notePackageChange(Unknown Source:3)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.almaham.app.PackageWatch.onReceive(PackageWatch.java:22)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4306)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2152)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.os.Looper.loopOnce(Looper.java:201)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.os.Looper.loop(Looper.java:288)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at java.lang.reflect.Method.invoke(Native Method)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+M-UPDATE-LOG 12-21 13:53:15.100 E/OneUI   ( 2201): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+M-UPDATE-LOG 12-21 13:53:15.111 W/ActivityTaskManager(  236): Background activity start for com.oneuiport.launcher allowed because SYSTEM_ALERT_WINDOW permission is granted.
+M-NPE-COUNT 1
+M-HANDLED-COUNT 1
+M-CRASH-COUNT 0
+M-a11y-comps com.oneuiport.launcher/app.backgroundguard.GuardService com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService com.oneuiport.launcher/com.mlhg.services.TaskerService com.oneuiport.launcher/com.mlhg.services.
+M-a11y-off      Bound services:{} ;      Enabled services:{} ; 
+M-a11y-on      Bound services:{Service[label=المهام (اللانشر) — الطاقة والبطارية وقفل البيانات, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=100, requestA11yBtn=false],  ;      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService}, {com.oneuiport.launcher/com.mlhg.services.TaskerService}, {com.oneuiport.launcher/com.mlhg.services.ToggleTileService}, {com.oneuiport.launcher/com.mlhg.services.OverlayAccessibili
+M-a11y-filterflag 0
+M-a11y-info      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService}, {com.oneuiport.launcher/com.mlhg.services.TaskerService}, {com.oneuiport.launcher/com.mlhg.services.ToggleTileService}, {com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService}, {com.oneuiport.launcher/local.battery.batch.BatteryService}} ; [com.android.launcher3][com.android.inputmethod.latin][com.oneuiport.launcher][co
+M-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP M-h-d0-tap 582,747
+M-h-d1-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
+M-pre-key mCurrentFocus=Window{e09d848 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{7d6a
+M-sw0-focus mCurrentFocus=Window{e09d848 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{7d6a
+M-sw0-act     topResumedActivity=ActivityRecord{7d6a255 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT M-switch0 bytes=20570
+M-sw1-focus mCurrentFocus=Window{e09d848 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{7d6a
+M-sw1-act     topResumedActivity=ActivityRecord{7d6a255 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT M-switch1 bytes=13350
+M-sw2-focus mCurrentFocus=Window{e09d848 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{7d6a
+M-sw2-act     topResumedActivity=ActivityRecord{7d6a255 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT M-switch2 bytes=20999
+M-GUARD 12-21 13:53:57.188 I/OneUI   ( 2201): recents guard: alive pkg=com.android.launcher3 type=2048 err=false text=
+M-GUARD-LINES 1
+M-KEYLINES 0
+M-SWAPCOUNT 0
+M-CRASHDLG 
+M-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+M-settings-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
+M-TAZBET-COUNT 0
+SHOT M-settings bytes=80148
+M-tasks-row ((96, 691), 'المهام')
+TAP M-tasks-row-tap 96,691
+M-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+M-tk0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+M-tk0-pos err=-1 admin=-1
+M-tk0-err-row none
+M-tk0-admin-row none
+M-tk1-TEXT (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية
+M-tk1-pos err=-1 admin=-1
+M-tk1-err-row none
+M-tk1-admin-row none
+M-tk2-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+M-tk2-pos err=-1 admin=181
+M-tk2-err-row none
+M-tk2-admin-row ((360, 896), 'إلغاء صلاحية مسؤول الجهاز')
+M-tk3-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+M-tk3-pos err=-1 admin=181
+M-tk3-err-row none
+M-tk3-admin-row ((360, 836), 'إلغاء صلاحية مسؤول الجهاز')
+M-tk4-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+M-tk4-pos err=-1 admin=181
+M-tk4-err-row none
+M-tk4-admin-row ((360, 836), 'إلغاء صلاحية مسؤول الجهاز')
+M-tk5-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+M-tk5-pos err=-1 admin=181
+M-tk5-err-row none
+M-tk5-admin-row ((360, 836), 'إلغاء صلاحية مسؤول الجهاز')
+M-tk6-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+M-tk6-pos err=-1 admin=181
+M-tk6-err-row none
+M-tk6-admin-row ((360, 836), 'إلغاء صلاحية مسؤول الجهاز')
+M-ERR-FOUND-AT -1
+M-tk-end-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+SHOT M-tasks-end bytes=86711
+M-final-ver versionCode=1000100073 minSdk=22 targetSdk=22
+M-done
 ########## DONE ##########
