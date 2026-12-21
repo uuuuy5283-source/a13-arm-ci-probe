@@ -1,21 +1,32 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1257       12929          44        2038       14683
+Mem:           15941        1111       13016          44        2097       14829
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
 13.0.0-latest: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
+4fb8aea32c9d: Verifying Checksum
 4fb8aea32c9d: Download complete
 4fb8aea32c9d: Pull complete
 Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-latest
 docker.io/redroid/redroid:13.0.0-latest
 pull_rc=0
-7ee68dff4a99c333903bbabd896a3bcda95e848151a77df93761ab9de9c65133
+f92351c466f1a3146229ac39897d87e8e5dbe46db3af194dd6b15016fd8afeb7
 --- attempt1 run_rc=0
-    status: Up 15 seconds
-exit=0 oom=false err=
-  attempt1 try1 boot='1'
-BOOT-OK A13guest
+    status: Exited (129) 12 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt1
+79216b61fd937dfa606a2ecb6689224ca324f8c5695d9d09642805f4c80c408c
+--- attempt2 run_rc=0
+    status: Exited (129) 13 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt2
+496bc3a32ba1ca4660d25a68717a767291451a5cc0794af05953a3ef311dc5d1
+--- attempt3 run_rc=0
+    status: Exited (129) 12 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt3
+BOOT-FAILED: redroid did not boot after 3 container starts
