@@ -3614,6 +3614,121 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v25b_phase(tag="W"):
+    """v25b: recents filled with usage access granted, the app list from the swipe-up drawer, and the swap from the panel handle."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SWAP = u"\u0627\u0644\u0623\u062e\u064a\u0631\u0629"
+    HANDLE = u"\u25e2"
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    log(tag + "-start")
+    log(tag + "-md5 " + local("md5sum " + ALA + " 2>&1").strip()[:90])
+
+    def res():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").replace("\n", " ")[:200]
+
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+    shell("settings put secure accessibility_enabled 1")
+    shell("appops set %s android:get_usage_stats allow" % PKG)
+    time.sleep(3)
+    log(tag + "-usage-op " + shell("appops get %s android:get_usage_stats" % PKG).strip()[:120])
+    log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
+    shell("cmd package set-home-activity %s" % HOME)
+    shell("logcat -c")
+
+    # A) recents with a real task in it
+    shell("am start -W -n %s" % HOME)
+    time.sleep(5)
+    dismiss_any(tag + "-h")
+    shell("am start -a android.settings.SETTINGS")
+    time.sleep(5)
+    log(tag + "-pre-recents " + res())
+    shell("am start -W -n %s" % HOME)
+    time.sleep(4)
+    shell("input tap 528 1232")
+    time.sleep(5)
+    log(tag + "-recents-act " + res())
+    rr = dump(tag + "-recents")
+    log(tag + "-recents-TEXT " + (top_text(rr) or "")[:500])
+    shot(tag + "-recents")
+    crashlog(tag + "-recents")
+
+    # B) the app list from the drawer
+    shell("input keyevent 4")
+    time.sleep(2)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(4)
+    shell("input swipe 360 1150 360 350 250")
+    time.sleep(5)
+    a1 = res()
+    log(tag + "-drawer-up " + a1)
+    r1 = dump(tag + "-drawer1")
+    log(tag + "-drawer1-TEXT " + (top_text(r1) or "")[:500])
+    shot(tag + "-drawer1")
+    if "AppsActivity" not in a1:
+        shell("input keyevent 4")
+        time.sleep(2)
+        shell("input swipe 360 400 360 1150 250")
+        time.sleep(5)
+        log(tag + "-drawer-down " + res())
+        log(tag + "-drawer2-TEXT " + (top_text(dump(tag + "-drawer2")) or "")[:500])
+        shot(tag + "-drawer2")
+    log(tag + "-APPS-OK " + str("AppsActivity" in res()))
+
+    # C) the panel handle and the swap
+    shell("input keyevent 4")
+    time.sleep(2)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(4)
+    rh = dump(tag + "-home3")
+    h = find(rh, HANDLE)
+    log(tag + "-handle " + (str(h) if h else "none"))
+    log(tag + "-home3-TEXT " + (top_text(rh) or "")[:400])
+    if h:
+        tap(h[0][0], h[0][1], tag + "-handle-tap")
+        time.sleep(5)
+        rp = dump(tag + "-panel")
+        pt = top_text(rp) or ""
+        log(tag + "-panel-TEXT " + pt[:700])
+        shot(tag + "-panel")
+        sw = find(rp, SWAP)
+        log(tag + "-swap-item " + (str(sw) if sw else "none"))
+        if sw:
+            tap(sw[0][0], sw[0][1], tag + "-swap-tap")
+            time.sleep(6)
+            log(tag + "-swap-act " + res())
+            log(tag + "-swap-TEXT " + (top_text(dump(tag + "-swap")) or "")[:500])
+            shot(tag + "-swap")
+        else:
+            # try every clickable row of the panel, logging what each opens
+            rows = [(n, b, c) for n, b, c in items(rp) if c and (n.get("text") or "").strip()]
+            log(tag + "-panel-rows %d" % len(rows))
+            for i, (n, b, c) in enumerate(rows[:8]):
+                t = (n.get("text") or "").strip()
+                log(tag + "-row%d %s %s" % (i, t[:40], str(c)))
+            for i, (n, b, c) in enumerate(rows[:6]):
+                t = (n.get("text") or "").strip()
+                tap(c[0], c[1], tag + "-row%d-tap" % i)
+                time.sleep(5)
+                log(tag + "-row%d-act %s %s" % (i, t[:30], res()[-110:]))
+                shot(tag + "-row%d" % i)
+                if SWAP in (top_text(dump(tag + "-row%d-t" % i)) or ""):
+                    log(tag + "-row%d-swap-hit" % i)
+                    break
+                shell("am start -W -n %s" % HOME)
+                time.sleep(4)
+                rh2 = dump(tag + "-home4")
+                h2 = find(rh2, HANDLE)
+                if h2:
+                    tap(h2[0][0], h2[0][1], tag + "-handle-tap2")
+                    time.sleep(4)
+                    rp = dump(tag + "-panel2")
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def v25_phase(tag="V"):
     """v25: install as an update over v24p, then recents 10x from the nav-bar recents button with the accessibility services enabled, crash buffer clean, every screen opens."""
     import hashlib as _hl
@@ -5654,6 +5769,7 @@ if ROUND:
     NETGUARD3_ONLY = ROUND == "netguard3"
     NETGUARD5_ONLY = ROUND == "netguard5"
     V25_ONLY = ROUND == "v25"
+    V25B_ONLY = ROUND == "v25b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5677,6 +5793,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V25B_ONLY:
+    try:
+        v25b_phase("W")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V25B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V25_ONLY:
