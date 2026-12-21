@@ -1660,6 +1660,110 @@ def link_phase(tag="L"):
     log(tag + "-done")
 
 
+def stress3_phase(tag="Z"):
+    """Short round: the update button on one app, uninstalling another, and the list afterwards."""
+    log(tag + "-start")
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-160:])
+    if os.path.exists("stress-apks.enc"):
+        local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in stress-apks.enc -out /tmp/stress.zip -pass env:CUE_KEY 2>&1")
+        local("rm -rf /tmp/stress && mkdir -p /tmp/stress && cd /tmp/stress && unzip -o -q /tmp/stress.zip 2>&1")
+        for i in range(1, 4):
+            p = "/tmp/stress/sv%d-final.apk" % i
+            if os.path.exists(p):
+                log("%s-install sv%d %s" % (tag, i, run(["install", "-r", p]).strip()[-120:]))
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    if media_unlock(tag + "-u") is None:
+        log(tag + "-vault-fail")
+        return
+    apps = [r"Probe S1", r"Probe S2", r"Probe S3"]
+    for i, pat in enumerate(apps):
+        rl = vault_list("%s-l%d" % (tag, i))
+        if find(rl, pat):
+            continue
+        import_app(rl, "%s-i%d" % (tag, i), pat)
+        crashlog("%s-i%d" % (tag, i))
+    rl = vault_list(tag + "-apps")
+    log(tag + "-apps-TEXT " + top_text(rl)[:500])
+    shot(tag + "-apps")
+    # 1) the update control on Probe S1
+    row = find(rl, r"Probe S1")
+    if row:
+        long_press(row[0][0], row[0][1], 900, tag + "-lp1")
+        time.sleep(2)
+        rm = dump(tag + "-menu1")
+        log(tag + "-menu1-TEXT " + top_text(rm)[:400])
+        up = find(rm, "^\\u062a\\u062d\\u062f\\u064a\\u062b$") or find(rm, "\\u062a\\u062d\\u062f\\u064a\\u062b")
+        log(tag + "-menu1-update " + (str(up) if up else "none"))
+        shot(tag + "-menu1")
+        if up:
+            tap(up[0][0], up[0][1], tag + "-upd")
+            time.sleep(12)
+            ru = dump(tag + "-after-upd")
+            log(tag + "-after-upd-TEXT " + top_text(ru)[:500])
+            shot(tag + "-after-upd")
+            crashlog(tag + "-upd")
+            shell("input keyevent 4")
+            time.sleep(2)
+    # 2) uninstall Probe S3
+    rl = vault_list(tag + "-pre-del")
+    row3 = find(rl, r"Probe S3")
+    if row3:
+        long_press(row3[0][0], row3[0][1], 900, tag + "-lp3")
+        time.sleep(2)
+        rm3 = dump(tag + "-menu3")
+        log(tag + "-menu3-TEXT " + top_text(rm3)[:400])
+        shot(tag + "-menu3")
+        un = find(rm3, "Uninstall App|UNINSTALL|\\u0625\\u0632\\u0627\\u0644\\u0629")
+        log(tag + "-menu3-uninstall " + (str(un) if un else "none"))
+        if un:
+            tap(un[0][0], un[0][1], tag + "-un")
+            time.sleep(4)
+            rc = dump(tag + "-confirm")
+            log(tag + "-confirm-TEXT " + top_text(rc)[:400])
+            shot(tag + "-confirm")
+            ok = find(rc, "^(OK|\\u0645\\u0648\\u0627\\u0641\\u0642|\\u062d\\u0630\\u0641|\\u0646\\u0639\\u0645|UNINSTALL)$")
+            log(tag + "-confirm-ok " + (str(ok) if ok else "none"))
+            if ok:
+                tap(ok[0][0], ok[0][1], tag + "-confirm-ok")
+                time.sleep(8)
+            crashlog(tag + "-un")
+    rl = vault_list(tag + "-after")
+    log(tag + "-after-TEXT " + top_text(rl)[:500])
+    log(tag + "-S3-gone " + ("YES" if not find(rl, r"Probe S3") else "NO"))
+    log(tag + "-S1-kept " + ("YES" if find(rl, r"Probe S1") else "NO"))
+    shot(tag + "-after")
+    bb = badge_node(rl)
+    log(tag + "-vault-badge " + (str(bb) if bb else "none"))
+    # open what is left to prove nothing broke
+    for i, pat in enumerate((r"Probe S1", r"Probe S2")):
+        rv = media_unlock("%s-o%d-u" % (tag, i))
+        if rv is None:
+            continue
+        rl2 = vault_list("%s-o%d-list" % (tag, i))
+        r2 = find(rl2, pat)
+        if r2:
+            shell("logcat -c")
+            tap(r2[0][0], r2[0][1], "%s-o%d-tap" % (tag, i))
+            time.sleep(12)
+            ra = dump("%s-o%d" % (tag, i))
+            log("%s-o%d-TEXT " % (tag, i) + top_text(ra)[:250])
+            shot("%s-o%d" % (tag, i))
+            crashlog("%s-o%d" % (tag, i))
+            shell("input keyevent 4")
+            time.sleep(2)
+            shell("input keyevent 4")
+            time.sleep(2)
+    lc = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|ANR in|VerifyError' | head -20")
+    for l in lc.splitlines()[:20]:
+        log(tag + "-FATAL " + l[:190])
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def stress2_phase(tag="T"):
     """Short stress round: 3 opens per app, the per-app update button, deletes, then reopen the vault."""
     log(tag + "-start")
@@ -2670,6 +2774,7 @@ SPLITS_ONLY = os.path.exists("splits-only")
 UPDATE_ONLY = os.path.exists("update-only")
 STRESS2_ONLY = os.path.exists("stress2-only")
 LINK_ONLY = os.path.exists("link-only")
+STRESS3_ONLY = os.path.exists("stress3-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -2678,6 +2783,7 @@ if ROUND:
     UPDATE_ONLY = ROUND == "update"
     STRESS2_ONLY = ROUND == "stress2"
     LINK_ONLY = ROUND == "link"
+    STRESS3_ONLY = ROUND == "stress3"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -2699,6 +2805,17 @@ if LINK_ONLY:
         raise
     except Exception as e:
         log("LINK-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if STRESS3_ONLY:
+    try:
+        stress3_phase("Z")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("STRESS3-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
     log("########## DONE ##########")
