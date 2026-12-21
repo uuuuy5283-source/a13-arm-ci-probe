@@ -3614,6 +3614,182 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v29_phase(tag="T"):
+    """v29: update over v25, the rows with Shizuku down, the no-Shizuku ps diff, then the auto switch: first run, screen-off trigger, and the reboot trigger."""
+    import hashlib as _hl
+    PKG = "com.oneuiport.launcher"
+    TASKS = PKG + "/com.almaham.app.MainActivity"
+    OLD = "/tmp/apk/old.apk"
+    SHZPKG = "moe.shizuku.privileged.api"
+    SHZROW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    AUTOROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    YES = [u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", u"\u0646\u0639\u0645", u"\u0625\u064a\u0642\u0627\u0641", u"\u0627\u0633\u062a\u0645\u0631\u0627\u0631", u"\u0645\u062a\u0623\u0643\u062f", "OK", "Confirm", "Continue", "Stop", "Yes"]
+    log(tag + "-start")
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    log(tag + "-new-md5 " + local("md5sum " + ALA + " 2>&1").strip()[:90])
+
+    def sig():
+        line = shell("dumpsys package %s | grep -m1 'signatures=' " % PKG)
+        i = line.find('[')
+        j = line.find(']', i)
+        try:
+            return _hl.sha256(bytes.fromhex(line[i + 1:j].strip())).hexdigest()
+        except Exception:
+            return "none"
+
+    def times():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    def btn(r, cands, label):
+        hits = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t:
+                hits.append(t)
+                for cd in cands:
+                    if cd and cd in t:
+                        return (c, t)
+        log(tag + "-" + label + "-CLICKABLE " + " | ".join(hits)[:400])
+        return None
+
+    def psnap(name):
+        shell("ps -A -o NAME | sed 's/ *$//' | sort -u > /tmp/ps-%s.txt" % name)
+        return shell("wc -l < /tmp/ps-%s.txt" % name).strip()[:8]
+
+    def pdiff(b, a):
+        gone = local("comm -23 /tmp/ps-%s.txt /tmp/ps-%s.txt" % (b, a))
+        log(tag + "-DIFF-" + b + "-" + a + " " + gone.replace("\n", " ")[:800])
+        log(tag + "-DIFF-COUNT-" + b + "-" + a + " " + str(len([x for x in gone.split() if x.strip()])))
+
+    def tasks(t, shot_it=True):
+        shell("am start -W -n %s" % TASKS)
+        time.sleep(7)
+        r = dump(tag + "-" + t)
+        txt = top_text(r) or ""
+        log(tag + "-" + t + "-TEXT " + txt[:1100])
+        if shot_it:
+            shot(tag + "-" + t)
+        return r, txt
+
+    # A) update over v25
+    shell("pm uninstall %s" % SHZPKG)
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-140:])
+    time.sleep(2)
+    log(tag + "-old-ver " + times())
+    log(tag + "-old-sig " + sig())
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-160:])
+    time.sleep(4)
+    log(tag + "-count " + shell("pm list packages | grep -ci oneuiport").strip()[:5])
+    log(tag + "-new-ver " + times())
+    log(tag + "-new-sig " + sig())
+    log(tag + "-A-DONE")
+
+    # B) rows with Shizuku down
+    log(tag + "-shz-installed " + shell("pm list packages | grep -c shizuku").strip()[:4])
+    r, tt = tasks("tasks")
+    log(tag + "-HAS-SHZROW " + str(SHZROW in tt))
+    log(tag + "-HAS-FSROW " + str(FSROW in tt))
+    log(tag + "-HAS-AUTOROW " + str(AUTOROW in tt))
+    sh = find(r, SHZROW)
+    if sh:
+        tap(sh[0][0], sh[0][1], tag + "-shz-tap")
+        time.sleep(4)
+        rd = dump(tag + "-shz-dlg")
+        log(tag + "-shz-dlg-TEXT " + (top_text(rd) or "")[:700])
+        shot(tag + "-shz-dlg")
+        log(tag + "-shz-open-btn " + str(btn(rd, [u"\u0627\u0641\u062a\u062d \u0634\u064a\u0632\u0648\u0643\u0648", "Open"], "shz-open")))
+        shell("input keyevent 4")
+        time.sleep(2)
+    log(tag + "-B-DONE")
+
+    # C) the no-Shizuku force-stop with a real diff
+    for comp in ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+                 "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity"]:
+        shell("am start -W -n %s" % comp)
+        time.sleep(4)
+    log(tag + "-live " + shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery' | sort -u | tr '\n' ' '").strip()[:300])
+    log(tag + "-ps-before " + psnap("before"))
+    r2, _ = tasks("tasks2")
+    f2 = find(r2, FSROW)
+    log(tag + "-fs-row " + (str(f2) if f2 else "none"))
+    if f2:
+        tap(f2[0][0], f2[0][1], tag + "-fs-tap")
+        time.sleep(4)
+        rf = dump(tag + "-fs-dlg")
+        log(tag + "-fs-dlg-TEXT " + (top_text(rf) or "")[:800])
+        shot(tag + "-fs-dlg")
+        cf = btn(rf, YES, "fs-confirm")
+        log(tag + "-fs-confirm-btn " + (str(cf) if cf else "none"))
+        if cf:
+            tap(cf[0][0], cf[0][1], tag + "-fs-confirm-tap")
+            time.sleep(9)
+            rr = dump(tag + "-fs-result")
+            log(tag + "-fs-result-TEXT " + (top_text(rr) or "")[:800])
+            shot(tag + "-fs-result")
+    log(tag + "-ps-after " + psnap("after"))
+    pdiff("before", "after")
+    log(tag + "-alive-protected " + shell("ps -A -o NAME | grep -iE 'systemui|dialer|phone|settings|oneuiport|almaham' | sort -u | tr '\n' ' '").strip()[:400])
+    log(tag + "-C-DONE")
+
+    # F) the auto switch on, and its first immediate run
+    r3, t3 = tasks("tasks3")
+    au = find(r3, AUTOROW)
+    log(tag + "-auto-row " + (str(au) if au else "none"))
+    if au:
+        tap(au[0][0], au[0][1], tag + "-auto-tap")
+        time.sleep(6)
+        r4, t4 = tasks("tasks4")
+        if AUTOROW in t4 and (u"\u0648\u0627\u0642\u0641" in t4):
+            sw = find_class(r4, "android.widget.Switch")
+            log(tag + "-auto-switch-node " + (str(sw) if sw else "none"))
+            if sw:
+                tap(sw[0][0], sw[0][1], tag + "-auto-switch-tap")
+                time.sleep(6)
+                r4, t4 = tasks("tasks5")
+        log(tag + "-auto-on-TEXT " + t4[:1100])
+    log(tag + "-F-DONE")
+
+    # G) screen off then on
+    shell("input keyevent 26")
+    time.sleep(5)
+    log(tag + "-screen-off " + shell("dumpsys power | grep -m1 'mWakefulness='").strip()[:80])
+    shell("input keyevent 26")
+    time.sleep(4)
+    shell("input keyevent 82")
+    time.sleep(3)
+    log(tag + "-screen-on " + shell("dumpsys power | grep -m1 'mWakefulness='").strip()[:80])
+    r5, t5 = tasks("tasks6")
+    log(tag + "-after-screenoff-TEXT " + t5[:1100])
+    log(tag + "-G-DONE")
+
+    # H) reboot with the switch on
+    log(tag + "-reboot " + run(["reboot"]).strip()[:80])
+    time.sleep(10)
+    ok = 0
+    for k in range(40):
+        run(["connect", "localhost:5555"])
+        st = shell("getprop sys.boot_completed").strip()[:4]
+        log(tag + "-boot%d '%s'" % (k, st))
+        if st == "1":
+            ok = 1
+            break
+        time.sleep(10)
+    log(tag + "-BOOT-OK %d" % ok)
+    time.sleep(15)
+    shell("input keyevent 82")
+    time.sleep(3)
+    r6, t6 = tasks("tasks7")
+    log(tag + "-after-reboot-TEXT " + t6[:1100])
+    log(tag + "-auto-after-reboot " + str(AUTOROW in t6))
+    log(tag + "-boot-count " + shell("logcat -d -v time | grep -iE 'almaham|AutoStop|boot' | tail -10").replace("\n", " ; ")[:600])
+    crashlog(tag + "-end")
+    log(tag + "-H-DONE")
+    log(tag + "-done")
+
+
 def v28_phase(tag="S"):
     """v28: update over v25; Shizuku state row with Shizuku down; the no-Shizuku force-stop with a real ps diff; a foreground-service app; then the Shizuku route and its diff."""
     import hashlib as _hl
@@ -6456,6 +6632,7 @@ if ROUND:
     SNAP26B_ONLY = ROUND == "snap26b"
     V26_ONLY = ROUND == "v26"
     V28_ONLY = ROUND == "v28"
+    V29_ONLY = ROUND == "v29"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -6479,6 +6656,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V29_ONLY:
+    try:
+        v29_phase("T")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V29-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V28_ONLY:
