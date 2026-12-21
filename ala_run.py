@@ -3614,6 +3614,114 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v24p_phase(tag="P"):
+    """v24p battery build: no crash, all المهام rows with the errors row last, recents still opens, no alarms or jobs of ours."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    ERR = u"\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621"
+    BOOTN = u"\u0625\u0634\u0639\u0627\u0631 \u062c\u0627\u0647\u0632\u064a\u0629"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    shell("logcat -c")
+    log(tag + "-uninstall " + shell("pm uninstall %s" % PKG).strip()[:60])
+    time.sleep(3)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-local-sha " + local("sha256sum " + ALA).strip()[:100])
+    pp = shell("pm path %s" % PKG).strip()
+    log(tag + "-pm-path " + pp[:160])
+    dev = ""
+    for ln in pp.splitlines():
+        if ln.strip().startswith("package:"):
+            dev = ln.strip().split(":", 1)[1].strip()
+            break
+    devsha = shell("sha256sum %s" % dev).strip() if dev else ""
+    log(tag + "-dev-sha " + devsha[:140])
+    got = devsha.split()[0] if devsha.split() else ""
+    loc = local("sha256sum " + ALA).strip().split()[0] if local("sha256sum " + ALA).strip() else ""
+    log(tag + "-SHA-GOT " + got)
+    log(tag + "-SHA-LOCAL " + loc)
+    log(tag + "-SHA-MATCH " + ("yes" if got and got == loc else "no"))
+
+    # 1) opens with no crash
+    shell("am start -W -n %s" % HOME)
+    time.sleep(9)
+    dismiss_any(tag + "-h")
+    log(tag + "-home-TEXT " + (top_text(dump(tag + "-home")) or "")[:400])
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    log(tag + "-resumed " + shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -2").replace("\n", " ; ")[:200])
+
+    # 2) settings list: no adjust row, then المهام rows
+    shell("am start -W -n %s" % SETT)
+    time.sleep(7)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    st = top_text(rs) or ""
+    log(tag + "-settings-TEXT " + st[:800])
+    log(tag + "-TAZBET-COUNT " + str(st.count(u"\u062a\u0638\u0628\u064a\u0637")))
+    shot(tag + "-settings")
+    row = find(rs, u"\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    found_at = -1
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-row-tap")
+        time.sleep(7)
+        dismiss_any(tag + "-t")
+        for k in range(8):
+            rt = dump(tag + "-tk%d" % k)
+            tt = top_text(rt) or ""
+            log(tag + "-tk%d-TEXT " % k + tt[:800])
+            log(tag + "-tk%d-pos err=%d boot=%d" % (k, tt.find(ERR), tt.find(BOOTN)))
+            lbl = find(rt, ERR)
+            log(tag + "-tk%d-err-row " % k + (str(lbl) if lbl else "none"))
+            if lbl:
+                found_at = k
+                shot(tag + "-errors-row")
+                break
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(3)
+        log(tag + "-ERR-FOUND-AT %d" % found_at)
+        rt = dump(tag + "-tk-end")
+        log(tag + "-tk-end-TEXT " + (top_text(rt) or "")[:900])
+        shot(tag + "-tasks-end")
+
+    # 3) the recents screen still opens on the app-switch key
+    shell("am start -W -n %s" % HOME)
+    time.sleep(6)
+    dismiss_any(tag + "-b")
+    log(tag + "-pre-key " + current_focus().replace("\n", " ")[:140])
+    shell("logcat -c")
+    for i in range(3):
+        shell("input keyevent 187")
+        time.sleep(5)
+        log(tag + "-sw%d-act %s" % (i, shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").replace("\n", " ; ")[:220]))
+        shot(tag + "-switch%d" % i)
+    lck = shell("logcat -d -v time | grep -E 'OneUI|Guard' | tail -30")
+    save("v24p-guard.txt", lck)
+    for l in lck.splitlines()[-15:]:
+        log(tag + "-GUARD " + l[:190])
+    log(tag + "-GUARD-LINES %d" % len(lck.splitlines()))
+    log(tag + "-SWAPCOUNT " + shell("logcat -d -v time | grep -i 'swap' | grep -viE 'OpenGLRenderer|swap behavior' | wc -l").strip()[:10])
+    log(tag + "-CRASHDLG " + shell("dumpsys window windows | grep -iE 'Application Error|AppError' | head -3").replace("\n", " ; ")[:200])
+    crashlog(tag + "-key")
+
+    # 4) alarms and jobs: nothing of ours may be scheduled
+    al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
+    log(tag + "-ALARM-COUNT " + str(len([l for l in al.splitlines() if l.strip()])))
+    for l in al.splitlines()[:10]:
+        log(tag + "-ALARM " + l[:200])
+    log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
+    jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
+    log(tag + "-JOBS-COUNT " + str(len([l for l in jb.splitlines() if l.strip()])))
+    for l in jb.splitlines()[:8]:
+        log(tag + "-JOB " + l[:200])
+    log(tag + "-HANDLERS " + shell("dumpsys activity processes | grep -iE 'oneuiport' | head -4").replace("\n", " ; ")[:300])
+    log(tag + "-final-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-done")
+
+
 def snapdl_phase(tag="S2"):
     """Via SnapLite: paste a direct video link into the app's download manager and prove the file lands with real bytes."""
     import base64 as _b64
@@ -4692,6 +4800,7 @@ if ROUND:
     V24M_ONLY = ROUND == "v24m"
     V24N_ONLY = ROUND == "v24n"
     SNAPDL_ONLY = ROUND == "snapdl"
+    V24P_ONLY = ROUND == "v24p"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4715,6 +4824,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V24P_ONLY:
+    try:
+        v24p_phase("P")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V24P-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if SNAPDL_ONLY:
