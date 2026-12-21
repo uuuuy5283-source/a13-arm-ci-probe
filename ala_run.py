@@ -3615,7 +3615,7 @@ def v24m_phase(tag="M"):
 
 
 def netguard_phase(tag="G"):
-    """NetGuard light gate: VPN on, usage access granted, notification follows the foreground app, and the local page loads only for the app in front."""
+    """NetGuard light gate: accept the license, bring the VPN up, confirm Filter traffic, then follow the foreground app with the local page."""
     import base64 as _b64
     import subprocess as _sp
     PKG = "eu.faircode.netguard"
@@ -3632,44 +3632,60 @@ def netguard_phase(tag="G"):
     time.sleep(2)
     log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code} %{size_download}' " + URL).strip()[:30])
     run(["reverse", "tcp:8080", "tcp:8080"])
+    shell("pm uninstall %s" % PKG)
     log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
     log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
-    log(tag + "-pkgs " + shell("pm list packages | grep -i netguard").strip()[:120])
-    log(tag + "-usage-grant " + shell("appops set %s android:get_usage_stats allow" % PKG).strip()[:80])
+    shell("appops set %s android:get_usage_stats allow" % PKG)
     log(tag + "-usage-op " + shell("appops get %s android:get_usage_stats" % PKG).strip()[:120])
-    log(tag + "-vpnperm " + shell("dumpsys package %s | grep -iE 'BIND_VPN_SERVICE|POST_NOTIFICATIONS' | head -3" % PKG).replace("\n", " ; ")[:200])
     ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
     log(tag + "-launch-activity " + ACT[:120])
     if ACT:
         log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:300])
     time.sleep(8)
     dismiss_perm(tag + "-d0")
-    r = dump(tag + "-home")
-    log(tag + "-home-TEXT " + (top_text(r) or "")[:800])
-    node_dump(r, tag + "-home")
-    shot(tag + "-home")
-    crashlog(tag + "-home")
 
-    # is "Filter traffic" really on after the first run?
-    mo = find(r, u"\\u0627\\u0644\\u0645\\u0632\\u064a\\u062f|More options")
+    # 1) accept the first-run license
+    for k in range(3):
+        r = dump(tag + "-lic%d" % k)
+        tt = top_text(r) or ""
+        log(tag + "-lic%d-TEXT " % k + tt[:300])
+        agree = None
+        for pat in ("I AGREE", u"\u0645\u0648\u0627\u0641\u0642", "AGREE", "Accept", "OK"):
+            agree = find(r, pat)
+            if agree:
+                break
+        log(tag + "-lic%d-agree " % k + (str(agree) if agree else "none"))
+        if not agree:
+            break
+        shot(tag + "-lic%d" % k)
+        tap(agree[0][0], agree[0][1], tag + "-lic-tap%d" % k)
+        time.sleep(4)
+
+    r = dump(tag + "-main")
+    log(tag + "-main-TEXT " + (top_text(r) or "")[:700])
+    node_dump(r, tag + "-main")
+    shot(tag + "-main")
+    crashlog(tag + "-main")
+
+    # 2) is Filter traffic on? (the overflow menu)
+    mo = find(r, u"\u0627\u0644\u0645\u0632\u064a\u062f|More options")
     log(tag + "-more " + (str(mo) if mo else "none"))
     if mo:
         tap(mo[0][0], mo[0][1], tag + "-more-tap")
         time.sleep(4)
         rm = dump(tag + "-menu")
-        log(tag + "-menu-TEXT " + (top_text(rm) or "")[:700])
+        log(tag + "-menu-TEXT " + (top_text(rm) or "")[:800])
         node_dump(rm, tag + "-menu")
+        shot(tag + "-menu")
         for n, b, c in items(rm):
             t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
-            if ("Filter" in t) or (u"\\u062a\\u0635\\u0641\\u064a\\u0629" in t) or (u"\\u0627\\u0644\\u0645\\u0631\\u0648\\u0631" in t):
-                log(tag + "-FILTER-NODE " + t.strip()[:60] + " | checked=" + str(n.get("checked")) + " | checkable=" + str(n.get("checkable")) + " | " + (n.get("class") or "")[:40])
-        shot(tag + "-menu")
+            if ("Filter" in t) or (u"\u062a\u0635\u0641\u064a\u0629" in t):
+                log(tag + "-FILTER-NODE " + t.strip()[:60] + " | checked=" + str(n.get("checked")) + " | checkable=" + str(n.get("checkable")))
         shell("input keyevent 4")
         time.sleep(2)
         r = dump(tag + "-pre-switch")
-        log(tag + "-pre-switch-TEXT " + (top_text(r) or "")[:500])
 
-    # turn the gate on: a switch, or a labelled control
+    # 3) bring the gate up
     sw = None
     for n, b, c in items(r):
         cls = (n.get("class") or "")
@@ -3677,7 +3693,7 @@ def netguard_phase(tag="G"):
             sw = (c, (n.get("text") or n.get("content-desc") or cls))
             break
     if not sw:
-        for pat in (u"\u062a\u0634\u063a\u064a\u0644", u"\u062d\u0645\u0627\u064a\u0629", "VPN", "ON", "OFF", "Enable"):
+        for pat in (u"\u062a\u0634\u063a\u064a\u0644", u"\u062d\u0645\u0627\u064a\u0629", "VPN", "ON", "OFF"):
             f = find(r, pat)
             if f:
                 sw = (f[0], pat)
@@ -3685,87 +3701,93 @@ def netguard_phase(tag="G"):
     log(tag + "-switch " + (str(sw) if sw else "none"))
     if sw:
         tap(sw[0][0], sw[0][1], tag + "-switch-tap")
-        time.sleep(5)
-    r2 = dump(tag + "-after-on")
-    log(tag + "-after-on-TEXT " + (top_text(r2) or "")[:700])
-    shot(tag + "-after-on")
-    # the VPN consent dialog
+        time.sleep(4)
     for k in range(3):
+        r2 = dump(tag + "-consent%d" % k)
+        log(tag + "-consent%d-TEXT " % k + (top_text(r2) or "")[:300])
         ok = None
-        for pat in (u"\u0645\u0648\u0627\u0641\u0642", u"\u0633\u0645\u0627\u062d", "OK", "Allow", "I trust"):
+        for pat in ("OK", u"\u0645\u0648\u0627\u0641\u0642", "Allow", u"\u0633\u0645\u0627\u062d"):
             ok = find(r2, pat)
             if ok:
                 break
-        log(tag + "-consent%d " % k + (str(ok) if ok else "none"))
+        log(tag + "-consent%d-btn " % k + (str(ok) if ok else "none"))
         if not ok:
             break
+        shot(tag + "-consent%d" % k)
         tap(ok[0][0], ok[0][1], tag + "-consent-tap%d" % k)
         time.sleep(4)
-        r2 = dump(tag + "-consent-after%d" % k)
-        log(tag + "-consent-after%d-TEXT " % k + (top_text(r2) or "")[:500])
-    log(tag + "-vpn-links " + shell("ip link show | grep -iE 'tun|ppp' | head -4").replace("\n", " ; ")[:300])
-    log(tag + "-vpn-conn " + shell("dumpsys connectivity | grep -iE 'VPN|tun' | head -6").replace("\n", " ; ")[:500])
+
+    tun = 0
+    for k in range(10):
+        time.sleep(3)
+        tun = int(shell("ip link show 2>/dev/null | grep -c tun").strip() or "0")
+        log(tag + "-tun%d %d" % (k, tun))
+        if tun:
+            break
+    log(tag + "-TUN " + str(tun))
+    log(tag + "-vpn-links " + shell("ip link show | grep -iE 'tun' | head -3").replace("\n", " ; ")[:200])
+    log(tag + "-vpn-net " + shell("dumpsys connectivity | grep -iE 'NetworkAgentInfo.*VPN|VPN CONNECTED|state: CONNECTED.*VPN' | head -3").replace("\n", " ; ")[:300])
     shot(tag + "-vpn-on")
     crashlog(tag + "-vpn-on")
 
     def notif(sub):
-        blk = shell("dumpsys notification --noredact | grep -i -A12 'netguard' | head -40")
+        blk = shell("dumpsys notification --noredact | grep -i -A14 'netguard' | head -50")
         save("ng-" + sub + ".txt", blk)
-        txt = []
+        keep = []
         for ln in blk.splitlines():
             s = ln.strip()
-            if s.startswith("android.text") or "text=" in s or "tickerText" in s or "title" in s:
-                txt.append(s[:160])
-        log(tag + "-" + sub + "-NOTIF " + " ; ".join(txt)[:700])
-        log(tag + "-" + sub + "-NOTIFLINES " + str(len(blk.splitlines())))
+            if "android.text=" in s or "android.title=" in s or "tickerText" in s:
+                keep.append(s[:200])
+        log(tag + "-" + sub + "-NOTIF " + " ; ".join(keep)[:600])
+        log(tag + "-" + sub + "-NOTIFRAW " + blk.replace("\n", " ; ")[:600])
 
-    def vpnstate(sub):
-        log(tag + "-" + sub + "-vpnlink " + shell("ip link show | grep -ciE 'tun'").strip()[:6])
-        log(tag + "-" + sub + "-vpnkey " + shell("dumpsys connectivity | grep -ciE 'VPN'").strip()[:6])
-        log(tag + "-" + sub + "-pkgup " + shell("dumpsys activity processes | grep -c '%s'" % PKG).strip()[:6])
+    def state(sub):
+        log(tag + "-" + sub + "-tun " + shell("ip link show 2>/dev/null | grep -c tun").strip()[:4])
+        notif(sub)
+        shell("cmd statusbar expand-notifications")
+        time.sleep(4)
+        shot(tag + "-" + sub + "-shade")
+        log(tag + "-" + sub + "-shade-TEXT " + (top_text(dump(tag + "-" + sub + "-shade")) or "")[:300])
+        shell("cmd statusbar collapse")
+        time.sleep(2)
 
-    # 1) browser in front
+    # 4) browser in front: does the page load?
     shell("am start -a android.intent.action.VIEW -d '%s'" % URL)
     time.sleep(10)
     dismiss_any(tag + "-br")
     rb = dump(tag + "-browser")
-    log(tag + "-browser-TEXT " + (top_text(rb) or "")[:600])
+    log(tag + "-browser-TEXT " + (top_text(rb) or "")[:500])
     shot(tag + "-browser")
-    notif("browser")
-    vpnstate("browser")
+    state("browser")
     crashlog(tag + "-browser")
 
-    # 2) another app in front (Snap Lite)
+    # 5) another app in front
     shell("am start -W -n com.browserlite2/com.browserlite.MainActivity")
     time.sleep(8)
     dismiss_perm(tag + "-v")
     rv = dump(tag + "-via")
-    log(tag + "-via-TEXT " + (top_text(rv) or "")[:400])
+    log(tag + "-via-TEXT " + (top_text(rv) or "")[:300])
     shot(tag + "-via")
-    notif("via")
-    vpnstate("via")
+    state("via")
 
-    # 3) home screen: everything should be blocked
+    # 6) home screen
     shell("input keyevent 3")
     time.sleep(5)
     rh = dump(tag + "-homestate")
-    log(tag + "-homestate-TEXT " + (top_text(rh) or "")[:300])
+    log(tag + "-homestate-TEXT " + (top_text(rh) or "")[:250])
     shot(tag + "-homestate")
-    notif("home")
-    vpnstate("home")
+    state("home")
 
-    # 4) back to the browser: does it still load the local page, and is the tunnel the same one
+    # 7) back to the browser
     shell("am start -a android.intent.action.VIEW -d '%s'" % URL)
     time.sleep(9)
     rb2 = dump(tag + "-browser2")
-    log(tag + "-browser2-TEXT " + (top_text(rb2) or "")[:600])
+    log(tag + "-browser2-TEXT " + (top_text(rb2) or "")[:500])
     shot(tag + "-browser2")
-    notif("browser2")
-    vpnstate("browser2")
+    state("browser2")
 
-    # 5) the gate's own state and any crash
-    log(tag + "-log " + shell("logcat -d -v time | grep -iE 'netguard|Vpn|foreground|gate' | tail -30").replace("\n", " ; ")[:1500])
-    log(tag + "-crash " + shell("logcat -d -v time | grep -iE 'FATAL EXCEPTION|AndroidRuntime.*netguard' | tail -5").replace("\n", " ; ")[:400])
+    log(tag + "-log " + shell("logcat -d -v time | grep -iE 'NetGuard' | tail -25").replace("\n", " ; ")[:1500])
+    log(tag + "-crash " + shell("logcat -d -v time | grep -iE 'FATAL EXCEPTION' | tail -5").replace("\n", " ; ")[:400])
     shot(tag + "-final")
     crashlog(tag + "-final")
     log(tag + "-done")
