@@ -3621,7 +3621,6 @@ def netguard2_phase(tag="H"):
     shell("pm uninstall %s" % PKG)
     log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
     log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
-    shell("appops set %s android:get_usage_stats allow" % PKG)
     ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
     log(tag + "-launch-activity " + ACT[:120])
     if ACT:
@@ -3645,6 +3644,25 @@ def netguard2_phase(tag="H"):
     r = dump(tag + "-main")
     log(tag + "-main-TEXT " + (top_text(r) or "")[:500])
     shot(tag + "-main")
+    # state without usage access
+    log(tag + "-usage-op-before " + shell("appops get %s android:get_usage_stats" % PKG).strip()[:100])
+    log(tag + "-notif-before " + shell("dumpsys notification --noredact | grep -i -A10 'netguard' | head -25").replace("\n", " ; ")[:700])
+    shell("cmd statusbar expand-notifications")
+    time.sleep(4)
+    shot(tag + "-shade-before")
+    log(tag + "-shade-before-TEXT " + (top_text(dump(tag + "-shade-before")) or "")[:300])
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    log(tag + "-usage-grant " + shell("appops set %s android:get_usage_stats allow" % PKG).strip()[:60])
+    log(tag + "-usage-op-after " + shell("appops get %s android:get_usage_stats" % PKG).strip()[:100])
+    time.sleep(3)
+    shell("cmd statusbar expand-notifications")
+    time.sleep(4)
+    shot(tag + "-shade-after")
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    r = dump(tag + "-main2")
+    log(tag + "-main2-TEXT " + (top_text(r) or "")[:400])
 
     # overflow -> Settings
     mo = find(r, u"\u0627\u0644\u0645\u0632\u064a\u062f|More options")
