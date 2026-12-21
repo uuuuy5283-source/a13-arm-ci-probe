@@ -2,7 +2,7 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=spaceord cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+MODE round=vc98 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
 SO-start
 SO-ala-install Performing Streamed Install
 Success
@@ -39,12 +39,12 @@ SO-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1
  Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
  Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
 SO-u1-KEYS C,Del,Percent,Div,7,8,9,Mul,4,5,6,Minus,1,2,3,Plus,Sign,0,Dot,Eq
-TAP SO-u1-key-0 445,590
-TAP SO-u1-key-1 105,754
-TAP SO-u1-key-2 275,590
-TAP SO-u1-key-3 105,590
-TAP SO-u1-key-4 275,754
-TAP SO-u1-key-5 105,590
+TAP SO-u1-key-0 105,754
+TAP SO-u1-key-1 445,590
+TAP SO-u1-key-2 275,754
+TAP SO-u1-key-3 105,918
+TAP SO-u1-key-4 105,590
+TAP SO-u1-key-5 105,918
 TAP SO-u1-eq 615,1082
 SO-u1-VAULT-OPEN YES
 ---- UI SO-list0 ----
@@ -54,9 +54,10 @@ SO-u1-VAULT-OPEN YES
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Empty' desc='' id='' click=false bounds=[320,1120][399,1158]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-SO-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-SO-list0-ORDER Vault > Delete space > SETTING > More options > User 0 > TODO > TODO
+SO-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO
+SO-list0-ORDER Vault > Delete space > SETTING > More options > User 0 > TODO > TODO > Empty
 TAP SO-settings 558,104
 SO-set0-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 SO-set0-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
@@ -79,21 +80,21 @@ SO-set0-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false
 SO-set1-TEXT Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال
 SO-set1-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
 SO-set1-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-SO-set1-NODE TextView | t=Apps and permissions | d= | id= | chk=false | clk=false | [40,48][680,66]
-SO-set1-NODE TextView | t=No apps imported yet. Add one from the vault list  | d= | id= | chk=false | clk=false | [40,66][680,137]
-SO-set1-NODE TextView | t=Active grants | d= | id= | chk=false | clk=false | [40,137][680,250]
-SO-set1-NODE TextView | t=No active grants right now. | d= | id= | chk=false | clk=false | [40,250][680,288]
-SO-set1-NODE TextView | t=Privacy | d= | id= | chk=false | clk=false | [40,288][680,401]
-SO-set1-NODE TextView | t=• The vault package is hidden from apps inside it: | d= | id= | chk=false | clk=false | [40,401][680,472]
-SO-set1-NODE TextView | t=• Shortcuts, icons and widgets from inside the vau | d= | id= | chk=false | clk=false | [40,472][680,543]
-SO-set1-NODE TextView | t=• Ad ID and Google analytics inside the vault: blo | d= | id= | chk=false | clk=false | [40,543][680,614]
-SO-set1-NODE TextView | t=• Fake device per app: none yet (created the first | d= | id= | chk=false | clk=false | [40,614][680,685]
-SO-set1-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,685][680,798]
-SO-set1-NODE TextView | t=Spaces: 0 | d= | id= | chk=false | clk=false | [40,798][680,836]
-SO-set1-NODE Button | t=NEW SPACE | d= | id= | chk=false | clk=true | [40,836][680,932]
-SO-set1-NODE TextView | t=Copies | d= | id= | chk=false | clk=false | [40,932][680,1045]
-SO-set1-NODE TextView | t=Each copy is a separate app (vault1, vault2, vault | d= | id= | chk=false | clk=false | [40,1045][680,1116]
-SO-set1-NODE TextView | t=الأعطال | d= | id= | chk=false | clk=false | [40,1116][680,1184]
+SO-set1-NODE TextView | t=Apps and permissions | d= | id= | chk=false | clk=false | [40,48][680,63]
+SO-set1-NODE TextView | t=No apps imported yet. Add one from the vault list  | d= | id= | chk=false | clk=false | [40,63][680,134]
+SO-set1-NODE TextView | t=Active grants | d= | id= | chk=false | clk=false | [40,134][680,247]
+SO-set1-NODE TextView | t=No active grants right now. | d= | id= | chk=false | clk=false | [40,247][680,285]
+SO-set1-NODE TextView | t=Privacy | d= | id= | chk=false | clk=false | [40,285][680,398]
+SO-set1-NODE TextView | t=• The vault package is hidden from apps inside it: | d= | id= | chk=false | clk=false | [40,398][680,469]
+SO-set1-NODE TextView | t=• Shortcuts, icons and widgets from inside the vau | d= | id= | chk=false | clk=false | [40,469][680,540]
+SO-set1-NODE TextView | t=• Ad ID and Google analytics inside the vault: blo | d= | id= | chk=false | clk=false | [40,540][680,611]
+SO-set1-NODE TextView | t=• Fake device per app: none yet (created the first | d= | id= | chk=false | clk=false | [40,611][680,682]
+SO-set1-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,682][680,795]
+SO-set1-NODE TextView | t=Spaces: 0 | d= | id= | chk=false | clk=false | [40,795][680,833]
+SO-set1-NODE Button | t=NEW SPACE | d= | id= | chk=false | clk=true | [40,833][680,929]
+SO-set1-NODE TextView | t=Copies | d= | id= | chk=false | clk=false | [40,929][680,1042]
+SO-set1-NODE TextView | t=Each copy is a separate app (vault1, vault2, vault | d= | id= | chk=false | clk=false | [40,1042][680,1113]
+SO-set1-NODE TextView | t=الأعطال | d= | id= | chk=false | clk=false | [40,1113][680,1184]
 SO-set1-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
 SO-set1-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
 SO-set2-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
@@ -154,7 +155,7 @@ SO-set4-NODE Button | t=تقرير آخر خطأ | d= | id= | chk=false | clk=tr
 SO-set4-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
 SO-set4-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
 TAP SO-sp1-settings 558,104
-TAP SO-sp1-new 360,879
+TAP SO-sp1-new 360,896
 SO-sp1-dlg-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 SO-sp1-dlg-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
 SO-sp1-dlg-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
@@ -174,13 +175,13 @@ SO-sp1-dlg-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,114
 SO-sp1-dlg-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
 SO-sp1-dlg-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
 TAP SO-sp1-ok 360,1106
-SO-sp1-LOGBYTES full=1964028 crash=67751
+SO-sp1-LOGBYTES full=4387058 crash=67751
 SO-sp1-IGNORED foreign crash (not ours)
 SO-sp1-CRASH NO
 SO-sp1-after-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 SO-sp1-after-ORDER Vault settings > PIN > CHANGE VAULT PIN > Apps and permissions > No apps imported yet. Add one from the vault list with the + button. > Active grants > No active grants right now. > Privacy > • The vault package is hidden from apps inside it: on > • Shortcuts, icons and widgets from inside the vault: blocked > • Ad ID and Google analytics inside the vault: blocked > • Fake device per app: none yet (created the first time an app runs) > Spaces
 TAP SO-sp2-settings 360,144
-TAP SO-sp2-new 360,884
+TAP SO-sp2-new 360,985
 SO-sp2-dlg-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
 SO-sp2-dlg-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
 SO-sp2-dlg-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
@@ -200,7 +201,7 @@ SO-sp2-dlg-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,114
 SO-sp2-dlg-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
 SO-sp2-dlg-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
 TAP SO-sp2-ok 360,1106
-SO-sp2-LOGBYTES full=1966918 crash=67751
+SO-sp2-LOGBYTES full=4395606 crash=67751
 SO-sp2-IGNORED foreign crash (not ours)
 SO-sp2-CRASH NO
 SO-sp2-after-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
@@ -212,111 +213,227 @@ SO-sp2-after-ORDER Vault settings > PIN > CHANGE VAULT PIN > Apps and permission
  TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
  ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Empty' desc='' id='' click=false bounds=[320,1120][399,1158]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-SO-list1-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
-SO-ORDER-BEFORE-ORDER Vault > Delete space > SETTING > More options > User 0 > TODO > TODO
+ TextView text='١ من ٢' desc='' id='' click=false bounds=[311,1192][409,1236]
+SO-list1-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
+TAP SO-more 680,104
+SO-more-TEXT Search | Refresh Processes | ترتيب المساحات | تحميل من رابط
+SO-more-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,73][712,169]
+SO-more-NODE TextView | t=Search | d= | id=title | chk=false | clk=false | [352,99][680,142]
+SO-more-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,169][712,265]
+SO-more-NODE TextView | t=Refresh Processes | d= | id=title | chk=false | clk=false | [352,195][680,238]
+SO-more-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,265][712,361]
+SO-more-NODE TextView | t=ترتيب المساحات | d= | id=title | chk=false | clk=false | [352,291][680,334]
+SO-more-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,361][712,457]
+SO-more-NODE TextView | t=تحميل من رابط | d= | id=title | chk=false | clk=false | [352,387][680,430]
+TAP SO-space 79,131
+SO-space-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
+SO-space-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
+SO-space-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+SO-space-NODE ViewGroup | t= | d= | id=toolbar_layout | chk=false | clk=false | [0,48][720,160]
+SO-space-NODE TextView | t=Vault | d= | id= | chk=false | clk=false | [32,56][127,110]
+SO-space-NODE TextView | t=User 0 | d= | id= | chk=false | clk=false | [32,110][126,153]
+SO-space-NODE TextView | t= | d=Delete space | id=main_delete_space | chk=false | clk=true | [365,56][477,152]
+SO-space-NODE TextView | t=SETTING | d= | id=main_setting | chk=false | clk=true | [477,56][640,152]
+SO-space-NODE ImageView | t= | d=More options | id= | chk=false | clk=true | [640,56][720,152]
+SO-space-NODE View | t= | d= | id=stateView | chk=false | clk=false | [0,160][720,1184]
+SO-space-NODE ViewPager | t= | d= | id=viewPager | chk=false | clk=false | [0,160][720,1184]
+SO-space-NODE View | t= | d= | id=stateView | chk=false | clk=false | [0,160][720,1184]
+SO-space-NODE RecyclerView | t= | d= | id=recyclerView | chk=false | clk=false | [0,160][720,1184]
+SO-space-NODE ImageView | t= | d=TODO | id= | chk=false | clk=false | [0,160][720,1120]
+SO-space-NODE TextView | t=Empty | d= | id= | chk=false | clk=false | [320,1120][399,1158]
+SO-space-NODE ImageButton | t= | d=TODO | id=fab | chk=false | clk=true | [560,1024][672,1136]
+SO-space-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+SO-space-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+SO-space-NODE TextView | t=١ من ٢ | d= | id= | chk=false | clk=false | [311,1192][409,1236]
+---- UI SO-list1b ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+SO-list1b-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+SO-ORDER-BEFORE-ORDER 0 > C > ⌫ > % > ÷ > 7 > 8 > 9 > × > 4 > 5 > 6 > − > 1 > 2 > 3 > + > ± > 0 > . > =
 SO-list1-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
 SO-list1-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-SO-list1-NODE ViewGroup | t= | d= | id=toolbar_layout | chk=false | clk=false | [0,48][720,160]
-SO-list1-NODE TextView | t=Vault | d= | id= | chk=false | clk=false | [32,56][127,110]
-SO-list1-NODE TextView | t=User 0 | d= | id= | chk=false | clk=false | [32,110][126,153]
-SO-list1-NODE TextView | t= | d=Delete space | id=main_delete_space | chk=false | clk=true | [365,56][477,152]
-SO-list1-NODE TextView | t=SETTING | d= | id=main_setting | chk=false | clk=true | [477,56][640,152]
-SO-list1-NODE ImageView | t= | d=More options | id= | chk=false | clk=true | [640,56][720,152]
-SO-list1-NODE View | t= | d= | id=stateView | chk=false | clk=false | [0,160][720,1184]
-SO-list1-NODE ViewPager | t= | d= | id=viewPager | chk=false | clk=false | [0,160][720,1120]
-SO-list1-NODE View | t= | d= | id=stateView | chk=false | clk=false | [0,160][720,1120]
-SO-list1-NODE RecyclerView | t= | d= | id=recyclerView | chk=false | clk=false | [0,160][720,1120]
-SO-list1-NODE ImageView | t= | d=TODO | id= | chk=false | clk=false | [0,160][720,1120]
-SO-list1-NODE FrameLayout | t= | d= | id=dots_indicator | chk=false | clk=false | [296,1120][424,1136]
-SO-list1-NODE ImageView | t= | d= | id=worm_dot | chk=false | clk=false | [352,1120][368,1136]
-SO-list1-NODE ImageView | t= | d= | id=worm_dot | chk=false | clk=false | [352,1120][368,1136]
-SO-list1-NODE ImageButton | t= | d=TODO | id=fab | chk=false | clk=true | [560,1024][672,1136]
+SO-list1-NODE TextView | t= | d= | id=expression | chk=false | clk=false | [20,68][700,116]
+SO-list1-NODE TextView | t=0 | d= | id=display | chk=false | clk=false | [20,116][700,345]
+SO-list1-NODE Button | t=C | d= | id=btnC | chk=false | clk=true | [28,353][182,500]
+SO-list1-NODE Button | t=⌫ | d= | id=btnDel | chk=false | clk=true | [198,353][352,500]
+SO-list1-NODE Button | t=% | d= | id=btnPercent | chk=false | clk=true | [368,353][522,500]
+SO-list1-NODE Button | t=÷ | d= | id=btnDiv | chk=false | clk=true | [538,353][692,500]
+SO-list1-NODE Button | t=7 | d= | id=btn7 | chk=false | clk=true | [28,516][182,664]
+SO-list1-NODE Button | t=8 | d= | id=btn8 | chk=false | clk=true | [198,516][352,664]
+SO-list1-NODE Button | t=9 | d= | id=btn9 | chk=false | clk=true | [368,516][522,664]
+SO-list1-NODE Button | t=× | d= | id=btnMul | chk=false | clk=true | [538,516][692,664]
+SO-list1-NODE Button | t=4 | d= | id=btn4 | chk=false | clk=true | [28,680][182,828]
+SO-list1-NODE Button | t=5 | d= | id=btn5 | chk=false | clk=true | [198,680][352,828]
+SO-list1-NODE Button | t=6 | d= | id=btn6 | chk=false | clk=true | [368,680][522,828]
+SO-list1-NODE Button | t=− | d= | id=btnMinus | chk=false | clk=true | [538,680][692,828]
+SO-list1-NODE Button | t=1 | d= | id=btn1 | chk=false | clk=true | [28,844][182,992]
+SO-list1-NODE Button | t=2 | d= | id=btn2 | chk=false | clk=true | [198,844][352,992]
+SO-list1-NODE Button | t=3 | d= | id=btn3 | chk=false | clk=true | [368,844][522,992]
+SO-list1-NODE Button | t=+ | d= | id=btnPlus | chk=false | clk=true | [538,844][692,992]
+SO-list1-NODE Button | t=± | d= | id=btnSign | chk=false | clk=true | [28,1008][182,1156]
+SO-list1-NODE Button | t=0 | d= | id=btn0 | chk=false | clk=true | [198,1008][352,1156]
+SO-list1-NODE Button | t=. | d= | id=btnDot | chk=false | clk=true | [368,1008][522,1156]
+SO-list1-NODE Button | t== | d= | id=btnEq | chk=false | clk=true | [538,1008][692,1156]
 SO-list1-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
 SO-list1-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-TAP SO-ord-settings 558,104
-SO-ord0-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
-SO-ord0-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-SO-ord0-NODE TextView | t=Vault settings | d= | id= | chk=false | clk=false | [40,88][680,201]
-SO-ord0-NODE TextView | t=PIN | d= | id= | chk=false | clk=false | [40,201][680,314]
-SO-ord0-NODE Button | t=CHANGE VAULT PIN | d= | id= | chk=false | clk=true | [40,314][680,410]
-SO-ord0-NODE TextView | t=Apps and permissions | d= | id= | chk=false | clk=false | [40,410][680,523]
-SO-ord0-NODE TextView | t=No apps imported yet. Add one from the vault list  | d= | id= | chk=false | clk=false | [40,523][680,594]
-SO-ord0-NODE TextView | t=Active grants | d= | id= | chk=false | clk=false | [40,594][680,707]
-SO-ord0-NODE TextView | t=No active grants right now. | d= | id= | chk=false | clk=false | [40,707][680,745]
-SO-ord0-NODE TextView | t=Privacy | d= | id= | chk=false | clk=false | [40,745][680,858]
-SO-ord0-NODE TextView | t=• The vault package is hidden from apps inside it: | d= | id= | chk=false | clk=false | [40,858][680,929]
-SO-ord0-NODE TextView | t=• Shortcuts, icons and widgets from inside the vau | d= | id= | chk=false | clk=false | [40,929][680,1000]
-SO-ord0-NODE TextView | t=• Ad ID and Google analytics inside the vault: blo | d= | id= | chk=false | clk=false | [40,1000][680,1071]
-SO-ord0-NODE TextView | t=• Fake device per app: none yet (created the first | d= | id= | chk=false | clk=false | [40,1071][680,1142]
-SO-ord0-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,1142][680,1184]
-SO-ord0-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-SO-ord0-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SO-ord1-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
-SO-ord1-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-SO-ord1-NODE TextView | t=Apps and permissions | d= | id= | chk=false | clk=false | [40,48][680,61]
-SO-ord1-NODE TextView | t=No apps imported yet. Add one from the vault list  | d= | id= | chk=false | clk=false | [40,61][680,132]
-SO-ord1-NODE TextView | t=Active grants | d= | id= | chk=false | clk=false | [40,132][680,245]
-SO-ord1-NODE TextView | t=No active grants right now. | d= | id= | chk=false | clk=false | [40,245][680,283]
-SO-ord1-NODE TextView | t=Privacy | d= | id= | chk=false | clk=false | [40,283][680,396]
-SO-ord1-NODE TextView | t=• The vault package is hidden from apps inside it: | d= | id= | chk=false | clk=false | [40,396][680,467]
-SO-ord1-NODE TextView | t=• Shortcuts, icons and widgets from inside the vau | d= | id= | chk=false | clk=false | [40,467][680,538]
-SO-ord1-NODE TextView | t=• Ad ID and Google analytics inside the vault: blo | d= | id= | chk=false | clk=false | [40,538][680,609]
-SO-ord1-NODE TextView | t=• Fake device per app: none yet (created the first | d= | id= | chk=false | clk=false | [40,609][680,680]
-SO-ord1-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,680][680,793]
-SO-ord1-NODE TextView | t=Spaces: 2 | d= | id= | chk=false | clk=false | [40,793][680,831]
-SO-ord1-NODE TextView | t=Space 0 · 0 | d= | id= | chk=false | clk=false | [40,858][504,899]
-SO-ord1-NODE Button | t=Rename | d= | id= | chk=false | clk=true | [504,831][680,927]
-SO-ord1-NODE TextView | t=Space 1 · 0 | d= | id= | chk=false | clk=false | [40,954][265,995]
-SO-ord1-NODE Button | t=DELETE SPACE | d= | id= | chk=false | clk=true | [265,927][504,1023]
-SO-ord1-NODE Button | t=Rename | d= | id= | chk=false | clk=true | [504,927][680,1023]
-SO-ord1-NODE Button | t=NEW SPACE | d= | id= | chk=false | clk=true | [40,1023][680,1119]
-SO-ord1-NODE TextView | t=Copies | d= | id= | chk=false | clk=false | [40,1119][680,1184]
-SO-ord1-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-SO-ord1-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SO-ord2-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
-SO-ord2-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-SO-ord2-NODE TextView | t=Privacy | d= | id= | chk=false | clk=false | [40,48][680,74]
-SO-ord2-NODE TextView | t=• The vault package is hidden from apps inside it: | d= | id= | chk=false | clk=false | [40,74][680,145]
-SO-ord2-NODE TextView | t=• Shortcuts, icons and widgets from inside the vau | d= | id= | chk=false | clk=false | [40,145][680,216]
-SO-ord2-NODE TextView | t=• Ad ID and Google analytics inside the vault: blo | d= | id= | chk=false | clk=false | [40,216][680,287]
-SO-ord2-NODE TextView | t=• Fake device per app: none yet (created the first | d= | id= | chk=false | clk=false | [40,287][680,358]
-SO-ord2-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,358][680,471]
-SO-ord2-NODE TextView | t=Spaces: 2 | d= | id= | chk=false | clk=false | [40,471][680,509]
-SO-ord2-NODE TextView | t=Space 0 · 0 | d= | id= | chk=false | clk=false | [40,536][504,577]
-SO-ord2-NODE Button | t=Rename | d= | id= | chk=false | clk=true | [504,509][680,605]
-SO-ord2-NODE TextView | t=Space 1 · 0 | d= | id= | chk=false | clk=false | [40,632][265,673]
-SO-ord2-NODE Button | t=DELETE SPACE | d= | id= | chk=false | clk=true | [265,605][504,701]
-SO-ord2-NODE Button | t=Rename | d= | id= | chk=false | clk=true | [504,605][680,701]
-SO-ord2-NODE Button | t=NEW SPACE | d= | id= | chk=false | clk=true | [40,701][680,797]
-SO-ord2-NODE TextView | t=Copies | d= | id= | chk=false | clk=false | [40,797][680,910]
-SO-ord2-NODE TextView | t=Each copy is a separate app (vault1, vault2, vault | d= | id= | chk=false | clk=false | [40,910][680,981]
-SO-ord2-NODE TextView | t=الأعطال | d= | id= | chk=false | clk=false | [40,981][680,1056]
-SO-ord2-NODE Button | t=تقرير آخر خطأ | d= | id= | chk=false | clk=true | [40,1056][680,1152]
-SO-ord2-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-SO-ord2-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SO-ord3-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
-SO-ord3-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-SO-ord3-NODE TextView | t=Privacy | d= | id= | chk=false | clk=false | [40,48][680,66]
-SO-ord3-NODE TextView | t=• The vault package is hidden from apps inside it: | d= | id= | chk=false | clk=false | [40,66][680,137]
-SO-ord3-NODE TextView | t=• Shortcuts, icons and widgets from inside the vau | d= | id= | chk=false | clk=false | [40,137][680,208]
-SO-ord3-NODE TextView | t=• Ad ID and Google analytics inside the vault: blo | d= | id= | chk=false | clk=false | [40,208][680,279]
-SO-ord3-NODE TextView | t=• Fake device per app: none yet (created the first | d= | id= | chk=false | clk=false | [40,279][680,350]
-SO-ord3-NODE TextView | t=Spaces | d= | id= | chk=false | clk=false | [40,350][680,463]
-SO-ord3-NODE TextView | t=Spaces: 2 | d= | id= | chk=false | clk=false | [40,463][680,501]
-SO-ord3-NODE TextView | t=Space 0 · 0 | d= | id= | chk=false | clk=false | [40,528][504,569]
-SO-ord3-NODE Button | t=Rename | d= | id= | chk=false | clk=true | [504,501][680,597]
-SO-ord3-NODE TextView | t=Space 1 · 0 | d= | id= | chk=false | clk=false | [40,624][265,665]
-SO-ord3-NODE Button | t=DELETE SPACE | d= | id= | chk=false | clk=true | [265,597][504,693]
-SO-ord3-NODE Button | t=Rename | d= | id= | chk=false | clk=true | [504,597][680,693]
-SO-ord3-NODE Button | t=NEW SPACE | d= | id= | chk=false | clk=true | [40,693][680,789]
-SO-ord3-NODE TextView | t=Copies | d= | id= | chk=false | clk=false | [40,789][680,902]
-SO-ord3-NODE TextView | t=Each copy is a separate app (vault1, vault2, vault | d= | id= | chk=false | clk=false | [40,902][680,973]
-SO-ord3-NODE TextView | t=الأعطال | d= | id= | chk=false | clk=false | [40,973][680,1048]
-SO-ord3-NODE Button | t=تقرير آخر خطأ | d= | id= | chk=false | clk=true | [40,1048][680,1144]
-SO-ord3-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-SO-ord3-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
 SO-ord-control none
 SO-ORDER-CHANGED NO
 SO-done
+B-start
+B-srv 200
+B-reverse 8080
+B-ala-install Performing Streamed Install
+Success
+B-app-install Performing Streamed Install
+Success
+---- UI B-setup-first ----
+ TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
+ Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
+ Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
+ Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
+ Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
+ Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
+ Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
+ Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
+ Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
+ Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
+ Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
+ Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
+ Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
+ Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
+ Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
+ Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
+ Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
+ Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
+ Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
+ Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
+ Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
+B-setup-PIN-ALREADY-SET
+TAP B-u-a0-k0 105,754
+TAP B-u-a0-k1 445,590
+TAP B-u-a0-k2 275,754
+TAP B-u-a0-k3 105,918
+TAP B-u-a0-k4 105,590
+TAP B-u-a0-k5 105,918
+B-u-a0-display 495171 len=6
+TAP B-u-a0-eq 615,1082
+B-u-VAULT-OPEN YES
+---- UI B-list0 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Empty' desc='' id='' click=false bounds=[320,1120][399,1158]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ٢' desc='' id='' click=false bounds=[311,1192][409,1236]
+B-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
+B-setting ((558, 104), 'SETTING')
+TAP B-setting 558,104
+B-set0-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+B-set1-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 2 | Space 0 · 0 | Rename | Space 1 · 0 | DELETE SPACE | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال
+B-set2-TEXT Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 2 | Space 0 · 0 | Rename | Space 1 · 0 | DELETE SPACE | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set3-TEXT Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 2 | Space 0 · 0 | Rename | Space 1 · 0 | DELETE SPACE | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set4-TEXT Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 2 | Space 0 · 0 | Rename | Space 1 · 0 | DELETE SPACE | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set5-TEXT Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 2 | Space 0 · 0 | Rename | Space 1 · 0 | DELETE SPACE | Rename | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+SHOT B-settings bytes=97490
+---- UI B-list0b ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
+ TextView text='Empty' desc='' id='' click=false bounds=[320,1120][399,1158]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ٢' desc='' id='' click=false bounds=[311,1192][409,1236]
+B-list0b-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
+TAP B-fab 616,1080
+TAP B-pick 416,332
+TAP B-re-a0-k0 105,754
+TAP B-re-a0-k1 445,590
+TAP B-re-a0-k2 275,754
+TAP B-re-a0-k3 105,918
+TAP B-re-a0-k4 105,590
+TAP B-re-a0-k5 105,918
+B-re-a0-display 495171 len=6
+TAP B-re-a0-eq 615,1082
+B-re-VAULT-OPEN YES
+---- UI B-list2 ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ١' desc='' id='' click=false bounds=[312,1192][407,1236]
+B-list2-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
+B-IN-LIST YES
+---- UI B-s1-list ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ١' desc='' id='' click=false bounds=[312,1192][407,1236]
+B-s1-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
+TAP B-s1-launch 89,308
+B-S1-TEXT ١
+B-S1-badge ((670, 142), '١')
+SHOT B-S1 bytes=34483
+B-S1b-badge ((670, 142), '١')
+SHOT B-S1b bytes=34283
+B-S2-TEXT ALA Video 2 | VIDEO 1 | VIDEO 1 | Video 2 | video two | ٢
+B-S2-badge ((670, 142), '٢')
+SHOT B-S2 bytes=34154
+TAP B-tap 670,142
+B-S3-TEXT الوسائط اللي لقيتها | 1. ala-clip-6s - 21-12 - 1.mp4
+    فيديو · 40 كيلو | 2. ala-clip2-6s - 21-12 - 2.mp4
+    فيديو · 40 كيلو | إلغاء | نزّل الكل
+SHOT B-S3 bytes=54636
+B-S3-dl ((579, 765), 'نزّل الكل')
+TAP B-dl 579,765
+SHOT B-S4 bytes=33975
+B-S4-dl total 79264 ; -rwxrwx--- 1 u0_a73 media_rw    40669 2026-12-21 01:13 ala-clip-6s - 21-12 - 1.mp4 ; -rwxrwx--- 1 u0_a73 media_rw    40669 2026-12-21 01:13 ala-clip2-6s - 21-12 - 2.mp4 ; -rw-rw---- 1 u0_a73 media_rw 81100800 2026-12-21 01:14 top.niunaijun.blackboxa32.v2_logcat.txt ; 
+B-S4-new-files top.niunaijun.blackboxa32.v2_logcat.txt ala-clip2-6s - 21-12 - 2.mp4 ala-clip-6s - 21-12 - 1.mp4 
+B-S4-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 81100800 2026-12-21 01:14 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+B-S4-file ala-clip2-6s ls: /sdcard/Download/ala-clip2-6s: No such file or directory
+B-S4-file - ls: /sdcard/Download/-: No such file or directory
+B-S4-file 21-12 ls: /sdcard/Download/21-12: No such file or directory
+B-S4-notif         NotificationChannel{mId='vaultx_download@black-0', mName=تحميل الوسائط, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioA
+B-S4-save 12-21 01:13:51.910 D/vaultx-save( 4765): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797815631900.part ; 12-21 01:13:51.913 D/vaultx-save( 4765): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797815631893.part ; 12-21 01:13:51.919 D/vaultx-save( 4765): saved via MediaStore: ala-clip-6s - 21-12 - 1.mp4 (40669) ; 12-21 01:13:51.919 D/vaultx-save( 4765): saved: اتحفظ في Download/ala-clip-6s - 21-12 - 1.mp4 ; 12-21 01:13:51.921 D/vaultx-save( 4765): saved via MediaStore: ala-clip2-6s - 21-12 - 2.mp4 (40669) ; 12-21 01:13:51.921 D/vaultx-save( 4765): saved: اتحفظ في Download/ala-clip2
+B-S5-TEXT ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one | ٢
+B-S5-badge ((670, 142), '٢')
+SHOT B-S5 bytes=34203
+B-MEDIA-LOG 12-21 01:13:51.872 D/vaultx-media( 4765): download: http://127.0.0.1:8080/ala-clip-6s.mp4 as ala-clip-6s - 21-12 - 1.mp4 ; 12-21 01:13:51.873 D/vaultx-media( 4765): download: http://127.0.0.1:8080/ala-clip2-6s.mp4 as ala-clip2-6s - 21-12 - 2.mp4 ; 
+B-end-LOGBYTES full=3603698 crash=0
+B-end-CRASH NO
+B-done
+VC98-GUEST 12-21 01:13:51.872 D/vaultx-media( 4765): download: http://127.0.0.1:8080/ala-clip-6s.mp4 as ala-clip-6s - 21-12 - 1.mp4
+VC98-GUEST 12-21 01:13:51.873 D/vaultx-media( 4765): download: http://127.0.0.1:8080/ala-clip2-6s.mp4 as ala-clip2-6s - 21-12 - 2.mp4
 ########## DONE ##########
