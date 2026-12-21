@@ -3650,6 +3650,25 @@ def netguard_phase(tag="G"):
     shot(tag + "-home")
     crashlog(tag + "-home")
 
+    # is "Filter traffic" really on after the first run?
+    mo = find(r, u"\\u0627\\u0644\\u0645\\u0632\\u064a\\u062f|More options")
+    log(tag + "-more " + (str(mo) if mo else "none"))
+    if mo:
+        tap(mo[0][0], mo[0][1], tag + "-more-tap")
+        time.sleep(4)
+        rm = dump(tag + "-menu")
+        log(tag + "-menu-TEXT " + (top_text(rm) or "")[:700])
+        node_dump(rm, tag + "-menu")
+        for n, b, c in items(rm):
+            t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
+            if ("Filter" in t) or (u"\\u062a\\u0635\\u0641\\u064a\\u0629" in t) or (u"\\u0627\\u0644\\u0645\\u0631\\u0648\\u0631" in t):
+                log(tag + "-FILTER-NODE " + t.strip()[:60] + " | checked=" + str(n.get("checked")) + " | checkable=" + str(n.get("checkable")) + " | " + (n.get("class") or "")[:40])
+        shot(tag + "-menu")
+        shell("input keyevent 4")
+        time.sleep(2)
+        r = dump(tag + "-pre-switch")
+        log(tag + "-pre-switch-TEXT " + (top_text(r) or "")[:500])
+
     # turn the gate on: a switch, or a labelled control
     sw = None
     for n, b, c in items(r):
