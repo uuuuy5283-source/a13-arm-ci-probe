@@ -3490,6 +3490,55 @@ def v24j_phase(tag="J"):
 
 
 
+
+def revertrow_phase(tag="R"):
+    """Does the revert-errors row only appear while hide_error_dialogs is actually set?"""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-160:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-hide-before " + shell("settings get global hide_error_dialogs").strip()[:20])
+    log(tag + "-set1 " + shell("settings put global hide_error_dialogs 1; settings get global hide_error_dialogs").strip()[:20])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    dismiss_any(tag + "-h")
+    shell("am start -W -n %s" % SETT)
+    time.sleep(6)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    row = find(rs, "\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-row-tap")
+        time.sleep(7)
+        dismiss_any(tag + "-t")
+        for k in range(5):
+            rt = dump(tag + "-r%d" % k)
+            log(tag + "-r%d-TEXT " % k + (top_text(rt) or "")[:600])
+            lbl = find(rt, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+            log(tag + "-r%d-row " % k + (str(lbl) if lbl else "none"))
+            if lbl:
+                shot(tag + "-revert-before")
+                tap(lbl[0][0], lbl[0][1], tag + "-revert-tap")
+                time.sleep(9)
+                rt2 = dump(tag + "-after")
+                log(tag + "-after-TEXT " + (top_text(rt2) or "")[:600])
+                shot(tag + "-revert-after")
+                lbl2 = find(rt2, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+                log(tag + "-after-row " + (str(lbl2) if lbl2 else "none"))
+                log(tag + "-hide-after-tap " + shell("settings get global hide_error_dialogs").strip()[:20])
+                log(tag + "-revert-log " + shell("logcat -d -v time | grep -iE 'OneUI|hide_error_dialogs|revert|shizuku' | tail -15").replace("\n", " ; ")[:700])
+                crashlog(tag + "-revert")
+                break
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(3)
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -4275,6 +4324,7 @@ SNAP_ONLY = os.path.exists("snap-only")
 ONEUIFINAL_ONLY = os.path.exists("oneuifinal-only")
 ONEUIFINAL2_ONLY = os.path.exists("oneuifinal2-only")
 V24J_ONLY = os.path.exists("v24j-only")
+REVERTROW_ONLY = os.path.exists("revertrow-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -4299,6 +4349,7 @@ if ROUND:
     ONEUIFINAL_ONLY = ROUND == "oneuifinal"
     ONEUIFINAL2_ONLY = ROUND == "oneuifinal2"
     V24J_ONLY = ROUND == "v24j"
+    REVERTROW_ONLY = ROUND == "revertrow"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4322,6 +4373,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if REVERTROW_ONLY:
+    try:
+        revertrow_phase("R")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("REVERTROW-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V24J_ONLY:
