@@ -3614,6 +3614,144 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def snap26_phase(tag="Z"):
+    """Snap Lite v1026: the YouTube link through the new WebView capture path, then a plain non-YouTube download."""
+    import base64 as _b64
+    import subprocess as _sp
+    PKG = "com.browserlite2"
+    YT = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    PLAIN = "http://127.0.0.1:8080/ala-clip-6s.mp4"
+    DL = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    GO = u"\u062a\u062d\u0645\u064a\u0644"
+    LQ = u"\u0644\u0627\u0642\u0637"
+    log(tag + "-start")
+    log(tag + "-net " + shell("ping -c 1 -W 4 www.youtube.com 2>&1 | head -2").replace("\n", " ; ")[:200])
+    shell("rm -rf /sdcard/Download/*.mp4 /sdcard/Download/*.part /sdcard/Download/*.m4a /sdcard/Download/ala-clip*")
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-local-sha " + local("sha256sum " + ALA).strip()[:110])
+    pp = shell("pm path %s" % PKG).strip()
+    dev = ""
+    for ln in pp.splitlines():
+        if ln.strip().startswith("package:"):
+            dev = ln.strip().split(":", 1)[1].strip()
+            break
+    log(tag + "-dev-sha " + (shell("sha256sum %s" % dev).strip()[:110] if dev else "none"))
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch " + ACT[:120])
+    if ACT:
+        shell("am start -W -n %s" % ACT)
+    time.sleep(10)
+    dismiss_perm(tag + "-d0")
+    r = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(r) or "")[:400])
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    dm = find(r, DL)
+    log(tag + "-dm-tab " + (str(dm) if dm else "none"))
+    if dm:
+        tap(dm[0][0], dm[0][1], tag + "-dm-tap")
+        time.sleep(5)
+
+    def submit(url, sub):
+        r2 = dump(tag + "-" + sub + "-dm")
+        log(tag + "-" + sub + "-dm-TEXT " + (top_text(r2) or "")[:400])
+        et = find_class(r2, "EditText")
+        log(tag + "-" + sub + "-field " + (str(et) if et else "none"))
+        if not et:
+            return False
+        tap(et[0][0], et[0][1], tag + "-" + sub + "-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        shell("input text '%s'" % url)
+        time.sleep(2)
+        r3 = dump(tag + "-" + sub + "-typed")
+        log(tag + "-" + sub + "-typed-TEXT " + (top_text(r3) or "")[:300])
+        shot(tag + "-" + sub + "-typed")
+        go = None
+        for n, b, c in items(r3):
+            if (n.get("text") or "").strip() == GO and c:
+                go = (c, GO)
+                break
+        log(tag + "-" + sub + "-go " + (str(go) if go else "none"))
+        if not go:
+            return False
+        tap(go[0][0], go[0][1], tag + "-" + sub + "-go-tap")
+        time.sleep(3)
+        return True
+
+    def rows(sub, tries, minbytes):
+        last = ""
+        for k in range(tries):
+            time.sleep(6)
+            rt = dump(tag + "-" + sub + "-w%d" % k)
+            tt = top_text(rt) or ""
+            if tt != last:
+                log(tag + "-%s-w%d-TEXT " % (sub, k) + tt[:700])
+                last = tt
+            sz = shell("find /sdcard/Download -name '*.mp4' -printf '%s %p\\n' 2>/dev/null | sort -n | tail -1").strip()
+            log(tag + "-%s-size%d %s" % (sub, k, sz[:160]))
+            p0 = sz.split()
+            if p0 and p0[0].isdigit() and int(p0[0]) > minbytes:
+                return sz
+        return ""
+
+    def lq_lines(limit=30):
+        lc = shell("logcat -d -v time")
+        hits = [l for l in lc.splitlines() if (LQ in l) or ("videoplayback" in l) or ("ytHd" in l) or ("Mse" in l)]
+        for l in hits[-limit:]:
+            log(tag + "-CAPTURE " + l[:240])
+        log(tag + "-CAPTURE-COUNT %d" % len(hits))
+        return hits
+
+    yt = ""
+    if submit(YT, "yt"):
+        yt = rows("yt", 20, 1000000)
+    log(tag + "-YT-GOT " + (yt if yt else "nothing"))
+    shot(tag + "-yt-end")
+    lq_lines()
+    log(tag + "-yt-row-final " + (top_text(dump(tag + "-yt-final")) or "")[:800])
+
+    if yt:
+        p = yt.split(" ", 1)[1].strip() if " " in yt else ""
+        log(tag + "-path " + p[:160])
+        log(tag + "-stat " + shell("stat -c '%%s' '%s'" % p).strip()[:20])
+        head = shell("head -c 64 '%s' | od -An -tx1 | tr -d '\\n'" % p).strip()
+        log(tag + "-FTYP " + ("yes" if "66747970" in head.replace(" ", "") else "no"))
+        log(tag + "-tracks " + shell("dd if='%s' bs=1 count=3000000 2>/dev/null | strings | grep -oE 'avc1|mp4a|hev1|ac-3' | sort -u | tr '\\n' ' '" % p).strip()[:140])
+        shell("am start -a android.intent.action.VIEW -d 'file://%s' -t video/mp4" % p)
+        time.sleep(8)
+        log(tag + "-play-focus " + current_focus().replace("\n", " ")[:140])
+        log(tag + "-play-session " + shell("dumpsys media_session | grep -iE 'state=PlaybackState|package=' | head -6").replace("\n", " ; ")[:400])
+        log(tag + "-play-audio " + shell("dumpsys audio | grep -iE 'AudioPlaybackConfiguration|player piid' | head -6").replace("\n", " ; ")[:400])
+        shot(tag + "-play")
+        shell("input keyevent 4")
+        time.sleep(3)
+
+    # plain non-YouTube download through the same download manager
+    os.makedirs("/tmp/media", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("cp /tmp/media/v1.html /tmp/media/index.html")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%%{http_code} %%{size_download}' " + PLAIN).strip()[:30])
+    run(["reverse", "tcp:8080", "tcp:8080"])
+    shell("am start -W -n %s" % ACT)
+    time.sleep(6)
+    if submit(PLAIN, "plain"):
+        pl = rows("plain", 12, 20000)
+    else:
+        pl = ""
+    log(tag + "-PLAIN-GOT " + (pl if pl else "nothing"))
+    shot(tag + "-plain-end")
+    log(tag + "-ls-final " + shell("ls -l /sdcard/Download | tail -8").strip().replace("\n", " ; ")[:400])
+    crashlog(tag + "-final")
+    log(tag + "-done")
+
+
 def v25b_phase(tag="W"):
     """v25b: recents filled with usage access granted, the app list from the swipe-up drawer, and the swap from the panel handle."""
     PKG = "com.oneuiport.launcher"
@@ -5770,6 +5908,7 @@ if ROUND:
     NETGUARD5_ONLY = ROUND == "netguard5"
     V25_ONLY = ROUND == "v25"
     V25B_ONLY = ROUND == "v25b"
+    SNAP26_ONLY = ROUND == "snap26"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5793,6 +5932,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if SNAP26_ONLY:
+    try:
+        snap26_phase("Z")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SNAP26-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V25B_ONLY:
