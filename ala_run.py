@@ -3614,6 +3614,78 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def netguard2_phase(tag="H"):
+    """NetGuard: where is "Filter traffic", and is it on after the first launch? No VPN needed."""
+    PKG = "eu.faircode.netguard"
+    log(tag + "-start")
+    shell("pm uninstall %s" % PKG)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    shell("appops set %s android:get_usage_stats allow" % PKG)
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch-activity " + ACT[:120])
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:200])
+    time.sleep(8)
+    dismiss_perm(tag + "-d0")
+    for k in range(4):
+        r = dump(tag + "-lic%d" % k)
+        log(tag + "-lic%d-TEXT " % k + (top_text(r) or "")[:200])
+        btn = None
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t in ("I AGREE", "OK", u"\u0645\u0648\u0627\u0641\u0642"):
+                btn = (c, t)
+                break
+        log(tag + "-lic%d-btn " % k + (str(btn) if btn else "none"))
+        if not btn:
+            break
+        tap(btn[0][0], btn[0][1], tag + "-lic-tap%d" % k)
+        time.sleep(4)
+    r = dump(tag + "-main")
+    log(tag + "-main-TEXT " + (top_text(r) or "")[:500])
+    shot(tag + "-main")
+
+    # overflow -> Settings
+    mo = find(r, u"\u0627\u0644\u0645\u0632\u064a\u062f|More options")
+    log(tag + "-more " + (str(mo) if mo else "none"))
+    st = None
+    if mo:
+        tap(mo[0][0], mo[0][1], tag + "-more-tap")
+        time.sleep(4)
+        rm = dump(tag + "-menu")
+        log(tag + "-menu-TEXT " + (top_text(rm) or "")[:500])
+        st = find(rm, r"^Settings$")
+        log(tag + "-settings-item " + (str(st) if st else "none"))
+        if st:
+            tap(st[0][0], st[0][1], tag + "-settings-tap")
+            time.sleep(5)
+    rs = dump(tag + "-settings")
+    log(tag + "-settings-TEXT " + (top_text(rs) or "")[:900])
+    node_dump(rs, tag + "-settings")
+    shot(tag + "-settings")
+    hits = 0
+    for n, b, c in items(rs):
+        t = ((n.get("text") or "") + " " + (n.get("content-desc") or "")).strip()
+        if ("Filter" in t) or (u"\u062a\u0635\u0641\u064a\u0629" in t) or ("traffic" in t.lower()):
+            hits += 1
+            log(tag + "-FILTER %s | checked=%s | checkable=%s | cls=%s" % (t[:70], n.get("checked"), n.get("checkable"), (n.get("class") or "")[:40]))
+    log(tag + "-FILTER-HITS " + str(hits))
+    for k in range(3):
+        shell("input swipe 360 1000 360 500 300")
+        time.sleep(3)
+        rk = dump(tag + "-scr%d" % k)
+        tk = top_text(rk) or ""
+        log(tag + "-scr%d-TEXT " % k + tk[:500])
+        for n, b, c in items(rk):
+            t = ((n.get("text") or "") + " " + (n.get("content-desc") or "")).strip()
+            if ("Filter" in t) or (u"\u062a\u0635\u0641\u064a\u0629" in t):
+                log(tag + "-FILTER%d %s | checked=%s | checkable=%s" % (k, t[:70], n.get("checked"), n.get("checkable")))
+        shot(tag + "-settings%d" % k)
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def netguard_phase(tag="G"):
     """NetGuard light gate: accept the license, bring the VPN up, confirm Filter traffic, then follow the foreground app with the local page."""
     import base64 as _b64
@@ -5188,6 +5260,7 @@ if ROUND:
     SNAPFB_ONLY = ROUND == "snapfb"
     SNAPYT_ONLY = ROUND == "snapyt"
     NETGUARD_ONLY = ROUND == "netguard"
+    NETGUARD2_ONLY = ROUND == "netguard2"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5211,6 +5284,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if NETGUARD2_ONLY:
+    try:
+        netguard2_phase("H")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("NETGUARD2-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if NETGUARD_ONLY:
