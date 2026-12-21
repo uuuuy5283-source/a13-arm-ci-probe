@@ -2317,6 +2317,143 @@ def spaceord_phase(tag="SO"):
 
 
 
+
+def vc98b_phase(tag="V9"):
+    """vc98: grab the guest-scan log right after a guest app launches, then test space ordering."""
+    import base64 as _b64
+    import subprocess as _sp
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    open("/tmp/apk/ala-media.apk", "wb").write(_b64.b64decode(MEDIA_APK_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("cp /tmp/media/v1.html /tmp/media/index.html")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/index.html").strip()[:20])
+    run(["reverse", "tcp:8080", "tcp:8080"])
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-140:])
+    log(tag + "-media-install " + run(["install", "-r", "/tmp/apk/ala-media.apk"]).strip()[-140:])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+    else:
+        rl = vault_list(tag + "-list0")
+        if not find(rl, MEDIA_LABEL):
+            import_app(rl, tag + "-imp", MEDIA_LABEL) or import_app(rl, tag + "-imp2", r"com\.alamedia")
+            shell("input keyevent 4")
+            time.sleep(3)
+            shell("am force-stop %s" % APKG)
+            time.sleep(3)
+            media_unlock(tag + "-u2")
+        shell("logcat -c")
+        ro = media_open(tag + "-open")
+        log(tag + "-open-TEXT " + (top_text(ro) or "")[:200])
+        time.sleep(6)
+        lc = shell("logcat -d -v time | grep -iE 'scan|guest|hook|vaultx' | tail -150")
+        save("ala-guestscan.txt", lc)
+        for l in lc.splitlines()[-100:]:
+            log(tag + "-SCAN " + l[:190])
+        log(tag + "-SCAN-LINES %d" % len(lc.splitlines()))
+        shot(tag + "-guest")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u3")
+    if rv is None:
+        log(tag + "-order-vault-fail")
+        log(tag + "-done")
+        return
+    rl = vault_list(tag + "-list1")
+    st = find_id(rl, "main_setting")
+    if st:
+        tap(st[0][0], st[0][1], tag + "-settings")
+        time.sleep(3)
+        for i in (1, 2):
+            new = None
+            for k in range(3):
+                rs = dump(tag + "-sp%d-%d" % (i, k))
+                new = find(rs, r"NEW SPACE")
+                if new:
+                    break
+                shell("input swipe 360 1000 360 400 250")
+                time.sleep(2)
+            if not new:
+                log(tag + "-sp%d-none" % i)
+                break
+            tap(new[0][0], new[0][1], tag + "-sp%d-new" % i)
+            time.sleep(5)
+        shell("input keyevent 4")
+        time.sleep(2)
+        rl = vault_list(tag + "-list1b")
+    before = screen_order(rl, tag + "-ORDER-BEFORE")
+    shot(tag + "-before")
+    mo = find(rl, r"More options")
+    if mo:
+        tap(mo[0][0], mo[0][1], tag + "-more")
+    else:
+        tap(680, 104, tag + "-more")
+    time.sleep(3)
+    rm = dump(tag + "-more")
+    log(tag + "-more-TEXT " + (top_text(rm) or "")[:400])
+    node_dump(rm, tag + "-more")
+    od = find(rm, r"\\u062a\\u0631\\u062a\\u064a\\u0628")
+    log(tag + "-order-entry " + (str(od) if od else "none"))
+    after = before
+    if od:
+        tap(od[0][0], od[0][1], tag + "-order-open")
+        time.sleep(4)
+        rod = dump(tag + "-order-dlg")
+        log(tag + "-order-dlg-TEXT " + (top_text(rod) or "")[:800])
+        node_dump(rod, tag + "-order-dlg")
+        shot(tag + "-order-dlg")
+        ets = [(n, b, c) for n, b, c in items(rod) if "EditText" in (n.get("class") or "") and c]
+        log(tag + "-order-edittexts %d" % len(ets))
+        if ets:
+            n, b, c = ets[0]
+            tap(c[0], c[1], tag + "-order-field")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(6):
+                shell("input keyevent 67")
+            shell("input text '2'")
+            time.sleep(1)
+            log(tag + "-order-typed " + (top_text(dump(tag + "-order-typed")) or "")[:300])
+            shot(tag + "-order-typed")
+        ok = find(rod, OK_PAT) or find(rod, r"SAVE")
+        if ok:
+            tap(ok[0][0], ok[0][1], tag + "-order-ok")
+        else:
+            shell("input keyevent 4")
+        time.sleep(4)
+        shot(tag + "-order-closed")
+        crashlog(tag + "-order")
+        rl2 = vault_list(tag + "-list2")
+        after = screen_order(rl2, tag + "-ORDER-AFTER")
+        shot(tag + "-after")
+        log(tag + "-ORDER-CHANGED " + ("YES" if after != before else "NO"))
+        tap(680, 104, tag + "-more2")
+        time.sleep(3)
+        rm2 = dump(tag + "-more2")
+        od2 = find(rm2, r"\\u062a\\u0631\\u062a\\u064a\\u0628")
+        if od2:
+            tap(od2[0][0], od2[0][1], tag + "-order-open2")
+            time.sleep(4)
+            rod2 = dump(tag + "-order-dlg2")
+            log(tag + "-order-dlg2-TEXT " + (top_text(rod2) or "")[:800])
+            node_dump(rod2, tag + "-order-dlg2")
+            shot(tag + "-order-dlg2")
+            shell("input keyevent 4")
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -3090,6 +3227,7 @@ STRESS3_ONLY = os.path.exists("stress3-only")
 BADGE5_ONLY = os.path.exists("badge5-only")
 SPACEORD_ONLY = os.path.exists("spaceord-only")
 VC98_ONLY = os.path.exists("vc98-only")
+VC98B_ONLY = os.path.exists("vc98b-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3102,6 +3240,7 @@ if ROUND:
     BADGE5_ONLY = ROUND == "badge5"
     SPACEORD_ONLY = ROUND == "spaceord"
     VC98_ONLY = ROUND == "vc98"
+    VC98B_ONLY = ROUND == "vc98b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3125,6 +3264,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if VC98B_ONLY:
+    try:
+        vc98b_phase("V9")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("VC98B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if VC98_ONLY:
