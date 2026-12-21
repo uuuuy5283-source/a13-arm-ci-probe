@@ -2133,6 +2133,180 @@ def splits_test(tag="SP"):
         log(tag + "-LOG " + l[:190])
 
 
+
+def node_dump(root, tag, limit=220):
+    """Log every node that carries text, a description or an id, with its state."""
+    if root is None:
+        log(tag + "-NONE")
+        return
+    i = 0
+    for n, b, c in items(root):
+        cls = (n.get("class") or "").split(".")[-1]
+        t = (n.get("text") or "").strip()
+        d = (n.get("content-desc") or "").strip()
+        rid = (n.get("resource-id") or "").strip()
+        if not (t or d or rid):
+            continue
+        i += 1
+        if i > limit:
+            break
+        log("%s-NODE %s | t=%s | d=%s | id=%s | chk=%s | clk=%s | %s"
+            % (tag, cls, t[:50], d[:30], rid.split("/")[-1][:28], n.get("checked"), n.get("clickable"), b))
+
+
+def screen_order(root, tag):
+    """Log the on-screen order of every labelled node, top to bottom then left to right."""
+    rows = []
+    for n, b, c in items(root):
+        t = (n.get("text") or "").strip()
+        d = (n.get("content-desc") or "").strip()
+        if not t and not d:
+            continue
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b or "")
+        y = int(m.group(2)) if m else 0
+        x = int(m.group(1)) if m else 0
+        rows.append((y, x, t or d))
+    rows.sort()
+    seq = [r[2] for r in rows]
+    log(tag + "-ORDER " + " > ".join(seq))
+    return seq
+
+
+def spaceord_phase(tag="SO"):
+    """Space ordering: create two spaces, record the order, change a number in the order dialog, record it again."""
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-160:])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = unlock(tag + "-u1")
+    if rv is None:
+        log(tag + "-vault-fail")
+        return
+    rl = vault_list(tag + "-list0")
+    screen_order(rl, tag + "-list0")
+    # settings: full node inventory, so any switch (screenshot block, ordering) shows up with its state
+    st = find_id(rl, "main_setting") or find(rl, "SETTING")
+    if st:
+        tap(st[0][0], st[0][1], tag + "-settings")
+        time.sleep(4)
+        for k in range(5):
+            rs = dump(tag + "-set%d" % k)
+            log(tag + "-set%d-TEXT " % k + (top_text(rs) or "")[:1000])
+            node_dump(rs, tag + "-set%d" % k)
+            shell("input swipe 360 1000 360 400 250")
+            time.sleep(2)
+        shell("input keyevent 4")
+        time.sleep(2)
+    # two spaces
+    for i in (1, 2):
+        rs = dump(tag + "-sp%d-a" % i)
+        new = find(rs, r"NEW SPACE|\u0645\u0633\u0627\u062d\u0629 \u062c\u062f\u064a\u062f\u0629")
+        if not new:
+            st2 = find_id(rs, "main_setting") or find(rs, "SETTING")
+            if st2:
+                tap(st2[0][0], st2[0][1], tag + "-sp%d-settings" % i)
+                time.sleep(3)
+                for _ in range(3):
+                    rs = dump(tag + "-sp%d-scroll" % i)
+                    new = find(rs, r"NEW SPACE|\u0645\u0633\u0627\u062d\u0629 \u062c\u062f\u064a\u062f\u0629")
+                    if new:
+                        break
+                    shell("input swipe 360 1000 360 400 250")
+                    time.sleep(2)
+        if not new:
+            log(tag + "-sp%d-NO-NEW-SPACE" % i)
+            break
+        tap(new[0][0], new[0][1], tag + "-sp%d-new" % i)
+        time.sleep(6)
+        rd = dump(tag + "-sp%d-dlg" % i)
+        log(tag + "-sp%d-dlg-TEXT " % i + (top_text(rd) or "")[:500])
+        node_dump(rd, tag + "-sp%d-dlg" % i)
+        et = find_class(rd, "EditText")
+        if et:
+            tap(et[0][0], et[0][1], tag + "-sp%d-field" % i)
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(30):
+                shell("input keyevent 67")
+            shell("input text 'S%d'" % i)
+            time.sleep(1)
+        ok = find(rd, OK_PAT) or find(rd, r"CREATE|\u0625\u0646\u0634\u0627\u0621")
+        if ok:
+            tap(ok[0][0], ok[0][1], tag + "-sp%d-ok" % i)
+            time.sleep(5)
+        crashlog(tag + "-sp%d" % i)
+        rs2 = dump(tag + "-sp%d-after" % i)
+        log(tag + "-sp%d-after-TEXT " % i + (top_text(rs2) or "")[:500])
+        screen_order(rs2, tag + "-sp%d-after" % i)
+    shell("input keyevent 4")
+    time.sleep(2)
+    rl = vault_list(tag + "-list1")
+    before = screen_order(rl, tag + "-ORDER-BEFORE")
+    node_dump(rl, tag + "-list1")
+    # find the spaces ordering control
+    od = None
+    rs = dump(tag + "-ord0")
+    od = find(rs, r"\u062a\u0631\u062a\u064a\u0628|ORDER|SORT|REORDER")
+    if not od:
+        st3 = find_id(rs, "main_setting") or find(rs, "SETTING")
+        if st3:
+            tap(st3[0][0], st3[0][1], tag + "-ord-settings")
+            time.sleep(3)
+            for k in range(4):
+                rs = dump(tag + "-ord%d" % k)
+                node_dump(rs, tag + "-ord%d" % k)
+                od = find(rs, r"\u062a\u0631\u062a\u064a\u0628|ORDER|SORT|REORDER")
+                if od:
+                    break
+                shell("input swipe 360 1000 360 400 250")
+                time.sleep(2)
+    log(tag + "-ord-control " + (str(od) if od else "none"))
+    after = before
+    if od:
+        tap(od[0][0], od[0][1], tag + "-ord-open")
+        time.sleep(4)
+        ro = dump(tag + "-ord-dlg")
+        log(tag + "-ord-dlg-TEXT " + (top_text(ro) or "")[:800])
+        node_dump(ro, tag + "-ord-dlg")
+        ets = [(n, b, c) for n, b, c in items(ro) if "EditText" in (n.get("class") or "") and c]
+        log(tag + "-ord-edittexts %d" % len(ets))
+        if ets:
+            n, b, c = ets[0]
+            tap(c[0], c[1], tag + "-ord-field")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(6):
+                shell("input keyevent 67")
+            shell("input text '9'")
+            time.sleep(1)
+            log(tag + "-ord-typed " + (top_text(dump(tag + "-ord-typed")) or "")[:300])
+        else:
+            plus = find(ro, r"^\\+$|\u2b06|\u2191")
+            log(tag + "-ord-plus " + (str(plus) if plus else "none"))
+            if plus:
+                tap(plus[0][0], plus[0][1], tag + "-ord-plus")
+                time.sleep(2)
+        ok = find(ro, OK_PAT) or find(ro, r"DONE|\u062a\u0645")
+        if ok:
+            tap(ok[0][0], ok[0][1], tag + "-ord-ok")
+        else:
+            shell("input keyevent 4")
+        time.sleep(4)
+        crashlog(tag + "-ord")
+        shell("input keyevent 4")
+        time.sleep(2)
+        rl2 = vault_list(tag + "-list2")
+        after = screen_order(rl2, tag + "-ORDER-AFTER")
+        node_dump(rl2, tag + "-list2")
+    log(tag + "-ORDER-CHANGED " + ("YES" if after != before else "NO"))
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -2904,6 +3078,7 @@ STRESS2_ONLY = os.path.exists("stress2-only")
 LINK_ONLY = os.path.exists("link-only")
 STRESS3_ONLY = os.path.exists("stress3-only")
 BADGE5_ONLY = os.path.exists("badge5-only")
+SPACEORD_ONLY = os.path.exists("spaceord-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -2914,6 +3089,7 @@ if ROUND:
     LINK_ONLY = ROUND == "link"
     STRESS3_ONLY = ROUND == "stress3"
     BADGE5_ONLY = ROUND == "badge5"
+    SPACEORD_ONLY = ROUND == "spaceord"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -2935,6 +3111,17 @@ if LINK_ONLY:
         raise
     except Exception as e:
         log("LINK-EXC " + repr(e)[:400])
+    lc = shell("logcat -d -v time")
+    save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if SPACEORD_ONLY:
+    try:
+        spaceord_phase("SO")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SPACEORD-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
     log("########## DONE ##########")
