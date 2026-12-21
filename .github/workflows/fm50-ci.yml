@@ -57,7 +57,7 @@ jobs:
           free -m
           lsmod | grep -E 'binder|ashmem'
           sudo docker version --format '{{.Server.Version}}'
-          img=redroid/redroid:13.0.0-latest
+          img=redroid/redroid:13.0.0
           timeout 150 sudo docker pull "$img"; echo "pull_rc=$?"
           ok=0
           for attempt in 1 2 3; do
@@ -106,13 +106,13 @@ jobs:
           chosen=$(cat /tmp/chosen 2>/dev/null)
           echo "chosen=$chosen"
           case "$chosen" in
-            A13guest) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
-            A13guest2) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
-            B13plain) img=redroid/redroid:13.0.0-latest; extra="";;
-            C13host)  img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=host";;
+            A13guest) img=redroid/redroid:13.0.0; extra="androidboot.redroid_gpu_mode=guest";;
+            A13guest2) img=redroid/redroid:13.0.0; extra="androidboot.redroid_gpu_mode=guest";;
+            B13plain) img=redroid/redroid:13.0.0; extra="";;
+            C13host)  img=redroid/redroid:13.0.0; extra="androidboot.redroid_gpu_mode=host";;
             E14guest) img=redroid/redroid:14.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
             F15guest) img=redroid/redroid:15.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
-            *) img=redroid/redroid:13.0.0-latest; extra="androidboot.redroid_gpu_mode=guest";;
+            *) img=redroid/redroid:13.0.0; extra="androidboot.redroid_gpu_mode=guest";;
           esac
           sudo docker rm -f redroid >/dev/null 2>&1
           if [ -n "$extra" ]; then
