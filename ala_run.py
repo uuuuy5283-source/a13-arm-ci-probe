@@ -3105,9 +3105,16 @@ def snap_phase(tag="S"):
     run(["reverse", "tcp:8080", "tcp:8080"])
     shell("rm -rf /sdcard/Download/snaptest* /sdcard/Download/ala-clip*")
     log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-300:])
-    log(tag + "-launch-activity " + shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()[:120])
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch-activity " + ACT[:120])
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:400])
+        time.sleep(6)
     shell("monkey -p %s -c android.intent.category.LAUNCHER 1" % PKG)
-    time.sleep(10)
+    time.sleep(8)
+    log(tag + "-pid " + shell("pidof %s" % PKG).strip()[:20])
+    log(tag + "-applog snap-applog " + shell("logcat -d -v time | grep -iE 'browserlite|FATAL EXCEPTION|AndroidRuntime|Process .* died' | tail -25").replace("\n", " ; ")[:1200])
+    log(tag + "-resumed " + shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -2").replace("\n", " ; ")[:200])
     dismiss_perm(tag + "-d0")
     log(tag + "-focus " + current_focus().replace("\n", " ")[:150])
     r = dump(tag + "-home")
@@ -3603,6 +3610,118 @@ def v24m_phase(tag="M"):
             rt = dump(tag + "-tk-end")
             log(tag + "-tk-end-TEXT " + (top_text(rt) or "")[:900])
             shot(tag + "-tasks-end")
+    log(tag + "-final-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-done")
+
+
+def v24n_phase(tag="N"):
+    """v24n: prove the installed APK is the file we built, then the errors row at the bottom of المهام and the update NPE."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    WANT = "e7c60b85b27dd1c7746578e7944447d7"
+    ERR = u"\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621"
+    BOOTN = u"\u0625\u0634\u0639\u0627\u0631 \u062c\u0627\u0647\u0632\u064a\u0629"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-old.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:120])
+
+    # 0) install and prove the file on the device is the file we built
+    shell("logcat -c")
+    log(tag + "-uninstall " + shell("pm uninstall %s" % PKG).strip()[:60])
+    time.sleep(3)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-local-sha " + local("sha256sum " + ALA).strip()[:100])
+    pp = shell("pm path %s" % PKG).strip()
+    log(tag + "-pm-path " + pp[:200])
+    dev = ""
+    for ln in pp.splitlines():
+        if ln.strip().startswith("package:"):
+            dev = ln.strip().split(":", 1)[1].strip()
+            break
+    devsha = ""
+    if dev:
+        devsha = shell("sha256sum %s" % dev).strip()
+        if not devsha:
+            devsha = shell("cat %s | sha256sum" % dev).strip()
+    log(tag + "-dev-sha " + devsha[:140])
+    got = devsha.split()[0] if devsha.split() else ""
+    log(tag + "-SHA-GOT " + got)
+    log(tag + "-SHA-WANT " + WANT)
+    if got.startswith(WANT):
+        log(tag + "-SHA-MATCH yes")
+    else:
+        log(tag + "-SHA-MATCH no")
+        log(tag + "-ABORT sha mismatch, stopping before the UI checks")
+        log(tag + "-done")
+        return
+
+    # 1) المهام: the errors row must be at the bottom, after the boot-notification switch
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    dismiss_any(tag + "-h")
+    shell("am start -W -n %s" % SETT)
+    time.sleep(7)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    st = top_text(rs) or ""
+    log(tag + "-settings-TEXT " + st[:600])
+    log(tag + "-TAZBET-COUNT " + str(st.count(u"\u062a\u0638\u0628\u064a\u0637")))
+    shot(tag + "-settings")
+    row = find(rs, u"\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    found_at = -1
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-row-tap")
+        time.sleep(7)
+        dismiss_any(tag + "-t")
+        for k in range(8):
+            rt = dump(tag + "-tk%d" % k)
+            tt = top_text(rt) or ""
+            log(tag + "-tk%d-TEXT " % k + tt[:800])
+            log(tag + "-tk%d-pos err=%d boot=%d" % (k, tt.find(ERR), tt.find(BOOTN)))
+            lbl = find(rt, ERR)
+            log(tag + "-tk%d-err-row " % k + (str(lbl) if lbl else "none"))
+            if lbl:
+                found_at = k
+                shot(tag + "-errors-row")
+                tap(lbl[0][0], lbl[0][1], tag + "-errors-tap")
+                time.sleep(9)
+                rt2 = dump(tag + "-errors-after")
+                log(tag + "-errors-after-TEXT " + (top_text(rt2) or "")[:800])
+                shot(tag + "-errors-after")
+                log(tag + "-hide-after-tap " + shell("settings get global hide_error_dialogs").strip()[:20])
+                log(tag + "-errors-log " + shell("logcat -d -v time | grep -iE 'OneUI|hide_error_dialogs|shizuku|revert|errors|almaham' | tail -12").replace("\n", " ; ")[:700])
+                crashlog(tag + "-errors")
+                break
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(3)
+        log(tag + "-ERR-FOUND-AT %d" % found_at)
+        if found_at < 0:
+            rt = dump(tag + "-tk-end")
+            log(tag + "-tk-end-TEXT " + (top_text(rt) or "")[:900])
+            shot(tag + "-tasks-end")
+
+    # 2) clean logcat, update over the older build, count the NPE
+    shell("logcat -c")
+    time.sleep(2)
+    log(tag + "-uninstall2 " + shell("pm uninstall %s" % PKG).strip()[:60])
+    time.sleep(3)
+    log(tag + "-install-old " + run(["install", "-r", "-g", OLD]).strip()[-160:])
+    log(tag + "-old-times " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:250])
+    log(tag + "-npe-before-update " + shell("logcat -d -v time | grep -c 'key == null'").strip()[:10])
+    log(tag + "-install-new " + run(["install", "-r", "-g", ALA]).strip()[-160:])
+    time.sleep(10)
+    log(tag + "-new-times " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    lcu = shell("logcat -d -v time | grep -iE 'AppsActivity|PackageWatch|LruCache|key == null|handled failure|OneUI' | tail -40")
+    save("v24n-update.txt", lcu)
+    for l in lcu.splitlines()[-20:]:
+        log(tag + "-UPDATE-LOG " + l[:190])
+    log(tag + "-NPE-COUNT " + shell("logcat -d -v time | grep -c 'key == null'").strip()[:10])
+    log(tag + "-HANDLED-COUNT " + shell("logcat -d -v time | grep -c 'handled failure'").strip()[:10])
+    log(tag + "-CRASH-COUNT " + shell("logcat -d -v time | grep -ciE 'FATAL EXCEPTION|AndroidRuntime'").strip()[:10])
     log(tag + "-final-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
     log(tag + "-done")
 
@@ -4467,6 +4586,7 @@ if ROUND:
     V24J_ONLY = ROUND == "v24j"
     REVERTROW_ONLY = ROUND == "revertrow"
     V24M_ONLY = ROUND == "v24m"
+    V24N_ONLY = ROUND == "v24n"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4490,6 +4610,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V24N_ONLY:
+    try:
+        v24n_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V24N-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V24M_ONLY:
