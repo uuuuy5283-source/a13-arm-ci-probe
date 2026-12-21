@@ -1,71 +1,63 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3775: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3891: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3924: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4040: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4810: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4926: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4814: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4930: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4815: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4931: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=snap26 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-Z-start
-Z-net PING www.youtube.com (142.251.157.4) 56(84) bytes of data. ;  ; 
-Z-install Performing Streamed Install
+MODE round=snap26b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+Q-start
+Q-install Performing Streamed Install
 Success
-Z-ver versionCode=1026 minSdk=26 targetSdk=33
-Z-local-sha 9c8090d1bfd7a04b3763beee0296c48592afbe1e95e3c9c91b3a8db20a0536e7  /tmp/apk/ala.apk
-Z-dev-sha 9c8090d1bfd7a04b3763beee0296c48592afbe1e95e3c9c91b3a8db20a0536e7  /data/app/~~4L0oynC5cgj4h2EpbCYJfg==/com.bro
-Z-launch com.browserlite2/com.browserlite.MainActivity
-Z-d0-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-Z-home-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT Z-home bytes=33963
-Z-home-LOGBYTES full=1789171 crash=61791
-Z-home-IGNORED foreign crash (not ours)
-Z-home-CRASH NO
-Z-dm-tab ((388, 168), 'مدير التحميل')
-TAP Z-dm-tap 388,168
-Z-yt-dm-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-Z-yt-field ((488, 314), 'android.widget.EditText')
-TAP Z-yt-field-tap 488,314
-Z-yt-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://www.youtube.com/watch?v=dQw4w9WgXcQ | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT Z-yt-typed bytes=114284
-Z-yt-go ((84, 315), 'تحميل')
-TAP Z-yt-go-tap 84,315
-Z-yt-w0-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | 0 B  •  0 B/ث | إيقاف | حذف
-Z-yt-size0 
-Z-yt-size1 
-Z-yt-size2 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Z-YT-GOT 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-SHOT Z-yt-end bytes=101075
-Z-CAPTURE-COUNT 0
-Z-yt-row-final Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4 | تم  •  55.2 MB | فتح | حذف
-Z-path /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Z-stat 57891745
-Z-FTYP yes
-Z-tracks 
-Z-play-focus mCurrentFocus=Window{d2ff71f u0 ImmersiveModeConfirmation}   mFocusedApp=ActivityRecord{1e98249 u0 com.android.gallery3d/.app.MovieActivity}
-Z-play-session     package=com.android.server.telecom ; 
-Z-play-audio (not logged)  AudioPlaybackConfiguration piid:2063 deviceId:0 type:android.media.SoundPool u/pid:1000/233 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 ;   AudioPlaybackConfiguration piid:2071 deviceId:0 type:android.media.SoundPool u/pid:10062/544 state:idle attr:AudioAttributes: usage=USAGE_ASSISTA
-SHOT Z-play bytes=159586
-Z-srv %{http_code} %{size_download}
-Z-plain-dm-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-Z-plain-field ((360, 740), 'android.widget.EditText')
-TAP Z-plain-field-tap 360,740
-Z-plain-typed-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | http://127.0.0.1:8080/ala-clip-6s.mp4
-SHOT Z-plain-typed bytes=78890
-Z-plain-go none
-Z-PLAIN-GOT nothing
-SHOT Z-plain-end bytes=78836
-Z-ls-final total 56536 ; -rwxrwx--- 1 u0_a73 media_rw 57891745 2026-12-21 20:48 Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
-Z-final-LOGBYTES full=1831683 crash=61791
-Z-final-IGNORED foreign crash (not ours)
-Z-final-CRASH NO
-Z-done
+Q-ver versionCode=1026 minSdk=26 targetSdk=33
+Q-d0-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+Q-dm-tab ((388, 168), 'مدير التحميل')
+TAP Q-dm-tap 388,168
+Q-yt-field ((488, 314), 'android.widget.EditText')
+TAP Q-yt-field-tap 488,314
+Q-yt-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://www.youtube.com/watch?v=dQw4w9WgXcQ | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس
+Q-yt-go ((84, 315), 'تحميل')
+TAP Q-yt-go-tap 84,315
+Q-yt-size0 
+Q-yt-size1 
+Q-yt-size2 
+Q-yt-size3 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Q-YT-GOT 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Q-row-final Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4 | تم  •  55.2 MB | فتح | حذف
+SHOT Q-row-final bytes=110080
+Q-path /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Q-stat 57891745
+Q-tracks-head 
+Q-tracks-tail avc1 mp4a
+Q-atoms-tail hdlr mdia moov soun trak vide
+Q-play-focus mCurrentFocus=Window{1ca92c2 u0 ImmersiveModeConfirmation}   mFocusedApp=ActivityRecord{a1e3ab4 u0 com.android.gallery3d/.app.MovieActivity}
+Q-audio-started   AudioPlaybackConfiguration piid:3279 deviceId:2 type:android.media.MediaPlayer u/pid:10051/1643 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null sessionId:0 ; 12-21 20:59:44:154 player piid:3271 state:started DeviceId:0 ; 12-21 20:59:52:099 player piid:3279 state:started DeviceId:0 ; 
+Q-audio-players   AudioPlaybackConfiguration piid:3279 deviceId:2 type:android.media.MediaPlayer u/pid:10051/1643 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null sessionId:0 ; 
+Q-media-session     package=com.android.server.telecom ; 
+SHOT Q-play bytes=155751
+Q-media-metrics   {audio.service.focus, (12-21 20:59:51.970), (com.android.gallery3d, 0, 10051), (callingPackage=com.android.gallery3d, clientName=android.media.AudioManager@bbb10e3, event#=requestAudioFocus, flags=0)} ;   {audio.track.9, (12-21 20:59:52.130), (com.android.gallery3d, 164, 10051), (_allowUid=10051, event#=server.ctor, internalTrackId=56, streamType=AUDIO_STREAM_MUSIC, traits=)} ;   {audio.track.9,
+Q-srv 200
+Q-dm-tab ((388, 168), 'مدير التحميل')
+TAP Q-dm-tap 388,168
+Q-plain-field ((488, 314), 'android.widget.EditText')
+TAP Q-plain-field-tap 488,314
+Q-plain-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | http://127.0.0.1:8080/ala-clip-6s.mp4 | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | Rick Astley - Never Gonna Give You Up 
+Q-plain-go ((84, 315), 'تحميل')
+TAP Q-plain-go-tap 84,315
+Q-plain-size0 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Q-PLAIN-GOT 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+SHOT Q-plain-end bytes=103230
+Q-ls-final total 56576 ; -rwxrwx--- 1 u0_a73 media_rw 57891745 2026-12-21 20:59 Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4 ; -rwxrwx--- 1 u0_a73 media_rw    40669 2026-12-21 21:00 ala-clip-6s.mp4
+Q-final-LOGBYTES full=1824882 crash=66997
+Q-final-IGNORED foreign crash (not ours)
+Q-final-CRASH NO
+Q-done
 ########## DONE ##########
