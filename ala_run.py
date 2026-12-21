@@ -2780,6 +2780,125 @@ def order5_phase(tag="O5"):
 
 
 
+
+def page_text(tag):
+    r = dump(tag)
+    t = (top_text(r) or "")
+    log(tag + "-TEXT " + t[:300])
+    return t
+
+
+def order6_phase(tag="O6"):
+    """vc98: one app in space 1 and an empty space 2, reorder them, then see which page holds the app."""
+    import base64 as _b64
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    open("/tmp/apk/ala-media.apk", "wb").write(_b64.b64decode(MEDIA_APK_B64))
+    log(tag + "-ala-install " + run(["install", "-r", ALA]).strip()[-120:])
+    log(tag + "-media-install " + run(["install", "-r", "/tmp/apk/ala-media.apk"]).strip()[-120:])
+    shell("am start -n %s" % CALC)
+    time.sleep(6)
+    setup_pin_if_needed(tag + "-setup")
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u")
+    if rv is None:
+        log(tag + "-vault-fail")
+        log(tag + "-done")
+        return
+    rl = vault_list(tag + "-a")
+    log(tag + "-p1a-TEXT " + (top_text(rl) or "")[:300])
+    import_app(rl, tag + "-imp", MEDIA_LABEL)
+    shell("input keyevent 4")
+    time.sleep(3)
+    shell("am force-stop %s" % APKG)
+    time.sleep(3)
+    rv = media_unlock(tag + "-u2")
+    if rv is None:
+        log(tag + "-vault-fail2")
+        log(tag + "-done")
+        return
+    rl = vault_list(tag + "-b")
+    log(tag + "-p1b-TEXT " + (top_text(rl) or "")[:300])
+    shot(tag + "-p1-before")
+    st = find_id(rl, "main_setting")
+    if st:
+        tap(st[0][0], st[0][1], tag + "-settings")
+        time.sleep(3)
+        nw = None
+        for k in range(3):
+            rs = dump(tag + "-sp%d" % k)
+            nw = find(rs, r"NEW SPACE")
+            if nw:
+                break
+            shell("input swipe 360 1000 360 400 250")
+            time.sleep(2)
+        if nw:
+            tap(nw[0][0], nw[0][1], tag + "-newspace")
+            time.sleep(5)
+        shell("input keyevent 4")
+        time.sleep(2)
+    rl = vault_list(tag + "-c")
+    log(tag + "-p1c-TEXT " + (top_text(rl) or "")[:300])
+    shot(tag + "-p1-before2")
+    shell("input swipe 620 640 80 640 300")
+    time.sleep(3)
+    rp2 = dump(tag + "-p2-before")
+    log(tag + "-p2before-TEXT " + (top_text(rp2) or "")[:300])
+    shot(tag + "-p2-before")
+    shell("input swipe 80 640 620 640 300")
+    time.sleep(3)
+    vault_list(tag + "-d")
+    tap(680, 104, tag + "-more")
+    time.sleep(3)
+    rm = dump(tag + "-more")
+    od = find(rm, "\u062a\u0631\u062a\u064a\u0628")
+    log(tag + "-order-entry " + (str(od) if od else "none"))
+    if od:
+        tap(od[0][0], od[0][1], tag + "-order-open")
+        time.sleep(4)
+        rod = dump(tag + "-order-dlg")
+        log(tag + "-order-dlg-TEXT " + (top_text(rod) or "")[:400])
+        ets = [(n, b, c) for n, b, c in items(rod) if "EditText" in (n.get("class") or "") and c]
+        if ets:
+            n, b, c = ets[0]
+            tap(c[0], c[1], tag + "-field")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(6):
+                shell("input keyevent 67")
+            shell("input text '2'")
+            time.sleep(2)
+            log(tag + "-typed " + (top_text(dump(tag + "-typed")) or "")[:300])
+            shell("input keyevent 4")
+            time.sleep(2)
+            rod2 = dump(tag + "-after-kbd")
+            done = None
+            for n, b, c in items(rod2):
+                if (n.get("text") or "").strip() == "\u062a\u0645" and c:
+                    done = c
+                    break
+            if done:
+                tap(done[0], done[1], tag + "-done")
+            time.sleep(4)
+            log(tag + "-closed " + (top_text(dump(tag + "-closed")) or "")[:200])
+    # after the reorder: go to page 1 and see what is on it
+    rnow = dump(tag + "-now")
+    log(tag + "-now-TEXT " + (top_text(rnow) or "")[:250])
+    shell("input swipe 80 640 620 640 300")
+    time.sleep(3)
+    rp1 = dump(tag + "-p1-after")
+    log(tag + "-p1after-TEXT " + (top_text(rp1) or "")[:300])
+    shot(tag + "-p1-after")
+    shell("input swipe 620 640 80 640 300")
+    time.sleep(3)
+    rp2 = dump(tag + "-p2-after")
+    log(tag + "-p2after-TEXT " + (top_text(rp2) or "")[:300])
+    shot(tag + "-p2-after")
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -3557,6 +3676,7 @@ VC98B_ONLY = os.path.exists("vc98b-only")
 ORDER3_ONLY = os.path.exists("order3-only")
 ORDER4_ONLY = os.path.exists("order4-only")
 ORDER5_ONLY = os.path.exists("order5-only")
+ORDER6_ONLY = os.path.exists("order6-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3573,6 +3693,7 @@ if ROUND:
     ORDER3_ONLY = ROUND == "order3"
     ORDER4_ONLY = ROUND == "order4"
     ORDER5_ONLY = ROUND == "order5"
+    ORDER6_ONLY = ROUND == "order6"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3596,6 +3717,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ORDER6_ONLY:
+    try:
+        order6_phase("O6")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ORDER6-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if ORDER5_ONLY:
