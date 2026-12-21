@@ -2,20 +2,29 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=oneui cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+MODE round=oneuiall cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
 U-start
 U-install Performing Streamed Install
 Success
 U-installed package:com.oneuiport.launcher
-U-pkg     codePath=/data/app/~~0odqqya7F0N-tpYFfmzjhA==/com.oneuiport.launcher-qqaHiNUMLQ-W9qahEAJlpA== ;     versionCode=1000100065 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     lastUpdateTime=2026-12-21 12:06:51 ;       firstInstallTime=2026-12-21 12:06:51 ; 
-U-services Service Resolver Table: ;         4eff9 com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService filter 6ce3b3e permission android.permission.STATUS_BAR_SERVICE ;         9d85197 com.oneuiport.launcher/com.mlhg.services.ToggleTileService filter bc0ef84 permission android.permission.BIND_QUICK_SETTINGS_TILE ;         e38636d com.oneuiport.launcher/com.mlhg.services.TaskerService filter f9bbba2 ;       android.service.notification.NotificationListenerService: ;           Action: "android.service.notification.NotificationListenerService" ;       android.accessibilityservice.AccessibilityService: ;         79b92b5 com.oneuiport.launcher/local.battery.batch.BatteryService fi
-U-focus1 mCurrentFocus=Window{431bc8a u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity}   mFocusedA
+U-pkg     codePath=/data/app/~~QHlh5Ngpwea4sYhhJXi6eg==/com.oneuiport.launcher-7mcy-rxCN1BRLifEMHuJnQ== ;     versionCode=1000100065 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     lastUpdateTime=2026-12-21 12:19:57 ;       firstInstallTime=2026-12-21 12:19:57 ; 
+U-services Service Resolver Table: ;         3f6a3a7 com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService filter ac054 permission android.permission.STATUS_BAR_SERVICE ;         f335db5 com.oneuiport.launcher/com.mlhg.services.ToggleTileService filter e6a3c4a permission android.permission.BIND_QUICK_SETTINGS_TILE ;         cd667bb com.oneuiport.launcher/com.mlhg.services.TaskerService filter 8754d8 ;       android.service.notification.NotificationListenerService: ;           Action: "android.service.notification.NotificationListenerService" ;       android.accessibilityservice.AccessibilityService: ;         cdfd343 com.oneuiport.launcher/local.battery.batch.BatteryService fil
+U-d0-perm0-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+U-d1-perm0-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d1-perm-cancel 459,1136
+U-d1-perm1-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+U-focus1 mCurrentFocus=Window{c3d3043 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity}   mFocusedA
 U-home-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notifications | show notifications | Photos and videos | access photos and videos on your device | Music and audio | access music and audio on your device | CANCEL | CONTINUE
-SHOT U-home bytes=106139
-U-home-LOGBYTES full=1745460 crash=61037
+SHOT U-home bytes=105852
+U-home-LOGBYTES full=1815094 crash=68128
 U-home-IGNORED foreign crash (not ours)
 U-home-CRASH NO
-U-focus2 mCurrentFocus=Window{8e82f8d u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity}   mFocusedA
+U-d2-perm0-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d2-perm-cancel 459,1136
+U-d2-perm1-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d2-perm-cancel 459,1136
+U-d2-perm2-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+U-focus2 mCurrentFocus=Window{2cc7703 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity}   mFocusedA
 U-settings-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notifications | show notifications | Photos and videos | access photos and videos on your device | Music and audio | access music and audio on your device | CANCEL | CONTINUE
 U-settings-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
 U-settings-NODE FrameLayout | t= | d= | id=nav_host_fragment | chk=false | clk=false | [0,48][720,1184]
@@ -65,86 +74,96 @@ U-settings-NODE Button | t=CANCEL | d= | id=cancel_button | chk=false | clk=true
 U-settings-NODE Button | t=CONTINUE | d= | id=continue_button | chk=false | clk=true | [536,1088][720,1184]
 U-settings-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
 U-settings-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SHOT U-settings bytes=106139
+SHOT U-settings bytes=105339
 U-settings-has-adjust NO
-U-settings-LOGBYTES full=1772583 crash=61037
+U-settings-LOGBYTES full=1864021 crash=68128
 U-settings-IGNORED foreign crash (not ours)
 U-settings-CRASH NO
 U-settings2-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notifications | show notifications | Photos and videos | access photos and videos on your device | Music and audio | access music and audio on your device | CANCEL | CONTINUE
-SHOT U-settings2 bytes=106985
+SHOT U-settings2 bytes=106181
 U-settings2-has-adjust NO
-U-focus3 mCurrentFocus=Window{8e82f8d u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity}   mFocusedA
-U-tasks-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notifications | show notifications | Photos and videos | access photos and videos on your device | Music and audio | access music and audio on your device | CANCEL | CONTINUE
-U-tasks-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-U-tasks-NODE FrameLayout | t= | d= | id=nav_host_fragment | chk=false | clk=false | [0,48][720,1184]
-U-tasks-NODE ImageView | t= | d= | id=app_icon | chk=false | clk=false | [48,96][120,168]
-U-tasks-NODE TextView | t=Choose what to allow One UI Home Port 13 to access | d= | id=permissions_message | chk=false | clk=false | [120,88][672,189]
-U-tasks-NODE FrameLayout | t= | d= | id=preferences_frame | chk=false | clk=false | [16,221][704,1088]
-U-tasks-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [16,221][704,1088]
-U-tasks-NODE RecyclerView | t= | d= | id=recycler_view | chk=false | clk=false | [16,221][704,1088]
-U-tasks-NODE LinearLayout | t= | d= | id=icon_frame | chk=false | clk=false | [48,221][160,256]
-U-tasks-NODE ImageView | t= | d= | id=icon | chk=false | clk=false | [48,221][96,248]
-U-tasks-NODE TextView | t=Files | d= | id=title | chk=false | clk=false | [160,221][228,227]
-U-tasks-NODE TextView | t=access files on your device | d= | id=summary | chk=false | clk=false | [160,227][494,265]
-U-tasks-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [544,221][672,297]
-U-tasks-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=true | [576,221][672,272]
-U-tasks-NODE LinearLayout | t= | d= | id=icon_frame | chk=false | clk=false | [48,337][160,401]
-U-tasks-NODE ImageView | t= | d= | id=icon | chk=false | clk=false | [48,345][96,393]
-U-tasks-NODE TextView | t=Contacts | d= | id=title | chk=false | clk=false | [160,329][288,372]
-U-tasks-NODE TextView | t=access your contacts | d= | id=summary | chk=false | clk=false | [160,372][423,410]
-U-tasks-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [544,297][672,442]
-U-tasks-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=true | [576,321][672,417]
-U-tasks-NODE LinearLayout | t= | d= | id=icon_frame | chk=false | clk=false | [48,482][160,546]
-U-tasks-NODE ImageView | t= | d= | id=icon | chk=false | clk=false | [48,490][96,538]
-U-tasks-NODE TextView | t=Microphone | d= | id=title | chk=false | clk=false | [160,474][331,517]
-U-tasks-NODE TextView | t=record audio | d= | id=summary | chk=false | clk=false | [160,517][316,555]
-U-tasks-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [544,442][672,587]
-U-tasks-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=true | [576,466][672,562]
-U-tasks-NODE LinearLayout | t= | d= | id=icon_frame | chk=false | clk=false | [48,627][160,691]
-U-tasks-NODE ImageView | t= | d= | id=icon | chk=false | clk=false | [48,635][96,683]
-U-tasks-NODE TextView | t=Notifications | d= | id=title | chk=false | clk=false | [160,619][342,662]
-U-tasks-NODE TextView | t=show notifications | d= | id=summary | chk=false | clk=false | [160,662][387,700]
-U-tasks-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [544,587][672,732]
-U-tasks-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=true | [576,611][672,707]
-U-tasks-NODE LinearLayout | t= | d= | id=icon_frame | chk=false | clk=false | [48,789][160,853]
-U-tasks-NODE ImageView | t= | d= | id=icon | chk=false | clk=false | [48,797][96,845]
-U-tasks-NODE TextView | t=Photos and videos | d= | id=title | chk=false | clk=false | [160,764][424,807]
-U-tasks-NODE TextView | t=access photos and videos on your device | d= | id=summary | chk=false | clk=false | [160,807][544,878]
-U-tasks-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [544,732][672,910]
-U-tasks-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=true | [576,773][672,869]
-U-tasks-NODE LinearLayout | t= | d= | id=icon_frame | chk=false | clk=false | [48,967][160,1031]
-U-tasks-NODE ImageView | t= | d= | id=icon | chk=false | clk=false | [48,975][96,1023]
-U-tasks-NODE TextView | t=Music and audio | d= | id=title | chk=false | clk=false | [160,942][396,985]
-U-tasks-NODE TextView | t=access music and audio on your device | d= | id=summary | chk=false | clk=false | [160,985][544,1056]
-U-tasks-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [544,910][672,1088]
-U-tasks-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=true | [576,951][672,1047]
-U-tasks-NODE LinearLayout | t= | d= | id=button_group | chk=false | clk=false | [382,1088][720,1184]
-U-tasks-NODE Button | t=CANCEL | d= | id=cancel_button | chk=false | clk=true | [382,1088][536,1184]
-U-tasks-NODE Button | t=CONTINUE | d= | id=continue_button | chk=false | clk=true | [536,1088][720,1184]
-U-tasks-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-U-tasks-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SHOT U-tasks bytes=106985
+U-d3-perm0-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d3-perm-cancel 459,1136
+U-d3-perm1-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+U-focus3 mCurrentFocus=Window{901bfe7 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}   mFocusedApp=ActivityRecord{ee7573f u0 com
+U-tasks-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+U-tasks-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,0][720,1280]
+U-tasks-NODE FrameLayout | t= | d= | id=launcher | chk=false | clk=false | [0,0][720,1280]
+U-tasks-NODE FrameLayout | t= | d= | id=drag_layer | chk=false | clk=false | [0,0][720,1280]
+U-tasks-NODE View | t= | d= | id=scrim_view | chk=false | clk=false | [0,0][720,1280]
+U-tasks-NODE ScrollView | t= | d= | id=workspace | chk=false | clk=false | [0,0][720,1280]
+U-tasks-NODE FrameLayout | t= | d= | id=search_container_workspace | chk=false | clk=false | [16,70][704,305]
+U-tasks-NODE AppWidgetHostView | t= | d=Search | id=qsb_widget | chk=false | clk=false | [16,70][704,305]
+U-tasks-NODE LinearLayout | t= | d= | id=search_plate | chk=false | clk=false | [16,113][704,262]
+U-tasks-NODE ImageView | t= | d= | id=search_icon | chk=false | clk=true | [35,139][131,235]
+U-tasks-NODE TextView | t= | d= | id=search_widget_text | chk=false | clk=true | [131,144][676,231]
+U-tasks-NODE TextView | t=Gallery | d=Gallery | id= | chk=false | clk=true | [188,775][360,1010]
+U-tasks-NODE View | t= | d=Home | id= | chk=false | clk=false | [0,48][720,1184]
+U-tasks-NODE FrameLayout | t= | d= | id=overview_actions_view | chk=false | clk=false | [0,944][720,1280]
+U-tasks-NODE View | t= | d= | id=page_indicator | chk=false | clk=false | [0,1012][720,1060]
+U-tasks-NODE ViewGroup | t= | d= | id=hotseat | chk=false | clk=false | [0,1060][720,1280]
+U-tasks-NODE TextView | t=Contacts | d=Contacts | id= | chk=false | clk=true | [16,1060][188,1182]
+U-tasks-NODE TextView | t=WebView Browser Tester | d=WebView Browser Tester | id= | chk=false | clk=true | [360,1060][532,1182]
+U-tasks-NODE TextView | t=Camera | d=Camera | id= | chk=false | clk=true | [532,1060][704,1182]
+SHOT U-tasks bytes=670517
 U-tasks-has-adjust NO
-U-tasks-LOGBYTES full=1790636 crash=61037
+U-tasks-LOGBYTES full=1830636 crash=68128
 U-tasks-IGNORED foreign crash (not ours)
 U-tasks-CRASH NO
 U-a11y-before null
 U-a11y-comps com.oneuiport.launcher/app.backgroundguard.GuardService com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService com.oneuiport.launcher/com.mlhg.services.TaskerService com.oneuiport.launcher/com.mlhg.services.
 U-a11y-after com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService:com.oneuiport.launcher/com.mlhg.services.TaskerService:com.oneuiport.launcher/com.mlhg.services.
 U-a11y-bound      Bound services:{} ;      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService}, {com.oneuiport.launcher/com.mlhg.services.TaskerService}, {com.oneuiport.launcher/com.mlhg.services.ToggleTileService}, {com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService}, {com.oneuiport.launcher/local.battery.batch.BatteryService}} ;      Binding services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/local.battery.batch.BatteryService}, {com.oneuipor
-SHOT U-a11y bytes=106139
-U-focus-sw0 mCurrentFocus=Window{c218013 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
-SHOT U-switch0 bytes=73815
-U-focus-sw1 mCurrentFocus=Window{c218013 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
-SHOT U-switch1 bytes=106139
-U-focus-sw2 mCurrentFocus=Window{c218013 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
-SHOT U-switch2 bytes=84905
-U-GUARD 12-21 12:07:38.326 I/LatencyTracker(  880): ACTION_TOGGLE_RECENTS latency=138
-U-GUARD 12-21 12:07:38.329 E/OpenGLRenderer(  880): Unable to match the desired swap behavior.
-U-GUARD 12-21 12:07:38.636 I/LatencyTracker(  231): ACTION_START_RECENTS_ANIMATION latency=139
-U-GUARD 12-21 12:07:46.792 I/LatencyTracker(  880): ACTION_TOGGLE_RECENTS latency=140
-U-GUARD 12-21 12:07:46.796 E/OpenGLRenderer(  880): Unable to match the desired swap behavior.
-U-GUARD 12-21 12:07:47.101 I/LatencyTracker(  231): ACTION_START_RECENTS_ANIMATION latency=144
+SHOT U-a11y bytes=105339
+U-d4-perm0-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d4-perm-cancel 459,1136
+U-d4-perm1-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d4-perm-cancel 459,1136
+U-d4-perm2-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d4-perm-cancel 459,1136
+U-d4-perm3-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notific
+TAP U-d4-perm-cancel 459,1136
+U-d4-perm4-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+U-pre-key-focus mCurrentFocus=Window{d5b2f51 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity}   mFocusedA
+U-focus-sw0 mCurrentFocus=Window{d5b2f51 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
+SHOT U-switch0 bytes=72981
+U-focus-sw1 mCurrentFocus=Window{d5b2f51 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
+SHOT U-switch1 bytes=105371
+U-focus-sw2 mCurrentFocus=Window{d5b2f51 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
+SHOT U-switch2 bytes=84253
+U-GUARD 12-21 12:22:18.784 I/LatencyTracker(  899): ACTION_TOGGLE_RECENTS latency=108
+U-GUARD 12-21 12:22:18.787 E/OpenGLRenderer(  899): Unable to match the desired swap behavior.
+U-GUARD 12-21 12:22:19.095 I/LatencyTracker(  231): ACTION_START_RECENTS_ANIMATION latency=109
+U-GUARD 12-21 12:22:27.250 I/LatencyTracker(  899): ACTION_TOGGLE_RECENTS latency=100
+U-GUARD 12-21 12:22:27.253 E/OpenGLRenderer(  899): Unable to match the desired swap behavior.
+U-GUARD 12-21 12:22:27.557 I/LatencyTracker(  231): ACTION_START_RECENTS_ANIMATION latency=103
 U-GUARD-LINES 6
 U-done
+W-start
+W-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(e
+W-decrypt 
+W-old-md5 f253c0278ca024467513cbdfee04a06c  /tmp/apk/old.apk
+W-old-size 5348418
+W-pre package:com.oneuiport.launcher
+W-install-old adb: failed to install /tmp/apk/old.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 1000100064 is older than current 1000100065]
+Performing Streamed Install
+W-after-old     codePath=/data/app/~~QHlh5Ngpwea4sYhhJXi6eg==/com.oneuiport.launcher-7mcy-rxCN1BRLifEMHuJnQ== ;     versionCode=1000100065 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     dataDir=/data/user/0/com.oneuiport.launcher ;     lastUpdateTime=2026-12-21 12:19:57 ;       firstInstallTime=2026-12-21 12:19:57 ; 
+W-old-focus mCurrentFocus=Window{e2fd8d3 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
+SHOT W-old-home bytes=105371
+W-old-datadir drwxr-x--x 4 u0_a77 u0_a77 4096 2026-12-21 12:19 /data/data/com.oneuiport.launcher ; ls: /data/data/com.oneuiport.launcher: Permission denied ; 
+W-marker-write touch: '/data/data/com.oneuiport.launcher/update-marker': Permission denied
+mark
+W-install-new Performing Streamed Install
+Success
+W-after-new     codePath=/data/app/~~YPuX4UAYyxdFd7eRs86guw==/com.oneuiport.launcher--VPSxgn4NpL4w_f1HMCaAA== ;     versionCode=1000100065 minSdk=22 targetSdk=22 ;     versionName=14.0.05.32-recovery.plus.14 ;     dataDir=/data/user/0/com.oneuiport.launcher ;     lastUpdateTime=2026-12-21 12:22:41 ;       firstInstallTime=2026-12-21 12:19:57 ; 
+W-marker-check ls: /data/data/com.oneuiport.launcher/update-marker: No such file or directory
+W-pkgs package:com.oneuiport.launcher
+W-paths package:/data/app/~~YPuX4UAYyxdFd7eRs86guw==/com.oneuiport.launcher--VPSxgn4NpL4w_f1HMCaAA==/base.apk ; 
+W-new-focus mCurrentFocus=Window{abe407d u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.ReviewPe
+W-new-home-TEXT Choose what to allow One UI Home Port 13 to access | Files | access files on your device | Contacts | access your contacts | Microphone | record audio | Notifications | show notifications | Photos and videos | access photos and videos on your device | Music and audio | access music and audio on your
+SHOT W-new-home bytes=105371
+W-new-LOGBYTES full=168408 crash=0
+W-new-CRASH NO
+W-crashlines 
+W-done
 ########## DONE ##########
