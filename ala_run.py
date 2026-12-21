@@ -3614,6 +3614,214 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v28_phase(tag="S"):
+    """v28: update over v25; Shizuku state row with Shizuku down; the no-Shizuku force-stop with a real ps diff; a foreground-service app; then the Shizuku route and its diff."""
+    import hashlib as _hl
+    PKG = "com.oneuiport.launcher"
+    TASKS = PKG + "/com.almaham.app.MainActivity"
+    OLD = "/tmp/apk/old.apk"
+    SHZ = "/tmp/apk/shizuku.apk"
+    SHZPKG = "moe.shizuku.privileged.api"
+    SHZROW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    YES = [u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", u"\u0646\u0639\u0645", u"\u0625\u064a\u0642\u0627\u0641", u"\u0627\u0633\u062a\u0645\u0631\u0627\u0631", u"\u0645\u062a\u0623\u0643\u062f", "OK", "Confirm", "Continue", "Stop", "Yes"]
+    ALLOW = [u"\u0627\u0644\u0633\u0645\u0627\u062d", u"\u0645\u0648\u0627\u0641\u0642", u"Allow", "OK", "Grant", u"\u0645\u0646\u062d"]
+    log(tag + "-start")
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    log(tag + "-decrypt-shz " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-shizuku.enc -out /tmp/apk/shizuku.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    log(tag + "-new-md5 " + local("md5sum " + ALA + " 2>&1").strip()[:90])
+
+    def sig():
+        line = shell("dumpsys package %s | grep -m1 'signatures=' " % PKG)
+        i = line.find('[')
+        j = line.find(']', i)
+        try:
+            return _hl.sha256(bytes.fromhex(line[i + 1:j].strip())).hexdigest()
+        except Exception:
+            return "none"
+
+    def times():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    def btn(r, cands, label):
+        hits = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t:
+                hits.append(t)
+                for cd in cands:
+                    if cd and cd in t:
+                        return (c, t)
+        log(tag + "-" + label + "-CLICKABLE " + " | ".join(hits)[:400])
+        return None
+
+    def psnap(name):
+        shell("ps -A -o NAME | sed 's/ *$//' | sort -u > /tmp/ps-%s.txt" % name)
+        return shell("wc -l < /tmp/ps-%s.txt" % name).strip()[:8]
+
+    def pdiff(b, a):
+        gone = local("comm -23 /tmp/ps-%s.txt /tmp/ps-%s.txt" % (b, a))
+        log(tag + "-DIFF-" + b + "-" + a + " " + gone.replace("\n", " ")[:800])
+        log(tag + "-DIFF-COUNT-" + b + "-" + a + " " + str(len([x for x in gone.split() if x.strip()])))
+
+    # A) update over v25
+    shell("pm uninstall %s" % SHZPKG)
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-140:])
+    time.sleep(2)
+    log(tag + "-old-ver " + times())
+    log(tag + "-old-sig " + sig())
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-160:])
+    time.sleep(4)
+    log(tag + "-count " + shell("pm list packages | grep -ci oneuiport").strip()[:5])
+    log(tag + "-new-ver " + times())
+    log(tag + "-new-sig " + sig())
+    log(tag + "-A-DONE")
+
+    # B) Shizuku down: the state row and its dialog
+    log(tag + "-shz-installed " + shell("pm list packages | grep -c shizuku").strip()[:4])
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(8)
+    dismiss_any(tag + "-t")
+    r = dump(tag + "-tasks")
+    tt = top_text(r) or ""
+    log(tag + "-tasks-TEXT " + tt[:1000])
+    log(tag + "-HAS-SHZROW " + str(SHZROW in tt))
+    log(tag + "-HAS-FSROW " + str(FSROW in tt))
+    shot(tag + "-tasks")
+    sh = find(r, SHZROW)
+    if sh:
+        tap(sh[0][0], sh[0][1], tag + "-shz-tap")
+        time.sleep(4)
+        rd = dump(tag + "-shz-dlg")
+        log(tag + "-shz-dlg-TEXT " + (top_text(rd) or "")[:700])
+        shot(tag + "-shz-dlg")
+        log(tag + "-shz-open-btn " + str(btn(rd, [u"\u0627\u0641\u062a\u062d \u0634\u064a\u0632\u0648\u0643\u0648", "Open"], "shz-open")))
+        shell("input keyevent 4")
+        time.sleep(2)
+    log(tag + "-B-DONE")
+
+    # C) step 1: the no-Shizuku force-stop with a real diff
+    for comp in ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+                 "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity"]:
+        shell("am start -W -n %s" % comp)
+        time.sleep(4)
+    log(tag + "-live " + shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery' | sort -u | tr '\n' ' '").strip()[:300])
+    log(tag + "-ps-before " + psnap("before"))
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(6)
+    r2 = dump(tag + "-tasks2")
+    f2 = find(r2, FSROW)
+    log(tag + "-fs-row " + (str(f2) if f2 else "none"))
+    if f2:
+        tap(f2[0][0], f2[0][1], tag + "-fs-tap")
+        time.sleep(4)
+        rf = dump(tag + "-fs-dlg")
+        log(tag + "-fs-dlg-TEXT " + (top_text(rf) or "")[:800])
+        shot(tag + "-fs-dlg")
+        cf = btn(rf, YES, "fs-confirm")
+        log(tag + "-fs-confirm-btn " + (str(cf) if cf else "none"))
+        if cf:
+            tap(cf[0][0], cf[0][1], tag + "-fs-confirm-tap")
+            time.sleep(9)
+            rr = dump(tag + "-fs-result")
+            log(tag + "-fs-result-TEXT " + (top_text(rr) or "")[:800])
+            shot(tag + "-fs-result")
+    log(tag + "-ps-after " + psnap("after"))
+    pdiff("before", "after")
+    log(tag + "-alive-protected " + shell("ps -A -o NAME | grep -iE 'systemui|dialer|phone|settings|oneuiport|almaham' | sort -u | tr '\n' ' '").strip()[:400])
+    log(tag + "-C-DONE")
+
+    # D) step 2: an app holding a foreground service
+    log(tag + "-tones " + shell("ls /system/media/audio/ringtones 2>/dev/null | head -3").replace("\n", " ; ")[:160])
+    log(tag + "-play " + shell("am start -W -a android.intent.action.VIEW -d file:///system/media/audio/ringtones/Flutter.ogg -t audio/ogg").strip().replace("\n", " ; ")[:200])
+    time.sleep(6)
+    log(tag + "-play-focus " + current_focus().replace("\n", " ")[:140])
+    log(tag + "-fg-services " + shell("dumpsys activity services | grep -E 'ServiceRecord' | head -6").replace("\n", " ; ")[:400])
+    log(tag + "-ps-before2 " + psnap("before2"))
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(6)
+    r3 = dump(tag + "-tasks3")
+    f3 = find(r3, FSROW)
+    if f3:
+        tap(f3[0][0], f3[0][1], tag + "-fs-tap2")
+        time.sleep(4)
+        rf2 = dump(tag + "-fs-dlg2")
+        log(tag + "-fs-dlg2-TEXT " + (top_text(rf2) or "")[:600])
+        c2 = btn(rf2, YES, "fs-confirm2")
+        if c2:
+            tap(c2[0][0], c2[0][1], tag + "-fs-confirm2-tap")
+            time.sleep(9)
+            log(tag + "-fs-result2-TEXT " + (top_text(dump(tag + "-fs-result2")) or "")[:800])
+            shot(tag + "-fs-result2")
+    log(tag + "-ps-after2 " + psnap("after2"))
+    pdiff("before2", "after2")
+    log(tag + "-media-alive " + shell("ps -A -o NAME | grep -iE 'gallery|media|audioserver' | sort -u | tr '\n' ' '").strip()[:200])
+    log(tag + "-D-DONE")
+
+    # E) step 3: Shizuku route
+    log(tag + "-shz-install " + run(["install", "-r", "-g", SHZ]).strip()[-140:])
+    shell("am start -W -n %s/.MainActivity" % SHZPKG)
+    time.sleep(7)
+    log(tag + "-shz-startsh " + shell("ls -l /storage/emulated/0/Android/data/%s/start.sh 2>&1" % SHZPKG).strip()[:160])
+    log(tag + "-shz-start " + shell("sh /storage/emulated/0/Android/data/%s/start.sh 2>&1" % SHZPKG).strip().replace("\n", " ; ")[:400])
+    time.sleep(12)
+    log(tag + "-shz-proc " + shell("ps -A -o NAME | grep -iE 'shizuku' | sort -u | tr '\n' ' '").strip()[:200])
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(7)
+    r4 = dump(tag + "-tasks4")
+    log(tag + "-tasks4-TEXT " + (top_text(r4) or "")[:900])
+    shot(tag + "-tasks4")
+    s4 = find(r4, SHZROW)
+    if s4:
+        tap(s4[0][0], s4[0][1], tag + "-shz-tap2")
+        time.sleep(4)
+        rd2 = dump(tag + "-shz-dlg2")
+        log(tag + "-shz-dlg2-TEXT " + (top_text(rd2) or "")[:700])
+        shot(tag + "-shz-dlg2")
+        gr = btn(rd2, [u"\u0627\u062f\u0651\u064a \u0627\u0644\u0625\u0630\u0646", u"\u0627\u062f\u064a \u0627\u0644\u0625\u0630\u0646", u"\u0645\u0646\u062d", "Grant"], "shz-grant")
+        log(tag + "-shz-grant-btn " + (str(gr) if gr else "none"))
+        if gr:
+            tap(gr[0][0], gr[0][1], tag + "-shz-grant-tap")
+            time.sleep(6)
+            ra = dump(tag + "-shz-perm")
+            log(tag + "-shz-perm-TEXT " + (top_text(ra) or "")[:600])
+            shot(tag + "-shz-perm")
+            al = btn(ra, ALLOW, "shz-allow")
+            log(tag + "-shz-allow-btn " + (str(al) if al else "none"))
+            if al:
+                tap(al[0][0], al[0][1], tag + "-shz-allow-tap")
+                time.sleep(6)
+            log(tag + "-shz-after-TEXT " + (top_text(dump(tag + "-shz-after")) or "")[:700])
+            shot(tag + "-shz-after")
+    for comp in ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity"]:
+        shell("am start -W -n %s" % comp)
+        time.sleep(4)
+    log(tag + "-ps-before3 " + psnap("before3"))
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(6)
+    r5 = dump(tag + "-tasks5")
+    f5 = find(r5, FSROW)
+    if f5:
+        tap(f5[0][0], f5[0][1], tag + "-fs-tap3")
+        time.sleep(4)
+        rf3 = dump(tag + "-fs-dlg3")
+        log(tag + "-fs-dlg3-TEXT " + (top_text(rf3) or "")[:600])
+        c3 = btn(rf3, YES, "fs-confirm3")
+        if c3:
+            tap(c3[0][0], c3[0][1], tag + "-fs-confirm3-tap")
+            time.sleep(10)
+            log(tag + "-fs-result3-TEXT " + (top_text(dump(tag + "-fs-result3")) or "")[:900])
+            shot(tag + "-fs-result3")
+    log(tag + "-ps-after3 " + psnap("after3"))
+    pdiff("before3", "after3")
+    log(tag + "-alive-protected3 " + shell("ps -A -o NAME | grep -iE 'systemui|dialer|phone|settings|oneuiport|almaham|shizuku' | sort -u | tr '\n' ' '").strip()[:400])
+    crashlog(tag + "-end")
+    log(tag + "-E-DONE")
+    log(tag + "-done")
+
+
 def v26_phase(tag="R"):
     """v26: update over v25, the two new rows in al-Maham, Shizuku state/request, and a real force-stop with a counted result."""
     import hashlib as _hl
@@ -6247,6 +6455,7 @@ if ROUND:
     SNAP26_ONLY = ROUND == "snap26"
     SNAP26B_ONLY = ROUND == "snap26b"
     V26_ONLY = ROUND == "v26"
+    V28_ONLY = ROUND == "v28"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -6270,6 +6479,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V28_ONLY:
+    try:
+        v28_phase("S")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V28-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V26_ONLY:
