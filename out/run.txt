@@ -1,173 +1,79 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4095: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4185: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4099: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4189: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4100: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4190: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=netguard cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-G-start
-G-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
-G-srv 200 525
-G-install Performing Streamed Install
+MODE round=netguard2 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+H-start
+H-install Performing Streamed Install
 Success
-G-ver versionCode=2025122131 minSdk=30 targetSdk=35
-G-usage-op GET_USAGE_STATS: allow
-G-launch-activity eu.faircode.netguard/.ActivityMain
-G-am-start Starting: Intent { cmp=eu.faircode.netguard/.ActivityMain } ; Status: ok ; LaunchState: COLD ; Activity: eu.faircode.netguard/.ActivityMain ; TotalTime: 1180 ; WaitTime: 1186 ; Complete
-G-d0-perm0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SO
-G-lic0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF M
-G-lic0-agree ((570, 1096), 'I AGREE')
-SHOT G-lic0 bytes=157843
-TAP G-lic-tap0 570,1096
-G-lic1-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app | OK | If you installed NetGuard to protect your privacy, you mi
-G-lic1-agree ((616, 367), 'OK')
-SHOT G-lic1 bytes=102095
-TAP G-lic-tap1 616,367
-G-lic2-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too | OK | Internet access is allowed by defa
-G-lic2-agree ((616, 367), 'OK')
-SHOT G-lic2 bytes=120644
-TAP G-lic-tap2 616,367
-G-main-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Internet access is allowed by default (blacklist mode), this can be changed in the settings | OK | Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default | OK | Managing all (system) apps can be enabled in the settings | OK | NetGuard needs your help. Tap to purchase pro features to keep the project going.
-G-main-NODE ViewGroup | t= | d= | id=decor_content_parent | chk=false | clk=false | [0,48][720,1184]
-G-main-NODE FrameLayout | t= | d= | id=action_bar_container | chk=false | clk=false | [0,48][720,160]
-G-main-NODE ViewGroup | t= | d= | id=action_bar | chk=false | clk=false | [0,48][720,160]
-G-main-NODE ImageView | t= | d= | id=ivIcon | chk=false | clk=false | [32,72][96,136]
-G-main-NODE Switch | t= | d= | id=swEnabled | chk=false | clk=true | [128,77][222,131]
-G-main-NODE Button | t= | d=Search for app | id=menu_search | chk=false | clk=true | [352,56][448,152]
-G-main-NODE Button | t= | d=Filter apps | id=menu_filter | chk=false | clk=true | [448,56][544,152]
-G-main-NODE Button | t= | d=Sort apps | id=menu_sort | chk=false | clk=true | [544,56][640,152]
-G-main-NODE ImageView | t= | d=More options | id= | chk=false | clk=true | [640,56][720,152]
-G-main-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,160][720,1184]
-G-main-NODE TextView | t=NetGuard is disabled, use the switch above to enab | d= | id=tvDisabled | chk=false | clk=false | [0,160][720,283]
-G-main-NODE ViewGroup | t= | d= | id=swipeRefresh | chk=false | clk=false | [0,283][720,644]
-G-main-NODE RecyclerView | t= | d= | id=rvApplication | chk=false | clk=false | [0,283][720,644]
-G-main-NODE LinearLayout | t= | d= | id=llWhitelist | chk=false | clk=false | [0,644][720,780]
-G-main-NODE TextView | t=Internet access is allowed by default (blacklist m | d= | id= | chk=false | clk=false | [16,660][512,764]
-G-main-NODE Button | t=OK | d= | id=btnWhitelist | chk=false | clk=true | [528,664][704,760]
-G-main-NODE LinearLayout | t= | d= | id=llPush | chk=false | clk=false | [0,780][720,949]
-G-main-NODE TextView | t=Incoming (push) messages are mostly handled by the | d= | id= | chk=false | clk=false | [16,796][512,933]
-G-main-NODE Button | t=OK | d= | id=btnPush | chk=false | clk=true | [528,816][704,912]
-G-main-NODE LinearLayout | t= | d= | id=llSystem | chk=false | clk=false | [0,949][720,1077]
-G-main-NODE TextView | t=Managing all (system) apps can be enabled in the s | d= | id= | chk=false | clk=false | [16,977][512,1048]
-G-main-NODE Button | t=OK | d= | id=btnSystem | chk=false | clk=true | [528,965][704,1061]
-G-main-NODE LinearLayout | t= | d= | id=llSupport | chk=false | clk=true | [0,1093][720,1184]
-G-main-NODE TextView | t=NetGuard needs your help. Tap to purchase pro feat | d= | id=tvSupport | chk=false | clk=false | [80,1105][712,1176]
-G-main-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-G-main-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SHOT G-main bytes=96859
-G-main-LOGBYTES full=1822843 crash=67752
-G-main-IGNORED foreign crash (not ours)
-G-main-CRASH NO
-G-more ((680, 104), 'More options')
-TAP G-more-tap 680,104
-G-menu-TEXT الحماية الخفيفة والتصوير | Lockdown traffic | Show log | Settings | Pro features | Legend | Support | About | Other apps
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,56][712,152]
-G-menu-NODE TextView | t=الحماية الخفيفة والتصوير | d= | id=title | chk=false | clk=false | [352,82][680,125]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,152][712,248]
-G-menu-NODE TextView | t=Lockdown traffic | d= | id=title | chk=false | clk=false | [352,178][616,221]
-G-menu-NODE CheckBox | t= | d= | id=checkbox | chk=false | clk=false | [616,168][680,232]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,248][712,344]
-G-menu-NODE TextView | t=Show log | d= | id=title | chk=false | clk=false | [352,267][680,324]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,344][712,440]
-G-menu-NODE TextView | t=Settings | d= | id=title | chk=false | clk=false | [352,370][680,413]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,440][712,536]
-G-menu-NODE TextView | t=Pro features | d= | id=title | chk=false | clk=false | [352,459][680,516]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,536][712,632]
-G-menu-NODE TextView | t=Legend | d= | id=title | chk=false | clk=false | [352,562][680,605]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,632][712,728]
-G-menu-NODE TextView | t=Support | d= | id=title | chk=false | clk=false | [352,658][680,701]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,728][712,824]
-G-menu-NODE TextView | t=About | d= | id=title | chk=false | clk=false | [352,754][680,797]
-G-menu-NODE LinearLayout | t= | d= | id=content | chk=false | clk=false | [320,824][712,920]
-G-menu-NODE TextView | t=Other apps | d= | id=title | chk=false | clk=false | [352,850][680,893]
-SHOT G-menu bytes=121932
-G-switch ((175, 104), 'android.widget.Switch')
-TAP G-switch-tap 175,104
-G-consent0-win   Window #6 Window{b8a3d6d u0 eu.faircode.netguard/eu.faircode.netguard.ActivityMain}: ;     mOwnerUid=10077 showForAllUsers=false package=eu.faircode.netguard appop=NONE ;     mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{ed1de69 u0 eu.fairc
-G-consent0-TEXT NetGuard | NetGuard uses a local VPN to filter internet traffic. For this reason, please allow a VPN connection in the next dialog. Your internet traffic is not being sent to a remote VPN server. | If you cannot press OK in the next dialog, another (screen dimming) app is likely manipulating the scr
-G-consent0-btn ((582, 901), 'OK')
-SHOT G-consent0 bytes=116620
-TAP G-consent-tap0 582,901
-G-consent1-win   Window #6 Window{c652ab1 u0 com.android.vpndialogs/com.android.vpndialogs.ConfirmDialog}: ;     mOwnerUid=10018 showForAllUsers=false package=com.android.vpndialogs appop=NONE ;     mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{5376fd1 u0 c
-G-consent1-TEXT Connection request | NetGuard wants to set up a VPN connection that allows it to monitor network traffic. Only accept if you trust the source. 
-
-￼ appears at the top of your screen when VPN is active. | CANCEL | OK
-G-consent1-btn ((582, 836), 'OK')
-SHOT G-consent1 bytes=100490
-TAP G-consent-tap1 582,836
-G-consent2-win   Window #6 Window{3250f00 u0 eu.faircode.netguard/eu.faircode.netguard.ActivityMain}: ;     mOwnerUid=10077 showForAllUsers=false package=eu.faircode.netguard appop=NONE ;     mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{ed1de69 u0 eu.fairc
-G-consent2-TEXT NetGuard | For consistent results, the Android battery optimizations should be disabled for NetGuard. 
-
-In the next dialog, select "All apps" at the top, tap on NetGuard in the list and select and confirm "Don't optimize". | Don't ask again | CANCEL | OK
-G-consent2-btn ((582, 931), 'OK')
-SHOT G-consent2 bytes=107321
-TAP G-consent-tap2 582,931
-G-consent3-win   Window #8 Window{74b2bff u0 eu.faircode.netguard/eu.faircode.netguard.ActivityMain}: ;     mOwnerUid=10077 showForAllUsers=false package=eu.faircode.netguard appop=NONE ;     mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{ed1de69 u0 eu.fairc
-G-consent3-TEXT Battery optimization | Navigate up | Search | Not optimized | Calendar Storage | Battery optimization not available | Download Manager | Battery optimization not available | Shell | Battery optimization not available
-G-consent3-btn none
-G-tun0 0
-G-tun1 0
-G-tun2 0
-G-tun3 0
-G-tun4 0
-G-tun5 0
-G-tun6 0
-G-tun7 0
-G-tun8 0
-G-tun9 0
-G-TUN 0
-G-after-TEXT Battery optimization | Navigate up | Search | Not optimized | Calendar Storage | Battery optimization not available | Download Manager | Battery optimization not available | Shell | Battery optimization not available
-G-after-disabled False
-G-vpn-links 
-G-vpn-net   NetworkAgentInfo{network{100}  handle{432902426637}  ni{Ethernet CONNECTED extra: 0e:78:3c:fe:89:62} Score(-2147483648 ; KeepConnected : 0 ; Policies : EVER_VALIDATED_NOT_AVOIDED_WHEN_BAD&IS_UNMETERED&IS_VALIDATED)  created everValidated lastValidated  lp{{InterfaceName: eth0 LinkAddresses: [ fe80
-SHOT G-vpn-on bytes=71131
-G-vpn-on-LOGBYTES full=1889206 crash=67752
-G-vpn-on-IGNORED foreign crash (not ours)
-G-vpn-on-CRASH NO
-G-br-d0-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
-G-browser-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
-SHOT G-browser bytes=52656
-G-browser-tun 0
-G-browser-NOTIF tickerText=null
-G-browser-NOTIFRAW     NotificationRecord(0x02269d41: pkg=eu.faircode.netguard user=UserHandle{0} id=2147483647 tag=ranker_group importance=1 key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE)) ;       uid=10077 userId=0 ;       opPkg=eu.faircode.netguard ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard id=0x0108002f) ;       flags=0x702 ;       originalFlags=0x702 ;       pri=0 ;       key=0|eu.faircode.netguard|2147483647
-SHOT G-browser-shade bytes=52178
-G-browser-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard Light — تجريبي | Expand | 2 | Manage | 7:19 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
-G-browser-LOGBYTES full=1850322 crash=67752
-G-browser-IGNORED foreign crash (not ours)
-G-browser-CRASH NO
-G-via-start Starting: Intent { cmp=com.android.settings/.Settings } ; Status: ok ; LaunchState: WARM ; Activity: com.android.settings/.homepage.SettingsHomepageActivity ; TotalTime: 170 ; WaitTime: 174 ; Complete
-G-v-d0-TEXT Settings | Search settings | Network & internet | Mobile, Wi‑Fi, hotspot | Connected devices | Bluetooth, pairing | Apps | Recent apps, default apps | Notifications | Notification 
-G-via-top topResumedActivity=ActivityRecord{30139 u0 com.android.settings/.Settings} t10}
-G-via-TEXT Settings | Search settings | Network & internet | Mobile, Wi‑Fi, hotspot | Connected devices | Bluetooth, pairing | Apps | Recent apps, default apps | Notifications | Notification history, conversations
-SHOT G-via bytes=69025
-G-via-tun 0
-G-via-NOTIF tickerText=null
-G-via-NOTIFRAW     NotificationRecord(0x02269d41: pkg=eu.faircode.netguard user=UserHandle{0} id=2147483647 tag=ranker_group importance=1 key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE)) ;       uid=10077 userId=0 ;       opPkg=eu.faircode.netguard ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard id=0x0108002f) ;       flags=0x702 ;       originalFlags=0x702 ;       pri=0 ;       key=0|eu.faircode.netguard|2147483647
-SHOT G-via-shade bytes=52178
-G-via-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard Light — تجريبي | Expand | 2 | Manage | 7:19 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
-G-homestate-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-SHOT G-homestate bytes=671460
-G-home-tun 0
-G-home-NOTIF tickerText=null
-G-home-NOTIFRAW     NotificationRecord(0x02269d41: pkg=eu.faircode.netguard user=UserHandle{0} id=2147483647 tag=ranker_group importance=1 key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE)) ;       uid=10077 userId=0 ;       opPkg=eu.faircode.netguard ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard id=0x0108002f) ;       flags=0x702 ;       originalFlags=0x702 ;       pri=0 ;       key=0|eu.faircode.netguard|2147483647
-SHOT G-home-shade bytes=51951
-G-home-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard Light — تجريبي | Expand | 2 | Manage | 7:20 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
-G-browser2-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
-SHOT G-browser2 bytes=52858
-G-browser2-tun 0
-G-browser2-NOTIF tickerText=null
-G-browser2-NOTIFRAW     NotificationRecord(0x02269d41: pkg=eu.faircode.netguard user=UserHandle{0} id=2147483647 tag=ranker_group importance=1 key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE)) ;       uid=10077 userId=0 ;       opPkg=eu.faircode.netguard ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard id=0x0108002f) ;       flags=0x702 ;       originalFlags=0x702 ;       pri=0 ;       key=0|eu.faircode.netguard|2147483647
-SHOT G-browser2-shade bytes=51951
-G-browser2-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard Light — تجريبي | Expand | 2 | Manage | 7:20 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
-G-log 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at com.android.server.connectivity.Vpn.jniCreate(Native Method) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at com.android.server.connectivity.Vpn.-$$Nest$mjniCreate(Unknown Source:0) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at com.android.server.connectivity.Vpn$Dependencies.jniCreate(Vpn.java:464) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at com.android.server.connectivity.Vpn$Dependencies.adoptFd(Vpn.java:457) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at com.android.server.connectivity.Vpn.establish(Vpn.java:1586) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198):  ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): eu.faircode.netguard.ServiceSinkhole$CommandHandler$StartFailedException: Android refused to start the VPN service at this moment. This is likely because of a bug in your Android version. ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): eu.faircode.netguard.ServiceSinkhole$CommandHandler$StartFailedException: Android refused to start the VPN service at this moment. This is likely because of a bug in your Android version. ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at eu.faircode.netguard.ServiceSinkhole$CommandHandler.start(SourceFile:179) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at eu.faircode.netguard.ServiceSinkhole$CommandHandler.handleIntent(SourceFile:587) ; 12-21 19:18:27.368 E/NetGuard.Service( 2198): 	at eu.faircode.netguard.ServiceSinkhole$CommandHandler.handleMessage(Sourc
-G-crash 
-SHOT G-final bytes=52912
-G-final-LOGBYTES full=2005278 crash=67752
-G-final-IGNORED foreign crash (not ours)
-G-final-CRASH NO
-G-done
+H-ver versionCode=2025122131 minSdk=30 targetSdk=35
+H-launch-activity eu.faircode.netguard/.ActivityMain
+H-am-start Starting: Intent { cmp=eu.faircode.netguard/.ActivityMain } ; Status: ok ; LaunchState: COLD ; Activity: eu.faircode.netguard/.ActivityMain ; TotalTime: 1254 ; WaitTime: 1264 ; Complete
+H-d0-perm0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SO
+H-lic0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS
+H-lic0-btn ((570, 1096), 'I AGREE')
+TAP H-lic-tap0 570,1096
+H-lic1-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by 
+H-lic1-btn ((616, 367), 'OK')
+TAP H-lic-tap1 616,367
+H-lic2-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | If you installed NetGuard to protect your privacy, you might be interested in 
+H-lic2-btn ((616, 367), 'OK')
+TAP H-lic-tap2 616,367
+H-lic3-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Internet access is allowed by default (blacklist mode), this can be changed in
+H-lic3-btn ((616, 712), 'OK')
+TAP H-lic-tap3 616,712
+H-main-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default | OK | Managing all (system) apps can be enabled in the settings | OK | NetGuard needs your help. Tap to purchase pro features to keep the project going.
+SHOT H-main bytes=81794
+H-usage-op-before No operations.
+Default mode: default
+H-notif-before     NotificationRecord(0x0cfe0c10: pkg=eu.faircode.netguard user=UserHandle{0} id=2147483647 tag=ranker_group importance=1 key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE)) ;       uid=10077 userId=0 ;       opPkg=eu.faircode.netguard ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard id=0x0108009b) ;       flags=0x702 ;       originalFlags=0x702 ;       pri=0 ;       key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group ;       seen=false ;       groupKey=0|eu.faircode.netguard|g:ranker
+SHOT H-shade-before bytes=52893
+H-shade-before-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard Light — تجريبي | Expand | 2 | Manage | 7:28 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
+H-usage-grant 
+H-usage-op-after GET_USAGE_STATS: allow; time=+22ms ago
+SHOT H-shade-after bytes=52893
+H-main2-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default | OK | Managing all (system) apps can be enabled in the settings | OK | NetGuard needs your help. Tap to purchase pro features to keep the project goin
+H-more ((680, 104), 'More options')
+TAP H-more-tap 680,104
+H-menu-TEXT الحماية الخفيفة والتصوير | Lockdown traffic | Show log | Settings | Pro features | Legend | Support | About | Other apps
+H-settings-item ((516, 391), 'Settings')
+TAP H-settings-tap 516,391
+H-settings-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
+H-settings-NODE ViewGroup | t= | d= | id=decor_content_parent | chk=false | clk=false | [0,48][720,1184]
+H-settings-NODE FrameLayout | t= | d= | id=action_bar_container | chk=false | clk=false | [0,48][720,160]
+H-settings-NODE ViewGroup | t= | d= | id=action_bar | chk=false | clk=false | [0,48][720,160]
+H-settings-NODE ImageButton | t= | d=Navigate up | id= | chk=false | clk=true | [0,48][112,160]
+H-settings-NODE TextView | t=Settings | d= | id= | chk=false | clk=false | [144,77][291,131]
+H-settings-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,160][720,1184]
+H-settings-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [0,160][720,1184]
+H-settings-NODE ListView | t= | d= | id=list | chk=false | clk=false | [0,160][720,1184]
+H-settings-NODE TextView | t=تفعيل الخدمات | d= | id=title | chk=false | clk=false | [32,192][204,235]
+H-settings-NODE TextView | t=يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | d= | id=summary | chk=false | clk=false | [32,235][564,273]
+H-settings-NODE TextView | t=Defaults (white/blacklist) | d= | id=title | chk=false | clk=false | [32,339][390,382]
+H-settings-NODE TextView | t=Options | d= | id=title | chk=false | clk=false | [32,448][143,491]
+H-settings-NODE TextView | t=Network options | d= | id=title | chk=false | clk=false | [32,557][266,600]
+H-settings-NODE TextView | t=Advanced options | d= | id=title | chk=false | clk=false | [32,666][289,709]
+H-settings-NODE TextView | t=Speed notification | d= | id=title | chk=false | clk=false | [32,775][289,818]
+H-settings-NODE TextView | t=Backup | d= | id=title | chk=false | clk=false | [32,884][138,927]
+H-settings-NODE TextView | t=Technical information | d= | id=title | chk=false | clk=false | [32,993][343,1036]
+H-settings-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+H-settings-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+SHOT H-settings bytes=63289
+H-FILTER-HITS 0
+H-scr0-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
+SHOT H-settings0 bytes=63289
+H-scr1-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
+SHOT H-settings1 bytes=63289
+H-scr2-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
+SHOT H-settings2 bytes=63289
+H-end-LOGBYTES full=1860665 crash=61414
+H-end-IGNORED foreign crash (not ours)
+H-end-CRASH NO
+H-done
 ########## DONE ##########
