@@ -3614,6 +3614,144 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def netguard_phase(tag="G"):
+    """NetGuard light gate: VPN on, usage access granted, notification follows the foreground app, and the local page loads only for the app in front."""
+    import base64 as _b64
+    import subprocess as _sp
+    PKG = "eu.faircode.netguard"
+    URL = "http://127.0.0.1:8080/index.html"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    os.makedirs("/tmp/apk", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("cp /tmp/media/v1.html /tmp/media/index.html")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code} %{size_download}' " + URL).strip()[:30])
+    run(["reverse", "tcp:8080", "tcp:8080"])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-pkgs " + shell("pm list packages | grep -i netguard").strip()[:120])
+    log(tag + "-usage-grant " + shell("appops set %s android:get_usage_stats allow" % PKG).strip()[:80])
+    log(tag + "-usage-op " + shell("appops get %s android:get_usage_stats" % PKG).strip()[:120])
+    log(tag + "-vpnperm " + shell("dumpsys package %s | grep -iE 'BIND_VPN_SERVICE|POST_NOTIFICATIONS' | head -3" % PKG).replace("\n", " ; ")[:200])
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch-activity " + ACT[:120])
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:300])
+    time.sleep(8)
+    dismiss_perm(tag + "-d0")
+    r = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(r) or "")[:800])
+    node_dump(r, tag + "-home")
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+
+    # turn the gate on: a switch, or a labelled control
+    sw = None
+    for n, b, c in items(r):
+        cls = (n.get("class") or "")
+        if c and (("Switch" in cls) or ("CheckBox" in cls) or n.get("checkable") == "true"):
+            sw = (c, (n.get("text") or n.get("content-desc") or cls))
+            break
+    if not sw:
+        for pat in (u"\u062a\u0634\u063a\u064a\u0644", u"\u062d\u0645\u0627\u064a\u0629", "VPN", "ON", "OFF", "Enable"):
+            f = find(r, pat)
+            if f:
+                sw = (f[0], pat)
+                break
+    log(tag + "-switch " + (str(sw) if sw else "none"))
+    if sw:
+        tap(sw[0][0], sw[0][1], tag + "-switch-tap")
+        time.sleep(5)
+    r2 = dump(tag + "-after-on")
+    log(tag + "-after-on-TEXT " + (top_text(r2) or "")[:700])
+    shot(tag + "-after-on")
+    # the VPN consent dialog
+    for k in range(3):
+        ok = None
+        for pat in (u"\u0645\u0648\u0627\u0641\u0642", u"\u0633\u0645\u0627\u062d", "OK", "Allow", "I trust"):
+            ok = find(r2, pat)
+            if ok:
+                break
+        log(tag + "-consent%d " % k + (str(ok) if ok else "none"))
+        if not ok:
+            break
+        tap(ok[0][0], ok[0][1], tag + "-consent-tap%d" % k)
+        time.sleep(4)
+        r2 = dump(tag + "-consent-after%d" % k)
+        log(tag + "-consent-after%d-TEXT " % k + (top_text(r2) or "")[:500])
+    log(tag + "-vpn-links " + shell("ip link show | grep -iE 'tun|ppp' | head -4").replace("\n", " ; ")[:300])
+    log(tag + "-vpn-conn " + shell("dumpsys connectivity | grep -iE 'VPN|tun' | head -6").replace("\n", " ; ")[:500])
+    shot(tag + "-vpn-on")
+    crashlog(tag + "-vpn-on")
+
+    def notif(sub):
+        blk = shell("dumpsys notification --noredact | grep -i -A12 'netguard' | head -40")
+        save("ng-" + sub + ".txt", blk)
+        txt = []
+        for ln in blk.splitlines():
+            s = ln.strip()
+            if s.startswith("android.text") or "text=" in s or "tickerText" in s or "title" in s:
+                txt.append(s[:160])
+        log(tag + "-" + sub + "-NOTIF " + " ; ".join(txt)[:700])
+        log(tag + "-" + sub + "-NOTIFLINES " + str(len(blk.splitlines())))
+
+    def vpnstate(sub):
+        log(tag + "-" + sub + "-vpnlink " + shell("ip link show | grep -ciE 'tun'").strip()[:6])
+        log(tag + "-" + sub + "-vpnkey " + shell("dumpsys connectivity | grep -ciE 'VPN'").strip()[:6])
+        log(tag + "-" + sub + "-pkgup " + shell("dumpsys activity processes | grep -c '%s'" % PKG).strip()[:6])
+
+    # 1) browser in front
+    shell("am start -a android.intent.action.VIEW -d '%s'" % URL)
+    time.sleep(10)
+    dismiss_any(tag + "-br")
+    rb = dump(tag + "-browser")
+    log(tag + "-browser-TEXT " + (top_text(rb) or "")[:600])
+    shot(tag + "-browser")
+    notif("browser")
+    vpnstate("browser")
+    crashlog(tag + "-browser")
+
+    # 2) another app in front (Snap Lite)
+    shell("am start -W -n com.browserlite2/com.browserlite.MainActivity")
+    time.sleep(8)
+    dismiss_perm(tag + "-v")
+    rv = dump(tag + "-via")
+    log(tag + "-via-TEXT " + (top_text(rv) or "")[:400])
+    shot(tag + "-via")
+    notif("via")
+    vpnstate("via")
+
+    # 3) home screen: everything should be blocked
+    shell("input keyevent 3")
+    time.sleep(5)
+    rh = dump(tag + "-homestate")
+    log(tag + "-homestate-TEXT " + (top_text(rh) or "")[:300])
+    shot(tag + "-homestate")
+    notif("home")
+    vpnstate("home")
+
+    # 4) back to the browser: does it still load the local page, and is the tunnel the same one
+    shell("am start -a android.intent.action.VIEW -d '%s'" % URL)
+    time.sleep(9)
+    rb2 = dump(tag + "-browser2")
+    log(tag + "-browser2-TEXT " + (top_text(rb2) or "")[:600])
+    shot(tag + "-browser2")
+    notif("browser2")
+    vpnstate("browser2")
+
+    # 5) the gate's own state and any crash
+    log(tag + "-log " + shell("logcat -d -v time | grep -iE 'netguard|Vpn|foreground|gate' | tail -30").replace("\n", " ; ")[:1500])
+    log(tag + "-crash " + shell("logcat -d -v time | grep -iE 'FATAL EXCEPTION|AndroidRuntime.*netguard' | tail -5").replace("\n", " ; ")[:400])
+    shot(tag + "-final")
+    crashlog(tag + "-final")
+    log(tag + "-done")
+
+
 def snapyt_phase(tag="Y"):
     """Snap Lite v1021: a real YouTube link through the download manager (in-app HD merge), then the Facebook link as a fallback."""
     PKG = "com.browserlite2"
@@ -5000,6 +5138,7 @@ if ROUND:
     V24P_ONLY = ROUND == "v24p"
     SNAPFB_ONLY = ROUND == "snapfb"
     SNAPYT_ONLY = ROUND == "snapyt"
+    NETGUARD_ONLY = ROUND == "netguard"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5023,6 +5162,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if NETGUARD_ONLY:
+    try:
+        netguard_phase("G")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("NETGUARD-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if SNAPYT_ONLY:
