@@ -1,79 +1,109 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4185: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4315: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4189: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4319: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4190: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4320: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=netguard2 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-H-start
-H-install Performing Streamed Install
+MODE round=netguard3 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+N-start
+N-srv 200
+N-decrypt-old 
+N-old-install Performing Streamed Install
 Success
-H-ver versionCode=2025122131 minSdk=30 targetSdk=35
-H-launch-activity eu.faircode.netguard/.ActivityMain
-H-am-start Starting: Intent { cmp=eu.faircode.netguard/.ActivityMain } ; Status: ok ; LaunchState: COLD ; Activity: eu.faircode.netguard/.ActivityMain ; TotalTime: 1254 ; WaitTime: 1264 ; Complete
-H-d0-perm0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SO
-H-lic0-TEXT NetGuard | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS
-H-lic0-btn ((570, 1096), 'I AGREE')
-TAP H-lic-tap0 570,1096
-H-lic1-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by 
-H-lic1-btn ((616, 367), 'OK')
-TAP H-lic-tap1 616,367
-H-lic2-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | If you installed NetGuard to protect your privacy, you might be interested in 
-H-lic2-btn ((616, 367), 'OK')
-TAP H-lic-tap2 616,367
-H-lic3-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Internet access is allowed by default (blacklist mode), this can be changed in
-H-lic3-btn ((616, 712), 'OK')
-TAP H-lic-tap3 616,712
-H-main-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default | OK | Managing all (system) apps can be enabled in the settings | OK | NetGuard needs your help. Tap to purchase pro features to keep the project going.
-SHOT H-main bytes=81794
-H-usage-op-before No operations.
-Default mode: default
-H-notif-before     NotificationRecord(0x0cfe0c10: pkg=eu.faircode.netguard user=UserHandle{0} id=2147483647 tag=ranker_group importance=1 key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE)) ;       uid=10077 userId=0 ;       opPkg=eu.faircode.netguard ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard id=0x0108009b) ;       flags=0x702 ;       originalFlags=0x702 ;       pri=0 ;       key=0|eu.faircode.netguard|2147483647|ranker_group|10077|ranker_group ;       seen=false ;       groupKey=0|eu.faircode.netguard|g:ranker
-SHOT H-shade-before bytes=52893
-H-shade-before-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard Light — تجريبي | Expand | 2 | Manage | 7:28 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
-H-usage-grant 
-H-usage-op-after GET_USAGE_STATS: allow; time=+22ms ago
-SHOT H-shade-after bytes=52893
-H-main2-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default | OK | Managing all (system) apps can be enabled in the settings | OK | NetGuard needs your help. Tap to purchase pro features to keep the project goin
-H-more ((680, 104), 'More options')
-TAP H-more-tap 680,104
-H-menu-TEXT الحماية الخفيفة والتصوير | Lockdown traffic | Show log | Settings | Pro features | Legend | Support | About | Other apps
-H-settings-item ((516, 391), 'Settings')
-TAP H-settings-tap 516,391
-H-settings-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
-H-settings-NODE ViewGroup | t= | d= | id=decor_content_parent | chk=false | clk=false | [0,48][720,1184]
-H-settings-NODE FrameLayout | t= | d= | id=action_bar_container | chk=false | clk=false | [0,48][720,160]
-H-settings-NODE ViewGroup | t= | d= | id=action_bar | chk=false | clk=false | [0,48][720,160]
-H-settings-NODE ImageButton | t= | d=Navigate up | id= | chk=false | clk=true | [0,48][112,160]
-H-settings-NODE TextView | t=Settings | d= | id= | chk=false | clk=false | [144,77][291,131]
-H-settings-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,160][720,1184]
-H-settings-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [0,160][720,1184]
-H-settings-NODE ListView | t= | d= | id=list | chk=false | clk=false | [0,160][720,1184]
-H-settings-NODE TextView | t=تفعيل الخدمات | d= | id=title | chk=false | clk=false | [32,192][204,235]
-H-settings-NODE TextView | t=يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | d= | id=summary | chk=false | clk=false | [32,235][564,273]
-H-settings-NODE TextView | t=Defaults (white/blacklist) | d= | id=title | chk=false | clk=false | [32,339][390,382]
-H-settings-NODE TextView | t=Options | d= | id=title | chk=false | clk=false | [32,448][143,491]
-H-settings-NODE TextView | t=Network options | d= | id=title | chk=false | clk=false | [32,557][266,600]
-H-settings-NODE TextView | t=Advanced options | d= | id=title | chk=false | clk=false | [32,666][289,709]
-H-settings-NODE TextView | t=Speed notification | d= | id=title | chk=false | clk=false | [32,775][289,818]
-H-settings-NODE TextView | t=Backup | d= | id=title | chk=false | clk=false | [32,884][138,927]
-H-settings-NODE TextView | t=Technical information | d= | id=title | chk=false | clk=false | [32,993][343,1036]
-H-settings-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-H-settings-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-SHOT H-settings bytes=63289
-H-FILTER-HITS 0
-H-scr0-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
-SHOT H-settings0 bytes=63289
-H-scr1-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
-SHOT H-settings1 bytes=63289
-H-scr2-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
-SHOT H-settings2 bytes=63289
-H-end-LOGBYTES full=1860665 crash=61414
-H-end-IGNORED foreign crash (not ours)
-H-end-CRASH NO
-H-done
+N-old-ver     versionCode=2025122131 minSdk=30 targetSdk=35 ;       firstInstallTime=2026-12-21 19:33:31 ; 
+N-list-before package:eu.faircode.netguard ; 
+N-new-install Performing Streamed Install
+Success
+N-list-after package:eu.faircode.netguard.lite ; package:eu.faircode.netguard ; 
+N-count-after 2
+N-old-after     versionCode=2025122131 minSdk=30 targetSdk=35 ;       firstInstallTime=2026-12-21 19:33:31 ; 
+N-new-ver versionCode=2025122132 minSdk=30 targetSdk=35
+N-vpn-service         a431d49 eu.faircode.netguard.lite/eu.faircode.netguard.ServiceSinkhole filter f5e64e permission android.permission.BIND_VPN_SERVICE ; 
+N-usage-op GET_USAGE_STATS: allow
+N-resolve eu.faircode.netguard.lite/eu.faircode.netguard.ActivityMain
+N-drawer-TEXT Calendar | Camera | Clock | Contacts | Files | Gallery | NetGuard | NetGuard Light | Search | Settings | WebView Browser Tester | Search apps | Home
+N-LABEL True
+SHOT N-drawer bytes=93683
+N-am-start Starting: Intent { cmp=eu.faircode.netguard.lite/eu.faircode.netguard.ActivityMain } ; Status: ok ; LaunchState: COLD ; Activity: eu.faircode.netguard.lite/eu.faircode.netguard.ActivityMain ; TotalTim
+N-d0-perm0-TEXT NetGuard Light | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | T
+N-lic0-TEXT NetGuard Light | Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device. | THIS SOFTWARE IS PROVIDED BY THE AUTHOR '
+N-lic0-btn ((570, 1096), 'I AGREE')
+TAP N-lic-tap0 570,1096
+N-lic1-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by 
+N-lic1-btn ((616, 367), 'OK')
+TAP N-lic-tap1 616,367
+N-lic2-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | If you installed NetGuard to protect your privacy, you might be interested in 
+N-lic2-btn ((616, 367), 'OK')
+TAP N-lic-tap2 616,367
+N-lic3-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | NetGuard Light — تجريبي | Block Wi-Fi | Block mobile | Internet access is allo
+N-lic3-btn ((616, 712), 'OK')
+TAP N-lic-tap3 616,712
+N-lic4-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | NetGuard Light — تجريبي | Block Wi-Fi | Block mobile | Incoming (push) message
+N-lic4-btn ((616, 864), 'OK')
+TAP N-lic-tap4 616,864
+N-main-TEXT Search for app | Filter apps | Sort apps | More options | NetGuard is disabled, use the switch above to enable NetGuard | NetGuard Light — تجريبي | Block Wi-Fi | Block mobile | Managing all (system) apps can be enabled in the settings | OK | NetGuard needs your help. Tap to purchase pro features to keep the project going.
+SHOT N-main bytes=72753
+N-main-LOGBYTES full=1862056 crash=67751
+N-main-IGNORED foreign crash (not ours)
+N-main-CRASH NO
+N-more ((680, 104), 'More options')
+TAP N-more-tap 680,104
+N-settings-item ((516, 391), 'Settings')
+TAP N-settings-tap 516,391
+N-settings-TEXT Navigate up | Settings | تفعيل الخدمات | يشغّل خدمة مراقبة فتح التطبيقات عن طريق شيزوكو | Defaults (white/blacklist) | Options | Network options | Advanced options | Speed notification | Backup | Technical information
+N-advanced ((160, 687), 'Advanced options')
+TAP N-advanced-tap 160,687
+N-advanced-TEXT Advanced options | Manage system apps | Define rules for system apps (for experts) | Log internet access | Log attempts to access the internet for apps. This might result in extra battery usage. | Notify on internet access | Show a status bar notification when an app attempts to access a new internet address (when filtering is disabled, only blocked internet access attempts will be notified) | Filter traffic | Filter IP packets going out of the VPN tunnel. This might result in extra battery usage. | Filter UDP traffic | Track network usage | Track the number of bytes sent and received for each app and address. This might result in extra battery usage.
+N-advanced-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+N-advanced-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [0,48][720,1184]
+N-advanced-NODE ListView | t= | d= | id=list | chk=false | clk=false | [0,48][720,1184]
+N-advanced-NODE TextView | t=Advanced options | d= | id=title | chk=false | clk=false | [0,48][720,118]
+N-advanced-NODE TextView | t=Manage system apps | d= | id=title | chk=false | clk=false | [32,152][337,195]
+N-advanced-NODE TextView | t=Define rules for system apps (for experts) | d= | id=summary | chk=false | clk=false | [32,195][547,233]
+N-advanced-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [562,120][688,265]
+N-advanced-NODE Switch | t= | d= | id=switch_widget | chk=false | clk=false | [594,165][688,219]
+N-advanced-NODE TextView | t=Log internet access | d= | id=title | chk=false | clk=false | [32,299][312,342]
+N-advanced-NODE TextView | t=Log attempts to access the internet for apps. This | d= | id=summary | chk=false | clk=false | [32,342][562,446]
+N-advanced-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [562,267][688,478]
+N-advanced-NODE Switch | t= | d= | id=switch_widget | chk=false | clk=false | [594,345][688,399]
+N-advanced-NODE TextView | t=Notify on internet access | d= | id=title | chk=false | clk=false | [32,512][388,555]
+N-advanced-NODE TextView | t=Show a status bar notification when an app attempt | d= | id=summary | chk=false | clk=false | [32,555][562,725]
+N-advanced-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [562,480][688,757]
+N-advanced-NODE Switch | t= | d= | id=switch_widget | chk=false | clk=false | [594,591][688,645]
+N-advanced-NODE TextView | t=Filter traffic | d= | id=title | chk=false | clk=false | [32,791][194,834]
+N-advanced-NODE TextView | t=Filter IP packets going out of the VPN tunnel. Thi | d= | id=summary | chk=false | clk=false | [32,834][562,938]
+N-advanced-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [562,759][688,970]
+N-advanced-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=false | [594,837][688,891]
+N-advanced-NODE TextView | t=Filter UDP traffic | d= | id=title | chk=false | clk=false | [32,1004][264,1047]
+N-advanced-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [562,972][688,1079]
+N-advanced-NODE Switch | t= | d= | id=switch_widget | chk=true | clk=false | [594,998][688,1052]
+N-advanced-NODE TextView | t=Track network usage | d= | id=title | chk=false | clk=false | [32,1113][328,1156]
+N-advanced-NODE TextView | t=Track the number of bytes sent and received for ea | d= | id=summary | chk=false | clk=false | [32,1156][562,1184]
+N-advanced-NODE LinearLayout | t= | d= | id=widget_frame | chk=false | clk=false | [562,1081][688,1184]
+N-advanced-NODE Switch | t= | d= | id=switch_widget | chk=false | clk=false | [594,1159][688,1184]
+N-advanced-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+N-advanced-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+SHOT N-advanced bytes=115117
+N-FILTER Filter traffic | checked=false | checkable=false | cls=android.widget.TextView
+N-FILTER Filter IP packets going out of the VPN tunnel. This might re | checked=false | checkable=false | cls=android.widget.TextView
+N-FILTER Filter UDP traffic | checked=false | checkable=false | cls=android.widget.TextView
+N-FILTER-HITS 3
+N-br-d0-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+N-browser-TEXT WebView Browser Tester 125.0.6422.113 | http://127.0.0.1:8080/index.html | Load URL | About WebView | ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one
+N-browser-notif     NotificationRecord(0x0abb4c99: pkg=eu.faircode.netguard.lite user=UserHandle{0} id=809 tag=null importance=1 key=0|eu.faircode.netguard.lite|809|null|10078: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0x00000000 vis=PRIVATE)) ;       uid=10078 userId=0 ;       opPkg=eu.faircode.netguard.lite ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard.lite id=0x0108002f) ;       flags=0xa ;       originalFlags=0xa ;       pr
+SHOT N-browser-shade bytes=50515
+N-browser-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard ��� �������� ���������������� | Expand | Manage | 7:35 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
+N-home-notif     NotificationRecord(0x0a5b28e8: pkg=eu.faircode.netguard.lite user=UserHandle{0} id=809 tag=null importance=1 key=0|eu.faircode.netguard.lite|809|null|10078: Notification(channel=netguard_fg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0x00000000 vis=PRIVATE)) ;       uid=10078 userId=0 ;       opPkg=eu.faircode.netguard.lite ;       icon=Icon(typ=RESOURCE pkg=eu.faircode.netguard.lite id=0x0108002f) ;       flags=0xa ;       originalFlags=0xa ;       pr
+SHOT N-home-shade bytes=50515
+N-home-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | Silent | NetGuard ��� �������� ���������������� | Expand | Manage | 7:35 | Mon, Dec 21 | Ethernet. | Battery percentage unknown.
+N-crash 
+SHOT N-final bytes=671095
+N-final-LOGBYTES full=1917349 crash=67751
+N-final-IGNORED foreign crash (not ours)
+N-final-CRASH NO
+N-done
 ########## DONE ##########
