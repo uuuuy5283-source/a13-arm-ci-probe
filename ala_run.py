@@ -2899,6 +2899,91 @@ def order6_phase(tag="O6"):
 
 
 
+
+def oneui_phase(tag="U"):
+    """OneUI panel launcher build check: install, settings list, almaham screen, accessibility, app-switch key."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    TASKS = PKG + "/com.almaham.app.MainActivity"
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    log(tag + "-install " + run(["install", "-r", ALA]).strip()[-300:])
+    log(tag + "-installed " + shell("pm list packages | grep oneuiport").strip()[:100])
+    pk = shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath' | head -8" % PKG)
+    log(tag + "-pkg " + pk.replace("\n", " ; ")[:400])
+    log(tag + "-services " + shell("dumpsys package %s | grep -E 'AccessibilityService|Service' | head -25" % PKG).replace("\n", " ; ")[:700])
+    # 1) home
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    log(tag + "-focus1 " + current_focus().replace("\n", " ")[:150])
+    rh = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(rh) or "")[:400])
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    # 2) launcher settings
+    shell("am start -W -n %s" % SETT)
+    time.sleep(7)
+    log(tag + "-focus2 " + current_focus().replace("\n", " ")[:150])
+    rs = dump(tag + "-settings")
+    st = (top_text(rs) or "")
+    log(tag + "-settings-TEXT " + st[:900])
+    node_dump(rs, tag + "-settings")
+    shot(tag + "-settings")
+    log(tag + "-settings-has-adjust " + ("YES" if "\u062a\u0638\u0628\u064a\u0637" in st else "NO"))
+    crashlog(tag + "-settings")
+    # scroll the settings list once and look again
+    shell("input swipe 360 1000 360 300 300")
+    time.sleep(2)
+    rs2 = dump(tag + "-settings2")
+    st2 = (top_text(rs2) or "")
+    log(tag + "-settings2-TEXT " + st2[:900])
+    shot(tag + "-settings2")
+    log(tag + "-settings2-has-adjust " + ("YES" if "\u062a\u0638\u0628\u064a\u0637" in st2 else "NO"))
+    # 3) the almaham screen
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(8)
+    log(tag + "-focus3 " + current_focus().replace("\n", " ")[:150])
+    rt = dump(tag + "-tasks")
+    tt = (top_text(rt) or "")
+    log(tag + "-tasks-TEXT " + tt[:900])
+    node_dump(rt, tag + "-tasks")
+    shot(tag + "-tasks")
+    log(tag + "-tasks-has-adjust " + ("YES" if "\u062a\u0638\u0628\u064a\u0637" in tt else "NO"))
+    crashlog(tag + "-tasks")
+    # 4) accessibility services
+    log(tag + "-a11y-before " + shell("settings get secure enabled_accessibility_services").strip()[:300])
+    comps = shell("dumpsys package %s | grep -oE '%s/[A-Za-z0-9_.]+Service' | sort -u" % (PKG, PKG)).split()
+    log(tag + "-a11y-comps " + " ".join(comps)[:300])
+    if comps:
+        shell("settings put secure enabled_accessibility_services %s" % ":".join(comps))
+        shell("settings put secure accessibility_enabled 1")
+        time.sleep(4)
+        log(tag + "-a11y-after " + shell("settings get secure enabled_accessibility_services").strip()[:300])
+        log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'oneuiport|bound' | head -12").replace("\n", " ; ")[:600])
+        shot(tag + "-a11y")
+    # 5) app-switch key and the recents guard
+    shell("am start -W -n %s" % HOME)
+    time.sleep(6)
+    shell("logcat -c")
+    for i in range(3):
+        shell("input keyevent 187")
+        time.sleep(4)
+        log(tag + "-focus-sw%d %s" % (i, current_focus().replace("\n", " ")[:120]))
+        shot(tag + "-switch%d" % i)
+    lc = shell("logcat -d -v time | grep -iE 'recents|guard|swap|appswitch' | tail -60")
+    save("oneui-guard.txt", lc)
+    for l in lc.splitlines()[-40:]:
+        log(tag + "-GUARD " + l[:190])
+    log(tag + "-GUARD-LINES %d" % len(lc.splitlines()))
+    lcf = shell("logcat -d -v time | grep -iE 'FATAL|AndroidRuntime|oneuiport' | tail -40")
+    save("oneui-crash.txt", lcf)
+    for l in lcf.splitlines()[-25:]:
+        log(tag + "-CRASHLOG " + l[:190])
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -3677,6 +3762,7 @@ ORDER3_ONLY = os.path.exists("order3-only")
 ORDER4_ONLY = os.path.exists("order4-only")
 ORDER5_ONLY = os.path.exists("order5-only")
 ORDER6_ONLY = os.path.exists("order6-only")
+ONEUI_ONLY = os.path.exists("oneui-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3694,6 +3780,7 @@ if ROUND:
     ORDER4_ONLY = ROUND == "order4"
     ORDER5_ONLY = ROUND == "order5"
     ORDER6_ONLY = ROUND == "order6"
+    ONEUI_ONLY = ROUND == "oneui"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3717,6 +3804,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ONEUI_ONLY:
+    try:
+        oneui_phase("U")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ONEUI-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if ORDER6_ONLY:
