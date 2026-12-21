@@ -1,0 +1,433 @@
+--------- beginning of crash
+12-21 01:38:39.252 F/libc    (   81): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1063 (bluetooth@1.1-s), pid 81 (bluetooth@1.1-s)
+12-21 01:38:39.272 F/DEBUG   ( 1070): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:39.272 F/DEBUG   ( 1070): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:39.272 F/DEBUG   ( 1070): Revision: '0'
+12-21 01:38:39.272 F/DEBUG   ( 1070): ABI: 'arm64'
+12-21 01:38:39.272 F/DEBUG   ( 1070): Timestamp: 2026-12-21 01:38:39.261249160+0000
+12-21 01:38:39.272 F/DEBUG   ( 1070): Process uptime: 7s
+12-21 01:38:39.272 F/DEBUG   ( 1070): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+12-21 01:38:39.272 F/DEBUG   ( 1070): pid: 81, tid: 1063, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+12-21 01:38:39.272 F/DEBUG   ( 1070): uid: 1002
+12-21 01:38:39.272 F/DEBUG   ( 1070): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:39.272 F/DEBUG   ( 1070): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:39.272 F/DEBUG   ( 1070): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x0  0000000000000000  x1  0000000000000427  x2  0000000000000006  x3  0000e82c898ce490
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x4  0000032e0000040c  x5  0000032e0000040c  x6  0000032e0000040c  x7  000006120000006f
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x8  00000000000000f0  x9  0000e82f1a8a0a00  x10 0000000000000001  x11 0000e82f1a8dede4
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x12 b400e82d69a0e0f6  x13 b400e82d69a0e19e  x14 0000000000000000  x15 b400e82d69a0e12e
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x16 0000e82f1a943d58  x17 0000e82f1a920c70  x18 0000e82c87f4a000  x19 0000000000000051
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x20 0000000000000427  x21 00000000ffffffff  x22 0000c5b68c3acae8  x23 0000000000000000
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x24 0000c5b68c3bd618  x25 0000c5b68c3bd8d0  x26 0000e82c898cf000  x27 0000c5b68c3bd890
+12-21 01:38:39.272 F/DEBUG   ( 1070):     x28 0000000000000000  x29 0000e82c898ce510
+12-21 01:38:39.272 F/DEBUG   ( 1070):     lr  0000e82f1a8d0968  sp  0000e82c898ce470  pc  0000e82f1a8d0994  pst 0000000000001000
+12-21 01:38:39.272 F/DEBUG   ( 1070): backtrace:
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #03 pc 0000000000001174  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+92) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #04 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #05 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #06 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #07 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #08 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #09 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #10 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #11 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:39.272 F/DEBUG   ( 1070):       #12 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:39.357 F/libc    (  753): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1062 (HwBinder:753_1), pid 753 (droid.bluetooth)
+12-21 01:38:39.538 F/DEBUG   ( 1110): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:39.538 F/DEBUG   ( 1110): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:39.538 F/DEBUG   ( 1110): Revision: '0'
+12-21 01:38:39.538 F/DEBUG   ( 1110): ABI: 'arm64'
+12-21 01:38:39.538 F/DEBUG   ( 1110): Timestamp: 2026-12-21 01:38:39.402972663+0000
+12-21 01:38:39.538 F/DEBUG   ( 1110): Process uptime: 0s
+12-21 01:38:39.538 F/DEBUG   ( 1110): Cmdline: com.android.bluetooth
+12-21 01:38:39.538 F/DEBUG   ( 1110): pid: 753, tid: 1062, name: HwBinder:753_1  >>> com.android.bluetooth <<<
+12-21 01:38:39.538 F/DEBUG   ( 1110): uid: 1002
+12-21 01:38:39.538 F/DEBUG   ( 1110): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:39.538 F/DEBUG   ( 1110): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:39.538 F/DEBUG   ( 1110): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x0  0000000000000000  x1  0000000000000426  x2  0000000000000006  x3  0000e58746803770
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x8  00000000000000f0  x9  0000e58a77732a00  x10 0000000000000001  x11 0000e58a77770de4
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x12 0000e58746801ea0  x13 0000000000000075  x14 0000e587468031e8  x15 0000000000000000
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x16 0000e58a777d5d58  x17 0000e58a777b2c70  x18 0000e587355c0008  x19 00000000000002f1
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x20 0000000000000426  x21 00000000ffffffff  x22 0000000000000000  x23 0000e58746804000
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x24 0000e58746803980  x25 0000e58746803cb0  x26 0000e58746803ff8  x27 00000000000fc000
+12-21 01:38:39.538 F/DEBUG   ( 1110):     x28 00000000000fe000  x29 0000e587468037f0
+12-21 01:38:39.538 F/DEBUG   ( 1110):     lr  0000e58a77762968  sp  0000e58746803750  pc  0000e58a77762994  pst 0000000000001000
+12-21 01:38:39.538 F/DEBUG   ( 1110): backtrace:
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:39.538 F/DEBUG   ( 1110):       #11 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:42.858 F/libc    ( 1105): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1858 (bluetooth@1.1-s), pid 1105 (bluetooth@1.1-s)
+12-21 01:38:42.886 F/DEBUG   ( 1862): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:42.886 F/DEBUG   ( 1862): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:42.886 F/DEBUG   ( 1862): Revision: '0'
+12-21 01:38:42.886 F/DEBUG   ( 1862): ABI: 'arm64'
+12-21 01:38:42.886 F/DEBUG   ( 1862): Timestamp: 2026-12-21 01:38:42.872133284+0000
+12-21 01:38:42.886 F/DEBUG   ( 1862): Process uptime: 5s
+12-21 01:38:42.886 F/DEBUG   ( 1862): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+12-21 01:38:42.886 F/DEBUG   ( 1862): pid: 1105, tid: 1858, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+12-21 01:38:42.886 F/DEBUG   ( 1862): uid: 1002
+12-21 01:38:42.886 F/DEBUG   ( 1862): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:42.886 F/DEBUG   ( 1862): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:42.886 F/DEBUG   ( 1862): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x0  0000000000000000  x1  0000000000000742  x2  0000000000000006  x3  0000ed49d74fd490
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x4  0000057e00000197  x5  0000057e00000197  x6  0000057e00000197  x7  000001bc0000029a
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x8  00000000000000f0  x9  0000ed4c67b4ca00  x10 0000000000000001  x11 0000ed4c67b8ade4
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x12 b400ed4ab7607ed6  x13 b400ed4ab7607f7e  x14 0000000000000000  x15 b400ed4ab7607f0e
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x16 0000ed4c67befd58  x17 0000ed4c67bccc70  x18 0000ed49d67c6000  x19 0000000000000451
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x20 0000000000000742  x21 00000000ffffffff  x22 0000ca0438ba3ae8  x23 0000000000000000
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x24 0000ca0438bb4618  x25 0000ca0438bb48d0  x26 0000ed49d74fe000  x27 0000ca0438bb4890
+12-21 01:38:42.886 F/DEBUG   ( 1862):     x28 0000000000000000  x29 0000ed49d74fd510
+12-21 01:38:42.886 F/DEBUG   ( 1862):     lr  0000ed4c67b7c968  sp  0000ed49d74fd470  pc  0000ed4c67b7c994  pst 0000000000001000
+12-21 01:38:42.886 F/DEBUG   ( 1862): backtrace:
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #03 pc 0000000000001174  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+92) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #04 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #05 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #06 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #07 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #08 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #09 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #10 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #11 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:42.886 F/DEBUG   ( 1862):       #12 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:42.973 F/libc    ( 1805): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1857 (HwBinder:1805_1), pid 1805 (droid.bluetooth)
+12-21 01:38:43.130 F/DEBUG   ( 1869): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:43.130 F/DEBUG   ( 1869): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:43.130 F/DEBUG   ( 1869): Revision: '0'
+12-21 01:38:43.130 F/DEBUG   ( 1869): ABI: 'arm64'
+12-21 01:38:43.130 F/DEBUG   ( 1869): Timestamp: 2026-12-21 01:38:43.014204787+0000
+12-21 01:38:43.130 F/DEBUG   ( 1869): Process uptime: 0s
+12-21 01:38:43.130 F/DEBUG   ( 1869): Cmdline: com.android.bluetooth
+12-21 01:38:43.130 F/DEBUG   ( 1869): pid: 1805, tid: 1857, name: HwBinder:1805_1  >>> com.android.bluetooth <<<
+12-21 01:38:43.130 F/DEBUG   ( 1869): uid: 1002
+12-21 01:38:43.130 F/DEBUG   ( 1869): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:43.130 F/DEBUG   ( 1869): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:43.130 F/DEBUG   ( 1869): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x0  0000000000000000  x1  0000000000000741  x2  0000000000000006  x3  0000e58746003770
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x8  00000000000000f0  x9  0000e58a77732a00  x10 0000000000000001  x11 0000e58a77770de4
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x12 0000e58746001ea0  x13 0000000000000075  x14 0000e587460031e8  x15 0000000000000000
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x16 0000e58a777d5d58  x17 0000e58a777b2c70  x18 0000e58734506008  x19 000000000000070d
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x20 0000000000000741  x21 00000000ffffffff  x22 0000000000000000  x23 0000e58746004000
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x24 0000e58746003980  x25 0000e58746003cb0  x26 0000e58746003ff8  x27 00000000000fc000
+12-21 01:38:43.130 F/DEBUG   ( 1869):     x28 00000000000fe000  x29 0000e587460037f0
+12-21 01:38:43.130 F/DEBUG   ( 1869):     lr  0000e58a77762968  sp  0000e58746003750  pc  0000e58a77762994  pst 0000000000001000
+12-21 01:38:43.130 F/DEBUG   ( 1869): backtrace:
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:43.130 F/DEBUG   ( 1869):       #11 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:46.829 F/libc    ( 1897): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1952 (bluetooth@1.1-s), pid 1897 (bluetooth@1.1-s)
+12-21 01:38:46.846 F/DEBUG   ( 1956): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:46.846 F/DEBUG   ( 1956): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:46.846 F/DEBUG   ( 1956): Revision: '0'
+12-21 01:38:46.846 F/DEBUG   ( 1956): ABI: 'arm64'
+12-21 01:38:46.846 F/DEBUG   ( 1956): Timestamp: 2026-12-21 01:38:46.836549362+0000
+12-21 01:38:46.846 F/DEBUG   ( 1956): Process uptime: 4s
+12-21 01:38:46.846 F/DEBUG   ( 1956): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+12-21 01:38:46.846 F/DEBUG   ( 1956): pid: 1897, tid: 1952, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+12-21 01:38:46.846 F/DEBUG   ( 1956): uid: 1002
+12-21 01:38:46.846 F/DEBUG   ( 1956): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:46.846 F/DEBUG   ( 1956): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:46.846 F/DEBUG   ( 1956): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x0  0000000000000000  x1  00000000000007a0  x2  0000000000000006  x3  0000e08f5a9fb490
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x4  0000032e00000000  x5  0000032e00000000  x6  0000032e00000000  x7  000004a00000057e
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x8  00000000000000f0  x9  0000e091eab82a00  x10 0000000000000001  x11 0000e091eabc0de4
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x12 b400e0903aa07216  x13 b400e0903aa072be  x14 0000000000000000  x15 b400e0903aa0724e
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x16 0000e091eac25d58  x17 0000e091eac02c70  x18 0000e08f5981e000  x19 0000000000000769
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x20 00000000000007a0  x21 00000000ffffffff  x22 0000bcf8d60b8ae8  x23 0000000000000000
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x24 0000bcf8d60c9618  x25 0000bcf8d60c98d0  x26 0000e08f5a9fc000  x27 0000bcf8d60c9890
+12-21 01:38:46.846 F/DEBUG   ( 1956):     x28 0000000000000000  x29 0000e08f5a9fb510
+12-21 01:38:46.846 F/DEBUG   ( 1956):     lr  0000e091eabb2968  sp  0000e08f5a9fb470  pc  0000e091eabb2994  pst 0000000000001000
+12-21 01:38:46.846 F/DEBUG   ( 1956): backtrace:
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #03 pc 0000000000001174  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+92) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #04 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #05 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #06 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #07 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #08 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #09 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #10 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #11 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:46.846 F/DEBUG   ( 1956):       #12 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:46.909 F/libc    ( 1904): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1951 (HwBinder:1904_1), pid 1904 (droid.bluetooth)
+12-21 01:38:47.057 F/DEBUG   ( 1964): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:47.057 F/DEBUG   ( 1964): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:47.057 F/DEBUG   ( 1964): Revision: '0'
+12-21 01:38:47.057 F/DEBUG   ( 1964): ABI: 'arm64'
+12-21 01:38:47.057 F/DEBUG   ( 1964): Timestamp: 2026-12-21 01:38:46.944751462+0000
+12-21 01:38:47.057 F/DEBUG   ( 1964): Process uptime: 0s
+12-21 01:38:47.057 F/DEBUG   ( 1964): Cmdline: com.android.bluetooth
+12-21 01:38:47.057 F/DEBUG   ( 1964): pid: 1904, tid: 1951, name: HwBinder:1904_1  >>> com.android.bluetooth <<<
+12-21 01:38:47.057 F/DEBUG   ( 1964): uid: 1002
+12-21 01:38:47.057 F/DEBUG   ( 1964): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:47.057 F/DEBUG   ( 1964): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:47.057 F/DEBUG   ( 1964): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x0  0000000000000000  x1  000000000000079f  x2  0000000000000006  x3  0000e5874aa03770
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x8  00000000000000f0  x9  0000e58a77732a00  x10 0000000000000001  x11 0000e58a77770de4
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x12 0000e5874aa01ea0  x13 0000000000000075  x14 0000e5874aa031e8  x15 0000000000000000
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x16 0000e58a777d5d58  x17 0000e58a777b2c70  x18 0000e58738ccc008  x19 0000000000000770
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x20 000000000000079f  x21 00000000ffffffff  x22 0000000000000000  x23 0000e5874aa04000
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x24 0000e5874aa03980  x25 0000e5874aa03cb0  x26 0000e5874aa03ff8  x27 00000000000fc000
+12-21 01:38:47.057 F/DEBUG   ( 1964):     x28 00000000000fe000  x29 0000e5874aa037f0
+12-21 01:38:47.057 F/DEBUG   ( 1964):     lr  0000e58a77762968  sp  0000e5874aa03750  pc  0000e58a77762994  pst 0000000000001000
+12-21 01:38:47.057 F/DEBUG   ( 1964): backtrace:
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
+12-21 01:38:47.057 F/DEBUG   ( 1964):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:47.058 F/DEBUG   ( 1964):       #11 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:50.958 F/libc    ( 2014): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2142 (bluetooth@1.1-s), pid 2014 (bluetooth@1.1-s)
+12-21 01:38:50.980 F/DEBUG   ( 2146): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:50.980 F/DEBUG   ( 2146): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:50.980 F/DEBUG   ( 2146): Revision: '0'
+12-21 01:38:50.980 F/DEBUG   ( 2146): ABI: 'arm64'
+12-21 01:38:50.980 F/DEBUG   ( 2146): Timestamp: 2026-12-21 01:38:50.968804230+0000
+12-21 01:38:50.980 F/DEBUG   ( 2146): Process uptime: 3s
+12-21 01:38:50.980 F/DEBUG   ( 2146): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+12-21 01:38:50.980 F/DEBUG   ( 2146): pid: 2014, tid: 2142, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+12-21 01:38:50.980 F/DEBUG   ( 2146): uid: 1002
+12-21 01:38:50.980 F/DEBUG   ( 2146): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:50.980 F/DEBUG   ( 2146): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:50.980 F/DEBUG   ( 2146): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x0  0000000000000000  x1  000000000000085e  x2  0000000000000006  x3  0000f424575fb400
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x4  0000803d353a5f41  x5  0000803d353a5f41  x6  0000803d353a5f41  x7  60364d595dff6a62
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x8  00000000000000f0  x9  0000f426e8fa5a00  x10 0000000000000001  x11 0000f426e8fe3de4
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x12 0000000000000000  x13 00000000002af770  x14 0000000000000000  x15 b400f425376053de
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x16 0000f426e9048d58  x17 0000f426e9025c70  x18 0000f42456b38000  x19 00000000000007de
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x20 000000000000085e  x21 00000000ffffffff  x22 0000f426ed57c010  x23 0000f426ee7f65e0
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x24 0000b9e931f0c618  x25 0000b9e931f0c8d0  x26 0000f424575fc000  x27 0000b9e931f0c890
+12-21 01:38:50.980 F/DEBUG   ( 2146):     x28 0000000000000000  x29 0000f424575fb480
+12-21 01:38:50.980 F/DEBUG   ( 2146):     lr  0000f426e8fd5968  sp  0000f424575fb3e0  pc  0000f426e8fd5994  pst 0000000000001000
+12-21 01:38:50.980 F/DEBUG   ( 2146): backtrace:
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #05 pc 0000000000001158  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+64) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #06 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #07 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #08 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #09 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #10 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #11 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #12 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #13 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:50.980 F/DEBUG   ( 2146):       #14 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:51.050 F/libc    ( 2094): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2141 (HwBinder:2094_1), pid 2094 (droid.bluetooth)
+12-21 01:38:51.278 F/DEBUG   ( 2154): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:51.278 F/DEBUG   ( 2154): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:51.278 F/DEBUG   ( 2154): Revision: '0'
+12-21 01:38:51.278 F/DEBUG   ( 2154): ABI: 'arm64'
+12-21 01:38:51.278 F/DEBUG   ( 2154): Timestamp: 2026-12-21 01:38:51.110801355+0000
+12-21 01:38:51.278 F/DEBUG   ( 2154): Process uptime: 0s
+12-21 01:38:51.278 F/DEBUG   ( 2154): Cmdline: com.android.bluetooth
+12-21 01:38:51.278 F/DEBUG   ( 2154): pid: 2094, tid: 2141, name: HwBinder:2094_1  >>> com.android.bluetooth <<<
+12-21 01:38:51.278 F/DEBUG   ( 2154): uid: 1002
+12-21 01:38:51.278 F/DEBUG   ( 2154): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:51.278 F/DEBUG   ( 2154): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:51.278 F/DEBUG   ( 2154): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x0  0000000000000000  x1  000000000000085d  x2  0000000000000006  x3  0000e587ad2a9770
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x8  00000000000000f0  x9  0000e58a77732a00  x10 0000000000000001  x11 0000e58a77770de4
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x12 0000e587ad2a7ea0  x13 0000000000000075  x14 0000e587ad2a91e8  x15 0000000000000000
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x16 0000e58a777d5d58  x17 0000e58a777b2c70  x18 0000e58739740008  x19 000000000000082e
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x20 000000000000085d  x21 00000000ffffffff  x22 0000000000000000  x23 0000e587ad2aa000
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x24 0000e587ad2a9980  x25 0000e587ad2a9cb0  x26 0000e587ad2a9ff8  x27 00000000000fc000
+12-21 01:38:51.278 F/DEBUG   ( 2154):     x28 00000000000fe000  x29 0000e587ad2a97f0
+12-21 01:38:51.278 F/DEBUG   ( 2154):     lr  0000e58a77762968  sp  0000e587ad2a9750  pc  0000e58a77762994  pst 0000000000001000
+12-21 01:38:51.278 F/DEBUG   ( 2154): backtrace:
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:51.278 F/DEBUG   ( 2154):       #11 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:56.228 F/libc    ( 2189): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2248 (bluetooth@1.1-s), pid 2189 (bluetooth@1.1-s)
+12-21 01:38:56.247 F/DEBUG   ( 2252): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:56.247 F/DEBUG   ( 2252): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:56.247 F/DEBUG   ( 2252): Revision: '0'
+12-21 01:38:56.247 F/DEBUG   ( 2252): ABI: 'arm64'
+12-21 01:38:56.247 F/DEBUG   ( 2252): Timestamp: 2026-12-21 01:38:56.235957178+0000
+12-21 01:38:56.247 F/DEBUG   ( 2252): Process uptime: 3s
+12-21 01:38:56.247 F/DEBUG   ( 2252): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+12-21 01:38:56.247 F/DEBUG   ( 2252): pid: 2189, tid: 2248, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+12-21 01:38:56.247 F/DEBUG   ( 2252): uid: 1002
+12-21 01:38:56.247 F/DEBUG   ( 2252): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:56.247 F/DEBUG   ( 2252): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:56.247 F/DEBUG   ( 2252): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:56.247 F/DEBUG   ( 2252):     x0  0000000000000000  x1  00000000000008c8  x2  0000000000000006  x3  0000f87d02af2400
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x4  0000803d353a5f41  x5  0000803d353a5f41  x6  0000803d353a5f41  x7  60364d595dff6a62
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x8  00000000000000f0  x9  0000f87f963f1a00  x10 0000000000000001  x11 0000f87f9642fde4
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x12 0000000000000000  x13 00000000002af770  x14 0000000000000000  x15 b400f87de2c033ae
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x16 0000f87f96494d58  x17 0000f87f96471c70  x18 0000f87d01a16000  x19 000000000000088d
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x20 00000000000008c8  x21 00000000ffffffff  x22 0000f87f97f9c010  x23 0000f87f9923c5e0
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x24 0000b8f2a821f618  x25 0000b8f2a821f8d0  x26 0000f87d02af3000  x27 0000b8f2a821f890
+12-21 01:38:56.248 F/DEBUG   ( 2252):     x28 0000000000000000  x29 0000f87d02af2480
+12-21 01:38:56.248 F/DEBUG   ( 2252):     lr  0000f87f96421968  sp  0000f87d02af23e0  pc  0000f87f96421994  pst 0000000000001000
+12-21 01:38:56.248 F/DEBUG   ( 2252): backtrace:
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #05 pc 0000000000001158  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+64) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #06 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #07 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #08 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #09 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #10 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #11 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #12 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #13 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:56.248 F/DEBUG   ( 2252):       #14 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:56.319 F/libc    ( 2199): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2247 (HwBinder:2199_1), pid 2199 (droid.bluetooth)
+12-21 01:38:56.481 F/DEBUG   ( 2262): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:38:56.481 F/DEBUG   ( 2262): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:38:56.481 F/DEBUG   ( 2262): Revision: '0'
+12-21 01:38:56.481 F/DEBUG   ( 2262): ABI: 'arm64'
+12-21 01:38:56.481 F/DEBUG   ( 2262): Timestamp: 2026-12-21 01:38:56.354211870+0000
+12-21 01:38:56.481 F/DEBUG   ( 2262): Process uptime: 0s
+12-21 01:38:56.481 F/DEBUG   ( 2262): Cmdline: com.android.bluetooth
+12-21 01:38:56.481 F/DEBUG   ( 2262): pid: 2199, tid: 2247, name: HwBinder:2199_1  >>> com.android.bluetooth <<<
+12-21 01:38:56.481 F/DEBUG   ( 2262): uid: 1002
+12-21 01:38:56.481 F/DEBUG   ( 2262): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:38:56.481 F/DEBUG   ( 2262): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:38:56.481 F/DEBUG   ( 2262): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x0  0000000000000000  x1  00000000000008c7  x2  0000000000000006  x3  0000e58747e03770
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x8  00000000000000f0  x9  0000e58a77732a00  x10 0000000000000001  x11 0000e58a77770de4
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x12 0000e58747e01ea0  x13 0000000000000075  x14 0000e58747e031e8  x15 0000000000000000
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x16 0000e58a777d5d58  x17 0000e58a777b2c70  x18 0000e58736e86008  x19 0000000000000897
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x20 00000000000008c7  x21 00000000ffffffff  x22 0000000000000000  x23 0000e58747e04000
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x24 0000e58747e03980  x25 0000e58747e03cb0  x26 0000e58747e03ff8  x27 00000000000fc000
+12-21 01:38:56.481 F/DEBUG   ( 2262):     x28 00000000000fe000  x29 0000e58747e037f0
+12-21 01:38:56.481 F/DEBUG   ( 2262):     lr  0000e58a77762968  sp  0000e58747e03750  pc  0000e58a77762994  pst 0000000000001000
+12-21 01:38:56.481 F/DEBUG   ( 2262): backtrace:
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:38:56.481 F/DEBUG   ( 2262):       #11 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:39:00.577 F/libc    ( 2306): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2359 (bluetooth@1.1-s), pid 2306 (bluetooth@1.1-s)
+12-21 01:39:00.598 F/DEBUG   ( 2363): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:39:00.598 F/DEBUG   ( 2363): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:39:00.598 F/DEBUG   ( 2363): Revision: '0'
+12-21 01:39:00.598 F/DEBUG   ( 2363): ABI: 'arm64'
+12-21 01:39:00.598 F/DEBUG   ( 2363): Timestamp: 2026-12-21 01:39:00.587288060+0000
+12-21 01:39:00.598 F/DEBUG   ( 2363): Process uptime: 2s
+12-21 01:39:00.598 F/DEBUG   ( 2363): Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+12-21 01:39:00.598 F/DEBUG   ( 2363): pid: 2306, tid: 2359, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+12-21 01:39:00.598 F/DEBUG   ( 2363): uid: 1002
+12-21 01:39:00.598 F/DEBUG   ( 2363): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:39:00.598 F/DEBUG   ( 2363): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:39:00.598 F/DEBUG   ( 2363): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x0  0000000000000000  x1  0000000000000937  x2  0000000000000006  x3  0000f3f6d7efd400
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x4  0000803d353a5f41  x5  0000803d353a5f41  x6  0000803d353a5f41  x7  60364d595dff6a62
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x8  00000000000000f0  x9  0000f3f968236a00  x10 0000000000000001  x11 0000f3f968274de4
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x12 0000000000000000  x13 00000000002af770  x14 0000000000000000  x15 b400f3f7b800f24e
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x16 0000f3f9682d9d58  x17 0000f3f9682b6c70  x18 0000f3f6d78b0000  x19 0000000000000902
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x20 0000000000000937  x21 00000000ffffffff  x22 0000f3f96c59c010  x23 0000f3f96d8585e0
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x24 0000bec55504c618  x25 0000bec55504c8d0  x26 0000f3f6d7efe000  x27 0000bec55504c890
+12-21 01:39:00.598 F/DEBUG   ( 2363):     x28 0000000000000000  x29 0000f3f6d7efd480
+12-21 01:39:00.598 F/DEBUG   ( 2363):     lr  0000f3f968266968  sp  0000f3f6d7efd3e0  pc  0000f3f968266994  pst 0000000000001000
+12-21 01:39:00.598 F/DEBUG   ( 2363): backtrace:
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #05 pc 0000000000001158  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_slowpath+64) (BuildId: ce71fb830f8ed38a9446bf6688f75929)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #06 pc 00000000002e69a4  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::LinkLayerController::Reset()+1788) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #07 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #08 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #09 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #10 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.598 F/DEBUG   ( 2363):       #11 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.599 F/DEBUG   ( 2363):       #12 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+12-21 01:39:00.599 F/DEBUG   ( 2363):       #13 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:39:00.599 F/DEBUG   ( 2363):       #14 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:39:00.685 F/libc    ( 2311): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2358 (HwBinder:2311_1), pid 2311 (droid.bluetooth)
+12-21 01:39:00.850 F/DEBUG   ( 2371): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 01:39:00.850 F/DEBUG   ( 2371): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 01:39:00.850 F/DEBUG   ( 2371): Revision: '0'
+12-21 01:39:00.850 F/DEBUG   ( 2371): ABI: 'arm64'
+12-21 01:39:00.850 F/DEBUG   ( 2371): Timestamp: 2026-12-21 01:39:00.738261136+0000
+12-21 01:39:00.850 F/DEBUG   ( 2371): Process uptime: 0s
+12-21 01:39:00.850 F/DEBUG   ( 2371): Cmdline: com.android.bluetooth
+12-21 01:39:00.850 F/DEBUG   ( 2371): pid: 2311, tid: 2358, name: HwBinder:2311_1  >>> com.android.bluetooth <<<
+12-21 01:39:00.850 F/DEBUG   ( 2371): uid: 1002
+12-21 01:39:00.850 F/DEBUG   ( 2371): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 01:39:00.850 F/DEBUG   ( 2371): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 01:39:00.850 F/DEBUG   ( 2371): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x0  0000000000000000  x1  0000000000000936  x2  0000000000000006  x3  0000e58746803770
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x8  00000000000000f0  x9  0000e58a77732a00  x10 0000000000000001  x11 0000e58a77770de4
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x12 0000e58746801ea0  x13 0000000000000075  x14 0000e587468031e8  x15 0000000000000000
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x16 0000e58a777d5d58  x17 0000e58a777b2c70  x18 0000e58735856008  x19 0000000000000907
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x20 0000000000000936  x21 00000000ffffffff  x22 0000000000000000  x23 0000e58746804000
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x24 0000e58746803980  x25 0000e58746803cb0  x26 0000e58746803ff8  x27 00000000000fc000
+12-21 01:39:00.850 F/DEBUG   ( 2371):     x28 00000000000fe000  x29 0000e587468037f0
+12-21 01:39:00.850 F/DEBUG   ( 2371):     lr  0000e58a77762968  sp  0000e58746803750  pc  0000e58a77762994  pst 0000000000001000
+12-21 01:39:00.850 F/DEBUG   ( 2371): backtrace:
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #07 pc 0000000000094308  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+172) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #08 pc 000000000009f860  /system/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: b41df4268600dfb1759257dbc57af890)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #09 pc 0000000000012f18  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+416) (BuildId: a5ca39eaeeeb017be4afa358811e69fb)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #10 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 01:39:00.850 F/DEBUG   ( 2371):       #11 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
