@@ -1,83 +1,71 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3637: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3775: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3786: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3924: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4672: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4810: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4676: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4814: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4677: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4815: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v25b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-W-start
-W-md5 2e322d969c15ec815fbde8faa2988a9e  /tmp/apk/ala.apk
-W-install Performing Streamed Install
+MODE round=snap26 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+Z-start
+Z-net PING www.youtube.com (142.251.157.4) 56(84) bytes of data. ;  ; 
+Z-install Performing Streamed Install
 Success
-W-ver versionCode=1000100077 minSdk=22 targetSdk=22
-W-usage-op GET_USAGE_STATS: allow
-W-a11y 3
-W-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP W-h-d0-tap 582,747
-W-h-d1-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
-W-pre-recents     topResumedActivity=ActivityRecord{dffeea0 u0 com.android.settings/.homepage.SettingsHomepageActivity} t9} 
-W-recents-act     topResumedActivity=ActivityRecord{f5cde4f u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t12} 
-W-recents-TEXT Settings | مسح الكل
-SHOT W-recents bytes=67359
-W-recents-LOGBYTES full=306575 crash=22480
-W-recents-IGNORED foreign crash (not ours)
-W-recents-CRASH NO
-W-drawer-up       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-W-drawer1-TEXT تعديل | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | System Tracing | System Tracing | WebView Browser Tester | WebView Browser Tester | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView 
-SHOT W-drawer1 bytes=130811
-W-drawer-down       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-W-drawer2-TEXT تعديل | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | System Tracing | System Tracing | WebView Browser Tester | WebView Browser Tester | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView 
-SHOT W-drawer2 bytes=130811
-W-APPS-OK False
-W-handle ((652, 90), '◢')
-W-home3-TEXT Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView Browser Tester | WebView Browser Tester | More options | مذاكرة | ⋮ | ◢
-TAP W-handle-tap 652,90
-W-panel-TEXT Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView Browser Tester | WebView Browser Tester | More options | Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
-SHOT W-panel bytes=71029
-W-swap-item none
-W-panel-rows 13
-W-row0 Calendar (97, 187)
-W-row1 Camera (227, 187)
-W-row2 Clock (358, 187)
-W-row3 Contacts (489, 187)
-W-row4 Files (620, 187)
-W-row5 Gallery (96, 345)
-W-row6 Home screen settings (228, 345)
-W-row7 Search (358, 345)
-TAP W-row0-tap 97,187
-W-row0-act Calendar     topResumedActivity=ActivityRecord{dce8d25 u0 com.android.calendar/.AllInOneActivity} t14} 
-SHOT W-row0 bytes=32954
-TAP W-handle-tap2 652,90
-TAP W-row1-tap 227,187
-W-row1-act Camera       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-SHOT W-row1 bytes=14737
-TAP W-handle-tap2 652,90
-TAP W-row2-tap 358,187
-W-row2-act Clock       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-SHOT W-row2 bytes=14431
-TAP W-handle-tap2 652,90
-TAP W-row3-tap 489,187
-W-row3-act Contacts       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-SHOT W-row3 bytes=14431
-TAP W-handle-tap2 652,90
-TAP W-row4-tap 620,187
-W-row4-act Files       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-SHOT W-row4 bytes=14431
-TAP W-handle-tap2 652,90
-TAP W-row5-tap 96,345
-W-row5-act Gallery       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
-SHOT W-row5 bytes=14675
-TAP W-handle-tap2 652,90
-W-end-LOGBYTES full=824791 crash=22480
-W-end-IGNORED foreign crash (not ours)
-W-end-CRASH NO
-W-done
+Z-ver versionCode=1026 minSdk=26 targetSdk=33
+Z-local-sha 9c8090d1bfd7a04b3763beee0296c48592afbe1e95e3c9c91b3a8db20a0536e7  /tmp/apk/ala.apk
+Z-dev-sha 9c8090d1bfd7a04b3763beee0296c48592afbe1e95e3c9c91b3a8db20a0536e7  /data/app/~~4L0oynC5cgj4h2EpbCYJfg==/com.bro
+Z-launch com.browserlite2/com.browserlite.MainActivity
+Z-d0-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+Z-home-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT Z-home bytes=33963
+Z-home-LOGBYTES full=1789171 crash=61791
+Z-home-IGNORED foreign crash (not ours)
+Z-home-CRASH NO
+Z-dm-tab ((388, 168), 'مدير التحميل')
+TAP Z-dm-tap 388,168
+Z-yt-dm-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+Z-yt-field ((488, 314), 'android.widget.EditText')
+TAP Z-yt-field-tap 488,314
+Z-yt-typed-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://www.youtube.com/watch?v=dQw4w9WgXcQ | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT Z-yt-typed bytes=114284
+Z-yt-go ((84, 315), 'تحميل')
+TAP Z-yt-go-tap 84,315
+Z-yt-w0-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | watch | 0 B  •  0 B/ث | إيقاف | حذف
+Z-yt-size0 
+Z-yt-size1 
+Z-yt-size2 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Z-YT-GOT 57891745 /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+SHOT Z-yt-end bytes=101075
+Z-CAPTURE-COUNT 0
+Z-yt-row-final Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4 | تم  •  55.2 MB | فتح | حذف
+Z-path /sdcard/Download/Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Z-stat 57891745
+Z-FTYP yes
+Z-tracks 
+Z-play-focus mCurrentFocus=Window{d2ff71f u0 ImmersiveModeConfirmation}   mFocusedApp=ActivityRecord{1e98249 u0 com.android.gallery3d/.app.MovieActivity}
+Z-play-session     package=com.android.server.telecom ; 
+Z-play-audio (not logged)  AudioPlaybackConfiguration piid:2063 deviceId:0 type:android.media.SoundPool u/pid:1000/233 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 ;   AudioPlaybackConfiguration piid:2071 deviceId:0 type:android.media.SoundPool u/pid:10062/544 state:idle attr:AudioAttributes: usage=USAGE_ASSISTA
+SHOT Z-play bytes=159586
+Z-srv %{http_code} %{size_download}
+Z-plain-dm-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+Z-plain-field ((360, 740), 'android.widget.EditText')
+TAP Z-plain-field-tap 360,740
+Z-plain-typed-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | http://127.0.0.1:8080/ala-clip-6s.mp4
+SHOT Z-plain-typed bytes=78890
+Z-plain-go none
+Z-PLAIN-GOT nothing
+SHOT Z-plain-end bytes=78836
+Z-ls-final total 56536 ; -rwxrwx--- 1 u0_a73 media_rw 57891745 2026-12-21 20:48 Rick Astley - Never Gonna Give You Up (Official Video) (4K R.mp4
+Z-final-LOGBYTES full=1831683 crash=61791
+Z-final-IGNORED foreign crash (not ours)
+Z-final-CRASH NO
+Z-done
 ########## DONE ##########
