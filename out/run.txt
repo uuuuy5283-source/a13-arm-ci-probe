@@ -1,104 +1,83 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3671: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3637: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3786: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4557: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4672: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4561: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4676: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4562: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4677: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v25 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-V-start
-V-decrypt-old 
-V-old-md5 636fe3951f72e5de22608d9c52386430  /tmp/apk/old.apk
-V-new-md5 2e322d969c15ec815fbde8faa2988a9e  /tmp/apk/ala.apk
-V-new-sha 12b6066b4a7cd3bc3895b0a65c0007e3a6dd1490dbf781e4c6c6230360c7ee5c  /tmp/apk/ala.apk
-V-old-install Performing Streamed Install
+MODE round=v25b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+W-start
+W-md5 2e322d969c15ec815fbde8faa2988a9e  /tmp/apk/ala.apk
+W-install Performing Streamed Install
 Success
-V-old-ver     versionCode=1000100076 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 20:11:25 ;       firstInstallTime=2026-12-21 20:11:25 ; 
-V-old-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-V-upd-install Performing Streamed Install
-Success
-V-count 1
-V-new-ver     versionCode=1000100077 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 20:11:27 ;       firstInstallTime=2026-12-21 20:11:25 ; 
-V-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-V-list package:com.oneuiport.launcher ; 
-V-a11y-before null
-V-a11y-after com.oneuiport.launcher/local.battery.batch.BatteryService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService
-V-a11y-bound      Bound services:{Service[label=المهام (اللانشر) — الطاقة والبطارية وقفل البيانات, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=[TYPE_VIEW_CLICKED, TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=100, requestA11yBtn=false],  ;                      Service[label=المهام (اللانشر) — قفل بيانات الخلفية, feedbackType[FEEDBACK_GENERIC], capabilities=41, eventTypes=[TYPE_VIEW_CLICKED, TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=400, requestA11yBtn=false],  ;                      Service[label=Darker — أدوات الهاتف, feedb
-V-home-set Success
-V-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP V-h-d0-tap 582,747
-V-h-d1-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
-V-home-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
-V-home-act     topResumedActivity=ActivityRecord{80e352d u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} 
-SHOT V-home bytes=13998
-V-home-LOGBYTES full=203207 crash=5106
-V-home-IGNORED foreign crash (not ours)
-V-home-CRASH NO
-V-r0 before=d{80e352d u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-SHOT V-recents0 bytes=17213
-V-recents0-TEXT مفيش تطبيقات مفتوحة
-دوس هنا لتفعيل «استخدام التطبيقات» مرة واحدة
-V-r1 before=d{80e352d u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r2 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r3 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r4 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-SHOT V-recents4 bytes=16394
-V-recents4-TEXT مفيش تطبيقات مفتوحة
-دوس هنا لتفعيل «استخدام التطبيقات» مرة واحدة
-V-r5 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r6 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r7 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r8 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-V-r9 before={de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12}  after= topResumedActivity=ActivityRecord{c031113 u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t11}  front=False
-SHOT V-recents9 bytes=26934
-V-recents9-TEXT مفيش تطبيقات مفتوحة
-دوس هنا لتفعيل «استخدام التطبيقات» مرة واحدة
-V-RECENTS-OK 0/10
-V-recents-log 12-21 20:13:10.886 D/DragLayer( 2265): DragLayer onMeasure, mIsNaviBarPositionChanged = false, mWillOrientationChange = false ; 12-21 20:13:10.887 D/WindowManager(  228): relayoutVisibleWindow: Window{aa4ddc4 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity EXITING} mAnimatingExit=true, mRemoveOnExit=false, mDestroying=false ; 12-21 20:13:10.893 D/DragLayer( 2265): DragLayer dispatchDraw, mIsNaviBarPositionChanged = false, mWillOrientationChange = false ; 12-21 20:13:10.950 I/OneUI   ( 2265): recents: usage stats empty, shots fallback 0 ; 12-21 20:13:11.026 D/DragLayer( 2265): DragLayer onMeasure, mIsNaviBarPositionChanged = false, mWillOrientationChange = false ; 12-21 20:13:11.026 D/DragLayer( 2265): DragLayer dispatchDraw, mIsNaviBarPositionChanged = false, mWillOrientationChange = false ; 12-21 20:13:11.080 D/DragLayer( 2265): DragLayer onMeasure, mIsNaviB
-V-k0 act=      topResumedActivity=ActivityRecord{de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12} 
-V-k1 act=      topResumedActivity=ActivityRecord{de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12} 
-V-k2 act=      topResumedActivity=ActivityRecord{de71aa0 u0 com.oneuiport.launcher/.activities.LauncherActivity} t12} 
-V-KEY-TEXT Page 1 of 1 Default page, Home screen settings
-SHOT V-key bytes=17337
-V-recents-LOGBYTES full=617639 crash=0
-V-recents-CRASH NO
-V-CRASH-OURS 0
-V-CRASH-BUF 
-V-FATAL-OURS 0
-V-ERRDLG 
-V-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-V-settings-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
-SHOT V-settings bytes=79357
-V-settings-act     topResumedActivity=ActivityRecord{a12b9a3 u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t13} 
-V-tasks-row ((96, 691), 'المهام')
-TAP V-tasks-tap 96,691
-V-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-V-tk0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-V-tk0-err-row none
-V-tk1-TEXT تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة
-V-tk1-err-row none
-V-tk2-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام
-V-tk2-err-row none
-V-tk3-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل) | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
-V-tk3-err-row ((360, 986), 'إخفاء رسائل الأخطاء (تفعيل)')
-SHOT V-errors-row bytes=86512
-V-ERR-FOUND-AT 3
-V-tasks-act     topResumedActivity=ActivityRecord{39e2d43 u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t13} 
-SHOT V-tasks-end bytes=86512
-V-apps-start Starting: Intent { cmp=com.oneuiport.launcher/com.oneuiport.extras.AppsActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=co
-V-apps-act     topResumedActivity=ActivityRecord{a12b9a3 u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t13} 
-V-apps-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
-SHOT V-apps bytes=79357
-V-swap-item none
-V-home2-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
-SHOT V-home2 bytes=14390
-V-end-LOGBYTES full=854699 crash=0
-V-end-CRASH NO
-V-final-ver versionCode=1000100077 minSdk=22 targetSdk=22
-V-done
+W-ver versionCode=1000100077 minSdk=22 targetSdk=22
+W-usage-op GET_USAGE_STATS: allow
+W-a11y 3
+W-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP W-h-d0-tap 582,747
+W-h-d1-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
+W-pre-recents     topResumedActivity=ActivityRecord{dffeea0 u0 com.android.settings/.homepage.SettingsHomepageActivity} t9} 
+W-recents-act     topResumedActivity=ActivityRecord{f5cde4f u0 com.oneuiport.launcher/com.almaham.app.RecentAppsActivity} t12} 
+W-recents-TEXT Settings | مسح الكل
+SHOT W-recents bytes=67359
+W-recents-LOGBYTES full=306575 crash=22480
+W-recents-IGNORED foreign crash (not ours)
+W-recents-CRASH NO
+W-drawer-up       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+W-drawer1-TEXT تعديل | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | System Tracing | System Tracing | WebView Browser Tester | WebView Browser Tester | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView 
+SHOT W-drawer1 bytes=130811
+W-drawer-down       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+W-drawer2-TEXT تعديل | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | System Tracing | System Tracing | WebView Browser Tester | WebView Browser Tester | Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView 
+SHOT W-drawer2 bytes=130811
+W-APPS-OK False
+W-handle ((652, 90), '◢')
+W-home3-TEXT Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView Browser Tester | WebView Browser Tester | More options | مذاكرة | ⋮ | ◢
+TAP W-handle-tap 652,90
+W-panel-TEXT Calendar | Calendar | Camera | Camera | Clock | Clock | Contacts | Contacts | Files | Files | Gallery | Gallery | Home screen settings | Home screen settings | Search | Search | Settings | Settings | WebView Browser Tester | WebView Browser Tester | More options | Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
+SHOT W-panel bytes=71029
+W-swap-item none
+W-panel-rows 13
+W-row0 Calendar (97, 187)
+W-row1 Camera (227, 187)
+W-row2 Clock (358, 187)
+W-row3 Contacts (489, 187)
+W-row4 Files (620, 187)
+W-row5 Gallery (96, 345)
+W-row6 Home screen settings (228, 345)
+W-row7 Search (358, 345)
+TAP W-row0-tap 97,187
+W-row0-act Calendar     topResumedActivity=ActivityRecord{dce8d25 u0 com.android.calendar/.AllInOneActivity} t14} 
+SHOT W-row0 bytes=32954
+TAP W-handle-tap2 652,90
+TAP W-row1-tap 227,187
+W-row1-act Camera       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+SHOT W-row1 bytes=14737
+TAP W-handle-tap2 652,90
+TAP W-row2-tap 358,187
+W-row2-act Clock       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+SHOT W-row2 bytes=14431
+TAP W-handle-tap2 652,90
+TAP W-row3-tap 489,187
+W-row3-act Contacts       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+SHOT W-row3 bytes=14431
+TAP W-handle-tap2 652,90
+TAP W-row4-tap 620,187
+W-row4-act Files       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+SHOT W-row4 bytes=14431
+TAP W-handle-tap2 652,90
+TAP W-row5-tap 96,345
+W-row5-act Gallery       topResumedActivity=ActivityRecord{75321e7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t13} 
+SHOT W-row5 bytes=14675
+TAP W-handle-tap2 652,90
+W-end-LOGBYTES full=824791 crash=22480
+W-end-IGNORED foreign crash (not ours)
+W-end-CRASH NO
+W-done
 ########## DONE ##########
