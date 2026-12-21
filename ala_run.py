@@ -3702,14 +3702,18 @@ def netguard_phase(tag="G"):
     if sw:
         tap(sw[0][0], sw[0][1], tag + "-switch-tap")
         time.sleep(4)
-    for k in range(3):
+    for k in range(6):
         r2 = dump(tag + "-consent%d" % k)
+        log(tag + "-consent%d-win " % k + shell("dumpsys window windows | grep -iE 'Connection request|VpnDialog|netguard' | head -3").replace("\n", " ; ")[:250])
         log(tag + "-consent%d-TEXT " % k + (top_text(r2) or "")[:300])
         ok = None
-        for pat in ("OK", u"\u0645\u0648\u0627\u0641\u0642", "Allow", u"\u0633\u0645\u0627\u062d"):
-            ok = find(r2, pat)
-            if ok:
+        for n, b, c in items(r2):
+            t = (n.get("text") or "").strip()
+            if c and t in ("OK", u"\u0645\u0648\u0627\u0641\u0642", "Allow", u"\u0633\u0645\u0627\u062d"):
+                ok = (c, t)
                 break
+        if not ok:
+            ok = find(r2, r"^OK$")
         log(tag + "-consent%d-btn " % k + (str(ok) if ok else "none"))
         if not ok:
             break
@@ -3725,6 +3729,9 @@ def netguard_phase(tag="G"):
         if tun:
             break
     log(tag + "-TUN " + str(tun))
+    ra = dump(tag + "-after")
+    log(tag + "-after-TEXT " + (top_text(ra) or "")[:400])
+    log(tag + "-after-disabled " + str("disabled" in (top_text(ra) or "")))
     log(tag + "-vpn-links " + shell("ip link show | grep -iE 'tun' | head -3").replace("\n", " ; ")[:200])
     log(tag + "-vpn-net " + shell("dumpsys connectivity | grep -iE 'NetworkAgentInfo.*VPN|VPN CONNECTED|state: CONNECTED.*VPN' | head -3").replace("\n", " ; ")[:300])
     shot(tag + "-vpn-on")
@@ -3762,9 +3769,10 @@ def netguard_phase(tag="G"):
     crashlog(tag + "-browser")
 
     # 5) another app in front
-    shell("am start -W -n com.browserlite2/com.browserlite.MainActivity")
+    log(tag + "-via-start " + shell("am start -W -n com.android.settings/.Settings").strip().replace("\n", " ; ")[:200])
     time.sleep(8)
-    dismiss_perm(tag + "-v")
+    dismiss_any(tag + "-v")
+    log(tag + "-via-top " + shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[:160])
     rv = dump(tag + "-via")
     log(tag + "-via-TEXT " + (top_text(rv) or "")[:300])
     shot(tag + "-via")
