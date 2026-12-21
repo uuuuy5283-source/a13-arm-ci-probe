@@ -3614,6 +3614,93 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def snapfb_phase(tag="F"):
+    """Snap Lite v1019: a Facebook share link -> direct video URL -> a real mp4 on disk with an ftyp header."""
+    PKG = "com.browserlite2"
+    URL = "https://www.facebook.com/share/r/1E3e31qtgm/"
+    DL = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    GO = u"\u062a\u062d\u0645\u064a\u0644"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    log(tag + "-net " + shell("ping -c 1 -W 3 www.facebook.com 2>&1 | head -3").replace("\n", " ; ")[:200])
+    shell("rm -rf /sdcard/Download/*.mp4 /sdcard/Download/*.part")
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch-activity " + ACT[:120])
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:300])
+    time.sleep(10)
+    dismiss_perm(tag + "-d0")
+    log(tag + "-focus " + current_focus().replace("\n", " ")[:140])
+    r = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(r) or "")[:500])
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    dm = find(r, DL)
+    log(tag + "-dm-tab " + (str(dm) if dm else "none"))
+    if dm:
+        tap(dm[0][0], dm[0][1], tag + "-dm-tap")
+        time.sleep(5)
+    r2 = dump(tag + "-dm")
+    log(tag + "-dm-TEXT " + (top_text(r2) or "")[:600])
+    shot(tag + "-dm")
+    et = find_class(r2, "EditText")
+    log(tag + "-field " + (str(et) if et else "none"))
+    if et:
+        tap(et[0][0], et[0][1], tag + "-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        shell("input text '%s'" % URL)
+        time.sleep(2)
+        r3 = dump(tag + "-typed")
+        tt = top_text(r3) or ""
+        log(tag + "-typed-TEXT " + tt[:400])
+        log(tag + "-typed-ok " + str("facebook.com" in tt))
+        shot(tag + "-typed")
+    rr = dump(tag + "-before-go")
+    go = None
+    for n, b, c in items(rr):
+        if (n.get("text") or "").strip() == GO and c:
+            go = (c, GO)
+            break
+    log(tag + "-go " + (str(go) if go else "none"))
+    if go:
+        tap(go[0][0], go[0][1], tag + "-go-tap")
+        time.sleep(3)
+    # poll for the file
+    found = ""
+    for k in range(16):
+        time.sleep(6)
+        ls = shell("ls -l /sdcard/Download | tail -6").strip()
+        log(tag + "-ls%d " % k + ls.replace("\n", " ; ")[:300])
+        rt = dump(tag + "-w%d" % k)
+        log(tag + "-w%d-TEXT " % k + (top_text(rt) or "")[:500])
+        mp4 = shell("find /sdcard/Download -name '*.mp4' -o -name '*.part' 2>/dev/null | head -3").strip()
+        if mp4:
+            log(tag + "-files%d " % k + mp4.replace("\n", " ; ")[:300])
+        sz = shell("find /sdcard/Download -name '*.mp4' -printf '%s\\n' 2>/dev/null | sort -n | tail -1").strip()
+        if sz:
+            log(tag + "-size%d %s" % (k, sz))
+            if sz.isdigit() and int(sz) > 50000:
+                found = mp4.splitlines()[0].strip()
+                break
+    log(tag + "-GOT " + (found if found else "nothing"))
+    log(tag + "-ls-final " + shell("ls -l /sdcard/Download | tail -8").strip().replace("\n", " ; ")[:400])
+    log(tag + "-sizes " + shell("find /sdcard/Download -name '*.mp4' -printf '%s %p\\n' 2>/dev/null | head -5").strip().replace("\n", " ; ")[:300])
+    if found:
+        log(tag + "-stat " + shell("stat -c '%%s' '%s'" % found).strip()[:20])
+        head = shell("head -c 64 '%s' | od -An -tx1 | tr -d '\\n'" % found).strip()
+        log(tag + "-head-hex " + head[:200])
+        log(tag + "-FTYP " + ("yes" if "66747970" in head.replace(" ", "") else "no"))
+        log(tag + "-head-ascii " + shell("head -c 16 '%s' | od -c | head -2" % found).replace("\n", " ; ")[:200])
+        shot(tag + "-row")
+    log(tag + "-applog " + shell("logcat -d -v time | grep -iE 'browserlite|snap|convert|direct|mp4|facebook' | tail -25").replace("\n", " ; ")[:1500])
+    shot(tag + "-final")
+    crashlog(tag + "-final")
+    log(tag + "-done")
+
+
 def v24p_phase(tag="P"):
     """v24p battery build: no crash, all المهام rows with the errors row last, recents still opens, no alarms or jobs of ours."""
     PKG = "com.oneuiport.launcher"
@@ -4801,6 +4888,7 @@ if ROUND:
     V24N_ONLY = ROUND == "v24n"
     SNAPDL_ONLY = ROUND == "snapdl"
     V24P_ONLY = ROUND == "v24p"
+    SNAPFB_ONLY = ROUND == "snapfb"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4824,6 +4912,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if SNAPFB_ONLY:
+    try:
+        snapfb_phase("F")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SNAPFB-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V24P_ONLY:
