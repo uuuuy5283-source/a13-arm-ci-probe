@@ -3614,6 +3614,110 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def snapdl_phase(tag="S2"):
+    """Via SnapLite: paste a direct video link into the app's download manager and prove the file lands with real bytes."""
+    import base64 as _b64
+    import subprocess as _sp
+    PKG = "com.browserlite2"
+    URL = "http://127.0.0.1:8080/ala-clip-6s.mp4"
+    DL = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    PASTEF = u"\u0627\u0644\u0635\u0642 \u0631\u0627\u0628\u0637"
+    GO = u"\u062a\u062d\u0645\u064a\u0644"
+    log(tag + "-start")
+    os.makedirs("/tmp/apk", exist_ok=True)
+    open("/tmp/media.zip", "wb").write(_b64.b64decode(MEDIA_ZIP_B64))
+    local("rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media && unzip -o -q /tmp/media.zip")
+    local("cp /tmp/media/v1.html /tmp/media/index.html")
+    local("pkill -f 'http.server 8080' >/dev/null 2>&1")
+    _srv = _sp.Popen(["python3", "-m", "http.server", "8080", "--bind", "127.0.0.1", "--directory", "/tmp/media"],
+                     stdout=open("/tmp/http.log", "wb"), stderr=_sp.STDOUT)
+    time.sleep(2)
+    log(tag + "-srv " + local("curl -s -o /dev/null -w '%{http_code} %{size_download}' " + URL).strip()[:30])
+    run(["reverse", "tcp:8080", "tcp:8080"])
+    shell("rm -rf /sdcard/Download/ala-clip* /sdcard/Download/snaptest*")
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch-activity " + ACT[:120])
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:300])
+    time.sleep(9)
+    dismiss_perm(tag + "-d0")
+    log(tag + "-focus " + current_focus().replace("\n", " ")[:140])
+    r = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(r) or "")[:500])
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+
+    # open the download manager tab
+    dm = find(r, DL)
+    log(tag + "-dm-tab " + (str(dm) if dm else "none"))
+    if dm:
+        tap(dm[0][0], dm[0][1], tag + "-dm-tap")
+        time.sleep(5)
+    r2 = dump(tag + "-dm")
+    log(tag + "-dm-TEXT " + (top_text(r2) or "")[:700])
+    shot(tag + "-dm")
+
+    # paste field -> the direct link -> the download button
+    et = find_class(r2, "EditText")
+    log(tag + "-field " + (str(et) if et else "none"))
+    typed = False
+    if et:
+        tap(et[0][0], et[0][1], tag + "-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        shell("input text '%s'" % URL)
+        time.sleep(2)
+        r3 = dump(tag + "-typed")
+        log(tag + "-typed-TEXT " + (top_text(r3) or "")[:400])
+        typed = URL.split("//")[-1] in (top_text(r3) or "")
+        log(tag + "-typed-ok " + str(typed))
+        shot(tag + "-typed")
+    if not typed:
+        # fall back: set the clipboard on the device and use the app's own paste button
+        shell("service call clipboard 2 i32 1 i32 0 s16 '%s'" % URL)
+        pst = find(r2, u"\u0644\u0635\u0642")
+        log(tag + "-paste-btn " + (str(pst) if pst else "none"))
+        if pst:
+            tap(pst[0][0], pst[0][1], tag + "-paste-tap")
+            time.sleep(3)
+            r3 = dump(tag + "-pasted")
+            log(tag + "-pasted-TEXT " + (top_text(r3) or "")[:400])
+    # tap the download action
+    rr = dump(tag + "-before-go")
+    go = None
+    for n, b, c in items(rr):
+        if (n.get("text") or "").strip() == GO and b:
+            go = (b, GO)
+            break
+    log(tag + "-go " + (str(go) if go else "none"))
+    if go:
+        tap(go[0][0], go[0][1], tag + "-go-tap")
+        time.sleep(3)
+    # wait for a real file
+    got = ""
+    for k in range(10):
+        time.sleep(4)
+        ls = shell("ls -l /sdcard/Download | tail -6").strip()
+        log(tag + "-ls%d " % k + ls.replace("\n", " ; ")[:300])
+        rt = dump(tag + "-w%d" % k)
+        tt = top_text(rt) or ""
+        log(tag + "-w%d-TEXT " % k + tt[:500])
+        if "ala-clip" in ls and " 0 " not in ls:
+            got = ls
+            shot(tag + "-done-row")
+            break
+        if "ala-clip" in tt:
+            shot(tag + "-row-seen")
+    log(tag + "-GOT " + (got.replace("\n", " ; ")[:300] if got else "nothing"))
+    log(tag + "-ls-final " + shell("ls -l /sdcard/Download | tail -8").strip().replace("\n", " ; ")[:400])
+    log(tag + "-sizes " + shell("find /sdcard/Download -name 'ala-clip*' -printf '%s %p\\n' 2>/dev/null | head -5").strip().replace("\n", " ; ")[:300])
+    log(tag + "-applog " + shell("logcat -d -v time | grep -iE 'browserlite|sniff|dlm|download' | tail -20").replace("\n", " ; ")[:1200])
+    shot(tag + "-final")
+    crashlog(tag + "-final")
+    log(tag + "-done")
+
+
 def v24n_phase(tag="N"):
     """v24n: prove the installed APK is the file we built, then the errors row at the bottom of المهام and the update NPE."""
     PKG = "com.oneuiport.launcher"
@@ -4587,6 +4691,7 @@ if ROUND:
     REVERTROW_ONLY = ROUND == "revertrow"
     V24M_ONLY = ROUND == "v24m"
     V24N_ONLY = ROUND == "v24n"
+    SNAPDL_ONLY = ROUND == "snapdl"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4610,6 +4715,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if SNAPDL_ONLY:
+    try:
+        snapdl_phase("S2")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SNAPDL-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V24N_ONLY:
