@@ -1,0 +1,36 @@
+--------- beginning of crash
+12-21 20:11:31.762 F/libc    ( 2313): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2358 (bt_stack_manage), pid 2313 (droid.bluetooth)
+12-21 20:11:31.902 F/DEBUG   ( 2366): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-21 20:11:31.902 F/DEBUG   ( 2366): Build fingerprint: 'redroid/redroid_arm64/redroid_arm64:13/TQ3A.230805.001.S1/eng.frank.20240527.132658:userdebug/test-keys'
+12-21 20:11:31.902 F/DEBUG   ( 2366): Revision: '0'
+12-21 20:11:31.902 F/DEBUG   ( 2366): ABI: 'arm64'
+12-21 20:11:31.902 F/DEBUG   ( 2366): Timestamp: 2026-12-21 20:11:31.789134231+0000
+12-21 20:11:31.902 F/DEBUG   ( 2366): Process uptime: 0s
+12-21 20:11:31.902 F/DEBUG   ( 2366): Cmdline: com.android.bluetooth
+12-21 20:11:31.902 F/DEBUG   ( 2366): pid: 2313, tid: 2358, name: bt_stack_manage  >>> com.android.bluetooth <<<
+12-21 20:11:31.902 F/DEBUG   ( 2366): uid: 1002
+12-21 20:11:31.902 F/DEBUG   ( 2366): tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-21 20:11:31.902 F/DEBUG   ( 2366): pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+12-21 20:11:31.902 F/DEBUG   ( 2366): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-21 20:11:31.902 F/DEBUG   ( 2366): Abort message: 'Unable to get a Bluetooth service after 500ms, start the HAL before starting Bluetooth'
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x0  0000000000000000  x1  0000000000000936  x2  0000000000000006  x3  0000ef66d55ff070
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x8  00000000000000f0  x9  0000ef69ef5f7a00  x10 0000000000000001  x11 0000ef69ef635de4
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x12 0000ef66d55fdf20  x13 0000000000000057  x14 0000ef66d55ff2b0  x15 0000000000000000
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x16 0000ef69ef69ad58  x17 0000ef69ef677c70  x18 0000ef66c6526028  x19 0000000000000909
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x20 0000000000000936  x21 00000000ffffffff  x22 0000000000000008  x23 0000ef66d5600000
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x24 0000ef6758216000  x25 b400ef67aaa14030  x26 b400ef67aaa1404c  x27 0000000000000001
+12-21 20:11:31.902 F/DEBUG   ( 2366):     x28 0000000000000000  x29 0000ef66d55ff0f0
+12-21 20:11:31.902 F/DEBUG   ( 2366):     lr  0000ef69ef627968  sp  0000ef66d55ff050  pc  0000ef69ef627994  pst 0000000000001000
+12-21 20:11:31.902 F/DEBUG   ( 2366): backtrace:
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #01 pc 000000000060a260  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+116) (BuildId: 387e4974d587ac73e4537af594e15845)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #02 pc 0000000000016ea8  /system/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+80) (BuildId: b77c57f68a484ed93d5a7eda59d83bf9)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #03 pc 0000000000006e10  /system/lib64/liblog.so (__android_log_assert+308) (BuildId: 6d90ed7ade4424925966905508d7e8b2)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #04 pc 0000000000a4988c  /apex/com.android.btservices/lib64/libbluetooth_jni.so (base::internal::Invoker<base::internal::BindState<bluetooth::hal::HciHalHidl::Start()::'lambda'()>, void ()>::RunOnce(base::internal::BindStateBase*)+32) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #05 pc 0000000000a365e8  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::os::Alarm::on_fire()+108) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #06 pc 0000000000a37bc8  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::os::Reactor::Run()+584) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #07 pc 0000000000a388c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::os::Thread::run(bluetooth::os::Thread::Priority)+176) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #08 pc 0000000000a38a4c  /apex/com.android.btservices/lib64/libbluetooth_jni.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, void (bluetooth::os::Thread::*)(bluetooth::os::Thread::Priority), bluetooth::os::Thread*, bluetooth::os::Thread::Priority> >(void*)+68) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #09 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+12-21 20:11:31.902 F/DEBUG   ( 2366):       #10 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
