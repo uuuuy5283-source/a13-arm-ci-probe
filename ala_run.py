@@ -3614,6 +3614,116 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def snapyt_phase(tag="Y"):
+    """Snap Lite v1021: a real YouTube link through the download manager (in-app HD merge), then the Facebook link as a fallback."""
+    PKG = "com.browserlite2"
+    YT = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+    FB = "https://www.facebook.com/share/r/1E3e31qtgm/"
+    DL = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    GO = u"\u062a\u062d\u0645\u064a\u0644"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:100])
+    log(tag + "-net " + shell("ping -c 1 -W 3 www.youtube.com 2>&1 | head -3").replace("\n", " ; ")[:200])
+    shell("rm -rf /sdcard/Download/*.mp4 /sdcard/Download/*.part /sdcard/Download/*.m4a")
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    ACT = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+    log(tag + "-launch-activity " + ACT[:120])
+    if ACT:
+        log(tag + "-am-start " + shell("am start -W -n %s" % ACT).strip().replace("\n", " ; ")[:300])
+    time.sleep(10)
+    dismiss_perm(tag + "-d0")
+    log(tag + "-focus " + current_focus().replace("\n", " ")[:140])
+    r = dump(tag + "-home")
+    log(tag + "-home-TEXT " + (top_text(r) or "")[:400])
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+    dm = find(r, DL)
+    log(tag + "-dm-tab " + (str(dm) if dm else "none"))
+    if dm:
+        tap(dm[0][0], dm[0][1], tag + "-dm-tap")
+        time.sleep(5)
+
+    def submit(url, sub):
+        r2 = dump(tag + "-" + sub + "-dm")
+        log(tag + "-" + sub + "-dm-TEXT " + (top_text(r2) or "")[:500])
+        et = find_class(r2, "EditText")
+        log(tag + "-" + sub + "-field " + (str(et) if et else "none"))
+        if not et:
+            return False
+        tap(et[0][0], et[0][1], tag + "-" + sub + "-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        shell("input text '%s'" % url)
+        time.sleep(2)
+        r3 = dump(tag + "-" + sub + "-typed")
+        tt = top_text(r3) or ""
+        log(tag + "-" + sub + "-typed-TEXT " + tt[:350])
+        shot(tag + "-" + sub + "-typed")
+        go = None
+        for n, b, c in items(r3):
+            if (n.get("text") or "").strip() == GO and c:
+                go = (c, GO)
+                break
+        log(tag + "-" + sub + "-go " + (str(go) if go else "none"))
+        if not go:
+            return False
+        tap(go[0][0], go[0][1], tag + "-" + sub + "-go-tap")
+        time.sleep(3)
+        return True
+
+    def poll(sub, tries):
+        for k in range(tries):
+            time.sleep(6)
+            ls = shell("ls -l /sdcard/Download | tail -6").strip()
+            log(tag + "-%s-ls%d " % (sub, k) + ls.replace("\n", " ; ")[:280])
+            rt = dump(tag + "-" + sub + "-w%d" % k)
+            log(tag + "-%s-w%d-TEXT " % (sub, k) + (top_text(rt) or "")[:400])
+            sz = shell("find /sdcard/Download -name '*.mp4' -printf '%s\\n' 2>/dev/null | sort -n | tail -1").strip()
+            if sz:
+                log(tag + "-%s-size%d %s" % (sub, k, sz))
+                if sz.isdigit() and int(sz) > 100000:
+                    return shell("find /sdcard/Download -name '*.mp4' -printf '%s %p\\n' 2>/dev/null | sort -n | tail -1").strip()
+        return ""
+
+    got = ""
+    if submit(YT, "yt"):
+        log(tag + "-yt-submitted")
+        got = poll("yt", 15)
+    log(tag + "-YT-GOT " + (got if got else "nothing"))
+    if not got:
+        log(tag + "-yt-applog " + shell("logcat -d -v time | grep -iE 'browserlite|youtube|sign in|403|mux|merge|ffmpeg' | tail -25").replace("\n", " ; ")[:1500])
+        shot(tag + "-yt-fail")
+        if submit(FB, "fb"):
+            log(tag + "-fb-submitted")
+            got = poll("fb", 12)
+        log(tag + "-FB-GOT " + (got if got else "nothing"))
+    log(tag + "-GOT " + (got if got else "nothing"))
+    log(tag + "-ls-final " + shell("ls -l /sdcard/Download | tail -8").strip().replace("\n", " ; ")[:400])
+    if got:
+        parts = got.split(" ", 1)
+        path = parts[1].strip() if len(parts) > 1 else ""
+        log(tag + "-path " + path[:160])
+        log(tag + "-stat " + shell("stat -c '%%s' '%s'" % path).strip()[:20])
+        head = shell("head -c 64 '%s' | od -An -tx1 | tr -d '\\n'" % path).strip()
+        log(tag + "-head-hex " + head[:200])
+        log(tag + "-FTYP " + ("yes" if "66747970" in head.replace(" ", "") else "no"))
+        log(tag + "-tracks " + shell("strings '%s' | grep -oE 'avc1|mp4a|hev1|ac-3' | sort -u | tr '\\n' ' '" % path).strip()[:120])
+        log(tag + "-tracks-raw " + shell("dd if='%s' bs=1 count=2000000 2>/dev/null | strings | grep -oE 'avc1|mp4a|hev1' | sort -u | tr '\\n' ' '" % path).strip()[:120])
+        shot(tag + "-row")
+        # try to play it
+        shell("am start -a android.intent.action.VIEW -d 'file://%s' -t video/mp4" % path)
+        time.sleep(8)
+        log(tag + "-play-focus " + current_focus().replace("\n", " ")[:140])
+        log(tag + "-play-session " + shell("dumpsys media_session | grep -iE 'state=PlaybackState|active=|package=' | head -6").replace("\n", " ; ")[:500])
+        log(tag + "-play-audio " + shell("dumpsys audio | grep -iE 'AudioPlaybackConfiguration|player piid' | head -8").replace("\n", " ; ")[:600])
+        shot(tag + "-play")
+    log(tag + "-applog " + shell("logcat -d -v time | grep -iE 'browserlite|snap|mux|merge|youtube|facebook|mp4' | tail -20").replace("\n", " ; ")[:1200])
+    shot(tag + "-final")
+    crashlog(tag + "-final")
+    log(tag + "-done")
+
+
 def snapfb_phase(tag="F"):
     """Snap Lite v1019: a Facebook share link -> direct video URL -> a real mp4 on disk with an ftyp header."""
     PKG = "com.browserlite2"
@@ -4889,6 +4999,7 @@ if ROUND:
     SNAPDL_ONLY = ROUND == "snapdl"
     V24P_ONLY = ROUND == "v24p"
     SNAPFB_ONLY = ROUND == "snapfb"
+    SNAPYT_ONLY = ROUND == "snapyt"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4912,6 +5023,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if SNAPYT_ONLY:
+    try:
+        snapyt_phase("Y")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("SNAPYT-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if SNAPFB_ONLY:
