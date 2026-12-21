@@ -3614,6 +3614,170 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v25_phase(tag="V"):
+    """v25: install as an update over v24p, then recents 10x from the nav-bar recents button with the accessibility services enabled, crash buffer clean, every screen opens."""
+    import hashlib as _hl
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    APPS = PKG + "/com.oneuiport.extras.AppsActivity"
+    OLD = "/tmp/apk/old.apk"
+    ERR = u"\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621"
+    SWAP = u"\u0627\u0644\u0623\u062e\u064a\u0631\u0629"
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    log(tag + "-start")
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:140])
+    log(tag + "-old-md5 " + local("md5sum /tmp/apk/old.apk 2>&1").strip()[:90])
+    log(tag + "-new-md5 " + local("md5sum " + ALA + " 2>&1").strip()[:90])
+    log(tag + "-new-sha " + local("sha256sum " + ALA).strip()[:110])
+
+    def sigsha():
+        line = shell("dumpsys package %s | grep -m1 'signatures=' " % PKG)
+        i = line.find('[')
+        j = line.find(']', i)
+        hexs = line[i + 1:j].strip() if i >= 0 and j > i else ""
+        try:
+            return _hl.sha256(bytes.fromhex(hexs)).hexdigest()
+        except Exception:
+            return "none"
+
+    def times():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    def res():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").replace("\n", " ")[:200]
+
+    # 1) v24p first, then v25 over it with a plain install -r
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-200:])
+    time.sleep(2)
+    log(tag + "-old-ver " + times())
+    log(tag + "-old-sig " + sigsha())
+    shell("logcat -c")
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-300:])
+    time.sleep(4)
+    log(tag + "-count " + shell("pm list packages | grep -ci oneuiport").strip()[:6])
+    log(tag + "-new-ver " + times())
+    log(tag + "-new-sig " + sigsha())
+    log(tag + "-list " + shell("pm list packages | grep -i oneuiport").replace("\n", " ; ")[:120])
+
+    # 2) accessibility services on, and our launcher as home
+    log(tag + "-a11y-before " + shell("settings get secure enabled_accessibility_services").strip()[:200])
+    shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(4)
+    log(tag + "-a11y-after " + shell("settings get secure enabled_accessibility_services").strip()[:300])
+    log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
+    log(tag + "-home-set " + shell("cmd package set-home-activity %s" % HOME).strip()[:120])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    dismiss_any(tag + "-h")
+    rh = dump(tag + "-home")
+    ht = top_text(rh) or ""
+    log(tag + "-home-TEXT " + ht[:600])
+    log(tag + "-home-act " + res())
+    shot(tag + "-home")
+    crashlog(tag + "-home")
+
+    # 3) recents x10 from the nav-bar recents button
+    shell("logcat -c")
+    ok = 0
+    for i in range(10):
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        before = res()
+        shell("input tap 528 1232")
+        time.sleep(4)
+        after = res()
+        front = ("Recents" in after or "Overview" in after or "recents" in after.lower())
+        if front:
+            ok += 1
+        log(tag + "-r%d before=%s after=%s front=%s" % (i, before[-70:], after[-110:], front))
+        if i in (0, 4, 9):
+            shot(tag + "-recents%d" % i)
+            rt = dump(tag + "-recents%d" % i)
+            log(tag + "-recents%d-TEXT " % i + (top_text(rt) or "")[:300])
+    log(tag + "-RECENTS-OK %d/10" % ok)
+    log(tag + "-recents-log " + shell("logcat -d -v time | grep -iE 'recents|overview|oneuiport|nav' | grep -viE 'OpenGLRenderer|AccessibilityNodeInfo' | tail -14").replace("\n", " ; ")[:900])
+
+    # 4) the app-switch key too
+    for i in range(3):
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        shell("input keyevent 187")
+        time.sleep(4)
+        log(tag + "-k%d act=%s" % (i, res()[-120:]))
+    log(tag + "-KEY-TEXT " + (top_text(dump(tag + "-key")) or "")[:300])
+    shot(tag + "-key")
+
+    # 5) crash buffer
+    crashlog(tag + "-recents")
+    log(tag + "-CRASH-OURS " + shell("logcat -b crash -d -v time | grep -ci 'oneuiport'").strip()[:6])
+    log(tag + "-CRASH-BUF " + shell("logcat -b crash -d -v time | grep -E 'Cmdline|Process:|FATAL' | tail -8").replace("\n", " ; ")[:500])
+    log(tag + "-FATAL-OURS " + shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|AndroidRuntime' | grep -ci oneuiport").strip()[:6])
+    log(tag + "-ERRDLG " + shell("dumpsys window windows | grep -iE 'Application Error|AppError' | head -3").replace("\n", " ; ")[:200])
+
+    # 6) every existing screen
+    shell("am start -W -n %s" % SETT)
+    time.sleep(7)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    st = top_text(rs) or ""
+    log(tag + "-settings-TEXT " + st[:700])
+    shot(tag + "-settings")
+    log(tag + "-settings-act " + res())
+    row = find(rs, u"\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-tap")
+        time.sleep(8)
+        dismiss_any(tag + "-t")
+        found_at = -1
+        for k in range(6):
+            rt = dump(tag + "-tk%d" % k)
+            tt = top_text(rt) or ""
+            log(tag + "-tk%d-TEXT " % k + tt[:600])
+            lbl = find(rt, ERR)
+            log(tag + "-tk%d-err-row " % k + (str(lbl) if lbl else "none"))
+            if lbl:
+                found_at = k
+                shot(tag + "-errors-row")
+                break
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(3)
+        log(tag + "-ERR-FOUND-AT %d" % found_at)
+        log(tag + "-tasks-act " + res())
+        shot(tag + "-tasks-end")
+        shell("input keyevent 4")
+        time.sleep(3)
+
+    log(tag + "-apps-start " + shell("am start -W -n %s" % APPS).strip().replace("\n", " ; ")[:220])
+    time.sleep(6)
+    log(tag + "-apps-act " + res())
+    log(tag + "-apps-TEXT " + (top_text(dump(tag + "-apps")) or "")[:400])
+    shot(tag + "-apps")
+    shell("input keyevent 4")
+    time.sleep(2)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(6)
+    rh2 = dump(tag + "-home2")
+    h2 = top_text(rh2) or ""
+    sw = find(rh2, SWAP)
+    log(tag + "-swap-item " + (str(sw) if sw else "none"))
+    if sw:
+        tap(sw[0][0], sw[0][1], tag + "-swap-tap")
+        time.sleep(6)
+        log(tag + "-swap-act " + res())
+        log(tag + "-swap-TEXT " + (top_text(dump(tag + "-swap")) or "")[:400])
+        shot(tag + "-swap")
+    log(tag + "-home2-TEXT " + h2[:500])
+    shot(tag + "-home2")
+    crashlog(tag + "-end")
+    log(tag + "-final-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-done")
+
+
 def netguard5_phase(tag="N"):
     """Update path: his own APK first (2025121226, uber debug cert), then gate3 over it with a plain install -r - no uninstall, no clear."""
     import hashlib as _hl
@@ -5489,6 +5653,7 @@ if ROUND:
     NETGUARD2_ONLY = ROUND == "netguard2"
     NETGUARD3_ONLY = ROUND == "netguard3"
     NETGUARD5_ONLY = ROUND == "netguard5"
+    V25_ONLY = ROUND == "v25"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -5512,6 +5677,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V25_ONLY:
+    try:
+        v25_phase("V")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V25-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if NETGUARD5_ONLY:
