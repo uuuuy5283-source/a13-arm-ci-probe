@@ -2,130 +2,44 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=oneuifinal cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-F-start
-F-decrypt 
-F-install Performing Streamed Install
+MODE round=oneuifinal2 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+G-start
+G-install Performing Streamed Install
 Success
-F-ver versionCode=1000100069 minSdk=22 targetSdk=22
-F-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP F-h-d0-tap 582,747
-F-h-d1-TEXT Page 1 of 1 Default page, Home screen settings
-SHOT F-home bytes=10743
-F-home-LOGBYTES full=1839984 crash=67751
-F-home-IGNORED foreign crash (not ours)
-F-home-CRASH NO
-F-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-F-settings-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
-SHOT F-settings bytes=79397
-F-settings-has-adjust NO
-F-settings-NODE LinearLayout | t= | d= | id=action_bar_root | chk=false | clk=false | [0,48][720,1184]
-F-settings-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-F-settings-NODE FrameLayout | t= | d= | id=collapsing_app_bar | chk=false | clk=false | [0,48][720,160]
-F-settings-NODE LinearLayout | t= | d= | id=collpasing_app_bar_title_lay | chk=false | clk=false | [0,48][720,160]
-F-settings-NODE ViewGroup | t= | d= | id=toolbar | chk=false | clk=false | [0,48][720,160]
-F-settings-NODE ImageButton | t= | d=Navigate up | id= | chk=false | clk=true | [0,48][112,160]
-F-settings-NODE TextView | t=Home screen settings | d= | id= | chk=false | clk=false | [112,78][478,130]
-F-settings-NODE LinearLayout | t= | d= | id=screen_settings | chk=false | clk=false | [0,184][720,1184]
-F-settings-NODE FrameLayout | t= | d= | id=list_container | chk=false | clk=false | [0,184][720,1184]
-F-settings-NODE RecyclerView | t= | d= | id=list | chk=false | clk=false | [0,184][720,1184]
-F-settings-NODE TextView | t=Darker | d= | id=title | chk=false | clk=false | [48,212][176,261]
-F-settings-NODE TextView | t=تعتيم الشاشة بعد تفعيل خدمته بنفسك | d= | id=summary | chk=false | clk=false | [48,261][422,297]
-F-settings-NODE TextView | t=عارض PDF | d= | id=title | chk=false | clk=false | [48,353][226,402]
-F-settings-NODE TextView | t=فتح ملف PDF وحفظ نسخة منه داخل اللانشر | d= | id=summary | chk=false | clk=false | [48,402][492,438]
-F-settings-NODE TextView | t=تفعيل الخدمات | d= | id=title | chk=false | clk=false | [48,494][265,543]
-F-settings-NODE TextView | t=يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | d= | id=summary | chk=false | clk=false | [48,543][531,579]
-F-settings-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,607][720,639]
-F-settings-NODE TextView | t=المهام | d= | id=title | chk=false | clk=false | [48,667][145,716]
-F-settings-NODE TextView | t=التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | d= | id=summary | chk=false | clk=false | [48,716][520,752]
-F-settings-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,780][720,812]
-F-settings-NODE TextView | t=أداة الخلفية | d= | id=title | chk=false | clk=false | [48,840][223,889]
-F-settings-NODE TextView | t=خلفية سوداء أو صورة من المعرض للرئيسية والقفل | d= | id=summary | chk=false | clk=false | [48,889][530,925]
-F-settings-NODE TextView | t= | d=, Header | id= | chk=false | clk=false | [0,953][720,985]
-F-settings-NODE TextView | t=Home screen grid | d= | id=title | chk=false | clk=false | [48,1013][353,1062]
-F-settings-NODE TextView | t=5X5 | d= | id=summary | chk=false | clk=false | [48,1062][118,1098]
-F-settings-NODE TextView | t=Apps screen grid | d= | id=title | chk=false | clk=false | [48,1154][337,1184]
-F-settings-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-F-settings-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-F-tasks-row ((96, 691), 'المهام')
-TAP F-tasks-row-tap 96,691
-F-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-F-tasks-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT F-tasks bytes=52068
-F-tasks-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
-F-tasks-NODE TextView | t=00:00 | d= | id= | chk=false | clk=false | [40,48][680,155]
-F-tasks-NODE Button | t=بدء التسجيل | d= | id= | chk=false | clk=true | [40,155][680,251]
-F-tasks-NODE TextView | t=مجلد التسجيل: «Al-Maham» (افتراضي) | d= | id= | chk=false | clk=false | [40,251][680,321]
-F-tasks-NODE TextView | t=/storage/emulated/0/Download/Al-Maham | d= | id= | chk=false | clk=false | [40,321][680,378]
-F-tasks-NODE Button | t=تحديد قائمة التسجيل | d= | id= | chk=false | clk=true | [40,378][680,474]
-F-tasks-NODE TextView | t=تسجيلاتي جوه التطبيق | d= | id= | chk=false | clk=false | [40,474][680,544]
-F-tasks-NODE CheckedTextView | t=(مفيش تسجيلات) | d= | id=text1 | chk=false | clk=false | [40,544][680,640]
-F-tasks-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
-F-tasks-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
-F-tasks-has-adjust NO
-F-tasks-LOGBYTES full=1871415 crash=67751
-F-tasks-IGNORED foreign crash (not ours)
-F-tasks-CRASH NO
-F-hide-before null
-F-revert-before none
-F-tasks-scroll-TEXT (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية
-SHOT F-tasks-scroll bytes=43758
-F-revert-before2 none
-F-k-d0-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
-F-pre-key-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{aabdb8c u0 com
-F-sw0-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
-F-sw0-act     topResumedActivity=ActivityRecord{aabdb8c u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
-SHOT F-switch0 bytes=19871
-F-sw1-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
-F-sw1-act     topResumedActivity=ActivityRecord{aabdb8c u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
-SHOT F-switch1 bytes=13857
-F-sw2-focus mCurrentFocus=Window{72b768b u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
-F-sw2-act     topResumedActivity=ActivityRecord{aabdb8c u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
-SHOT F-switch2 bytes=20533
-F-GUARD 12-21 12:42:10.449 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.515 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.582 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.648 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.715 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.782 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.849 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.915 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:10.982 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:15.582 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:15.648 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:15.715 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:15.782 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:15.848 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:15.915 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:20.915 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:20.984 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.048 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.115 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.182 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.248 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.315 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.382 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.448 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD 12-21 12:42:21.515 E/CompositionEngine(  108): [com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity#167] Invalid device requested composition type change: Client (1) --
-F-GUARD-LINES 25
-F-SWAPCOUNT 0
-F-CRASHDLG 
-F-uninstall Success
-F-install-old Performing Streamed Install
-Success
-F-old-times     versionCode=1000100064 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 12:42:29 ;       firstInstallTime=2026-12-21 12:42:29 ; 
-F-o-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP F-o-d0-tap 582,747
-F-o-d1-TEXT Page 1 of 1 Default page, Home screen settings
-SHOT F-old-home bytes=10744
-F-install-new Performing Streamed Install
-Success
-F-new-times     versionCode=1000100069 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 12:42:48 ;       firstInstallTime=2026-12-21 12:42:29 ; 
-F-pkgs package:com.oneuiport.launcher
-F-n-d0-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-F-new-home-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-SHOT F-new-home bytes=671557
-F-new-LOGBYTES full=269484 crash=0
-F-new-CRASH NO
-F-done
+G-ver versionCode=1000100069 minSdk=22 targetSdk=22
+G-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP G-h-d0-tap 582,747
+G-h-d1-TEXT Page 1 of 1 Default page, Home screen settings
+G-a11y-comps com.oneuiport.launcher/app.backgroundguard.GuardService com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService com.oneuiport.launcher/com.mlhg.services.TaskerService com.oneuiport.launcher/com.mlhg.services.
+G-a11y-bound      Bound services:{Service[label=المهام (اللانشر) — الطاقة والبطارية وقفل البيانات, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=100, requestA11yBtn=false],  ;      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/com.android.launcher3.quickstep.TouchI
+G-k-d0-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
+G-pre-key-focus mCurrentFocus=Window{cb735a3 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityRecord{25f8
+G-sw0-focus mCurrentFocus=Window{cb735a3 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
+G-sw0-act     topResumedActivity=ActivityRecord{25f8109 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT G-switch0 bytes=20941
+G-sw1-focus mCurrentFocus=Window{cb735a3 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
+G-sw1-act     topResumedActivity=ActivityRecord{25f8109 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT G-switch1 bytes=15015
+G-sw2-focus mCurrentFocus=Window{cb735a3 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.LauncherActivity}   mFocusedApp=ActivityR
+G-sw2-act     topResumedActivity=ActivityRecord{25f8109 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8} ; 
+SHOT G-switch2 bytes=21613
+G-GUARD 12-21 12:52:12.993 I/OneUI   ( 2054): recents guard: alive pkg=com.android.launcher3 type=2048 err=false text=
+G-GUARD-LINES 1
+G-SWAPCOUNT 8
+G-CRASHDLG 
+G-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+G-tasks-row ((96, 691), 'المهام')
+TAP G-tasks-row-tap 96,691
+G-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+G-tasks0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+G-tasks0-revert none
+G-tasks1-TEXT (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل
+G-tasks1-revert none
+G-tasks2-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف
+G-tasks2-revert none
+G-tasks3-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+G-tasks3-revert none
+G-tasks4-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+G-tasks4-revert none
+G-done
 ########## DONE ##########
