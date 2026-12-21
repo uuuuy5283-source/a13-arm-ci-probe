@@ -3308,6 +3308,80 @@ def oneuifinal_phase(tag="F"):
 
 
 
+
+def oneuifinal2_phase(tag="G"):
+    """v24h: enable accessibility, press the app-switch key with a clean log, and find the revert control deep in المهام."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    log(tag + "-start")
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    dismiss_any(tag + "-h")
+    comps = shell("dumpsys package %s | grep -oE '%s/[A-Za-z0-9_.]+Service' | sort -u" % (PKG, PKG)).split()
+    log(tag + "-a11y-comps " + " ".join(comps)[:300])
+    if comps:
+        shell("settings put secure enabled_accessibility_services %s" % ":".join(comps))
+        shell("settings put secure accessibility_enabled 1")
+        time.sleep(6)
+        log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Bound services|oneuiport' | head -6").replace("\n", " ; ")[:400])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(6)
+    dismiss_any(tag + "-k")
+    log(tag + "-pre-key-focus " + current_focus().replace("\n", " ")[:140])
+    shell("logcat -c")
+    for i in range(3):
+        shell("input keyevent 187")
+        time.sleep(5)
+        log(tag + "-sw%d-focus %s" % (i, current_focus().replace("\n", " ")[:130]))
+        log(tag + "-sw%d-act %s" % (i, shell("dumpsys activity activities | grep -E 'topResumedActivity|RecentApps|almaham' | head -3").replace("\n", " ; ")[:250]))
+        shot(tag + "-switch%d" % i)
+    lc = shell("logcat -d -v time | grep -E 'OneUI' | tail -40")
+    save("oneui-g2-guard.txt", lc)
+    for l in lc.splitlines()[-30:]:
+        log(tag + "-GUARD " + l[:190])
+    log(tag + "-GUARD-LINES %d" % len(lc.splitlines()))
+    log(tag + "-SWAPCOUNT " + shell("logcat -d -v time | grep -i 'swap' | grep -viE 'OpenGLRenderer|swap behavior' | wc -l").strip()[:10])
+    log(tag + "-CRASHDLG " + shell("dumpsys window windows | grep -iE 'Application Error|AppError' | head -3").replace("\n", " ; ")[:250])
+    # deep scroll for the revert control
+    shell("am start -W -n %s" % SETT)
+    time.sleep(6)
+    dismiss_any(tag + "-s")
+    rs = dump(tag + "-settings")
+    row = find(rs, "\u0627\u0644\u0645\u0647\u0627\u0645")
+    log(tag + "-tasks-row " + (str(row) if row else "none"))
+    if row:
+        tap(row[0][0], row[0][1], tag + "-tasks-row-tap")
+        time.sleep(7)
+        dismiss_any(tag + "-t")
+        for k in range(5):
+            rt = dump(tag + "-tasks%d" % k)
+            tt = (top_text(rt) or "")
+            log(tag + "-tasks%d-TEXT " % k + tt[:700])
+            lbl = find(rt, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+            log(tag + "-tasks%d-revert " % k + (str(lbl) if lbl else "none"))
+            if lbl:
+                shot(tag + "-revert-before")
+                log(tag + "-hide-before " + shell("settings get global hide_error_dialogs").strip()[:40])
+                tap(lbl[0][0], lbl[0][1], tag + "-revert-tap")
+                time.sleep(8)
+                rt2 = dump(tag + "-tasks-after")
+                log(tag + "-revert-after-TEXT " + (top_text(rt2) or "")[:700])
+                shot(tag + "-revert-after")
+                lbl2 = find(rt2, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+                log(tag + "-revert-after " + (str(lbl2) if lbl2 else "none"))
+                log(tag + "-hide-after " + shell("settings get global hide_error_dialogs").strip()[:40])
+                log(tag + "-revert-log " + shell("logcat -d -v time | grep -iE 'OneUI|hide_error_dialogs|shizuku' | tail -12").replace("\n", " ; ")[:700])
+                crashlog(tag + "-revert")
+                break
+            shell("input swipe 360 1000 360 400 300")
+            time.sleep(3)
+    log(tag + "-done")
+
+
+
 def open_keep(tag, label_pat):
     """Open an imported app and leave it in the foreground."""
     rv = unlock(tag + "-u")
@@ -4091,6 +4165,7 @@ ONEUIUPDATE_ONLY = os.path.exists("oneuiupdate-only")
 ONEUIALL_ONLY = os.path.exists("oneuiall-only")
 SNAP_ONLY = os.path.exists("snap-only")
 ONEUIFINAL_ONLY = os.path.exists("oneuifinal-only")
+ONEUIFINAL2_ONLY = os.path.exists("oneuifinal2-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -4113,6 +4188,7 @@ if ROUND:
     ONEUIALL_ONLY = ROUND == "oneuiall"
     SNAP_ONLY = ROUND == "snap"
     ONEUIFINAL_ONLY = ROUND == "oneuifinal"
+    ONEUIFINAL2_ONLY = ROUND == "oneuifinal2"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -4136,6 +4212,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ONEUIFINAL2_ONLY:
+    try:
+        oneuifinal2_phase("G")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ONEUIFINAL2-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if ONEUIFINAL_ONLY:
