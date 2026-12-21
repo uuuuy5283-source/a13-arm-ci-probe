@@ -2925,8 +2925,14 @@ def oneui_phase(tag="U"):
     TASKS = PKG + "/com.almaham.app.MainActivity"
     log(tag + "-start")
     os.makedirs("/tmp/apk", exist_ok=True)
-    log(tag + "-install " + run(["install", "-r", ALA]).strip()[-300:])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-300:])
     log(tag + "-installed " + shell("pm list packages | grep oneuiport").strip()[:100])
+    for _p in ("android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE",
+               "android.permission.READ_CONTACTS", "android.permission.RECORD_AUDIO",
+               "android.permission.READ_PHONE_STATE", "android.permission.CAMERA",
+               "android.permission.ACCESS_FINE_LOCATION", "android.permission.POST_NOTIFICATIONS"):
+        shell("pm grant com.oneuiport.launcher %s" % _p)
+    log(tag + "-grants " + shell("dumpsys package com.oneuiport.launcher | grep -E 'granted=true' | wc -l").strip()[:20])
     pk = shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath' | head -8" % PKG)
     log(tag + "-pkg " + pk.replace("\n", " ; ")[:400])
     log(tag + "-services " + shell("dumpsys package %s | grep -E 'AccessibilityService|Service' | head -25" % PKG).replace("\n", " ; ")[:700])
@@ -2978,6 +2984,21 @@ def oneui_phase(tag="U"):
     shot(tag + "-tasks")
     log(tag + "-tasks-has-adjust " + ("YES" if "\u062a\u0638\u0628\u064a\u0637" in tt else "NO"))
     crashlog(tag + "-tasks")
+    # 3b) the revert-error-dialogs button
+    log(tag + "-hide-before " + shell("settings get global hide_error_dialogs").strip()[:40])
+    lbl = find(rt, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+    log(tag + "-revert-before " + (str(lbl) if lbl else "none"))
+    if lbl:
+        tap(lbl[0][0], lbl[0][1], tag + "-revert-tap")
+        time.sleep(7)
+        rt2 = dump(tag + "-tasks2")
+        log(tag + "-revert-after-TEXT " + (top_text(rt2) or "")[:600])
+        shot(tag + "-tasks2")
+        lbl2 = find(rt2, "\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621")
+        log(tag + "-revert-after " + (str(lbl2) if lbl2 else "none"))
+        log(tag + "-hide-after " + shell("settings get global hide_error_dialogs").strip()[:40])
+        log(tag + "-revert-log " + shell("logcat -d -v time | grep -iE 'hide_error_dialogs|settings delete|shizuku' | tail -15").replace("\n", " ; ")[:700])
+        crashlog(tag + "-revert")
     # 4) accessibility services
     log(tag + "-a11y-before " + shell("settings get secure enabled_accessibility_services").strip()[:300])
     comps = shell("dumpsys package %s | grep -oE '%s/[A-Za-z0-9_.]+Service' | sort -u" % (PKG, PKG)).split()
@@ -3002,7 +3023,12 @@ def oneui_phase(tag="U"):
         time.sleep(4)
         log(tag + "-focus-sw%d %s" % (i, current_focus().replace("\n", " ")[:120]))
         shot(tag + "-switch%d" % i)
-    lc = shell("logcat -d -v time | grep -iE 'recents|guard|swap|appswitch' | tail -60")
+    log(tag + "-GUARD-WINDOWS " + shell("dumpsys window windows | grep -E 'Window #|mCurrentFocus' | head -12").replace("\n", " ; ")[:600])
+    log(tag + "-GUARD-ACTIVITY " + shell("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -4").replace("\n", " ; ")[:300])
+    log(tag + "-GUARD-CRASHDLG " + shell("dumpsys window windows | grep -iE 'Application Error|AppError|crash' | head -6").replace("\n", " ; ")[:300])
+    log(tag + "-GUARD-SWAP " + shell("logcat -d -v time | grep -i 'swap' | grep -viE 'OpenGLRenderer|swap behavior' | tail -20").replace("\n", " ; ")[:600])
+    log(tag + "-GUARD-SWAPCOUNT " + shell("logcat -d -v time | grep -i 'swap' | grep -viE 'OpenGLRenderer|swap behavior' | wc -l").strip()[:20])
+    lc = shell("logcat -d -v time | grep -iE 'recents|guard|swap|appswitch|MiuiLauncherGo' | grep -viE 'OpenGLRenderer|swap behavior' | tail -80")
     save("oneui-guard.txt", lc)
     for l in lc.splitlines()[-40:]:
         log(tag + "-GUARD " + l[:190])
@@ -3026,9 +3052,11 @@ def oneuiupdate_phase(tag="W"):
     log(tag + "-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-old.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:200])
     log(tag + "-old-md5 " + local("md5sum /tmp/apk/old.apk 2>&1").strip()[:120])
     log(tag + "-old-size " + local("stat -c %s /tmp/apk/old.apk 2>&1").strip()[:40])
-    # clean slate: make sure nothing of this package is installed yet
+    # clean slate: remove whatever the earlier phase left, then install the old build
     log(tag + "-pre " + shell("pm list packages | grep oneuiport").strip()[:120])
-    log(tag + "-install-old " + run(["install", "-r", OLD]).strip()[-300:])
+    log(tag + "-uninstall " + shell("pm uninstall com.oneuiport.launcher").strip()[:120])
+    time.sleep(3)
+    log(tag + "-install-old " + run(["install", "-r", "-g", OLD]).strip()[-300:])
     log(tag + "-after-old " + shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath|dataDir' | head -8" % PKG).replace("\n", " ; ")[:500])
     shell("am start -W -n %s" % HOME)
     time.sleep(8)
@@ -3039,7 +3067,7 @@ def oneuiupdate_phase(tag="W"):
     shell("am force-stop %s" % PKG)
     time.sleep(2)
     # the update itself
-    log(tag + "-install-new " + run(["install", "-r", ALA]).strip()[-300:])
+    log(tag + "-install-new " + run(["install", "-r", "-g", ALA]).strip()[-300:])
     log(tag + "-after-new " + shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath|dataDir' | head -8" % PKG).replace("\n", " ; ")[:500])
     log(tag + "-marker-check " + shell("ls -l /data/data/%s/update-marker 2>&1" % PKG).strip()[:160])
     log(tag + "-pkgs " + shell("pm list packages | grep oneuiport").strip()[:120])
