@@ -2245,6 +2245,16 @@ def spaceord_phase(tag="SO"):
     shell("input keyevent 4")
     time.sleep(2)
     rl = vault_list(tag + "-list1")
+    # probe the two top-bar controls for an ordering entry
+    for nm, xy in (("more", (680, 104)), ("space", (79, 131))):
+        tap(xy[0], xy[1], tag + "-" + nm)
+        time.sleep(3)
+        rm = dump(tag + "-" + nm)
+        log(tag + "-" + nm + "-TEXT " + (top_text(rm) or "")[:800])
+        node_dump(rm, tag + "-" + nm)
+        shell("input keyevent 4")
+        time.sleep(2)
+    rl = vault_list(tag + "-list1b")
     before = screen_order(rl, tag + "-ORDER-BEFORE")
     node_dump(rl, tag + "-list1")
     # find the spaces ordering control
