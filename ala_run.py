@@ -1693,22 +1693,29 @@ def badge5_phase(tag="B"):
     if st:
         tap(st[0][0], st[0][1], tag + "-setting")
         time.sleep(4)
-        rset = dump(tag + "-settings")
-        log(tag + "-settings-TEXT " + top_text(rset)[:900])
-        shot(tag + "-settings")
-        sw = None
-        for n, b, c in items(rset):
-            t = ((n.get("text") or "") + " " + (n.get("content-desc") or "")).strip()
-            low = t.lower()
-            if ("\\u0644\\u0642\\u0637" in t) or ("screenshot" in low) or ("\\u0645\\u0646\\u0639" in t and "\\u0634\\u0627\\u0634" in t):
-                sw = (c, t[:80], n.get("checked"))
+        for k in range(6):
+            rset = dump(tag + "-set%d" % k)
+            log(tag + "-set%d-TEXT " % k + (top_text(rset) or "")[:900])
+            for n, b, c in items(rset):
+                cls = (n.get("class") or "")
+                if ("Switch" in cls) or ("CheckBox" in cls) or (n.get("checkable") == "true"):
+                    log(tag + "-set%d-node %s | %s | checked=%s | %s" % (k, cls, (n.get("text") or "")[:60], n.get("checked"), c))
+            sw = None
+            for n, b, c in items(rset):
+                t = ((n.get("text") or "") + " " + (n.get("content-desc") or ""))
+                if ("\\u0644\\u0642\\u0637" in t) or ("screenshot" in t.lower()) or ("\\u0627\\u0644\\u062a\\u0642\\u0627\\u0637" in t):
+                    sw = (c, t.strip()[:60], n.get("checked"))
+                    break
+            if sw:
+                log(tag + "-shot-switch " + str(sw))
+                if sw[0] and (sw[2] in ("true", None)):
+                    tap(sw[0][0], sw[0][1], tag + "-sw-tap")
+                    time.sleep(3)
+                    log(tag + "-after-switch " + (top_text(dump(tag + "-after-switch")) or "")[:400])
                 break
-        log(tag + "-shot-switch " + str(sw))
-        if sw and sw[0] and sw[2] == "true":
-            tap(sw[0][0], sw[0][1], tag + "-sw-off")
-            time.sleep(3)
-            log(tag + "-settings2-TEXT " + top_text(dump(tag + "-settings2"))[:500])
-            shot(tag + "-settings2")
+            shell("input swipe 360 1000 360 300 300")
+            time.sleep(2)
+        shot(tag + "-settings")
         shell("input keyevent 4")
         time.sleep(3)
         rl = vault_list(tag + "-list0b")
