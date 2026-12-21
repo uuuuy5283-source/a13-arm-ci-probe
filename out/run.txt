@@ -2,35 +2,32 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=order5 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-O5-start
-O5-ala-install Performing Streamed Install
+MODE round=order6 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+O6-start
+O6-ala-install Performing Streamed Install
 Success
-O5-media-install Performing Streamed Install
+O6-media-install Performing Streamed Install
 Success
-O5-ident-install Performing Streamed Install
-Success
-O5-pm-list package:com.alamedia
----- UI O5-setup-first ----
+---- UI O6-setup-first ----
  TextView text='Set vault PIN' desc='' id='' click=false bounds=[235,387][485,446]
  EditText text='PIN (4-8 digits)' desc='' id='top.niunaijun.blackboxa32.v2:id/pin1' click=true bounds=[56,494][664,585]
  EditText text='Confirm PIN' desc='' id='top.niunaijun.blackboxa32.v2:id/pin2' click=true bounds=[56,609][664,700]
  Button text='SAVE' desc='' id='top.niunaijun.blackboxa32.v2:id/save' click=true bounds=[56,748][664,844]
-TAP O5-setup-pin1 360,539
-TAP O5-setup-pin2 360,654
-O5-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
-TAP O5-setup-save 360,796
-O5-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP O5-u-a0-k0 105,918
-TAP O5-u-a0-k1 445,754
-TAP O5-u-a0-k2 445,590
-TAP O5-u-a0-k3 275,754
-TAP O5-u-a0-k4 275,918
-TAP O5-u-a0-k5 105,590
-O5-u-a0-display 169527 len=6
-TAP O5-u-a0-eq 615,1082
-O5-u-VAULT-OPEN YES
----- UI O5-p1a ----
+TAP O6-setup-pin1 360,539
+TAP O6-setup-pin2 360,654
+O6-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
+TAP O6-setup-save 360,796
+O6-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
+TAP O6-u-a0-k0 275,590
+TAP O6-u-a0-k1 105,754
+TAP O6-u-a0-k2 275,1082
+TAP O6-u-a0-k3 105,918
+TAP O6-u-a0-k4 275,754
+TAP O6-u-a0-k5 275,754
+O6-u-a0-display 840155 len=6
+TAP O6-u-a0-eq 615,1082
+O6-u-VAULT-OPEN YES
+---- UI O6-a ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
@@ -39,14 +36,14 @@ O5-u-VAULT-OPEN YES
  ImageView text='' desc='TODO' id='' click=false bounds=[0,160][720,1120]
  TextView text='Empty' desc='' id='' click=false bounds=[320,1120][399,1158]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
-O5-p1a-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO
-O5-p1a-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO
-TAP O5-impA-fab 616,1080
-O5-impA-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | ALA Media | com.alamedia | Lite | com.facebook.lite
-TAP O5-impA-pick 416,332
-TAP O5-impA-choose 545,104
-O5-impA-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | ALA Media | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | S
----- UI O5-impA-list ----
+O6-a-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO
+O6-p1a-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | Empty | TODO
+TAP O6-imp-fab 616,1080
+O6-imp-picker-TEXT Navigate up | Installed App | CHOOSE | Filter | الآلة ٢ | top.niunaijun.blackboxa32.v2 | ALA Media | com.alamedia
+TAP O6-imp-pick 416,332
+TAP O6-imp-choose 545,104
+O6-imp-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | ALA Media | APP PERMISSIONS | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | S
+---- UI O6-imp-list ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
  TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
@@ -55,65 +52,66 @@ O5-impA-after-choose-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and per
  TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
  ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
  TextView text='١ من ١' desc='' id='' click=false bounds=[312,1192][407,1236]
-O5-impA-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
----- UI O5-p1b ----
- TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-O5-p1b-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-O5-p1b-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-SHOT O5-p1-before bytes=53845
----- UI O5-p1c ----
- TextView text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/display' click=false bounds=[20,116][700,345]
- Button text='C' desc='' id='top.niunaijun.blackboxa32.v2:id/btnC' click=true bounds=[28,353][182,500]
- Button text='⌫' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDel' click=true bounds=[198,353][352,500]
- Button text='%' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPercent' click=true bounds=[368,353][522,500]
- Button text='÷' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDiv' click=true bounds=[538,353][692,500]
- Button text='7' desc='' id='top.niunaijun.blackboxa32.v2:id/btn7' click=true bounds=[28,516][182,664]
- Button text='8' desc='' id='top.niunaijun.blackboxa32.v2:id/btn8' click=true bounds=[198,516][352,664]
- Button text='9' desc='' id='top.niunaijun.blackboxa32.v2:id/btn9' click=true bounds=[368,516][522,664]
- Button text='×' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMul' click=true bounds=[538,516][692,664]
- Button text='4' desc='' id='top.niunaijun.blackboxa32.v2:id/btn4' click=true bounds=[28,680][182,828]
- Button text='5' desc='' id='top.niunaijun.blackboxa32.v2:id/btn5' click=true bounds=[198,680][352,828]
- Button text='6' desc='' id='top.niunaijun.blackboxa32.v2:id/btn6' click=true bounds=[368,680][522,828]
- Button text='−' desc='' id='top.niunaijun.blackboxa32.v2:id/btnMinus' click=true bounds=[538,680][692,828]
- Button text='1' desc='' id='top.niunaijun.blackboxa32.v2:id/btn1' click=true bounds=[28,844][182,992]
- Button text='2' desc='' id='top.niunaijun.blackboxa32.v2:id/btn2' click=true bounds=[198,844][352,992]
- Button text='3' desc='' id='top.niunaijun.blackboxa32.v2:id/btn3' click=true bounds=[368,844][522,992]
- Button text='+' desc='' id='top.niunaijun.blackboxa32.v2:id/btnPlus' click=true bounds=[538,844][692,992]
- Button text='±' desc='' id='top.niunaijun.blackboxa32.v2:id/btnSign' click=true bounds=[28,1008][182,1156]
- Button text='0' desc='' id='top.niunaijun.blackboxa32.v2:id/btn0' click=true bounds=[198,1008][352,1156]
- Button text='.' desc='' id='top.niunaijun.blackboxa32.v2:id/btnDot' click=true bounds=[368,1008][522,1156]
- Button text='=' desc='' id='top.niunaijun.blackboxa32.v2:id/btnEq' click=true bounds=[538,1008][692,1156]
-O5-p1c-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-O5-p2a-TEXT 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-O5-impB: no fab
-O5-p2b-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-SHOT O5-p2-before bytes=671289
-O5-p1d-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-TAP O5-more 680,104
-O5-order-entry none
-O5-p1-after-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-SHOT O5-p1-after bytes=670779
-O5-p2-after-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-SHOT O5-p2-after bytes=670779
-O5-done
+O6-imp-list-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
+TAP O6-u2-a0-k0 275,590
+TAP O6-u2-a0-k1 105,754
+TAP O6-u2-a0-k2 275,1082
+TAP O6-u2-a0-k3 105,918
+TAP O6-u2-a0-k4 275,754
+TAP O6-u2-a0-k5 275,754
+O6-u2-a0-display 840155 len=6
+TAP O6-u2-a0-eq 615,1082
+O6-u2-VAULT-OPEN YES
+---- UI O6-b ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ١' desc='' id='' click=false bounds=[312,1192][407,1236]
+O6-b-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
+O6-p1b-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ١
+SHOT O6-p1-before bytes=36642
+TAP O6-settings 558,104
+TAP O6-newspace 360,954
+---- UI O6-c ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ٢' desc='' id='' click=false bounds=[311,1192][409,1236]
+O6-c-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ٢
+O6-p1c-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ٢
+SHOT O6-p1-before2 bytes=36940
+O6-p2before-TEXT Vault | User 1 | Delete space | SETTING | More options | TODO | Empty | TODO | ٢ من ٢
+SHOT O6-p2-before bytes=53850
+---- UI O6-d ----
+ TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
+ TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
+ TextView text='' desc='Delete space' id='top.niunaijun.blackboxa32.v2:id/main_delete_space' click=true bounds=[365,56][477,152]
+ TextView text='SETTING' desc='' id='top.niunaijun.blackboxa32.v2:id/main_setting' click=true bounds=[477,56][640,152]
+ ImageView text='' desc='More options' id='' click=true bounds=[640,56][720,152]
+ TextView text='ALA Media' desc='' id='top.niunaijun.blackboxa32.v2:id/name' click=false bounds=[30,292][149,325]
+ ImageButton text='' desc='TODO' id='top.niunaijun.blackboxa32.v2:id/fab' click=true bounds=[560,1024][672,1136]
+ TextView text='١ من ٢' desc='' id='' click=false bounds=[311,1192][409,1236]
+O6-d-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ١ من ٢
+TAP O6-more 680,104
+O6-order-entry ((516, 312), 'ترتيب المساحات')
+TAP O6-order-open 516,312
+O6-order-dlg-TEXT ترتيب المساحات | اكتب رقم كل مساحة. الترتيب بيتحفظ أول ما تغيّر الرقم. | مساحة 0 | 1 | مساحة 1 | 2 | تم
+TAP O6-field 586,599
+O6-typed ترتيب المساحات | اكتب رقم كل مساحة. الترتيب بيتحفظ أول ما تغيّر الرقم. | مساحة 0 | 2 | مساحة 1 | 1 | تم
+TAP O6-done 582,836
+O6-closed Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ٢ من ٢
+O6-now-TEXT Vault | User 0 | Delete space | SETTING | More options | ALA Media | TODO | ٢ من ٢
+O6-p1after-TEXT Vault | User 1 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
+SHOT O6-p1-after bytes=53838
+O6-p2after-TEXT Vault | User 1 | Delete space | SETTING | More options | TODO | Empty | TODO | ١ من ٢
+SHOT O6-p2-after bytes=53838
+O6-done
 ########## DONE ##########
