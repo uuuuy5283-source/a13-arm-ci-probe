@@ -2,80 +2,110 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v24n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-N-start
-N-whoami uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1
-N-decrypt-old 
-N-uninstall Failure [DELETE_FAILED_INTERNAL_ERROR]
-N-install Performing Streamed Install
+MODE round=snap cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+S-start
+S-srv 200
+S-srv-size 40669
+S-install Performing Streamed Install
 Success
-N-ver versionCode=1000100074 minSdk=22 targetSdk=22
-N-local-sha e7c60b85b27dd1c7746578e7944447d7be3795ddaafba33639ebaded739b78ef  /tmp/apk/ala.apk
-N-pm-path package:/data/app/~~ngH-ml2nF0IqT7nWiPV0tg==/com.oneuiport.launcher-ZWy5_dOkAz_SA2WfyZEY3Q==/base.apk
-N-dev-sha e7c60b85b27dd1c7746578e7944447d7be3795ddaafba33639ebaded739b78ef  /data/app/~~ngH-ml2nF0IqT7nWiPV0tg==/com.oneuiport.launcher-ZWy5_dOkAz_SA2
-N-SHA-GOT e7c60b85b27dd1c7746578e7944447d7be3795ddaafba33639ebaded739b78ef
-N-SHA-WANT e7c60b85b27dd1c7746578e7944447d7
-N-SHA-MATCH yes
-N-h-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP N-h-d0-tap 582,747
-N-h-d1-TEXT Page 1 of 1 Default page, Home screen settings
-N-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-N-settings-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid | 5X5 | Apps screen grid
-N-TAZBET-COUNT 0
-SHOT N-settings bytes=79397
-N-tasks-row ((96, 691), 'المهام')
-TAP N-tasks-row-tap 96,691
-N-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-N-tk0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-N-tk0-pos err=-1 boot=-1
-N-tk0-err-row none
-N-tk1-TEXT (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل
-N-tk1-pos err=-1 boot=-1
-N-tk1-err-row none
-N-tk2-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل)
-N-tk2-pos err=274 boot=228
-N-tk2-err-row ((360, 1149), 'إخفاء رسائل الأخطاء (تفعيل)')
-SHOT N-errors-row bytes=82463
-TAP N-errors-tap 360,1149
-N-errors-after-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل)
-SHOT N-errors-after bytes=82463
-N-hide-after-tap null
-N-errors-log 12-21 14:07:05.582 I/OneUI   ( 2130): hide_error_dialogs enable: ok=false ; 12-21 14:07:07.587 W/NotificationService(  233): Toast already killed. pkg=com.oneuiport.launcher token=android.os.BinderProxy@31a4046 ; 12-21 14:07:17.746 I/AccessibilityNodeInfoDumper( 2650): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6997e; boundsInParent: Rect(0, 0 - 640, 89); boundsInScreen: Rect(40, 48 - 680, -1073); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: المهام | Al-Maham; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: fals
-N-errors-LOGBYTES full=477305 crash=33894
-N-errors-IGNORED foreign crash (not ours)
-N-errors-CRASH NO
-N-ERR-FOUND-AT 2
-N-uninstall2 Success
-N-install-old Performing Streamed Install
-Success
-N-old-times     versionCode=1000100064 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-21 14:07:24 ; 
-N-npe-before-update 0
-N-install-new Performing Streamed Install
-Success
-N-new-times     versionCode=1000100074 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 14:07:24 ;       firstInstallTime=2026-12-21 14:07:24 ; 
-N-UPDATE-LOG 12-21 14:07:24.606 I/dex2oat32( 2777): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~qZ-G86Vy-LAihRRwjh3gow==/com.oneuiport.launcher-8
-N-UPDATE-LOG 12-21 14:07:24.985 V/installd(  157): DexInv: --- END '/data/app/~~qZ-G86Vy-LAihRRwjh3gow==/com.oneuiport.launcher-8FK4D_iTeZX9ZhMcqxC2ug==/base.apk' (success) ---
-N-UPDATE-LOG 12-21 14:07:25.001 I/ActivityManager(  233): Force stopping com.oneuiport.launcher appid=10078 user=0: pkg removed
-N-UPDATE-LOG 12-21 14:07:25.003 I/MediaProvider( 1226): Invalidating LocalCallingIdentity cache for package com.oneuiport.launcher. Reason: package android.intent.action.PACKAGE_REMOVED
-N-UPDATE-LOG 12-21 14:07:25.009 I/MediaProvider( 1226): Invalidating LocalCallingIdentity cache for package com.oneuiport.launcher. Reason: package android.intent.action.PACKAGE_ADDED
-N-UPDATE-LOG 12-21 14:07:25.013 D/CarrierSvcBindHelper(  803): onPackageUpdateFinished: com.oneuiport.launcher
-N-UPDATE-LOG 12-21 14:07:25.013 D/CarrierSvcBindHelper(  803): onPackageModified: com.oneuiport.launcher
-N-UPDATE-LOG 12-21 14:07:25.016 I/ActivityManager(  233): Start proc 2788:com.oneuiport.launcher/u0a78 for broadcast {com.oneuiport.launcher/com.almaham.app.PackageWatch}
-N-UPDATE-LOG 12-21 14:07:25.016 I/Telecom (  233): CarModeTracker: Package com.oneuiport.launcher is not tracked.: SSH.oR@AEM
-N-UPDATE-LOG 12-21 14:07:25.037 V/GraphicsEnvironment( 2788): ANGLE Developer option for 'com.oneuiport.launcher' set to: 'default'
-N-UPDATE-LOG 12-21 14:07:25.037 V/GraphicsEnvironment( 2788): ANGLE GameManagerService for com.oneuiport.launcher: false
-N-UPDATE-LOG 12-21 14:07:25.069 W/TelephonyPermissions(  233): reportAccessDeniedToReadIdentifiers:com.oneuiport.launcher:getSerial:-1
-N-UPDATE-LOG 12-21 14:07:25.082 I/OneUI   ( 2788): hide_error_dialogs: ok=false
-N-UPDATE-LOG 12-21 14:07:25.082 I/OneUI   ( 2788): hide_error_dialogs: shizuku not available, will retry next start
-N-UPDATE-LOG 12-21 14:07:25.082 I/OneUI   ( 2788): a11y notice: service off
-N-UPDATE-LOG 12-21 14:07:25.086 I/OneUI   ( 2788): a11y notice: posted
-N-UPDATE-LOG 12-21 14:07:25.087 I/AlMaham ( 2788): package event: android.intent.action.PACKAGE_REMOVED package:com.oneuiport.launcher
-N-UPDATE-LOG 12-21 14:07:25.090 I/AlMaham ( 2788): package event: android.intent.action.PACKAGE_REPLACED package:com.oneuiport.launcher
-N-UPDATE-LOG 12-21 14:07:25.091 I/OneUI   ( 2788): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
-N-UPDATE-LOG 12-21 14:07:25.103 W/ActivityTaskManager(  233): Background activity start for com.oneuiport.launcher allowed because SYSTEM_ALERT_WINDOW permission is granted.
-N-NPE-COUNT 0
-N-HANDLED-COUNT 0
-N-CRASH-COUNT 0
-N-final-ver versionCode=1000100074 minSdk=22 targetSdk=22
-N-done
+S-launch-activity com.browserlite2/com.browserlite.MainActivity
+S-am-start Starting: Intent { cmp=com.browserlite2/com.browserlite.MainActivity } ; Status: ok ; LaunchState: COLD ; Activity: com.browserlite2/com.browserlite.MainActivity ; TotalTime: 1139 ; WaitTime: 1140 ; Complete
+S-pid 2118
+S-applog snap-applog 12-21 14:19:53.167 V/GraphicsEnvironment( 2118): ANGLE Developer option for 'com.browserlite2' set to: 'default' ; 12-21 14:19:53.167 V/GraphicsEnvironment( 2118): ANGLE GameManagerService for com.browserlite2: false ; 12-21 14:19:53.459 I/ActivityManager(  232): Start proc 2159:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.browserlite2/org.chromium.content.app.SandboxedProcessService0:0} ; 12-21 14:19:53.483 E/chromium( 2118): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.browserlite2/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2) ; 12-21 14:19:53.483 E/chromium( 2118): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.browserlite2/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2) ; 12-21 14:19:53.495 D/ConnectivityService(  232): requestNetwork for uid/pid:10077/2118 activeRequest: null callbackRequest: 37 [NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 ;
+S-resumed     topResumedActivity=ActivityRecord{95aeda8 u0 com.browserlite2/com.browserlite.MainActivity} t8} ; 
+S-d0-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+S-focus mCurrentFocus=Window{388c33c u0 com.browserlite2/com.browserlite.MainActivity}   mFocusedApp=ActivityRecord{95aeda8 u0 com.browserlite2/com.browserlit
+S-home-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+S-home-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+S-home-NODE TextView | t=الصفحة الرئيسية | d= | id= | chk=false | clk=true | [463,48][640,128]
+S-home-NODE TextView | t=Via | d= | id= | chk=false | clk=true | [588,128][720,208]
+S-home-NODE TextView | t=سناب لايت | d= | id= | chk=false | clk=true | [455,128][588,208]
+S-home-NODE TextView | t=مدير التحميل | d= | id= | chk=false | clk=true | [322,128][455,208]
+S-home-NODE TextView | t=تيك توك | d= | id= | chk=false | clk=true | [189,128][322,208]
+S-home-NODE TextView | t=🔗 نسخ الرابط | d= | id= | chk=false | clk=true | [8,140][181,196]
+S-home-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+S-home-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+SHOT S-home bytes=33713
+S-home-LOGBYTES full=1790233 crash=62168
+S-home-IGNORED foreign crash (not ours)
+S-home-CRASH NO
+S-urlbar ((360, 740), 'android.widget.EditText')
+TAP S-urlbar-tap 360,740
+S-page-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT S-page bytes=79728
+S-page-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+S-page-NODE TextView | t=Via | d= | id= | chk=false | clk=true | [588,48][720,128]
+S-page-NODE TextView | t=سناب لايت | d= | id= | chk=false | clk=true | [455,48][588,128]
+S-page-NODE TextView | t=مدير التحميل | d= | id= | chk=false | clk=true | [322,48][455,128]
+S-page-NODE TextView | t=تيك توك | d= | id= | chk=false | clk=true | [189,48][322,128]
+S-page-NODE TextView | t=🔗 نسخ الرابط | d= | id= | chk=false | clk=true | [8,60][181,116]
+S-page-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+S-page-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+S-page-LOGBYTES full=1824526 crash=62168
+S-page-IGNORED foreign crash (not ours)
+S-page-CRASH NO
+S-LOG 12-21 14:19:53.167 V/GraphicsEnvironment( 2118): ANGLE Developer option for 'com.browserlite2' set to: 'default'
+S-LOG 12-21 14:19:53.167 V/GraphicsEnvironment( 2118): ANGLE GameManagerService for com.browserlite2: false
+S-LOG 12-21 14:19:53.459 I/ActivityManager(  232): Start proc 2159:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.browserli
+S-LOG 12-21 14:19:53.483 E/chromium( 2118): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.browserlite2/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or di
+S-LOG 12-21 14:19:53.483 E/chromium( 2118): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.browserlite2/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or 
+S-LOG 12-21 14:19:53.495 D/ConnectivityService(  232): requestNetwork for uid/pid:10077/2118 activeRequest: null callbackRequest: 37 [NetworkRequest [ REQUEST id=38, [ Capabilities: INTE
+S-LOG 12-21 14:19:53.496 D/UntrustedWifiNetworkFactory(  232): got request NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 Requ
+S-LOG 12-21 14:19:53.496 D/OemPaidWifiNetworkFactory(  232): got request NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 Reques
+S-LOG 12-21 14:19:53.496 D/MultiInternetWifiNetworkFactory(  232): got request NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 
+S-LOG 12-21 14:19:53.496 D/EthernetNetworkFactory(  232): eth0: onNetworkNeeded for request: NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAG
+S-LOG 12-21 14:19:53.590 D/CoreBackPreview(  232): Window{388c33c u0 com.browserlite2/com.browserlite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.win
+S-LOG 12-21 14:19:54.172 W/cr_AWNetworkFetcherTask( 2232): IOException during downloadToFile.
+S-LOG 12-21 14:19:54.172 W/cr_AWNetworkFetcherTask( 2232): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-SystemWebView.apk-default-642211301:56)
+S-LOG 12-21 14:19:54.259 I/ActivityTaskManager(  232): Displayed com.browserlite2/com.browserlite.MainActivity: +1s139ms
+S-LOG 12-21 14:19:54.725 D/CoreBackPreview(  232): Window{3453c54 u0 Splash Screen com.browserlite2 EXITING}: Setting back callback null
+S-LOG 12-21 14:19:54.725 W/InputManager-JNI(  232): Input channel object '3453c54 Splash Screen com.browserlite2 (client)' was disposed without first being removed with the input manager
+S-LOG 12-21 14:19:57.010 I/android.hardware.bluetooth@1.1-service.sim( 2295): Registering sniffer
+S-LOG 12-21 14:20:00.404 W/Monkey  ( 2363): args: [-p, com.browserlite2, -c, android.intent.category.LAUNCHER, 1]
+S-LOG 12-21 14:20:00.404 W/Monkey  ( 2363):  arg: "com.browserlite2"
+S-LOG 12-21 14:20:00.404 W/Monkey  ( 2363): data="com.browserlite2"
+S-LOG 12-21 14:20:02.018 I/android.hardware.bluetooth@1.1-service.sim( 2438): Registering sniffer
+S-LOG 12-21 14:20:09.974 I/AccessibilityNodeInfoDumper( 2456): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c31a; boundsInParent: Rect(0, 0 - 608, 0); bound
+S-LOG 12-21 14:20:12.011 I/AccessibilityNodeInfoDumper( 2486): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c323; boundsInParent: Rect(0, 0 - 608, 0); bound
+S-LOG 12-21 14:20:13.196 D/CoreBackPreview(  232): Window{388c33c u0 com.browserlite2/com.browserlite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.win
+S-LOG 12-21 14:20:19.593 D/CoreBackPreview(  232): Window{388c33c u0 com.browserlite2/com.browserlite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.win
+S-pick ((388, 88), 'مدير التحميل')
+TAP S-pick-tap 388,88
+S-after-pick-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT S-after-pick bytes=76644
+S-dl-before total 0 ; 
+S-dm-entry ((495, 88), 'مدير التحميل')
+TAP S-dm-open 495,88
+S-dm-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+S-dm-NODE FrameLayout | t= | d= | id=content | chk=false | clk=false | [0,48][720,1184]
+S-dm-NODE TextView | t=Via | d= | id= | chk=false | clk=true | [630,48][720,128]
+S-dm-NODE TextView | t=سناب لايت | d= | id= | chk=false | clk=true | [540,48][630,128]
+S-dm-NODE TextView | t=مدير التحميل | d= | id= | chk=false | clk=true | [450,48][540,128]
+S-dm-NODE TextView | t=تيك توك | d= | id= | chk=false | clk=true | [359,48][450,128]
+S-dm-NODE TextView | t=🔗 نسخ الرابط | d= | id= | chk=false | clk=true | [178,60][351,116]
+S-dm-NODE TextView | t=📥 التنزيلات | d= | id= | chk=false | clk=true | [8,60][162,116]
+S-dm-NODE TextView | t=مدير التحميل | d= | id= | chk=false | clk=false | [197,164][708,219]
+S-dm-NODE TextView | t=🌐 | d= | id= | chk=false | clk=true | [94,146][197,237]
+S-dm-NODE TextView | t=⋮ | d= | id= | chk=false | clk=true | [32,140][94,243]
+S-dm-NODE EditText | t=الصق رابط التحميل هنا | d= | id= | chk=false | clk=true | [272,273][704,356]
+S-dm-NODE Button | t=لصق | d= | id= | chk=false | clk=true | [152,271][272,359]
+S-dm-NODE Button | t=تحميل | d= | id= | chk=false | clk=true | [24,271][144,359]
+S-dm-NODE TextView | t=الكل | d= | id= | chk=false | clk=true | [603,375][702,437]
+S-dm-NODE TextView | t=جاري | d= | id= | chk=false | clk=true | [483,375][591,437]
+S-dm-NODE TextView | t=فيديو | d= | id= | chk=false | clk=true | [357,375][471,437]
+S-dm-NODE TextView | t=صوت | d= | id= | chk=false | clk=true | [232,375][345,437]
+S-dm-NODE TextView | t=صور | d= | id= | chk=false | clk=true | [119,375][220,437]
+S-dm-NODE TextView | t=مستندات | d= | id= | chk=false | clk=true | [0,375][107,437]
+S-dm-NODE EditText | t=بحث في التنزيلات | d= | id= | chk=false | clk=true | [20,445][700,525]
+S-dm-NODE TextView | t=مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح ال | d= | id= | chk=false | clk=false | [0,525][720,1184]
+S-dm-NODE View | t= | d= | id=statusBarBackground | chk=false | clk=false | [0,0][720,48]
+S-dm-NODE View | t= | d= | id=navigationBarBackground | chk=false | clk=false | [0,1184][720,1280]
+SHOT S-dm bytes=76196
+S-dm-add none
+S-dl-after total 0 ; 
+S-dl-sizes 
+S-done
 ########## DONE ##########
