@@ -2900,6 +2900,23 @@ def order6_phase(tag="O6"):
 
 
 
+
+def dismiss_perm(tag):
+    """Dismiss the Android 13 'review permissions' sheet that covers a freshly installed old-target app."""
+    for k in range(5):
+        r = dump(tag + "-perm%d" % k)
+        t = (top_text(r) or "")
+        log(tag + "-perm%d-TEXT " % k + t[:160])
+        if ("access" in t.lower() or "\u0627\u0644\u0648\u0635\u0648\u0644" in t) and ("CANCEL" in t or "CONTINUE" in t):
+            hit = find(r, r"^CANCEL$") or find(r, r"^\u0625\u0644\u063a\u0627\u0621$")
+            if hit:
+                tap(hit[0][0], hit[0][1], tag + "-perm-cancel")
+                time.sleep(3)
+                continue
+        return t
+    return ""
+
+
 def oneui_phase(tag="U"):
     """OneUI panel launcher build check: install, settings list, almaham screen, accessibility, app-switch key."""
     PKG = "com.oneuiport.launcher"
@@ -2913,9 +2930,13 @@ def oneui_phase(tag="U"):
     pk = shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath' | head -8" % PKG)
     log(tag + "-pkg " + pk.replace("\n", " ; ")[:400])
     log(tag + "-services " + shell("dumpsys package %s | grep -E 'AccessibilityService|Service' | head -25" % PKG).replace("\n", " ; ")[:700])
+    dismiss_perm(tag + "-d0")
     # 1) home
     shell("am start -W -n %s" % HOME)
     time.sleep(8)
+    dismiss_perm(tag + "-d1")
+    shell("am start -W -n %s" % HOME)
+    time.sleep(5)
     log(tag + "-focus1 " + current_focus().replace("\n", " ")[:150])
     rh = dump(tag + "-home")
     log(tag + "-home-TEXT " + (top_text(rh) or "")[:400])
@@ -2924,6 +2945,9 @@ def oneui_phase(tag="U"):
     # 2) launcher settings
     shell("am start -W -n %s" % SETT)
     time.sleep(7)
+    dismiss_perm(tag + "-d2")
+    shell("am start -W -n %s" % SETT)
+    time.sleep(5)
     log(tag + "-focus2 " + current_focus().replace("\n", " ")[:150])
     rs = dump(tag + "-settings")
     st = (top_text(rs) or "")
@@ -2943,6 +2967,9 @@ def oneui_phase(tag="U"):
     # 3) the almaham screen
     shell("am start -W -n %s" % TASKS)
     time.sleep(8)
+    dismiss_perm(tag + "-d3")
+    shell("am start -W -n %s" % TASKS)
+    time.sleep(5)
     log(tag + "-focus3 " + current_focus().replace("\n", " ")[:150])
     rt = dump(tag + "-tasks")
     tt = (top_text(rt) or "")
@@ -2965,6 +2992,10 @@ def oneui_phase(tag="U"):
     # 5) app-switch key and the recents guard
     shell("am start -W -n %s" % HOME)
     time.sleep(6)
+    dismiss_perm(tag + "-d4")
+    shell("am start -W -n %s" % HOME)
+    time.sleep(5)
+    log(tag + "-pre-key-focus " + current_focus().replace("\n", " ")[:150])
     shell("logcat -c")
     for i in range(3):
         shell("input keyevent 187")
@@ -2980,6 +3011,47 @@ def oneui_phase(tag="U"):
     save("oneui-crash.txt", lcf)
     for l in lcf.splitlines()[-25:]:
         log(tag + "-CRASHLOG " + l[:190])
+    log(tag + "-done")
+
+
+
+
+def oneuiupdate_phase(tag="W"):
+    """OneUI update path: install v24c, launch it, then install v24d over it and prove nothing was uninstalled."""
+    PKG = "com.oneuiport.launcher"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    log(tag + "-start")
+    log(tag + "-whoami " + shell("id").strip()[:120])
+    log(tag + "-decrypt " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-old.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:200])
+    log(tag + "-old-md5 " + local("md5sum /tmp/apk/old.apk 2>&1").strip()[:120])
+    log(tag + "-old-size " + local("stat -c %s /tmp/apk/old.apk 2>&1").strip()[:40])
+    # clean slate: make sure nothing of this package is installed yet
+    log(tag + "-pre " + shell("pm list packages | grep oneuiport").strip()[:120])
+    log(tag + "-install-old " + run(["install", "-r", OLD]).strip()[-300:])
+    log(tag + "-after-old " + shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath|dataDir' | head -8" % PKG).replace("\n", " ; ")[:500])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    log(tag + "-old-focus " + current_focus().replace("\n", " ")[:120])
+    shot(tag + "-old-home")
+    log(tag + "-old-datadir " + shell("ls -ld /data/data/%s; ls /data/data/%s | head -8" % (PKG, PKG)).replace("\n", " ; ")[:300])
+    log(tag + "-marker-write " + shell("touch /data/data/%s/update-marker && echo marker-ok || echo marker-fail" % PKG).strip()[:80])
+    shell("am force-stop %s" % PKG)
+    time.sleep(2)
+    # the update itself
+    log(tag + "-install-new " + run(["install", "-r", ALA]).strip()[-300:])
+    log(tag + "-after-new " + shell("dumpsys package %s | grep -E 'versionCode|versionName|firstInstallTime|lastUpdateTime|codePath|dataDir' | head -8" % PKG).replace("\n", " ; ")[:500])
+    log(tag + "-marker-check " + shell("ls -l /data/data/%s/update-marker 2>&1" % PKG).strip()[:160])
+    log(tag + "-pkgs " + shell("pm list packages | grep oneuiport").strip()[:120])
+    log(tag + "-paths " + shell("pm path %s" % PKG).replace("\n", " ; ")[:200])
+    shell("am start -W -n %s" % HOME)
+    time.sleep(8)
+    log(tag + "-new-focus " + current_focus().replace("\n", " ")[:120])
+    rh = dump(tag + "-new-home")
+    log(tag + "-new-home-TEXT " + (top_text(rh) or "")[:300])
+    shot(tag + "-new-home")
+    crashlog(tag + "-new")
+    log(tag + "-crashlines " + shell("logcat -d -v time | grep -iE 'FATAL|AndroidRuntime.*oneuiport' | tail -10").replace("\n", " ; ")[:400])
     log(tag + "-done")
 
 
@@ -3763,6 +3835,8 @@ ORDER4_ONLY = os.path.exists("order4-only")
 ORDER5_ONLY = os.path.exists("order5-only")
 ORDER6_ONLY = os.path.exists("order6-only")
 ONEUI_ONLY = os.path.exists("oneui-only")
+ONEUIUPDATE_ONLY = os.path.exists("oneuiupdate-only")
+ONEUIALL_ONLY = os.path.exists("oneuiall-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3781,6 +3855,8 @@ if ROUND:
     ORDER5_ONLY = ROUND == "order5"
     ORDER6_ONLY = ROUND == "order6"
     ONEUI_ONLY = ROUND == "oneui"
+    ONEUIUPDATE_ONLY = ROUND == "oneuiupdate"
+    ONEUIALL_ONLY = ROUND == "oneuiall"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3804,6 +3880,27 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ONEUIALL_ONLY:
+    for _fn, _tg in ((oneui_phase, "U"), (oneuiupdate_phase, "W")):
+        try:
+            _fn(_tg)
+        except SystemExit:
+            raise
+        except Exception as e:
+            log("ONEUIALL-EXC %s %r" % (_tg, e))
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if ONEUIUPDATE_ONLY:
+    try:
+        oneuiupdate_phase("W")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("ONEUIUPDATE-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if ONEUI_ONLY:
