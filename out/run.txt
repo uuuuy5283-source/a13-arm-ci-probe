@@ -20,13 +20,13 @@ TAP B-setup-pin2 360,654
 B-setup-FILLED Set vault PIN | •••••• | •••••• | SAVE
 TAP B-setup-save 360,796
 B-setup-AFTER-SETUP 0 | C | ⌫ | % | ÷ | 7 | 8 | 9 | × | 4 | 5 | 6 | − | 1 | 2 | 3 | + | ± | 0 | . | =
-TAP B-u-a0-k0 445,918
-TAP B-u-a0-k1 445,754
-TAP B-u-a0-k2 105,590
-TAP B-u-a0-k3 275,918
-TAP B-u-a0-k4 275,918
-TAP B-u-a0-k5 275,918
-B-u-a0-display 367222 len=6
+TAP B-u-a0-k0 105,590
+TAP B-u-a0-k1 275,754
+TAP B-u-a0-k2 275,590
+TAP B-u-a0-k3 105,590
+TAP B-u-a0-k4 105,590
+TAP B-u-a0-k5 275,754
+B-u-a0-display 758775 len=6
 TAP B-u-a0-eq 615,1082
 B-u-VAULT-OPEN YES
 ---- UI B-list0 ----
@@ -40,9 +40,13 @@ B-u-VAULT-OPEN YES
 B-list0-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 B-setting ((558, 104), 'SETTING')
 TAP B-setting 558,104
-B-settings-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
-SHOT B-settings bytes=87967
-B-shot-switch None
+B-set0-TEXT Vault settings | PIN | CHANGE VAULT PIN | Apps and permissions | No apps imported yet. Add one from the vault list with the + button. | Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces
+B-set1-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set2-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set3-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set4-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+B-set5-TEXT Active grants | No active grants right now. | Privacy | • The vault package is hidden from apps inside it: on | • Shortcuts, icons and widgets from inside the vault: blocked | • Ad ID and Google analytics inside the vault: blocked | • Fake device per app: none yet (created the first time an app runs) | Spaces | Spaces: 0 | NEW SPACE | Copies | Each copy is a separate app (vault1, vault2, vault3) with its own data and updates. | الأعطال | تقرير آخر خطأ
+SHOT B-settings bytes=96827
 ---- UI B-list0b ----
  TextView text='Vault' desc='' id='' click=false bounds=[32,56][127,110]
  TextView text='User 0' desc='' id='' click=false bounds=[32,110][126,153]
@@ -54,13 +58,13 @@ B-shot-switch None
 B-list0b-TEXT Vault | User 0 | Delete space | SETTING | More options | TODO | TODO
 TAP B-fab 616,1080
 TAP B-pick 416,332
-TAP B-re-a0-k0 445,918
-TAP B-re-a0-k1 445,754
-TAP B-re-a0-k2 105,590
-TAP B-re-a0-k3 275,918
-TAP B-re-a0-k4 275,918
-TAP B-re-a0-k5 275,918
-B-re-a0-display 367222 len=6
+TAP B-re-a0-k0 105,590
+TAP B-re-a0-k1 275,754
+TAP B-re-a0-k2 275,590
+TAP B-re-a0-k3 105,590
+TAP B-re-a0-k4 105,590
+TAP B-re-a0-k5 275,754
+B-re-a0-display 758775 len=6
 TAP B-re-a0-eq 615,1082
 B-re-VAULT-OPEN YES
 ---- UI B-list2 ----
@@ -99,19 +103,19 @@ SHOT B-S3 bytes=0
 B-S3-dl ((579, 765), 'نزّل الكل')
 TAP B-dl 579,765
 SHOT B-S4 bytes=0
-B-S4-dl total 240 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-21 00:26 ala-clip-6s - 21-12 - 1.mp4 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-21 00:26 ala-clip2-6s - 21-12 - 2.mp4 ; -rw-rw---- 1 u0_a73 media_rw 208896 2026-12-21 00:27 top.niunaijun.blackboxa32.v2_logcat.txt ; 
+B-S4-dl total 252 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-21 00:40 ala-clip-6s - 21-12 - 1.mp4 ; -rwxrwx--- 1 u0_a73 media_rw  40669 2026-12-21 00:40 ala-clip2-6s - 21-12 - 2.mp4 ; -rw-rw---- 1 u0_a73 media_rw 217088 2026-12-21 00:40 top.niunaijun.blackboxa32.v2_logcat.txt ; 
 B-S4-new-files top.niunaijun.blackboxa32.v2_logcat.txt ala-clip2-6s - 21-12 - 2.mp4 ala-clip-6s - 21-12 - 1.mp4 
-B-S4-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 208896 2026-12-21 00:27 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
+B-S4-file top.niunaijun.blackboxa32.v2_logcat.txt -rw-rw---- 1 u0_a73 media_rw 221184 2026-12-21 00:40 /sdcard/Download/top.niunaijun.blackboxa32.v2_logcat.txt
 B-S4-file ala-clip2-6s ls: /sdcard/Download/ala-clip2-6s: No such file or directory
 B-S4-file - ls: /sdcard/Download/-: No such file or directory
 B-S4-file 21-12 ls: /sdcard/Download/21-12: No such file or directory
 B-S4-notif         NotificationChannel{mId='vaultx_download@black-0', mName=تحميل الوسائط, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioA
-B-S4-save 12-21 00:26:54.432 D/vaultx-save( 3586): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797812814419.part ; 12-21 00:26:54.434 D/vaultx-save( 3586): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797812814421.part ; 12-21 00:26:54.443 D/vaultx-save( 3586): saved via MediaStore: ala-clip2-6s - 21-12 - 2.mp4 (40669) ; 12-21 00:26:54.443 D/vaultx-save( 3586): saved: اتحفظ في Download/ala-clip2-6s - 21-12 - 2.mp4 ; 12-21 00:26:54.443 D/vaultx-save( 3586): saved via MediaStore: ala-clip-6s - 21-12 - 1.mp4 (40669) ; 12-21 00:26:54.443 D/vaultx-save( 3586): saved: اتحفظ في Download/ala-clip
+B-S4-save 12-21 00:40:07.555 D/vaultx-save( 3762): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797813607550.part ; 12-21 00:40:07.560 D/vaultx-save( 3762): downloaded 40669 bytes to /storage/emulated/0/Android/data/top.niunaijun.blackboxa32.v2/files/vaultx-1797813607544.part ; 12-21 00:40:07.563 D/vaultx-save( 3762): saved via MediaStore: ala-clip-6s - 21-12 - 1.mp4 (40669) ; 12-21 00:40:07.563 D/vaultx-save( 3762): saved: اتحفظ في Download/ala-clip-6s - 21-12 - 1.mp4 ; 12-21 00:40:07.569 D/vaultx-save( 3762): saved via MediaStore: ala-clip2-6s - 21-12 - 2.mp4 (40669) ; 12-21 00:40:07.569 D/vaultx-save( 3762): saved: اتحفظ في Download/ala-clip2
 B-S5-TEXT ALA Video 1 | VIDEO 2 | VIDEO 2 | Video 1 | video one | ٢
 B-S5-badge ((670, 142), '٢')
 SHOT B-S5 bytes=0
-B-MEDIA-LOG 12-21 00:26:04.508 D/vaultx-media( 3586): hooked android.media.MediaPlayer.setDataSource/2 ; 12-21 00:26:04.508 D/vaultx-media( 3586): hooked android.media.MediaPlayer.setDataSource/3 ; 12-21 00:26:04.508 D/vaultx-media( 3586): hooked android.media.MediaPlayer.start/0 ; 12-21 00:26:04.508 D/vaultx-media( 3586): hooked android.media.MediaPlayer.stop/0 ; 12-21 00:26:04.508 D/vaultx-media( 3586): hooked android.media.MediaPlayer.reset/0 ; 12-21 00:26:04.508 D/vaultx-media( 3586): hooked android.media.MediaPlayer.release/0 ; 12-21 00:26:04.508 D/vaultx-media( 3586): hooked java.net.URL.openConnection/0 ; 12-21 00:26:04.508 D/vaultx-media( 3586): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder ; 12-21 00:26:04.508 D/vaultx-media( 3586): okhttp url hook skipped: java.lang.ClassNotFoundException: okhttp3.Request$Builder ; 12-21 00:26:04.508 D/vaultx-media( 3586): mediaitem hook skipped: com.google.android.exoplayer2.MediaItem java.lang.ClassNotFoundException: com.google.android.exoplayer2.MediaItem ; 12-21 00:26:04.508 D/vaultx-media( 3586): mediaitem hook skipp
-B-end-LOGBYTES full=301766 crash=0
+B-MEDIA-LOG 12-21 00:39:12.811 D/vaultx-media( 3762): hooked android.media.MediaPlayer.setDataSource/2 ; 12-21 00:39:12.811 D/vaultx-media( 3762): hooked android.media.MediaPlayer.setDataSource/3 ; 12-21 00:39:12.812 D/vaultx-media( 3762): hooked android.media.MediaPlayer.start/0 ; 12-21 00:39:12.812 D/vaultx-media( 3762): hooked android.media.MediaPlayer.stop/0 ; 12-21 00:39:12.812 D/vaultx-media( 3762): hooked android.media.MediaPlayer.reset/0 ; 12-21 00:39:12.812 D/vaultx-media( 3762): hooked android.media.MediaPlayer.release/0 ; 12-21 00:39:12.812 D/vaultx-media( 3762): hooked java.net.URL.openConnection/0 ; 12-21 00:39:12.812 D/vaultx-media( 3762): okhttp not hooked: java.lang.ClassNotFoundException: okhttp3.Request$Builder ; 12-21 00:39:12.812 D/vaultx-media( 3762): okhttp url hook skipped: java.lang.ClassNotFoundException: okhttp3.Request$Builder ; 12-21 00:39:12.812 D/vaultx-media( 3762): mediaitem hook skipped: com.google.android.exoplayer2.MediaItem java.lang.ClassNotFoundException: com.google.android.exoplayer2.MediaItem ; 12-21 00:39:12.812 D/vaultx-media( 3762): mediaitem hook skipp
+B-end-LOGBYTES full=315376 crash=0
 B-end-CRASH NO
 B-done
 ########## DONE ##########
