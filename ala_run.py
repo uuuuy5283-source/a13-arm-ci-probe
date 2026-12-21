@@ -3089,6 +3089,7 @@ LINK_ONLY = os.path.exists("link-only")
 STRESS3_ONLY = os.path.exists("stress3-only")
 BADGE5_ONLY = os.path.exists("badge5-only")
 SPACEORD_ONLY = os.path.exists("spaceord-only")
+VC98_ONLY = os.path.exists("vc98-only")
 MEDIA_ONLY = os.path.exists("media-only")
 if ROUND:
     CUE_ONLY = ROUND == "cue"
@@ -3100,6 +3101,7 @@ if ROUND:
     STRESS3_ONLY = ROUND == "stress3"
     BADGE5_ONLY = ROUND == "badge5"
     SPACEORD_ONLY = ROUND == "spaceord"
+    VC98_ONLY = ROUND == "vc98"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -3123,6 +3125,21 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if VC98_ONLY:
+    for _fn, _tg in ((spaceord_phase, "SO"), (badge5_phase, "B")):
+        try:
+            _fn(_tg)
+        except SystemExit:
+            raise
+        except Exception as e:
+            log("VC98-EXC %s %r" % (_tg, e))
+    _gc = shell("logcat -d -v time | grep -iE 'guest scan|guest hooks|vaultx-media' | tail -150")
+    save("ala-guests.txt", _gc)
+    for _l in _gc.splitlines()[-80:]:
+        log("VC98-GUEST " + _l[:190])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if SPACEORD_ONLY:
