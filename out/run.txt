@@ -1,223 +1,90 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4629: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4804: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5083: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5258: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5436: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5611: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5729: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5904: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5743: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5918: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5848: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6023: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6124: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6299: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6350: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6525: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6572: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6747: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6854: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7029: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8547: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8722: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8696: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8871: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9582: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9757: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9586: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9761: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9587: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9762: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v1031d cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-D-start
-D-decrypt-old 
-D-old-install Performing Streamed Install
+MODE round=v1032 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+E-start
+E-decrypt-old 
+E-old-install Performing Streamed Install
 Success
-D-old-ver     versionCode=1030 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:29:52 ;       firstInstallTime=2026-12-22 11:29:52 ; 
-D-old-sig signatures=PackageSignatures{cd74e3a version:3, signatures:[721c4329], past signatures:[]} ; 
-D-new-install Performing Streamed Install
+E-old-ver     versionCode=1031 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:45:08 ;       firstInstallTime=2026-12-22 11:45:08 ; 
+E-old-sig signatures=PackageSignatures{1741455 version:3, signatures:[721c4329], past signatures:[]} ; 
+E-new-install Performing Streamed Install
 Success
-D-new-ver     versionCode=1031 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:29:55 ;       firstInstallTime=2026-12-22 11:29:52 ; 
-D-new-sig signatures=PackageSignatures{cd74e3a version:3, signatures:[721c4329], past signatures:[]} ; 
-D-A-DONE
-D-net-raw PING raw.githubusercontent.com (185.199.110.133) 56(84) bytes of data. ;  ; 
-D-net-samplelib PING download.samplelib.com (188.227.59.182) 56(84) bytes of data. ;  ; 
-D-b-activity com.browserlite2/com.browserlite.MainActivity
-D-b-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-D-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT D-home bytes=33402
-D-tabs-yt True
-D-tabs-snap False
-D-tabs-via True
-D-tabs-dm True
-D-tabs-tt True
-D-tab-via-tab (654, 168)
-TAP D-tab-via-tap 654,168
-D-tab-via-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT D-tab-via bytes=33402
-D-tab-via-CRASH no
-D-tab-dm-tab (388, 168)
-TAP D-tab-dm-tap 388,168
-D-tab-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+E-new-ver     versionCode=1032 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:45:14 ;       firstInstallTime=2026-12-22 11:45:08 ; 
+E-new-sig signatures=PackageSignatures{1741455 version:3, signatures:[721c4329], past signatures:[]} ; 
+E-A-DONE
+E-b-activity com.browserlite2/com.browserlite.MainActivity
+E-b-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+E-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT E-home bytes=33105
+E-tabs-yt True
+E-tabs-snap False
+E-tabs-dm True
+E-tabs-tt True
+E-tab-dm-tab (388, 168)
+TAP E-tab-dm-tap 388,168
+E-tab-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
 الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT D-tab-dm bytes=75964
-D-tab-dm-CRASH no
-D-tab-tt-tab (255, 168)
-TAP D-tab-tt-tap 255,168
-D-tab-tt-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT D-tab-tt bytes=33572
-D-tab-tt-CRASH no
-D-B-DONE
-D-c-yt-tab (521, 168)
-TAP D-c-yt-tab-tap 521,168
-D-c-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل
-SHOT D-c-screen bytes=23115
-D-c-field ((264, 186), 'android.widget.EditText')
-TAP D-c-field-tap 264,186
-D-c-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل
-SHOT D-c-typed bytes=61440
-D-c-analyze (608, 186)
-TAP D-c-analyze-tap 608,186
-D-c-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | لينك مباشر — دوس على «الأصلي» عشان ينزل | الأصلي · mp4 · 0MB
-D-c-CARD at 0s
-SHOT D-c-card bytes=74615
-D-c-card-node ('[24,151][504,221]', True, 'https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/ma')
-D-c-card-node ('[24,234][696,298]', True, 'لينك مباشر — دوس على «الأصلي» عشان ينزل')
-D-c-card-node ('[24,298][696,387]', True, 'الأصلي · mp4 · 0MB')
-D-c-card-elem (360, 266)
-TAP D-c-card-tap 360,266
-D-c-after-card-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | لينك مباشر — دوس على «الأصلي» عشان ينزل | الأصلي · mp4 · 0MB
-SHOT D-c-after-card bytes=74699
-D-c-tap1-WIDE ls: /sdcard/Download/*.mp4: No such file or directory ; ls: /sdcard/*.mp4: No such file or directory
-D-c-tap1-files total 0
-D-c-tap1-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-tap1-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-TAP D-c-card-tap2 360,306
-D-c-tap2-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:32 BrowserLite
-D-c-tap2-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-tap2-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-tap2-WIDE ls: /sdcard/Download/*.mp4: No such file or directory ; ls: /sdcard/*.mp4: No such file or directory
-TAP D-c-card-tap2 360,346
-D-c-tap2-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-tap2-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-tap2-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-tap2-WIDE ls: /sdcard/Download/*.mp4: No such file or directory ; ls: /sdcard/*.mp4: No such file or directory
-TAP D-c-card-tap2 360,386
-D-c-tap2-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-tap2-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-tap2-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-tap2-WIDE ls: /sdcard/Download/*.mp4: No such file or directory ; ls: /sdcard/*.mp4: No such file or directory
-TAP D-c-card-tap2 360,226
-D-c-tap2-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-tap2-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-tap2-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-tap2-WIDE ls: /sdcard/Download/*.mp4: No such file or directory ; ls: /sdcard/*.mp4: No such file or directory
-TAP D-c-card-tap2 360,186
-D-c-tap2-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-tap2-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-tap2-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-tap2-WIDE ls: /sdcard/Download/*.mp4: No such file or directory ; ls: /sdcard/*.mp4: No such file or directory
-D-c-dlbtn (360, 105)
-TAP D-c-dl-tap 360,105
-D-c-f0-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f0-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f0-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f1-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f1-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f1-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d1-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f2-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f2-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f2-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d2-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f3-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f3-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f3-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d3-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f4-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f4-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f4-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d4-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f5-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f5-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f5-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d5-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f6-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f6-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f6-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d6-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f7-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f7-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f7-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d7-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f8-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f8-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f8-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d8-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f9-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f9-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f9-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d9-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f10-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f10-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f10-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d10-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f11-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f11-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f11-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d11-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f12-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f12-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f12-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d12-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f13-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f13-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f13-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d13-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f14-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f14-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f14-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d14-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-c-f15-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-c-f15-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-c-f15-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-c-d15-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
-D-C-FILE nothing
-D-C-DONE
-TAP D-d-yt-tab-tap 521,168
-D-d-field ((264, 186), 'android.widget.EditText')
-TAP D-d-field-tap 264,186
-D-d-analyze (608, 186)
-TAP D-d-analyze-tap 608,186
-D-d-a0-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a1-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a2-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-SHOT D-d-a2 bytes=95421
-D-d-a3-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a4-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a5-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a6-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-SHOT D-d-a6 bytes=95563
-D-d-a7-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a8-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-d-a9-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-D-D-DONE
-D-after-LINKER32 0
-D-E-DONE
-D-f-dm-tab (388, 168)
-TAP D-f-dm-tap 388,168
-D-f-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT D-f-dm bytes=76067
-D-final-files total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:33 BrowserLite
-D-final-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-D-final-appfiles ls: /sdcard/Android/data/com.browserlite2/files: No such file or directory
-D-end-LOGBYTES full=449784 crash=0
-D-end-CRASH NO
-D-done
+SHOT E-tab-dm bytes=75711
+E-tab-dm-CRASH no
+E-tab-tt-tab (255, 168)
+TAP E-tab-tt-tap 255,168
+E-tab-tt-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT E-tab-tt bytes=33729
+E-tab-tt-CRASH no
+E-B-DONE
+E-c-yt-tab (521, 168)
+TAP E-c-yt-tab-tap 521,168
+E-c-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل
+SHOT E-c-screen bytes=23057
+E-c-field ((264, 186), 'android.widget.EditText')
+TAP E-c-field-tap 264,186
+E-c-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل
+E-c-analyze (608, 186)
+TAP E-c-analyze-tap 608,186
+E-c-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | لينك مباشر — دوس على الكارت عشان ينزّل فورًا | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+E-c-CARD at 0s
+E-c-card-node ('[24,298][696,428]', True, 'الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل')
+E-c-mp4-node ('[24,151][504,221]', True, 'https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp')
+E-c-mp4-node ('[24,298][696,428]', True, 'الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل')
+SHOT E-c-card bytes=78998
+E-c-card-node ('[24,298][696,428]', True, 'الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل')
+TAP E-c-card-tap 360,363
+E-c-single-tap (360, 363)
+E-c-d0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+E-c-d0-ls /sdcard/Download: ; total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 11:47 BrowserLite ;  ; /sdcard/Download/BrowserLite: ; total 24 ; -rwxrwx--- 1 u0_a73 media_rw 22136 2026-12-22 11:47 test.mp4
+V1032-EXC ValueError("unsupported format character 'n' (0x6e) at index 13")
 ########## DONE ##########
