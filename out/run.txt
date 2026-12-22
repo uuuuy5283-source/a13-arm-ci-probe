@@ -1,239 +1,65 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3834: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3995: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4187: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4348: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4480: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4641: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4494: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4655: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4599: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4760: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4875: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5036: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5101: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5262: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5323: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5484: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5605: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5766: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7298: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7459: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7447: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7608: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8333: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8494: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8337: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8498: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8338: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8499: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v35 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-P-start
-P-decrypt-old 
-P-old-install Performing Streamed Install
+MODE round=v35b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+O-start
+O-install Performing Streamed Install
 Success
-P-old-ver     versionCode=1000100086 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 04:00:46 ;       firstInstallTime=2026-12-22 04:00:46 ; 
-P-upd-install Performing Streamed Install
-Success
-P-new-ver     versionCode=1000100087 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 04:00:49 ;       firstInstallTime=2026-12-22 04:00:46 ; 
-P-A-DONE
-P-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP P-tasks1-s-d0-tap 582,747
-P-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP P-tasks1-taskrow 96,691
-P-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-TAP P-tasks1-taskrow2 96,691
-P-tasks1-t2-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-P-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-P-has-fs False
-P-has-auto False
-P-has-shz False
-P-auto-FOUND ((360, 1051), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-TAP P-auto-tap 360,1051
-P-auto-on-TEXT طبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-SHOT P-auto-on bytes=111364
-P-st-FOUND ((360, 1051), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-P-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو
-P-reinstall Performing Streamed Install
-Success
-P-BOOTLOG 12-22 04:02:11.440 I/OneUI   ( 2875): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
-P-BOOTLOG 12-22 04:02:11.440 I/AlMaham ( 2875): package event: android.intent.action.MY_PACKAGE_REPLACED null
-P-BOOTLOG 12-22 04:02:11.441 I/OneUI   ( 2875): autostop: boot run
-P-BOOTLOG 12-22 04:02:11.441 I/OneUI   ( 2875): autostop: armed
-P-BOOTLOG 12-22 04:02:11.442 I/OneUI   ( 2875): autostop: alarm scheduled
-P-BOOTLOG 12-22 04:02:11.443 I/OneUI   ( 2875): autostop skipped: no shizuku
-P-BOOTLOG-LINES 6
-P-B-DONE
-P-before-SHOTFILES 
-P-shade-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | now | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
-التسجيل | إيقاف
-التشغيل | الصوت | لقطة
-شاشة | الأخيرة | تسهيل
-الاستخدام | Manage | Clear all | 4:02 | Tue, Dec 22
-P-shade-CLICKABLE Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm | One UI Home Port 13 | • | now | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
-التسجيل | إيقاف
-التشغيل | الصوت | لقطة
-شاشة | الأخيرة | تسهيل
-الاستخدام | Manage | Clear all | 4:02 | Tue, Dec 22
-SHOT P-shade bytes=79537
-P-shade-btn ((396, 553), 'المهام')
-TAP P-shade-btn-tap 396,553
-P-panel-TEXT 
-P-panel-CLICKABLE 
-SHOT P-panel bytes=11380
-P-shot-btn none
-P-C-DONE
-P-a11y 3
-P-launched-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-P-t-ui-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP P-t-ui-taskrow 96,691
-P-t-ui-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-TAP P-t-ui-taskrow2 96,691
-P-t-ui-t2-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-P-fs-ui-FOUND ((360, 969), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP P-ui-tap 360,969
-P-ui-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
-النظام هو اللي بيقرر ينفّذ.
-
-مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
-
-تحب أكمل؟ | إلغاء | أوقف
-P-ui-confirm ((582, 823), 'أوقف')
-P-ps-ui-b 86
-TAP P-ui-confirm-tap 582,823
-SHOT P-ui-mid6 bytes=59435
-P-ui-mid6-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
-SHOT P-ui-mid20 bytes=59873
-P-ui-mid20-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
-SHOT P-ui-mid45 bytes=59873
-P-ui-mid45-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
-P-ui-ULOG   51.2 12-22 04:04:42.907 I/OneUI   ( 2875): uistop: start with 9
-P-ui-ULOG   51.2 12-22 04:04:42.909 I/OneUI   ( 2875): force stop via system: ok=9 fail=0 perm=true ui=true
-P-ui-ULOG   51.2 12-22 04:04:43.231 I/OneUI   ( 2875): uistop: open com.android.documentsui (1/9)
-P-ui-ULOG   51.2 12-22 04:04:43.687 I/OneUI   ( 2875): uistop: pressed force stop on com.android.documentsui after 460ms
-P-ui-ULOG   51.2 12-22 04:04:44.221 I/OneUI   ( 2875): uistop: confirm dialog: ok
-P-ui-ULOG   51.2 12-22 04:04:44.221 I/OneUI   ( 2875): uistop: confirmed com.android.documentsui (1)
-P-ui-ULOG   51.2 12-22 04:04:44.825 I/OneUI   ( 2875): uistop: open com.android.quicksearchbox (2/9)
-P-ui-ULOG   51.2 12-22 04:04:48.513 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.quicksearchbox
-P-ui-ULOG   51.2 12-22 04:04:48.953 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.quicksearchbox
-P-ui-ULOG   51.2 12-22 04:04:49.215 I/OneUI   ( 2875): uistop: open com.android.quicksearchbox (2/9)
-P-ui-ULOG   51.2 12-22 04:04:49.335 W/OneUI   ( 2875): uistop: giving up on com.android.quicksearchbox (no stop button)
-P-ui-ULOG   51.2 12-22 04:04:49.656 I/OneUI   ( 2875): uistop: open com.android.contacts (3/9)
-P-ui-ULOG   51.2 12-22 04:04:49.838 I/OneUI   ( 2875): uistop: open com.android.contacts (3/9)
-P-ui-ULOG   51.2 12-22 04:04:51.001 I/OneUI   ( 2875): uistop: service attached
-P-ui-ULOG   51.2 12-22 04:04:53.515 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.contacts
-P-ui-ULOG   51.2 12-22 04:04:53.950 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.contacts
-P-ui-ULOG   51.2 12-22 04:04:54.139 W/OneUI   ( 2875): uistop: giving up on com.android.contacts (no stop button)
-P-ui-ULOG   51.2 12-22 04:04:54.218 I/OneUI   ( 2875): uistop: open com.android.camera2 (4/9)
-P-ui-ULOG   51.2 12-22 04:04:54.642 I/OneUI   ( 2875): uistop: open com.android.camera2 (4/9)
-P-ui-ULOG   51.2 12-22 04:04:54.652 I/OneUI   ( 2875): uistop: open com.android.camera2 (4/9)
-P-ui-ULOG   51.2 12-22 04:04:58.631 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.camera2
-P-ui-ULOG   51.2 12-22 04:04:59.005 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.camera2
-P-ui-ULOG   51.2 12-22 04:04:59.069 W/OneUI   ( 2875): uistop: giving up on com.android.camera2 (no stop button)
-P-ui-ULOG   51.2 12-22 04:04:59.334 I/OneUI   ( 2875): uistop: open com.android.calendar (5/9)
-P-ui-ULOG   51.2 12-22 04:04:59.571 I/OneUI   ( 2875): uistop: open com.android.calendar (5/9)
-P-ui-ULOG   51.2 12-22 04:04:59.707 I/OneUI   ( 2875): uistop: open com.android.calendar (5/9)
-P-ui-ULOG   51.2 12-22 04:05:03.745 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.calendar
-P-ui-ULOG   51.2 12-22 04:05:03.878 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.calendar
-P-ui-ULOG   51.2 12-22 04:05:04.060 W/OneUI   ( 2875): uistop: giving up on com.android.calendar (no stop button)
-P-ui-ULOG   51.2 12-22 04:05:04.065 I/OneUI   ( 2875): uistop: service attached
-P-ui-ULOG   51.2 12-22 04:05:04.449 I/OneUI   ( 2875): uistop: open com.android.gallery3d (6/9)
-P-ui-ULOG   51.2 12-22 04:05:04.562 I/OneUI   ( 2875): uistop: open com.android.gallery3d (6/9)
-P-ui-ULOG   51.2 12-22 04:05:04.580 I/OneUI   ( 2875): uistop: open com.android.gallery3d (6/9)
-P-ui-ULOG   51.2 12-22 04:05:08.818 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.gallery3d
-P-ui-ULOG   51.2 12-22 04:05:08.883 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.gallery3d
-P-ui-ULOG   51.2 12-22 04:05:08.935 W/OneUI   ( 2875): uistop: giving up on com.android.gallery3d (no stop button)
-P-ui-ULOG   51.2 12-22 04:05:09.438 I/OneUI   ( 2875): uistop: open org.chromium.webview_shell (7/9)
-P-ui-ULOG   51.2 12-22 04:05:09.520 I/OneUI   ( 2875): uistop: open org.chromium.webview_shell (7/9)
-P-ui-ULOG   51.2 12-22 04:05:09.585 I/OneUI   ( 2875): uistop: open org.chromium.webview_shell (7/9)
-P-ui-ULOG   51.2 12-22 04:05:13.820 W/OneUI   ( 2875): uistop: retry 1/3 for org.chromium.webview_shell
-P-ui-ULOG   51.2 12-22 04:05:13.883 W/OneUI   ( 2875): uistop: retry 2/3 for org.chromium.webview_shell
-P-ui-ULOG   51.2 12-22 04:05:13.934 W/OneUI   ( 2875): uistop: giving up on org.chromium.webview_shell (no stop button)
-P-ui-ULOG   51.2 12-22 04:05:14.437 I/OneUI   ( 2875): uistop: open com.android.deskclock (8/9)
-P-ui-ULOG   51.2 12-22 04:05:14.523 I/OneUI   ( 2875): uistop: open com.android.deskclock (8/9)
-P-ui-ULOG   51.2 12-22 04:05:14.585 I/OneUI   ( 2875): uistop: open com.android.deskclock (8/9)
-P-ui-ULOG   51.2 12-22 04:05:18.820 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.deskclock
-P-ui-ULOG   51.2 12-22 04:05:18.878 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.deskclock
-P-ui-ULOG   51.2 12-22 04:05:18.932 W/OneUI   ( 2875): uistop: giving up on com.android.deskclock (no stop button)
-P-ui-ULOG   51.2 12-22 04:05:19.435 I/OneUI   ( 2875): uistop: open com.android.traceur (9/9)
-P-ui-ULOG   51.2 12-22 04:05:19.522 I/OneUI   ( 2875): uistop: open com.android.traceur (9/9)
-P-ui-ULOG   51.2 12-22 04:05:19.580 I/OneUI   ( 2875): uistop: open com.android.traceur (9/9)
-P-ui-ULOG   51.2 12-22 04:05:23.816 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.traceur
-P-ui-ULOG   51.2 12-22 04:05:23.883 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.traceur
-P-ui-ULOG   51.2 12-22 04:05:23.933 W/OneUI   ( 2875): uistop: giving up on com.android.traceur (no stop button)
-P-ui-ULOG   51.2 12-22 04:05:24.433 I/OneUI   ( 2875): uistop: done, stopped 1 of 9
-P-ui-ULOG   51.2 12-22 04:05:29.050 I/OneUI   ( 2875): uistop: service attached
-P-ui-DONELINE at 51s
-P-ui-elapsed 51.2
-P-ui-result-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
-SHOT P-ui-result bytes=59873
-P-ps-ui-a 85
-P-DIFF-ui com.android.documentsui
-P-DIFF-COUNT-ui 1
-P-ui-alive com.android.calendar com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
-P-ui-FLOG 12-22 04:04:42.907 I/OneUI   ( 2875): uistop: start with 9
-P-ui-FLOG 12-22 04:04:42.909 I/OneUI   ( 2875): force stop via system: ok=9 fail=0 perm=true ui=true
-P-ui-FLOG 12-22 04:04:43.231 I/OneUI   ( 2875): uistop: open com.android.documentsui (1/9)
-P-ui-FLOG 12-22 04:04:43.687 I/OneUI   ( 2875): uistop: pressed force stop on com.android.documentsui after 460ms
-P-ui-FLOG 12-22 04:04:44.221 I/OneUI   ( 2875): uistop: confirm dialog: ok
-P-ui-FLOG 12-22 04:04:44.221 I/OneUI   ( 2875): uistop: confirmed com.android.documentsui (1)
-P-ui-FLOG 12-22 04:04:44.825 I/OneUI   ( 2875): uistop: open com.android.quicksearchbox (2/9)
-P-ui-FLOG 12-22 04:04:48.513 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.quicksearchbox
-P-ui-FLOG 12-22 04:04:48.953 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.quicksearchbox
-P-ui-FLOG 12-22 04:04:49.215 I/OneUI   ( 2875): uistop: open com.android.quicksearchbox (2/9)
-P-ui-FLOG 12-22 04:04:49.335 W/OneUI   ( 2875): uistop: giving up on com.android.quicksearchbox (no stop button)
-P-ui-FLOG 12-22 04:04:49.656 I/OneUI   ( 2875): uistop: open com.android.contacts (3/9)
-P-ui-FLOG 12-22 04:04:49.838 I/OneUI   ( 2875): uistop: open com.android.contacts (3/9)
-P-ui-FLOG 12-22 04:04:51.001 I/OneUI   ( 2875): uistop: service attached
-P-ui-FLOG 12-22 04:04:53.515 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.contacts
-P-ui-FLOG 12-22 04:04:53.950 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.contacts
-P-ui-FLOG 12-22 04:04:54.139 W/OneUI   ( 2875): uistop: giving up on com.android.contacts (no stop button)
-P-ui-FLOG 12-22 04:04:54.218 I/OneUI   ( 2875): uistop: open com.android.camera2 (4/9)
-P-ui-FLOG 12-22 04:04:54.642 I/OneUI   ( 2875): uistop: open com.android.camera2 (4/9)
-P-ui-FLOG 12-22 04:04:54.652 I/OneUI   ( 2875): uistop: open com.android.camera2 (4/9)
-P-ui-FLOG 12-22 04:04:58.631 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.camera2
-P-ui-FLOG 12-22 04:04:59.005 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.camera2
-P-ui-FLOG 12-22 04:04:59.069 W/OneUI   ( 2875): uistop: giving up on com.android.camera2 (no stop button)
-P-ui-FLOG 12-22 04:04:59.334 I/OneUI   ( 2875): uistop: open com.android.calendar (5/9)
-P-ui-FLOG 12-22 04:04:59.571 I/OneUI   ( 2875): uistop: open com.android.calendar (5/9)
-P-ui-FLOG 12-22 04:04:59.707 I/OneUI   ( 2875): uistop: open com.android.calendar (5/9)
-P-ui-FLOG 12-22 04:05:03.745 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.calendar
-P-ui-FLOG 12-22 04:05:03.878 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.calendar
-P-ui-FLOG 12-22 04:05:04.060 W/OneUI   ( 2875): uistop: giving up on com.android.calendar (no stop button)
-P-ui-FLOG 12-22 04:05:04.065 I/OneUI   ( 2875): uistop: service attached
-P-ui-FLOG 12-22 04:05:04.449 I/OneUI   ( 2875): uistop: open com.android.gallery3d (6/9)
-P-ui-FLOG 12-22 04:05:04.562 I/OneUI   ( 2875): uistop: open com.android.gallery3d (6/9)
-P-ui-FLOG 12-22 04:05:04.580 I/OneUI   ( 2875): uistop: open com.android.gallery3d (6/9)
-P-ui-FLOG 12-22 04:05:08.818 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.gallery3d
-P-ui-FLOG 12-22 04:05:08.883 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.gallery3d
-P-ui-FLOG 12-22 04:05:08.935 W/OneUI   ( 2875): uistop: giving up on com.android.gallery3d (no stop button)
-P-ui-FLOG 12-22 04:05:09.438 I/OneUI   ( 2875): uistop: open org.chromium.webview_shell (7/9)
-P-ui-FLOG 12-22 04:05:09.520 I/OneUI   ( 2875): uistop: open org.chromium.webview_shell (7/9)
-P-ui-FLOG 12-22 04:05:09.585 I/OneUI   ( 2875): uistop: open org.chromium.webview_shell (7/9)
-P-ui-FLOG 12-22 04:05:13.820 W/OneUI   ( 2875): uistop: retry 1/3 for org.chromium.webview_shell
-P-ui-FLOG 12-22 04:05:13.883 W/OneUI   ( 2875): uistop: retry 2/3 for org.chromium.webview_shell
-P-ui-FLOG 12-22 04:05:13.934 W/OneUI   ( 2875): uistop: giving up on org.chromium.webview_shell (no stop button)
-P-ui-FLOG 12-22 04:05:14.437 I/OneUI   ( 2875): uistop: open com.android.deskclock (8/9)
-P-ui-FLOG 12-22 04:05:14.523 I/OneUI   ( 2875): uistop: open com.android.deskclock (8/9)
-P-ui-FLOG 12-22 04:05:14.585 I/OneUI   ( 2875): uistop: open com.android.deskclock (8/9)
-P-ui-FLOG 12-22 04:05:18.820 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.deskclock
-P-ui-FLOG 12-22 04:05:18.878 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.deskclock
-P-ui-FLOG 12-22 04:05:18.932 W/OneUI   ( 2875): uistop: giving up on com.android.deskclock (no stop button)
-P-ui-FLOG 12-22 04:05:19.435 I/OneUI   ( 2875): uistop: open com.android.traceur (9/9)
-P-ui-FLOG 12-22 04:05:19.522 I/OneUI   ( 2875): uistop: open com.android.traceur (9/9)
-P-ui-FLOG 12-22 04:05:19.580 I/OneUI   ( 2875): uistop: open com.android.traceur (9/9)
-P-ui-FLOG 12-22 04:05:23.816 W/OneUI   ( 2875): uistop: retry 1/3 for com.android.traceur
-P-ui-FLOG 12-22 04:05:23.883 W/OneUI   ( 2875): uistop: retry 2/3 for com.android.traceur
-P-ui-FLOG 12-22 04:05:23.933 W/OneUI   ( 2875): uistop: giving up on com.android.traceur (no stop button)
-P-ui-FLOG 12-22 04:05:24.433 I/OneUI   ( 2875): uistop: done, stopped 1 of 9
-P-ui-FLOG 12-22 04:05:29.050 I/OneUI   ( 2875): uistop: service attached
-P-ui-FLOG 12-22 04:05:35.102 I/OneUI   ( 2875): uistop: service attached
-P-ui-FLOG-LINES 57
-P-end-LOGBYTES full=251761 crash=0
-P-end-CRASH NO
-P-D-DONE
-P-done
+O-ver versionCode=1000100087 minSdk=22 targetSdk=22
+O-before-FILES 
+O-shade-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | Silent | One UI Home Port 13 | • | now | خدمة الإتاحة مقفولة | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | Manage | Clear all | 4:10 | Tue, Dec 22
+O-shotbtn-text none
+TAP O-shot-tap-coord 305,772
+O-after-FILES 
+O-after-shot-TEXT Downloaded apps | Darker — أدوات الهاتف | Off | المهام (اللانشر) — الطاقة والبطارية وقفل البيانات | المهام (اللانشر) — قفل بيانات الخلفية | Display | Display size and text
+SHOT O-after-shot bytes=80973
+O-top-after-shot topResumedActivity=ActivityRecord{f0d4591 u0 com.android.settings/.Settings$AccessibilitySettingsActivity} t9}
+O-recentsbtn-text none
+TAP O-recents-tap-coord 530,772
+O-top-after-recents topResumedActivity=ActivityRecord{64faba4 u0 com.android.settings/.Settings$ConfigureNotificationSettingsActivity} t9}
+SHOT O-after-recents bytes=70480
+O-B-DONE
+O-btn-sound none
+TAP O-tap-sound 505,772
+O-top-after-sound topResumedActivity=ActivityRecord{64faba4 u0 com.android.settings/.Settings$ConfigureNotificationSettingsActivity} t9}
+SHOT O-after-sound bytes=69918
+O-btn-a11y none
+TAP O-tap-a11y 88,772
+O-top-after-a11y topResumedActivity=ActivityRecord{64faba4 u0 com.android.settings/.Settings$ConfigureNotificationSettingsActivity} t9}
+SHOT O-after-a11y bytes=69918
+O-home-final Swipe up or down for all apps | مذاكرة | ⋮ | ◢
+O-end-LOGBYTES full=1799614 crash=66997
+O-end-IGNORED foreign crash (not ours)
+O-end-CRASH NO
+O-C-DONE
+O-done
 ########## DONE ##########
