@@ -3716,7 +3716,7 @@ def v36b_phase(tag="M"):
         t0 = time.time()
         tap(c[0][0], c[0][1], tag + "-" + label + "-confirm-tap")
         lastn = 0
-        shots_at = [6, 12, 20, 30, 40]
+        shots_at = [3, 6, 12, 20, 30, 40, 50]
         while time.time() - t0 < 200:
             time.sleep(3)
             el = time.time() - t0
@@ -3733,6 +3733,8 @@ def v36b_phase(tag="M"):
                 log(tag + "-" + label + "-DONELINE at %.0fs" % (time.time() - t0))
                 break
         log(tag + "-" + label + "-elapsed %.1f" % (time.time() - t0))
+        shot(tag + "-" + label + "-final")
+        log(tag + "-" + label + "-final-TEXT " + alltext(dump(tag + "-" + label + "-final"))[:260])
         a = psnap(label + "-a")
         gone = [x for x in b if x not in set(a)]
         log(tag + "-DIFF-" + label + " " + " ".join(gone)[:600])
@@ -9992,6 +9994,7 @@ if ROUND:
     V37_ONLY = ROUND == "v37"
     V38_ONLY = ROUND == "v38"
     V38B_ONLY = ROUND == "v38b"
+    V39_ONLY = ROUND == "v39"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10015,6 +10018,17 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V39_ONLY:
+    UPDATE_FIRST = True
+    try:
+        v36b_phase("K")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V39-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V38B_ONLY:
