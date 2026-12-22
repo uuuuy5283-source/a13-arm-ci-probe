@@ -1,110 +1,90 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4495: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4674: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4644: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4823: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5530: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5709: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5534: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5713: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5535: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5714: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v29 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T-start
-T-decrypt-old 
-T-new-md5 5984343ee03c4d1e1b161cab8350e16d  /tmp/apk/ala.apk
-T-old-install Performing Streamed Install
+MODE round=v29b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+U-start
+U-decrypt-old 
+U-new-md5 5984343ee03c4d1e1b161cab8350e16d  /tmp/apk/ala.apk
+U-old-install Performing Streamed Install
 Success
-T-old-ver     versionCode=1000100077 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 23:17:41 ;       firstInstallTime=2026-12-21 23:17:41 ; 
-T-old-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-T-upd-install Performing Streamed Install
+U-old-ver     versionCode=1000100077 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 00:45:55 ;       firstInstallTime=2026-12-22 00:45:55 ; 
+U-old-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
+U-upd-install Performing Streamed Install
 Success
-T-count 1
-T-new-ver     versionCode=1000100081 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-21 23:17:44 ;       firstInstallTime=2026-12-21 23:17:41 ; 
-T-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-T-A-DONE
-T-shz-installed 0
-T-tasks-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
-SHOT T-tasks bytes=653991
-T-HAS-SHZROW False
-T-HAS-FSROW False
-T-HAS-AUTOROW False
-T-B-DONE
-T-live com.android.calendar com.android.contacts com.android.gallery3d com.android.providers.calendar com.android.settings
-T-ps-before /system/
-T-tasks2-TEXT Camera
-SHOT T-tasks2 bytes=15998
-T-fs-row none
-T-ps-after /system/
-T-DIFF-before-after 
-T-DIFF-COUNT-before-after 0
-T-alive-protected com.android.phone com.android.settings com.android.systemui com.oneuiport.launcher
-T-C-DONE
-T-tasks3-TEXT Camera
-SHOT T-tasks3 bytes=15998
-T-auto-row none
-T-F-DONE
-T-screen-off mWakefulness=Asleep
-Failed to write while dumping service power: Broken pipe
-T-screen-on mWakefulness=Awake
-Failed to write while dumping service power: Broken pipe
-T-tasks6-TEXT Switch to Camera | Select album | Make available offline | Refresh | Settings
-SHOT T-tasks6 bytes=39596
-T-after-screenoff-TEXT Switch to Camera | Select album | Make available offline | Refresh | Settings
-T-G-DONE
-T-reboot 
-T-boot0 'adb:'
-T-boot1 'adb:'
-T-boot2 'adb:'
-T-boot3 'adb:'
-T-boot4 'adb:'
-T-boot5 'adb:'
-T-boot6 'adb:'
-T-boot7 'adb:'
-T-boot8 'adb:'
-T-boot9 'adb:'
-T-boot10 'adb:'
-T-boot11 'adb:'
-T-boot12 'adb:'
-T-boot13 'adb:'
-T-boot14 'adb:'
-T-boot15 'adb:'
-T-boot16 'adb:'
-T-boot17 'adb:'
-T-boot18 'adb:'
-T-boot19 'adb:'
-T-boot20 'adb:'
-T-boot21 'adb:'
-T-boot22 'adb:'
-T-boot23 'adb:'
-T-boot24 'adb:'
-T-boot25 'adb:'
-T-boot26 'adb:'
-T-boot27 'adb:'
-T-boot28 'adb:'
-T-boot29 'adb:'
-T-boot30 'adb:'
-T-boot31 'adb:'
-T-boot32 'adb:'
-T-boot33 'adb:'
-T-boot34 'adb:'
-T-boot35 'adb:'
-T-boot36 'adb:'
-T-boot37 'adb:'
-T-boot38 'adb:'
-T-boot39 'adb:'
-T-BOOT-OK 0
-UI DUMP FAIL T-tasks7
-T-tasks7-TEXT 
-SHOT T-tasks7 bytes=41
-T-after-reboot-TEXT 
-T-auto-after-reboot False
-T-boot-count adb: device 'localhost:5555' not found ; 
-T-end-LOGBYTES full=39 crash=39
-T-end-CRASH NO
-T-H-DONE
-T-done
+U-count 1
+U-new-ver     versionCode=1000100081 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 00:45:58 ;       firstInstallTime=2026-12-22 00:45:55 ; 
+U-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
+U-A-DONE
+U-tasks-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP U-tasks-s-d0-tap 582,747
+U-tasks-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+U-tasks-taskrow ((96, 691), 'المهام')
+TAP U-tasks-taskrow-tap 96,691
+U-tasks-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-tasks-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT U-tasks bytes=52856
+U-HAS-SHZROW False
+U-HAS-FSROW False
+U-HAS-AUTOROW False
+U-B-DONE
+U-ps-before 86
+U-tasks2-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+U-tasks2-taskrow ((96, 691), 'المهام')
+TAP U-tasks2-taskrow-tap 96,691
+U-tasks2-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-tasks2-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT U-tasks2 bytes=52575
+U-fs-row none
+U-ps-after 86
+U-DIFF-button 
+U-DIFF-COUNT-button 0
+U-NEW-button 
+U-alive-protected com.android.phone com.android.settings com.android.systemui com.oneuiport.launcher
+U-C-DONE
+U-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+U-tasks3-taskrow ((96, 691), 'المهام')
+TAP U-tasks3-taskrow-tap 96,691
+U-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-tasks3-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT U-tasks3 bytes=52575
+U-auto-row none
+U-F-DONE
+U-screen-off mWakefulness=Asleep
+Failed to write while dumping service po
+U-screen-on mWakefulness=Awake
+Failed to write while dumping service pow
+U-tasks6-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+U-tasks6-taskrow ((96, 691), 'المهام')
+TAP U-tasks6-taskrow-tap 96,691
+U-tasks6-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-tasks6-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT U-tasks6 bytes=52982
+U-after-screenoff-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-G-DONE
+U-reinstall Performing Streamed Install
+Success
+U-bootlog 12-22 00:45:44.750 I/ActivityManager(  232): Start proc 1272:com.android.documentsui/u0a22 for broadcast {com.android.documentsui/com.android.documentsui.PreBootReceiver} ; 12-22 00:45:45.012 W/PreBootReceiver( 1272): Can't get valid overlay info ; 12-22 00:45:46.997 I/BootReceiver(  232): Copying audit failures to DropBox ; 12-22 00:45:46.997 I/BootReceiver(  232): Checking for fsck errors ; 12-22 00:45:47.120 I/ActivityManager(  232): Start proc 1610:com.android.contacts/u0a46 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver} ; 12-22 00:45:47.814 I/BootReceiver(  232): Copying /data/tombstones/tombstone_02 to DropBox (SYSTEM_TOMBSTONE) ; 12-22 0
+U-tasks7-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+U-tasks7-taskrow ((96, 691), 'المهام')
+TAP U-tasks7-taskrow-tap 96,691
+U-tasks7-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-tasks7-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT U-tasks7 bytes=52982
+U-after-reinstall-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-H-DONE
+U-end-LOGBYTES full=2044351 crash=61414
+U-end-IGNORED foreign crash (not ours)
+U-end-CRASH NO
+U-done
 ########## DONE ##########
