@@ -1,65 +1,367 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3995: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3764: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4348: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4218: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4641: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4571: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4864: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4655: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4878: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4760: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4983: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5036: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5259: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5262: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5485: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5484: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5707: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5766: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5989: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7459: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7682: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7608: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7831: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8494: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8717: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8498: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8721: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8499: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8722: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v35b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-O-start
-O-install Performing Streamed Install
+MODE round=v36 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+N-start
+N-decrypt-old 
+N-old-install Performing Streamed Install
 Success
-O-ver versionCode=1000100087 minSdk=22 targetSdk=22
-O-before-FILES 
-O-shade-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | Silent | One UI Home Port 13 | • | now | خدمة الإتاحة مقفولة | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | Manage | Clear all | 4:10 | Tue, Dec 22
-O-shotbtn-text none
-TAP O-shot-tap-coord 305,772
-O-after-FILES 
-O-after-shot-TEXT Downloaded apps | Darker — أدوات الهاتف | Off | المهام (اللانشر) — الطاقة والبطارية وقفل البيانات | المهام (اللانشر) — قفل بيانات الخلفية | Display | Display size and text
-SHOT O-after-shot bytes=80973
-O-top-after-shot topResumedActivity=ActivityRecord{f0d4591 u0 com.android.settings/.Settings$AccessibilitySettingsActivity} t9}
-O-recentsbtn-text none
-TAP O-recents-tap-coord 530,772
-O-top-after-recents topResumedActivity=ActivityRecord{64faba4 u0 com.android.settings/.Settings$ConfigureNotificationSettingsActivity} t9}
-SHOT O-after-recents bytes=70480
-O-B-DONE
-O-btn-sound none
-TAP O-tap-sound 505,772
-O-top-after-sound topResumedActivity=ActivityRecord{64faba4 u0 com.android.settings/.Settings$ConfigureNotificationSettingsActivity} t9}
-SHOT O-after-sound bytes=69918
-O-btn-a11y none
-TAP O-tap-a11y 88,772
-O-top-after-a11y topResumedActivity=ActivityRecord{64faba4 u0 com.android.settings/.Settings$ConfigureNotificationSettingsActivity} t9}
-SHOT O-after-a11y bytes=69918
-O-home-final Swipe up or down for all apps | مذاكرة | ⋮ | ◢
-O-end-LOGBYTES full=1799614 crash=66997
-O-end-IGNORED foreign crash (not ours)
-O-end-CRASH NO
-O-C-DONE
-O-done
+N-old-ver     versionCode=1000100087 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 04:24:24 ;       firstInstallTime=2026-12-22 04:24:24 ; 
+N-upd-install Performing Streamed Install
+Success
+N-new-ver     versionCode=1000100088 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 04:24:26 ;       firstInstallTime=2026-12-22 04:24:24 ; 
+N-A-DONE
+N-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP N-tasks1-s-d0-tap 582,747
+N-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP N-tasks1-taskrow 96,691
+N-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+N-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+N-has-fs False
+N-has-auto False
+N-has-shz False
+N-has-overlay-row None
+N-ovrow-FOUND none
+N-has-overlay-row-scroll None
+N-auto-FOUND ((360, 682), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+TAP N-auto-tap 360,682
+N-auto-on-TEXT  بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل. | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل) | إيقاف التشغيل يفتح قائمة الطاقة. إدارة البطارية متاحة من الزر المخصص.
+N-st-FOUND ((360, 715), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+N-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو
+N-reinstall Performing Streamed Install
+Success
+N-BOOTLOG 12-22 04:25:40.481 I/OneUI   ( 2836): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+N-BOOTLOG 12-22 04:25:40.482 I/AlMaham ( 2836): package event: android.intent.action.MY_PACKAGE_REPLACED null
+N-BOOTLOG 12-22 04:25:40.483 I/OneUI   ( 2836): autostop: boot run
+N-BOOTLOG 12-22 04:25:40.483 I/OneUI   ( 2836): autostop: armed
+N-BOOTLOG 12-22 04:25:40.484 I/OneUI   ( 2836): autostop: alarm scheduled
+N-BOOTLOG 12-22 04:25:40.484 I/OneUI   ( 2836): autostop skipped: no shizuku
+N-BOOTLOG-LINES 6
+N-B-DONE
+N-a11y 3
+N-shade2-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | now | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
+التسجيل | إيقاف
+التشغيل | الصوت | لقطة
+شاشة | الأخيرة | تسهيل
+الاستخدام | Manage | Clear all | 4:26 | Tue, Dec 22
+N-before-FILES 0
+N-shotbtn ((306, 762), 'لقطة\nشاشة')
+TAP N-shot-tap 306,762
+N-after-FILES total 556 ; -rwxrwx--- 1 u0_a73 media_rw 566350 2026-12-22 04:26 Screenshot_20261222-042608.png ; 
+SHOT N-after-shot bytes=654444
+N-top-after-shot topResumedActivity=ActivityRecord{1347374 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+N-t-ui-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP N-t-ui-taskrow 96,691
+N-t-ui-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+N-fs-ui-FOUND ((360, 1140), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP N-ui-tap 360,1140
+N-ui-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+النظام هو اللي بيقرر ينفّذ.
+
+مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+N-ui-confirm ((582, 823), 'أوقف')
+N-ps-ui-b 87
+TAP N-ui-confirm-tap 582,823
+N-ui-ULOG   5.0 12-22 04:27:36.264 W/OneUI   ( 2836): uistop: overlay failed
+N-ui-ULOG   5.0 12-22 04:27:36.264 I/OneUI   ( 2836): uistop: start with 9
+N-ui-ULOG   5.0 12-22 04:27:36.265 I/OneUI   ( 2836): force stop via system: ok=9 fail=0 perm=true ui=true
+N-ui-ULOG   5.0 12-22 04:27:36.575 I/OneUI   ( 2836): uistop: top=com.oneuiport.launcher phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:36.585 I/OneUI   ( 2836): uistop: open com.android.documentsui (1/9)
+N-ui-ULOG   5.0 12-22 04:27:36.978 I/OneUI   ( 2836): uistop: pressed force stop on com.android.documentsui after 396ms
+N-ui-ULOG   5.0 12-22 04:27:37.054 I/OneUI   ( 2836): uistop: top=com.android.settings phase=confirm try=0
+N-ui-ULOG   5.0 12-22 04:27:37.189 I/OneUI   ( 2836): uistop: confirm dialog: ok
+N-ui-ULOG   5.0 12-22 04:27:37.189 I/OneUI   ( 2836): uistop: confirmed com.android.documentsui (1)
+N-ui-ULOG   5.0 12-22 04:27:37.311 I/OneUI   ( 2836): uistop: top=com.android.settings phase=confirm try=0
+N-ui-ULOG   5.0 12-22 04:27:37.441 I/OneUI   ( 2836): uistop: top=com.android.settings phase=confirm try=0
+N-ui-ULOG   5.0 12-22 04:27:37.792 I/OneUI   ( 2836): uistop: open com.android.quicksearchbox (2/9)
+N-ui-ULOG   5.0 12-22 04:27:38.043 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:38.505 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:38.638 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:39.210 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:39.638 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:39.772 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:40.343 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:40.713 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   5.0 12-22 04:27:40.846 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:41.351 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:41.723 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:41.725 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.quicksearchbox
+N-ui-ULOG   8.1 12-22 04:27:41.854 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG   8.1 12-22 04:27:41.855 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.quicksearchbox
+N-ui-ULOG   8.1 12-22 04:27:42.360 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG   8.1 12-22 04:27:42.361 W/OneUI   ( 2836): uistop: giving up on com.android.quicksearchbox (no stop button)
+N-ui-ULOG   8.1 12-22 04:27:42.427 I/OneUI   ( 2836): uistop: open com.android.contacts (3/9)
+N-ui-ULOG   8.1 12-22 04:27:42.557 I/OneUI   ( 2836): uistop: open com.android.contacts (3/9)
+N-ui-ULOG   8.1 12-22 04:27:42.678 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:42.809 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:42.864 I/OneUI   ( 2836): uistop: open com.android.contacts (3/9)
+N-ui-ULOG   8.1 12-22 04:27:43.115 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:43.727 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:43.823 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG   8.1 12-22 04:27:44.124 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:44.772 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:44.889 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:45.209 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:45.846 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:45.897 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:46.217 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:46.855 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  11.1 12-22 04:27:46.857 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.contacts
+N-ui-ULOG  11.1 12-22 04:27:46.907 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  11.1 12-22 04:27:46.909 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.contacts
+N-ui-ULOG  14.1 12-22 04:27:47.226 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  14.1 12-22 04:27:47.228 W/OneUI   ( 2836): uistop: giving up on com.android.contacts (no stop button)
+N-ui-ULOG  14.1 12-22 04:27:47.560 I/OneUI   ( 2836): uistop: open com.android.camera2 (4/9)
+N-ui-ULOG  14.1 12-22 04:27:47.613 I/OneUI   ( 2836): uistop: open com.android.camera2 (4/9)
+N-ui-ULOG  14.1 12-22 04:27:47.730 I/OneUI   ( 2836): uistop: open com.android.camera2 (4/9)
+N-ui-ULOG  14.1 12-22 04:27:47.845 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:47.907 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:47.981 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:48.917 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:48.919 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:48.990 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:49.956 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:50.022 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  14.1 12-22 04:27:50.026 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:50.965 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:51.031 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:51.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:51.974 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:51.976 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.camera2
+N-ui-ULOG  17.1 12-22 04:27:52.038 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  17.1 12-22 04:27:52.039 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.camera2
+N-ui-ULOG  17.1 12-22 04:27:52.039 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  17.1 12-22 04:27:52.041 W/OneUI   ( 2836): uistop: giving up on com.android.camera2 (no stop button)
+N-ui-ULOG  17.1 12-22 04:27:52.544 I/OneUI   ( 2836): uistop: open com.android.calendar (5/9)
+N-ui-ULOG  17.1 12-22 04:27:52.678 I/OneUI   ( 2836): uistop: open com.android.calendar (5/9)
+N-ui-ULOG  17.1 12-22 04:27:52.740 I/OneUI   ( 2836): uistop: open com.android.calendar (5/9)
+N-ui-ULOG  17.1 12-22 04:27:52.843 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:52.929 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  17.1 12-22 04:27:52.992 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:53.916 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:53.935 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:53.998 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:54.955 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:55.023 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:55.075 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:55.963 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:56.031 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  20.2 12-22 04:27:56.083 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:56.972 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:56.973 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.calendar
+N-ui-ULOG  23.2 12-22 04:27:57.039 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  23.2 12-22 04:27:57.040 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.calendar
+N-ui-ULOG  23.2 12-22 04:27:57.090 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  23.2 12-22 04:27:57.091 W/OneUI   ( 2836): uistop: giving up on com.android.calendar (no stop button)
+N-ui-ULOG  23.2 12-22 04:27:57.594 I/OneUI   ( 2836): uistop: open com.android.gallery3d (6/9)
+N-ui-ULOG  23.2 12-22 04:27:57.674 I/OneUI   ( 2836): uistop: open com.android.gallery3d (6/9)
+N-ui-ULOG  23.2 12-22 04:27:57.743 I/OneUI   ( 2836): uistop: open com.android.gallery3d (6/9)
+N-ui-ULOG  23.2 12-22 04:27:57.905 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:57.925 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:57.993 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:58.920 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:58.932 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  23.2 12-22 04:27:59.000 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:27:59.955 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:00.022 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:00.109 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:00.965 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:01.116 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:01.118 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:01.973 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  26.2 12-22 04:28:01.974 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.gallery3d
+N-ui-ULOG  26.2 12-22 04:28:02.125 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  26.2 12-22 04:28:02.127 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.gallery3d
+N-ui-ULOG  26.2 12-22 04:28:02.127 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  26.2 12-22 04:28:02.128 W/OneUI   ( 2836): uistop: giving up on com.android.gallery3d (no stop button)
+N-ui-ULOG  29.3 12-22 04:28:02.631 I/OneUI   ( 2836): uistop: open org.chromium.webview_shell (7/9)
+N-ui-ULOG  29.3 12-22 04:28:02.676 I/OneUI   ( 2836): uistop: open org.chromium.webview_shell (7/9)
+N-ui-ULOG  29.3 12-22 04:28:02.829 I/OneUI   ( 2836): uistop: open org.chromium.webview_shell (7/9)
+N-ui-ULOG  29.3 12-22 04:28:02.910 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:02.974 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:03.081 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:03.983 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:03.984 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:04.090 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:05.022 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:05.090 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  29.3 12-22 04:28:05.142 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:06.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:06.096 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:06.149 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:07.040 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:07.042 W/OneUI   ( 2836): uistop: retry 1/3 for org.chromium.webview_shell
+N-ui-ULOG  32.3 12-22 04:28:07.104 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  32.3 12-22 04:28:07.106 W/OneUI   ( 2836): uistop: retry 2/3 for org.chromium.webview_shell
+N-ui-ULOG  32.3 12-22 04:28:07.155 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  32.3 12-22 04:28:07.157 W/OneUI   ( 2836): uistop: giving up on org.chromium.webview_shell (no stop button)
+N-ui-ULOG  32.3 12-22 04:28:07.660 I/OneUI   ( 2836): uistop: open com.android.deskclock (8/9)
+N-ui-ULOG  32.3 12-22 04:28:07.744 I/OneUI   ( 2836): uistop: open com.android.deskclock (8/9)
+N-ui-ULOG  32.3 12-22 04:28:07.808 I/OneUI   ( 2836): uistop: open com.android.deskclock (8/9)
+N-ui-ULOG  32.3 12-22 04:28:07.972 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:07.995 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  32.3 12-22 04:28:08.059 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:08.985 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:09.001 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:09.067 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:10.023 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:10.089 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:10.142 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:11.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:11.096 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  35.3 12-22 04:28:11.150 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:12.041 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:12.043 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.deskclock
+N-ui-ULOG  38.4 12-22 04:28:12.101 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  38.4 12-22 04:28:12.103 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.deskclock
+N-ui-ULOG  38.4 12-22 04:28:12.158 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  38.4 12-22 04:28:12.159 W/OneUI   ( 2836): uistop: giving up on com.android.deskclock (no stop button)
+N-ui-ULOG  38.4 12-22 04:28:12.662 I/OneUI   ( 2836): uistop: open com.android.traceur (9/9)
+N-ui-ULOG  38.4 12-22 04:28:12.744 I/OneUI   ( 2836): uistop: open com.android.traceur (9/9)
+N-ui-ULOG  38.4 12-22 04:28:12.804 I/OneUI   ( 2836): uistop: open com.android.traceur (9/9)
+N-ui-ULOG  38.4 12-22 04:28:12.972 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:12.996 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:13.055 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:13.985 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:14.003 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  38.4 12-22 04:28:14.063 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:15.023 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:15.088 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:15.142 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:16.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:16.096 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:16.149 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:17.039 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-ULOG  41.4 12-22 04:28:17.041 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.traceur
+N-ui-ULOG  41.4 12-22 04:28:17.104 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-ULOG  41.4 12-22 04:28:17.105 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.traceur
+N-ui-ULOG  41.4 12-22 04:28:17.157 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-ULOG  41.4 12-22 04:28:17.158 W/OneUI   ( 2836): uistop: giving up on com.android.traceur (no stop button)
+N-ui-ULOG  44.4 12-22 04:28:17.659 I/OneUI   ( 2836): uistop: done, stopped 1 of 9
+N-ui-DONELINE at 44s
+N-ui-elapsed 44.4
+N-ui-result-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
+SHOT N-ui-result bytes=60045
+N-ps-ui-a 86
+N-DIFF-ui com.android.documentsui
+N-DIFF-COUNT-ui 1
+N-ui-alive com.android.calendar com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
+N-ui-FLOG 12-22 04:27:58.920 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:27:58.932 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:27:59.000 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:27:59.955 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:00.022 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:00.109 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:00.965 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:01.116 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:01.118 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:01.973 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:01.974 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.gallery3d
+N-ui-FLOG 12-22 04:28:02.125 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-FLOG 12-22 04:28:02.127 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.gallery3d
+N-ui-FLOG 12-22 04:28:02.127 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-FLOG 12-22 04:28:02.128 W/OneUI   ( 2836): uistop: giving up on com.android.gallery3d (no stop button)
+N-ui-FLOG 12-22 04:28:02.631 I/OneUI   ( 2836): uistop: open org.chromium.webview_shell (7/9)
+N-ui-FLOG 12-22 04:28:02.676 I/OneUI   ( 2836): uistop: open org.chromium.webview_shell (7/9)
+N-ui-FLOG 12-22 04:28:02.829 I/OneUI   ( 2836): uistop: open org.chromium.webview_shell (7/9)
+N-ui-FLOG 12-22 04:28:02.910 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:02.974 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:03.081 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:03.983 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:03.984 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:04.090 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:05.022 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:05.090 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:05.142 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:06.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:06.096 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:06.149 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:07.040 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:07.042 W/OneUI   ( 2836): uistop: retry 1/3 for org.chromium.webview_shell
+N-ui-FLOG 12-22 04:28:07.104 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-FLOG 12-22 04:28:07.106 W/OneUI   ( 2836): uistop: retry 2/3 for org.chromium.webview_shell
+N-ui-FLOG 12-22 04:28:07.155 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-FLOG 12-22 04:28:07.157 W/OneUI   ( 2836): uistop: giving up on org.chromium.webview_shell (no stop button)
+N-ui-FLOG 12-22 04:28:07.660 I/OneUI   ( 2836): uistop: open com.android.deskclock (8/9)
+N-ui-FLOG 12-22 04:28:07.744 I/OneUI   ( 2836): uistop: open com.android.deskclock (8/9)
+N-ui-FLOG 12-22 04:28:07.808 I/OneUI   ( 2836): uistop: open com.android.deskclock (8/9)
+N-ui-FLOG 12-22 04:28:07.972 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:07.995 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:08.059 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:08.985 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:09.001 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:09.067 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:10.023 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:10.089 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:10.142 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:11.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:11.096 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:11.150 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:12.041 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:12.043 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.deskclock
+N-ui-FLOG 12-22 04:28:12.101 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-FLOG 12-22 04:28:12.103 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.deskclock
+N-ui-FLOG 12-22 04:28:12.158 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-FLOG 12-22 04:28:12.159 W/OneUI   ( 2836): uistop: giving up on com.android.deskclock (no stop button)
+N-ui-FLOG 12-22 04:28:12.662 I/OneUI   ( 2836): uistop: open com.android.traceur (9/9)
+N-ui-FLOG 12-22 04:28:12.744 I/OneUI   ( 2836): uistop: open com.android.traceur (9/9)
+N-ui-FLOG 12-22 04:28:12.804 I/OneUI   ( 2836): uistop: open com.android.traceur (9/9)
+N-ui-FLOG 12-22 04:28:12.972 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:12.996 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:13.055 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:13.985 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:14.003 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:14.063 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:15.023 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:15.088 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:15.142 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:16.032 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:16.096 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:16.149 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:17.039 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=0
+N-ui-FLOG 12-22 04:28:17.041 W/OneUI   ( 2836): uistop: retry 1/3 for com.android.traceur
+N-ui-FLOG 12-22 04:28:17.104 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=1
+N-ui-FLOG 12-22 04:28:17.105 W/OneUI   ( 2836): uistop: retry 2/3 for com.android.traceur
+N-ui-FLOG 12-22 04:28:17.157 I/OneUI   ( 2836): uistop: top=com.android.settings phase=stop try=2
+N-ui-FLOG 12-22 04:28:17.158 W/OneUI   ( 2836): uistop: giving up on com.android.traceur (no stop button)
+N-ui-FLOG 12-22 04:28:17.659 I/OneUI   ( 2836): uistop: done, stopped 1 of 9
+N-ui-FLOG 12-22 04:28:21.743 I/OneUI   ( 2836): uistop: service attached
+N-ui-FLOG-LINES 80
+N-end-LOGBYTES full=229078 crash=0
+N-end-CRASH NO
+N-C-DONE
+N-done
 ########## DONE ##########
