@@ -1,132 +1,166 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8191: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8221: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8645: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8675: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8998: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9028: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9291: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9321: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9305: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9335: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9410: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9440: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9686: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9716: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9912: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9942: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10134: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10164: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10416: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10446: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12109: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12139: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12258: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12288: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13144: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13174: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13148: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13178: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13149: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13179: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=avc1m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-V1-start
-V1-decrypt-test 
-V1-md5-main 3500855667bf528d8c207e24e8bb66a8  /tmp/apk/ala.apk
-V1-md5-test 603b5dfaf949ae8b9fa8840de0145482  /tmp/apk/test.apk
-V1-abis 0
-V1-install-main Performing Streamed Install
+MODE round=avc2m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+V2-start
+V2-decrypt-test 
+V2-md5-main 3500855667bf528d8c207e24e8bb66a8  /tmp/apk/ala.apk
+V2-md5-test 603b5dfaf949ae8b9fa8840de0145482  /tmp/apk/test.apk
+V2-abis 0
+V2-install-main Performing Streamed Install
 Success
-V1-install-test Performing Streamed Install
+V2-install-test Performing Streamed Install
 Success
-V1-grant com.mediavoice.cmds RECORD_AUDIO 
-V1-grant com.mediavoice.cmds READ_MEDIA_AUDIO 
-V1-grant com.mediavoice.cmds READ_MEDIA_VIDEO 
-V1-grant com.mediavoice.cmds POST_NOTIFICATIONS 
-V1-grant com.mediavoice.cmds.test RECORD_AUDIO 
-V1-grant com.mediavoice.cmds.test READ_MEDIA_AUDIO 
-V1-grant com.mediavoice.cmds.test READ_MEDIA_VIDEO 
-V1-grant com.mediavoice.cmds.test POST_NOTIFICATIONS 
-V1-ITEM1 install main + test and grant permissions => PASS :: main=versionCode=1 test=versionCode=1
-V1-airplane 1 ;; Active default network: 100 ;   NetworkAgentInfo{network{100}  handle{432902426637}  ni{Ethernet CONNECTED extra: c6:4d:9d:fa:c4:a2} Score(-2147483648 ; KeepConnected : 0 ; Policies : EVER_VALIDATED_N
-V1-ITEM2 airplane mode on => PASS :: airplane_mode_on=1
-V1-aapt /bin/sh: 1: aapt: not found ;; 
-V1-requested requested permissions: ;;       android.permission.RECORD_AUDIO ;;       android.permission.FOREGROUND_SERVICE ;;       android.permission.FOREGROUND_SERVICE_MICROPHONE ;;       android.permission.POST_NOTIFICATIONS ;;       android.permission.READ_MEDIA_AUDIO ;;       android.permission.READ_MEDIA_VIDEO ;;       android.permission.VIBRATE ;;     install permissions:
-V1-ITEM3 main apk declares no INTERNET => PASS :: requested=requested permissions:       android.permission.RECORD_AUDIO       android.permission.FOREGROUND_SERVICE       android.permission.FOREGROUND_SERVICE_MICROPHONE       android.permission.POST_NOTIFICATIONS       android.pe
-V1-push test-song-one.mp3 test-song-one.mp3: 1 file pushed, 0 skipped. 141.4 MB/s (16553 bytes in 0.000s)
-V1-push test-song-two.mp3 test-song-two.mp3: 1 file pushed, 0 skipped. 139.6 MB/s (16553 bytes in 0.000s)
-V1-push test-video-one.mp4 test-video-one.mp4: 1 file pushed, 0 skipped. 181.6 MB/s (30376 bytes in 0.000s)
-V1-media-ls total 72 ; -rw-rw---- 1 u0_a73 media_rw 16553 2026-12-22 22:13 test-song-one.mp3 ; -rw-rw---- 1 u0_a73 media_rw 16553 2026-12-22 22:13 test-song-two.mp3 ; -rw-rw---- 1 u0_a73 media_rw 30376 2026-12-22 22:13 test-video-one.mp4 ; 
-V1-main-act com.mediavoice.cmds/.MainActivity
-V1-main-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-main bytes=89746
-V1-main-NODES [('أوامر الميديا', '', 'false', '[32,80][688,140]'), ('محرك الصوت مش موجود على الجهاز', '', 'false', '[32,160][688,212]'), ('', 'المايك', 'true', '[256,285][464,493]'), ('لقيت 3 أغنية وفيديو في مكتبتك.', '', 'false', '[32,513][688,556]'), ('بيشتغل دلوقتي', '', 'false', '[60,612][660,648]'), ('مفيش حاجة شغالة', '', 'false', '[60,652][660,698]'), ('وقف / كمّل', '', 'true', '[468,742][660,838]'), ('اللي بعده', '', 'true', '[264,742][456,838]'), ('اللي قبله', '', 'true', '[60,742][252,838]'), ('المكتبة: 3 أغنية وفيديو', '', 'false', '[236,947][660,985]'), ('تحديث المكتبة', '', 'true', '[60,918][236,1014]'), ('القوائم', '', 'false', '[60,1094][660,1135]'), ('مفيش قوائم لسه. قول: «اعمل قائمة حزين»', '', 'false', '[60,1143][660,1179]')]
-V1-main-AVC tail: 80: No such file or directory ;; 
-V1-main-arabic-msg []
-V1-ITEM4 main app auto-listens (بسمع…) offline => FAIL :: top=topResumedActivity=ActivityRecord{8060044 u0 com.mediavoice.cmds/.MainActivity} t8} text=أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-test-act com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity
-V1-test-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-test bytes=89746
-V1-test-NODES [('أوامر الميديا', '', 'false', '[32,80][688,140]'), ('محرك الصوت مش موجود على الجهاز', '', 'false', '[32,160][688,212]'), ('', 'المايك', 'true', '[256,285][464,493]'), ('لقيت 3 أغنية وفيديو في مكتبتك.', '', 'false', '[32,513][688,556]'), ('بيشتغل دلوقتي', '', 'false', '[60,612][660,648]'), ('مفيش حاجة شغالة', '', 'false', '[60,652][660,698]'), ('وقف / كمّل', '', 'true', '[468,742][660,838]'), ('اللي بعده', '', 'true', '[264,742][456,838]'), ('اللي قبله', '', 'true', '[60,742][252,838]'), ('المكتبة: 3 أغنية وفيديو', '', 'false', '[236,947][660,985]'), ('تحديث المكتبة', '', 'true', '[60,918][236,1014]'), ('القوائم', '', 'false', '[60,1094][660,1135]'), ('مفيش قوائم لسه. قول: «اعمل قائمة حزين»', '', 'false', '[60,1143][660,1179]')]
-V1-refresh-node none
-V1-test-after-refresh-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-test-after-refresh bytes=89746
-V1-lib-AVC tail: 60: No such file or directory ;; 
-V1-lib-count 3 text=أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتب
-V1-ITEM5 library scanned >= 3 items => PASS :: library: scanned 3 text=أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتب
-V1-play-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-play-AVC tail: 30: No such file or directory ;; 
-V1-c-play-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-play bytes=89946
-V1-play-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-play-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-play-RES PLAY_ITEM False
-V1-mklist-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-mklist-AVC tail: 30: No such file or directory ;; 
-V1-c-mklist-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-mklist bytes=89946
-V1-mklist-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-mklist-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-mklist-RES CREATE_LIST False
-V1-addlist-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-addlist-AVC tail: 30: No such file or directory ;; 
-V1-c-addlist-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-addlist bytes=89946
-V1-addlist-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-addlist-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-addlist-RES ADD_TO_LIST False
-V1-playlist-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-playlist-AVC tail: 30: No such file or directory ;; 
-V1-c-playlist-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-playlist bytes=89946
-V1-playlist-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-playlist-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-playlist-RES PLAY_LIST False
-V1-pause-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-pause-AVC tail: 30: No such file or directory ;; 
-V1-c-pause-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-pause bytes=89946
-V1-pause-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-pause-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-pause-RES PAUSE False
-V1-resume-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-resume-AVC tail: 30: No such file or directory ;; 
-V1-c-resume-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-resume bytes=90019
-V1-resume-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-resume-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
-V1-resume-RES RESUME False
-V1-close-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
-V1-close-AVC tail: 30: No such file or directory ;; 
-V1-c-close-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
-SHOT V1-c-close bytes=90019
-V1-close-top topResumedActivity=ActivityRecord{91de711 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
-V1-ITEM6 voice commands offline => FAIL :: PLAY_ITEM=False; CREATE_LIST=False; ADD_TO_LIST=False; PLAY_LIST=False; PAUSE=False; RESUME=False; CLOSE=False
-V1-cmd-detail [('PLAY_ITEM', False, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغا'), ('CREATE_LIST', False, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغا'), ('ADD_TO_LIST', False, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغا'), ('PLAY_LIST', False, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغا'), ('PAUSE', False, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغا'), ('RESUME', False, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغا'), ('CLOSE', False, 'topResum
-V1-final-AVC tail: 120: No such file or directory ;; 
-V1-end-CRASH NO
-V1-done
+V2-grant com.mediavoice.cmds RECORD_AUDIO 
+V2-grant com.mediavoice.cmds READ_MEDIA_AUDIO 
+V2-grant com.mediavoice.cmds READ_MEDIA_VIDEO 
+V2-grant com.mediavoice.cmds POST_NOTIFICATIONS 
+V2-grant com.mediavoice.cmds.test RECORD_AUDIO 
+V2-grant com.mediavoice.cmds.test READ_MEDIA_AUDIO 
+V2-grant com.mediavoice.cmds.test READ_MEDIA_VIDEO 
+V2-grant com.mediavoice.cmds.test POST_NOTIFICATIONS 
+V2-ITEM1 install main + test and grant permissions => PASS :: main=versionCode=1 test=versionCode=1
+V2-airplane 1 ;; Active default network: 100 ;   NetworkAgentInfo{network{100}  handle{432902426637}  ni{Ethernet CONNECTED extra: 6a:57:0c:20:a9:61} Score(-2147483648 ; KeepConnected : 0 ; Policies : EVER_VALIDATED_N
+V2-ITEM2 airplane mode on => PASS :: airplane_mode_on=1
+V2-aapt /bin/sh: 1: aapt: not found ;; 
+V2-requested requested permissions: ;;       android.permission.RECORD_AUDIO ;;       android.permission.FOREGROUND_SERVICE ;;       android.permission.FOREGROUND_SERVICE_MICROPHONE ;;       android.permission.POST_NOTIFICATIONS ;;       android.permission.READ_MEDIA_AUDIO ;;       android.permission.READ_MEDIA_VIDEO ;;       android.permission.VIBRATE ;;     install permissions:
+V2-ITEM3 main apk declares no INTERNET => PASS :: requested=requested permissions:       android.permission.RECORD_AUDIO       android.permission.FOREGROUND_SERVICE       android.permission.FOREGROUND_SERVICE_MICROPHONE       android.permission.POST_NOTIFICATIONS       android.pe
+V2-push test-song-one.mp3 test-song-one.mp3: 1 file pushed, 0 skipped. 162.4 MB/s (16553 bytes in 0.000s)
+V2-push test-song-two.mp3 test-song-two.mp3: 1 file pushed, 0 skipped. 166.7 MB/s (16553 bytes in 0.000s)
+V2-push test-video-one.mp4 test-video-one.mp4: 1 file pushed, 0 skipped. 222.1 MB/s (30376 bytes in 0.000s)
+V2-media-ls total 72 ; -rw-rw---- 1 u0_a73 media_rw 16553 2026-12-22 22:48 test-song-one.mp3 ; -rw-rw---- 1 u0_a73 media_rw 16553 2026-12-22 22:48 test-song-two.mp3 ; -rw-rw---- 1 u0_a73 media_rw 30376 2026-12-22 22:48 test-video-one.mp4 ; 
+V2-main-act com.mediavoice.cmds/.MainActivity
+V2-main-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+SHOT V2-main bytes=89991
+V2-main-NODES [('أوامر الميديا', '', 'false', '[32,80][688,140]'), ('محرك الصوت مش موجود على الجهاز', '', 'false', '[32,160][688,212]'), ('', 'المايك', 'true', '[256,285][464,493]'), ('لقيت 3 أغنية وفيديو في مكتبتك.', '', 'false', '[32,513][688,556]'), ('بيشتغل دلوقتي', '', 'false', '[60,612][660,648]'), ('مفيش حاجة شغالة', '', 'false', '[60,652][660,698]'), ('وقف / كمّل', '', 'true', '[468,742][660,838]'), ('اللي بعده', '', 'true', '[264,742][456,838]'), ('اللي قبله', '', 'true', '[60,742][252,838]'), ('المكتبة: 3 أغنية وفيديو', '', 'false', '[236,947][660,985]'), ('تحديث المكتبة', '', 'true', '[60,918][236,1014]'), ('القوائم', '', 'false', '[60,1094][660,1135]'), ('مفيش قوائم لسه. قول: «اعمل قائمة حزين»', '', 'false', '[60,1143][660,1179]')]
+V2-main-AVC --------- beginning of main ;; 12-22 22:50:06.010  2296  2296 I AVC     : core: ready ;; 12-22 22:50:06.019  2296  2317 I AVC     : library: scanned 3 items ;; 
+V2-main-arabic-msg []
+V2-ITEM4 main app auto-listens (بسمع…) offline => FAIL :: top=topResumedActivity=ActivityRecord{a7f1fab u0 com.mediavoice.cmds/.MainActivity} t8} text=أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش ق
+V2-test-act com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity
+V2-test-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+SHOT V2-test bytes=89991
+V2-test-NODES [('أوامر الميديا', '', 'false', '[32,80][688,140]'), ('محرك الصوت مش موجود على الجهاز', '', 'false', '[32,160][688,212]'), ('', 'المايك', 'true', '[256,285][464,493]'), ('لقيت 3 أغنية وفيديو في مكتبتك.', '', 'false', '[32,513][688,556]'), ('بيشتغل دلوقتي', '', 'false', '[60,612][660,648]'), ('مفيش حاجة شغالة', '', 'false', '[60,652][660,698]'), ('وقف / كمّل', '', 'true', '[468,742][660,838]'), ('اللي بعده', '', 'true', '[264,742][456,838]'), ('اللي قبله', '', 'true', '[60,742][252,838]'), ('المكتبة: 3 أغنية وفيديو', '', 'false', '[236,947][660,985]'), ('تحديث المكتبة', '', 'true', '[60,918][236,1014]'), ('القوائم', '', 'false', '[60,1094][660,1135]'), ('مفيش قوائم لسه. قول: «اعمل قائمة حزين»', '', 'false', '[60,1143][660,1179]')]
+V2-refresh-node none
+V2-test-after-refresh-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+SHOT V2-test-after-refresh bytes=89991
+V2-lib-AVC --------- beginning of main ;; 12-22 22:50:14.851  2519  2519 I AVC     : core: ready ;; 12-22 22:50:14.862  2519  2542 I AVC     : library: scanned 3 items ;; 
+V2-lib-count 3 text=أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتب
+V2-ITEM5 library scanned >= 3 items => PASS :: library: scanned 3 text=أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتب
+V2-engine package:com.mediavoice.cmds.test ; package:com.mediavoice.cmds ; 
+V2-engine-svc null
+V2-engine-svc2 
+V2-tts No services found ; 
+V2-mic-node '[256,285][464,493]'
+TAP V2-mic-tap 360,389
+V2-after-mic-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+SHOT V2-after-mic bytes=89991
+V2-mic-AVC 
+V2-after-mic-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+V2-play-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-play-AVC --------- beginning of main ;; 12-22 22:50:34.879  2519  2519 I AVC     : match: query="test song one" best=test-song-one score=0.85 ;; 12-22 22:50:34.879  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:50:34.894  2519  2519 I AVC     : cmd: "شغل test song one" -> PLAY_ITEM item="test song one" | reply: بشغّل: test-song-one ;; 12-22 22:50:34.895  2519  2519 I AVC     : test: text="شغل test song one" reply="بشغّل: test-song-one" ;; 12-22 22:50:36.963  2519  2519 I AVC     : player: track finished ;; 12-22 22:50:36.966  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:50:39.036  2519  2519 I AVC     : player: track finished ;; 12-22 22:50:39.039  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:50:41.108  2519  2519 I AVC     : player: track finished ;; 12-22 22:50:41.111  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+V2-play-grep 12-22 22:50:34.879  2519  2519 I AVC     : match: query="test song one" best=test-song-one score=0.85 ;; 12-22 22:50:34.879  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:50:34.894  2519  2519 I AVC     : cmd: "شغل test song one" -> PLAY_ITEM item="test song one" | reply: بشغّل: test-song-one ;; 12-22 22:50:34.895  2519  2519 I AVC     : test: text="شغل test song one" reply="بشغّل: test-song-one" ;; 12-22 22:50:36.963  2519  2519 I AVC     : player: track finished ;; 12-22 22:50:36.966  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:50:39.036  2519  2519 I AVC     : player: track finished ;; 12-22 22:50:39.039  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:50:41.108  2519  2519 I AVC     : player: track finished ;; 12-22 22:50:41.111  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-play
+V2-c-play-TEXT 
+SHOT V2-c-play bytes=88360
+V2-play-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-play-text 
+V2-play-RES PLAY_ITEM True
+V2-mklist-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-mklist-AVC --------- beginning of main ;; 12-22 22:51:33.069  2519  2519 I AVC     : cmd: "اعمل قائمة رايقة" -> NEW_LIST list="رايقه" | reply: عملت قائمة «رايقه». ;; 12-22 22:51:33.069  2519  2519 I AVC     : test: text="اعمل قائمة رايقة" reply="عملت قائمة «رايقه»." ;; 12-22 22:51:35.050  2519  2519 I AVC     : player: track finished ;; 12-22 22:51:35.053  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:51:37.124  2519  2519 I AVC     : player: track finished ;; 12-22 22:51:37.127  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:51:39.196  2519  2519 I AVC     : player: track finished ;; 12-22 22:51:39.199  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+V2-mklist-grep 12-22 22:51:33.069  2519  2519 I AVC     : cmd: "اعمل قائمة رايقة" -> NEW_LIST list="رايقه" | reply: عملت قائمة «رايقه». ;; 12-22 22:51:33.069  2519  2519 I AVC     : test: text="اعمل قائمة رايقة" reply="عملت قائمة «رايقه»." ;; 12-22 22:51:35.050  2519  2519 I AVC     : player: track finished ;; 12-22 22:51:35.053  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:51:37.124  2519  2519 I AVC     : player: track finished ;; 12-22 22:51:37.127  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:51:39.196  2519  2519 I AVC     : player: track finished ;; 12-22 22:51:39.199  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-mklist
+V2-c-mklist-TEXT 
+SHOT V2-c-mklist bytes=83077
+V2-mklist-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-mklist-text 
+V2-mklist-raw-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-mklist-raw-AVC --------- beginning of main ;; 12-22 22:52:30.693  2519  2519 I AVC     : cmd: "اعمل قائمة رايقة" -> NEW_LIST list="رايقه" | reply: قائمة «رايقه» موجودة أصلاً. ;; 12-22 22:52:30.693  2519  2519 I AVC     : test: text="اعمل قائمة رايقة" reply="قائمة «رايقه» موجودة أصلاً." ;; 12-22 22:52:31.004  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:31.007  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:52:33.077  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:33.080  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:52:35.148  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:35.151  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:52:37.221  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:37.224  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+V2-mklist-raw-grep 12-22 22:52:30.693  2519  2519 I AVC     : cmd: "اعمل قائمة رايقة" -> NEW_LIST list="رايقه" | reply: قائمة «رايقه» موجودة أصلاً. ;; 12-22 22:52:30.693  2519  2519 I AVC     : test: text="اعمل قائمة رايقة" reply="قائمة «رايقه» موجودة أصلاً." ;; 12-22 22:52:31.004  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:31.007  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:52:33.077  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:33.080  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:52:35.148  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:35.151  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:52:37.221  2519  2519 I AVC     : player: track finished ;; 12-22 22:52:37.224  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-mklist-raw
+V2-c-mklist-raw-TEXT 
+V2-mklist-retry CREATE_LIST False text=
+V2-mklist-RES CREATE_LIST False
+V2-addlist-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-addlist-AVC --------- beginning of main ;; 12-22 22:53:28.732  2519  2519 I AVC     : match: query="test song two" best=test-song-two score=0.85 ;; 12-22 22:53:28.733  2519  2519 I AVC     : cmd: "انقل test song two لقائمة رايقة" -> MOVE_TO_LIST item="test song two" list="رايقه" | reply: نقلت «test-song-two» لقائمة «رايقه». ;; 12-22 22:53:28.733  2519  2519 I AVC     : test: text="انقل test song two لقائمة رايقة" reply="نقلت «test-song-two» لقائمة «رايقه»." ;; 12-22 22:53:29.092  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:29.095  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:53:31.164  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:31.167  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:53:33.236  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:33.239  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:53:35.309  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:35.312  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+V2-addlist-grep 12-22 22:53:28.732  2519  2519 I AVC     : match: query="test song two" best=test-song-two score=0.85 ;; 12-22 22:53:28.733  2519  2519 I AVC     : cmd: "انقل test song two لقائمة رايقة" -> MOVE_TO_LIST item="test song two" list="رايقه" | reply: نقلت «test-song-two» لقائمة «رايقه». ;; 12-22 22:53:28.733  2519  2519 I AVC     : test: text="انقل test song two لقائمة رايقة" reply="نقلت «test-song-two» لقائمة «رايقه»." ;; 12-22 22:53:29.092  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:29.095  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:53:31.164  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:31.167  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:53:33.236  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:33.239  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:53:35.309  2519  2519 I AVC     : player: track finished ;; 12-22 22:53:35.312  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-addlist
+V2-c-addlist-TEXT 
+SHOT V2-c-addlist bytes=82727
+V2-addlist-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-addlist-text 
+V2-addlist-raw-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-addlist-raw-AVC --------- beginning of main ;; 12-22 22:54:27.095  2519  2519 I AVC     : match: query="test song two" best=test-song-two score=0.85 ;; 12-22 22:54:27.096  2519  2519 I AVC     : cmd: "انقل test song two لقائمة رايقة" -> MOVE_TO_LIST item="test song two" list="رايقه" | reply: نقلت «test-song-two» لقائمة «رايقه». ;; 12-22 22:54:27.096  2519  2519 I AVC     : test: text="انقل test song two لقائمة رايقة" reply="نقلت «test-song-two» لقائمة «رايقه»." ;; 12-22 22:54:27.161  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:27.165  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:54:29.233  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:29.237  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:54:31.306  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:31.309  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:54:33.426  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:33.429  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+V2-addlist-raw-grep 12-22 22:54:27.095  2519  2519 I AVC     : match: query="test song two" best=test-song-two score=0.85 ;; 12-22 22:54:27.096  2519  2519 I AVC     : cmd: "انقل test song two لقائمة رايقة" -> MOVE_TO_LIST item="test song two" list="رايقه" | reply: نقلت «test-song-two» لقائمة «رايقه». ;; 12-22 22:54:27.096  2519  2519 I AVC     : test: text="انقل test song two لقائمة رايقة" reply="نقلت «test-song-two» لقائمة «رايقه»." ;; 12-22 22:54:27.161  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:27.165  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:54:29.233  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:29.237  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:54:31.306  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:31.309  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 22:54:33.426  2519  2519 I AVC     : player: track finished ;; 12-22 22:54:33.429  2519  2519 I AVC     : player: open "test-song-one" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-addlist-raw
+V2-c-addlist-raw-TEXT 
+V2-addlist-retry ADD_TO_LIST False text=
+V2-addlist-RES ADD_TO_LIST False
+V2-playlist-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-playlist-AVC --------- beginning of main ;; 12-22 22:55:25.222  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:55:25.231  2519  2519 I AVC     : cmd: "شغل قائمة رايقة" -> PLAY_LIST list="رايقه" | reply: بشغّل قائمة «رايقه» (1 عنصر). ;; 12-22 22:55:25.231  2519  2519 I AVC     : test: text="شغل قائمة رايقة" reply="بشغّل قائمة «رايقه» (1 عنصر)." ;; 12-22 22:55:27.281  2519  2519 I AVC     : player: track finished ;; 12-22 22:55:27.284  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:55:29.351  2519  2519 I AVC     : player: track finished ;; 12-22 22:55:29.354  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:55:31.423  2519  2519 I AVC     : player: track finished ;; 12-22 22:55:31.426  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 
+V2-playlist-grep 12-22 22:55:25.222  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:55:25.231  2519  2519 I AVC     : cmd: "شغل قائمة رايقة" -> PLAY_LIST list="رايقه" | reply: بشغّل قائمة «رايقه» (1 عنصر). ;; 12-22 22:55:25.231  2519  2519 I AVC     : test: text="شغل قائمة رايقة" reply="بشغّل قائمة «رايقه» (1 عنصر)." ;; 12-22 22:55:27.281  2519  2519 I AVC     : player: track finished ;; 12-22 22:55:27.284  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:55:29.351  2519  2519 I AVC     : player: track finished ;; 12-22 22:55:29.354  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:55:31.423  2519  2519 I AVC     : player: track finished ;; 12-22 22:55:31.426  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-playlist
+V2-c-playlist-TEXT 
+SHOT V2-c-playlist bytes=83833
+V2-playlist-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-playlist-text 
+V2-playlist-RES PLAY_LIST True
+V2-pause-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-pause-AVC --------- beginning of main ;; 12-22 22:56:23.286  2519  2519 I AVC     : cmd: "وقف" -> PAUSE | reply: وقفت التشغيل. ;; 12-22 22:56:23.287  2519  2519 I AVC     : test: text="وقف" reply="وقفت التشغيل." ;; 
+V2-pause-grep 12-22 22:56:23.286  2519  2519 I AVC     : cmd: "وقف" -> PAUSE | reply: وقفت التشغيل. ;; 12-22 22:56:23.287  2519  2519 I AVC     : test: text="وقف" reply="وقفت التشغيل." ;; 
+V2-c-pause-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | test-song-two | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | رايقه  (1)
+SHOT V2-c-pause bytes=83832
+V2-pause-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-pause-text أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | test-song-two | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | رايقه  (
+V2-pause-RES PAUSE True
+V2-resume-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-resume-AVC --------- beginning of main ;; 12-22 22:56:33.529  2519  2519 I AVC     : cmd: "كمّل" -> RESUME | reply: كمّلت التشغيل. ;; 12-22 22:56:33.530  2519  2519 I AVC     : test: text="كمّل" reply="كمّلت التشغيل." ;; 12-22 22:56:35.500  2519  2519 I AVC     : player: track finished ;; 12-22 22:56:35.503  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:56:37.572  2519  2519 I AVC     : player: track finished ;; 12-22 22:56:37.575  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:56:39.624  2519  2519 I AVC     : player: track finished ;; 12-22 22:56:39.627  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 
+V2-resume-grep 12-22 22:56:33.529  2519  2519 I AVC     : cmd: "كمّل" -> RESUME | reply: كمّلت التشغيل. ;; 12-22 22:56:33.530  2519  2519 I AVC     : test: text="كمّل" reply="كمّلت التشغيل." ;; 12-22 22:56:35.500  2519  2519 I AVC     : player: track finished ;; 12-22 22:56:35.503  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:56:37.572  2519  2519 I AVC     : player: track finished ;; 12-22 22:56:37.575  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 12-22 22:56:39.624  2519  2519 I AVC     : player: track finished ;; 12-22 22:56:39.627  2519  2519 I AVC     : player: open "test-song-two" video=false at 0ms ;; 
+UI DUMP FAIL V2-c-resume
+V2-c-resume-TEXT 
+SHOT V2-c-resume bytes=83501
+V2-resume-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-resume-text 
+V2-resume-RES RESUME True
+V2-close-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V2-close-AVC --------- beginning of main ;; 12-22 22:57:31.492  2519  2519 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 22:57:31.492  2519  2519 I AVC     : test: text="قفل" reply="تمام، هقفل." ;; 
+V2-close-grep 12-22 22:57:31.492  2519  2519 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 22:57:31.492  2519  2519 I AVC     : test: text="قفل" reply="تمام، هقفل." ;; 
+V2-c-close-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | test-song-two | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | رايقه  (1)
+SHOT V2-c-close bytes=83501
+V2-close-top topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}
+V2-ITEM6 voice commands offline => FAIL :: PLAY_ITEM=True; CREATE_LIST=False; ADD_TO_LIST=False; PLAY_LIST=True; PAUSE=True; RESUME=True; CLOSE=False
+V2-cmd-detail [('PLAY_ITEM', True, ''), ('CREATE_LIST', False, ''), ('ADD_TO_LIST', False, ''), ('PLAY_LIST', True, ''), ('PAUSE', True, 'أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | test-song-two'), ('RESUME', True, ''), ('CLOSE', False, 'topResumedActivity=ActivityRecord{1a39c43 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t9}')]
+V2-final-AVC --------- beginning of main ;; 12-22 22:57:31.492  2519  2519 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 22:57:31.492  2519  2519 I AVC     : test: text="قفل" reply="تمام، هقفل." ;; 
+V2-end-CRASH NO
+V2-done
 ########## DONE ##########
