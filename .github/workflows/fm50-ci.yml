@@ -65,8 +65,8 @@ jobs:
           for i in $ids; do sudo docker rmi -f "$i" 2>&1 | tail -2; done
           sudo docker system prune -af 2>&1 | tail -2
           ok=0
-          combos1="redroid/redroid:13.0.0-240527|guest redroid/redroid:13.0.0_64only|guest redroid/redroid:12.0.0_64only|guest redroid/redroid:13.0.0-240527|plain redroid/redroid:14.0.0_64only|guest redroid/redroid:11.0.0-latest|guest"
-          combos2="redroid/redroid:13.0.0-240527|guest redroid/redroid:13.0.0_64only|guest redroid/redroid:12.0.0_64only|guest"
+          combos1="redroid/redroid:13.0.0_64only-240527|guest redroid/redroid:13.0.0-240527|guest redroid/redroid:12.0.0_64only-240527|guest redroid/redroid:14.0.0_64only-240527|guest redroid/redroid:13.0.0-240527|plain redroid/redroid:11.0.0-240527|guest"
+          combos2="redroid/redroid:13.0.0_64only-240527|guest redroid/redroid:12.0.0_64only-240527|guest redroid/redroid:13.0.0-240527|guest"
           for pass in 1 2; do
             if [ "$ok" = "1" ]; then break; fi
             if [ "$pass" = "1" ]; then combos="$combos1"; tries=10; else combos="$combos2"; tries=10; fi
