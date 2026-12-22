@@ -3614,6 +3614,159 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v32b_phase(tag="T"):
+    """v32b: control test. Does this emulator kill background processes at all? am kill-all and am kill from the shell, then the app's own stop in the same session, with the process bucket states."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
+    APPS = [("com.android.settings", "com.android.settings/.Settings"),
+            ("com.android.contacts", "com.android.contacts/.activities.PeopleActivity"),
+            ("com.android.calendar", "com.android.calendar/.AllInOneActivity"),
+            ("com.android.gallery3d", "com.android.gallery3d/.app.GalleryActivity"),
+            ("com.android.deskclock", "com.android.deskclock/.DeskClock"),
+            ("com.android.documentsui", "com.android.documentsui/.files.FilesActivity")]
+    log(tag + "-start")
+
+    def btn(r, cands, label):
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t and t in cands:
+                return (c, t)
+        return None
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def diff(b, a, label):
+        gone = [x for x in b if x not in set(a)]
+        log(tag + "-DIFF-" + label + " " + " ".join(gone)[:800])
+        log(tag + "-DIFF-COUNT-" + label + " %d" % len(gone))
+        return gone
+
+    def alive(pat="settings|contacts|calendar|gallery|deskclock|documentsui"):
+        return shell("ps -A -o NAME | grep -E '%s' | sort -u | tr '\n' ' '" % pat).strip()[:300]
+
+    def buckets():
+        out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
+        keep = []
+        cur = ""
+        for l in out.splitlines():
+            s = l.strip()
+            if s.startswith("ProcessRecord"):
+                cur = s[:110]
+            elif ("curAdj" in s or "setAdj" in s) and cur:
+                if any(p in cur for p in ("settings", "contacts", "calendar", "gallery", "deskclock", "documentsui", "quicksearchbox")):
+                    keep.append(cur + " :: " + s[:80])
+        for k in keep[:20]:
+            log(tag + "-BUCKET " + k[:200])
+        log(tag + "-BUCKET-LINES %d" % len(keep))
+
+    def home_clean():
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+
+    def launch():
+        for p, comp in APPS:
+            shell("am start -W -n %s" % comp)
+            time.sleep(3)
+        home_clean()
+        time.sleep(2)
+
+    def app_stop():
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-s")
+        rs = dump(tag + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-t")
+        r = dump(tag + "-tasks")
+        f = None
+        for k in range(8):
+            r = dump(tag + "-tasks%d" % k)
+            f = find(r, FSROW)
+            if f:
+                break
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        if not f:
+            log(tag + "-app-NOROW")
+            return
+        tap(f[0][0], f[0][1], tag + "-app-tap")
+        time.sleep(4)
+        rf = dump(tag + "-app-dlg")
+        log(tag + "-app-dlg-TEXT " + (top_text(rf) or "")[:700])
+        c = btn(rf, CONFIRM, "app-confirm")
+        log(tag + "-app-confirm " + (str(c) if c else "none"))
+        if not c:
+            return
+        shell("logcat -c")
+        tap(c[0][0], c[0][1], tag + "-app-confirm-tap")
+        time.sleep(20)
+        log(tag + "-app-result-TEXT " + (top_text(dump(tag + "-app-result")) or "")[:500])
+        shot(tag + "-app-result")
+        log(tag + "-app-LOG " + shell("logcat -d -v time | grep -iE 'force stop via system|OomAdjuster' | tail -6").replace("\n", " || ")[:600])
+        shell("input keyevent 4")
+        time.sleep(2)
+        home_clean()
+
+    # install v32 fresh
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+
+    # A) am kill-all, the shell's own background kill
+    launch()
+    b0 = psnap("b0")
+    log(tag + "-before-killall " + alive())
+    buckets()
+    log(tag + "-killall " + shell("am kill-all").strip()[:120])
+    time.sleep(8)
+    a0 = psnap("a0")
+    diff(b0, a0, "killall")
+    log(tag + "-after-killall " + alive())
+    log(tag + "-A-DONE")
+
+    # B) am kill per package
+    launch()
+    b1 = psnap("b1")
+    log(tag + "-before-amkill " + alive())
+    for p, comp in APPS:
+        log(tag + "-amkill-%s %s" % (p, shell("am kill %s" % p).strip()[:80]))
+        time.sleep(1)
+    time.sleep(8)
+    a1 = psnap("a1")
+    diff(b1, a1, "amkill")
+    log(tag + "-after-amkill " + alive())
+    log(tag + "-B-DONE")
+
+    # C) the app's own stop in the same session
+    launch()
+    b2 = psnap("b2")
+    log(tag + "-before-app " + alive())
+    app_stop()
+    a2 = psnap("a2")
+    diff(b2, a2, "app")
+    log(tag + "-after-app " + alive())
+    log(tag + "-C-DONE")
+
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def v32_phase(tag="U"):
     """v32: the plain killBackgroundProcesses stop with no Shizuku and no UiStop, screen on then off, then the auto hook through a reinstall and a screen lock/unlock."""
     PKG = "com.oneuiport.launcher"
@@ -8348,6 +8501,7 @@ if ROUND:
     V31_ONLY = ROUND == "v31"
     V31B_ONLY = ROUND == "v31b"
     V32_ONLY = ROUND == "v32"
+    V32B_ONLY = ROUND == "v32b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -8371,6 +8525,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V32B_ONLY:
+    try:
+        v32b_phase("T")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V32B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V32_ONLY:
