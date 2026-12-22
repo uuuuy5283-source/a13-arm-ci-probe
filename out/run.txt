@@ -32,121 +32,121 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v63n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T5-start
-T5-decrypt-old 
-T5-old-install Performing Streamed Install
+MODE round=v64m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+T6-start
+T6-decrypt-old 
+T6-old-install Performing Streamed Install
 Success
-T5-old-ver     versionCode=1000100114 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 20:21:36 ; 
-T5-new-install Performing Streamed Install
+T6-old-ver     versionCode=1000100115 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 20:44:59 ; 
+T6-new-install Performing Streamed Install
 Success
-T5-new-ver     versionCode=1000100115 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 20:21:36 ; 
-T5-new-sig signatures=PackageSignatures{3be161a version:3, signatures:[41882e26], 
+T6-new-ver     versionCode=1000100116 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 20:44:59 ; 
+T6-new-sig signatures=PackageSignatures{641c602 version:3, signatures:[41882e26], 
 
-T5-ITEM1 update to 1000100115 => PASS :: ver=versionCode=1000100115
+T6-ITEM1 update to 1000100116 => PASS :: ver=versionCode=1000100116
 Failed to write while dumping service package: Broken pipe
-T5-push1 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 0.0 MB/s (332 bytes in 0.010s)
-T5-push2 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 4.2 MB/s (332 bytes in 0.000s)
-T5-ls1 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 20:21 /sdcard/Download/talabati.json ; 
-T5-ls2 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 20:21 /sdcard/Download/Instinct/talabati.json ; 
-T5-verify-scan 12-22 20:21:47.041 E/StorageManager( 1241): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:21:47.041 W/MediaProvider( 1241): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:21:47.041 W/MediaProvider( 1241): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:21:47.042 E/StorageManager( 1241): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:21:47.042 W/MediaProvider( 1241): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:21:47.042 W/MediaProvider( 1241): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:21:47.060 E/StorageManager( 1241): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:21:47.060 W/MediaProvider( 1241): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:21:47.060 W/MediaProvider( 1241): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12
-T5-verify-count 2
-T5-a11y-svc 3
-TAP T5-a-compat-tap 582,747
-T5-a-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T5-a-row-node none
-T5-a-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T5-a-tools-top topResumedActivity=ActivityRecord{61c034c u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T5-a-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T5-a-tal-tap 360,185
-T5-a-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:22:18
-SHOT T5-a-talabati bytes=26621
-T5-a-tal-top topResumedActivity=ActivityRecord{61c034c u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T5-a-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:22:18', '', 'false', '[32,272][688,310]')]
-T5-pick-visible True text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:22:18
-T5-ITEM2 pick button on the talabati screen => PASS :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:22:18
-T5-pick-node ('اختار ملف TALABATI.JSON', '', '[32,176][688,272]', 'hops=0')
-TAP T5-pick-tap 360,224
-T5-picker-top topResumedActivity=ActivityRecord{d383644 u0 com.android.documentsui/.picker.PickActivity} t8}
-T5-picker-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items
-SHOT T5-picker bytes=33597
-T5-picker-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]')]
-T5-ITEM3 picker opened => PASS :: top=topResumedActivity=ActivityRecord{d383644 u0 com.android.documentsui/.picker.PickActivity} t8}
-T5-roots-node ('', 'Show roots', '[0,48][112,144]', 'hops=0')
-TAP T5-roots-tap 56,96
-T5-picker-roots-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items | Open from | Recent | Documents | Downloads | redroid13_arm64
-T5-picker-roots-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]'), ('Open from', '', 'false', '[32,63][260,128]'), ('', '', 'true', '[0,160][560,272]'), ('Recent', '', 'false', '[128,197][544,235]'), ('', '', 'true', '[0,272][560,384]'), ('Documents', '', 'false', '[128,309][544,347]'), ('', '', 'true', '[0,384][560,496]'), ('Downloads', '', 'false', '[128,421][544,459]'), ('', '', 'true', '[0,546][560,658]'), ('redroid13_arm64', '', 'false', '[128,583][544,621]')]
-T5-dl-node ('Downloads', '', '[128,421][544,459]', 'hops=2')
-TAP T5-dl-tap 280,440
-T5-picker-dl-TEXT Downloads | Images | Audio | Videos | Documents | Files in Downloads | List view | Show roots | Downloads | Search | More options | Instinct | Preview the file talabati.json | talabati.json | 332 B | 8:21 PM
-SHOT T5-picker-dl bytes=47737
-T5-picker-dl-NODES [('Downloads', '', 'false', '[0,144][219,240]'), ('Images', '', 'true', '[48,240][244,336]'), ('Audio', '', 'true', '[260,240][438,336]'), ('Videos', '', 'true', '[454,240][644,336]'), ('Documents', '', 'true', '[660,240][720,336]'), ('Files in Downloads', '', 'false', '[48,336][576,456]'), ('', 'List view', 'true', '[576,348][672,444]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Downloads', '', 'false', '[144,69][344,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('', '', 'true', '[48,464][352,560]'), ('Instinct', '', 'false', '[142,493][234,531]'), ('', '', 'true', '[48,576][352,983]'), ('', 'Preview the file', 'true', '[256,576][352,672]'), ('talabati.json', '', 'false', '[148,896][300,934]'), ('332 B', '', 'false', '[148,934][208,967]'), ('8:21 PM', '', 'false', '[216,934][304,967]')]
-T5-picker-dl-has-file True
-T5-file-node ('talabati.json', '[148,896][300,934]', 'hops=5')
-TAP T5-file-tap 200,779
-T5-after-pick-top topResumedActivity=ActivityRecord{61c034c u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T5-after-pick-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:22:18
-SHOT T5-after-pick bytes=27045
-T5-after-pick-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:22:18', '', 'false', '[32,272][688,310]')]
-T5-rows-has [('T1', False), ('T2', False), ('T3', False), ('S1', False), ('S2', False), ('S3', False), ('REFRESH', True), ('LASTREAD', True)]
-T5-ITEM5 three rows after picking => FAIL :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:22:18
-T5-loaded-line 12-22 20:21:58.061 I/OneUI   ( 2222): talabati: row added ;; 12-22 20:22:18.826 W/OneUI   ( 2222): talabati: read failed ;; 12-22 20:22:18.826 W/OneUI   ( 2222): 	at com.almaham.app.Talabati.read(Unknown Source:7) ;; 12-22 20:22:18.826 W/OneUI   ( 2222): 	at com.almaham.app.Talabati.render(Unknown Source:0) ;; 12-22 20:22:18.826 W/OneUI   ( 2222): 	at com.almaham.app.Talabati.open(Unknown Source:114) ;; 12-22 20:22:18.826 W/OneUI   ( 2222): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 20:22:18.831 I/OneUI   ( 2222): talabati: loaded 3 items from null ;; 12-22 20:23:10.750 D/PickerActionHandler( 1262): onFinished() [content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json] ;; 
-T5-talabati-all 12-22 20:21:58.061 I/OneUI   ( 2222): talabati: row added ;; 12-22 20:22:18.826 W/OneUI   ( 2222): talabati: read failed ;; 12-22 20:22:18.831 I/OneUI   ( 2222): talabati: loaded 3 items from null ;; 
-T5-refresh-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T5-refresh-tap 360,128
-T5-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:23:27
-SHOT T5-after-refresh bytes=27074
-T5-refresh-before ' آخر قراءة: 20:22:18'
-T5-refresh-after ' آخر قراءة: 20:23:27'
-T5-refresh-rows False
-T5-ITEM7 refresh keeps rows => FAIL :: after=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:23:27
-T5-p-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T5-p-row-node none
-T5-p-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T5-p-tools-top topResumedActivity=ActivityRecord{e7b09d8 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T5-p-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T5-p-tal-tap 360,185
-T5-p-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:23:58
-SHOT T5-p-talabati bytes=27293
-T5-p-tal-top topResumedActivity=ActivityRecord{e7b09d8 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T5-p-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:23:58', '', 'false', '[32,272][688,310]')]
-T5-persist-rows-before-refresh False
-T5-refresh-p-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T5-refresh-p-tap 360,128
-T5-persist-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:24:11
-SHOT T5-persist-after-refresh bytes=26504
-T5-ITEM8 rows survive a restart without picking again => FAIL :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:24:11
-T5-openchat-node none
-T5-after-openchat-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:24:11
-SHOT T5-after-openchat bytes=26504
-T5-openchat-top topResumedActivity=ActivityRecord{e7b09d8 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T5-openchat-nochat False
-T5-ITEM9 open chat row => FAIL :: top=topResumedActivity=ActivityRecord{e7b09d8 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9} changed=False msg=False text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:24:11
-T5-bad-pushed this is not json at all
+T6-push1 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 3.5 MB/s (332 bytes in 0.000s)
+T6-push2 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 3.9 MB/s (332 bytes in 0.000s)
+T6-ls1 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 20:45 /sdcard/Download/talabati.json ; 
+T6-ls2 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 20:45 /sdcard/Download/Instinct/talabati.json ; 
+T6-verify-scan 12-22 20:45:06.913 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:45:06.913 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:06.913 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:06.914 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:45:06.914 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:06.914 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:07.091 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:45:07.092 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:45:07.092 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12
+T6-verify-count 2
+T6-a11y-svc 3
+TAP T6-a-compat-tap 582,747
+T6-a-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
+T6-a-row-node none
+T6-a-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
+T6-a-tools-top topResumedActivity=ActivityRecord{c6c111b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+T6-a-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
+TAP T6-a-tal-tap 360,185
+T6-a-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
+SHOT T6-a-talabati bytes=27335
+T6-a-tal-top topResumedActivity=ActivityRecord{c6c111b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+T6-a-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:45:35', '', 'false', '[32,272][688,310]')]
+T6-pick-visible True text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
+T6-ITEM2 pick button on the talabati screen => PASS :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
+T6-pick-node ('اختار ملف TALABATI.JSON', '', '[32,176][688,272]', 'hops=0')
+TAP T6-pick-tap 360,224
+T6-picker-top topResumedActivity=ActivityRecord{36fa97a u0 com.android.documentsui/.picker.PickActivity} t8}
+T6-picker-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items
+SHOT T6-picker bytes=33868
+T6-picker-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]')]
+T6-ITEM3 picker opened => PASS :: top=topResumedActivity=ActivityRecord{36fa97a u0 com.android.documentsui/.picker.PickActivity} t8}
+T6-roots-node ('', 'Show roots', '[0,48][112,144]', 'hops=0')
+TAP T6-roots-tap 56,96
+T6-picker-roots-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items | Open from | Recent | Documents | Downloads | redroid13_arm64
+T6-picker-roots-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]'), ('Open from', '', 'false', '[32,63][260,128]'), ('', '', 'true', '[0,160][560,272]'), ('Recent', '', 'false', '[128,197][544,235]'), ('', '', 'true', '[0,272][560,384]'), ('Documents', '', 'false', '[128,309][544,347]'), ('', '', 'true', '[0,384][560,496]'), ('Downloads', '', 'false', '[128,421][544,459]'), ('', '', 'true', '[0,546][560,658]'), ('redroid13_arm64', '', 'false', '[128,583][544,621]')]
+T6-dl-node ('Downloads', '', '[128,421][544,459]', 'hops=2')
+TAP T6-dl-tap 280,440
+T6-picker-dl-TEXT Downloads | Images | Audio | Videos | Documents | Files in Downloads | List view | Show roots | Downloads | Search | More options | Instinct | Preview the file talabati.json | talabati.json | 332 B | 8:45 PM
+SHOT T6-picker-dl bytes=48195
+T6-picker-dl-NODES [('Downloads', '', 'false', '[0,144][219,240]'), ('Images', '', 'true', '[48,240][244,336]'), ('Audio', '', 'true', '[260,240][438,336]'), ('Videos', '', 'true', '[454,240][644,336]'), ('Documents', '', 'true', '[660,240][720,336]'), ('Files in Downloads', '', 'false', '[48,336][576,456]'), ('', 'List view', 'true', '[576,348][672,444]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Downloads', '', 'false', '[144,69][344,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('', '', 'true', '[48,464][352,560]'), ('Instinct', '', 'false', '[142,493][234,531]'), ('', '', 'true', '[48,576][352,983]'), ('', 'Preview the file', 'true', '[256,576][352,672]'), ('talabati.json', '', 'false', '[148,896][300,934]'), ('332 B', '', 'false', '[148,934][208,967]'), ('8:45 PM', '', 'false', '[216,934][304,967]')]
+T6-picker-dl-has-file True
+T6-file-node ('talabati.json', '[148,896][300,934]', 'hops=5')
+TAP T6-file-tap 200,779
+T6-after-pick-top topResumedActivity=ActivityRecord{c6c111b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+T6-after-pick-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
+SHOT T6-after-pick bytes=27386
+T6-after-pick-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:45:35', '', 'false', '[32,272][688,310]')]
+T6-rows-has [('T1', False), ('T2', False), ('T3', False), ('S1', False), ('S2', False), ('S3', False), ('REFRESH', True), ('LASTREAD', True)]
+T6-ITEM5 three rows after picking => FAIL :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
+T6-loaded-line 12-22 20:45:17.231 I/OneUI   ( 2171): talabati: row added ;; 12-22 20:45:35.120 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 12-22 20:46:18.364 D/PickerActionHandler( 1254): onFinished() [content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json] ;; 
+T6-talabati-all 12-22 20:45:17.231 I/OneUI   ( 2171): talabati: row added ;; 12-22 20:45:35.120 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 
+T6-refresh-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
+TAP T6-refresh-tap 360,128
+T6-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:46:32
+SHOT T6-after-refresh bytes=27427
+T6-refresh-before ' آخر قراءة: 20:45:35'
+T6-refresh-after ' آخر قراءة: 20:46:32'
+T6-refresh-rows False
+T6-ITEM7 refresh keeps rows => FAIL :: after=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:46:32
+T6-p-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
+T6-p-row-node none
+T6-p-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
+T6-p-tools-top topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
+T6-p-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
+TAP T6-p-tal-tap 360,185
+T6-p-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:02
+SHOT T6-p-talabati bytes=26582
+T6-p-tal-top topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
+T6-p-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:47:02', '', 'false', '[32,272][688,310]')]
+T6-persist-rows-before-refresh False
+T6-refresh-p-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
+TAP T6-refresh-p-tap 360,128
+T6-persist-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
+SHOT T6-persist-after-refresh bytes=26855
+T6-ITEM8 rows survive a restart without picking again => FAIL :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
+T6-openchat-node none
+T6-after-openchat-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
+SHOT T6-after-openchat bytes=26855
+T6-openchat-top topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
+T6-openchat-nochat False
+T6-ITEM9 open chat row => FAIL :: top=topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9} changed=False msg=False text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
+T6-bad-pushed this is not json at all
 نص عادي
-T5-bad-before-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T5-b-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-T5-b-row-node ('أدوات المهام', '', '[32,76][688,122]', 'hops=0')
-TAP T5-b-row-tap 360,99
-T5-b-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T5-b-tools-top topResumedActivity=ActivityRecord{9911818 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T5-b-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T5-b-tal-tap 360,185
-T5-b-talabati-TEXT تحديث | اختار ملف TALABATI.JSON
-SHOT T5-b-talabati bytes=23838
-T5-b-tal-top topResumedActivity=ActivityRecord{9911818 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T5-b-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]')]
-T5-refresh-bad-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T5-refresh-bad-tap 360,128
-T5-after-bad-refresh-TEXT تحديث | اختار ملف TALABATI.JSON
-SHOT T5-after-bad-refresh bytes=23838
-T5-bad-top topResumedActivity=ActivityRecord{9911818 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T5-bad-rows-still False
-T5-bad-lines 12-22 20:25:04.429 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.render(Unknown Source:0) ;; 12-22 20:25:04.429 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.open(Unknown Source:114) ;; 12-22 20:25:04.429 W/OneUI   ( 3044): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 20:25:04.430 W/OneUI   ( 3044): talabati: parse failed ;; 12-22 20:25:04.430 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 20:25:04.430 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.open(Unknown Source:114) ;; 12-22 20:25:04.430 W/OneUI   ( 3044): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 20:25:17.685 W/OneUI   ( 3044): talabati: read failed ;; 12-22 20:25:17.685 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.read(Unknown Source:7) ;; 12-22 20:25:17.685 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.render(Unknown Source:0) ;; 12-22 20:25:17.685 W/OneUI   ( 3044): 	at com.almaham.app.Talabati$Refresh.onClick(Unknown Source:6) ;; 12-22 20:25:17.690 W/OneUI   ( 3044): talabati: parse failed ;; 12-22 20:25:17.690 W/OneUI   ( 3044): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 20:25:17.690 W/OneUI   ( 3044): 	at com.almaham.app.Talabati$Refresh.onClick(Unknown Source:6) ;; 
-T5-ITEM10 bad json keeps the old rows => FAIL :: text=تحديث | اختار ملف TALABATI.JSON
-T5-restored {"updated":"2026-12-22T20:00:00","items"
-T5-verify-final 0
-T5-talabati-final 12-22 20:21:58.061 I/OneUI   ( 2222): talabati: row added ;; 12-22 20:22:18.826 W/OneUI   ( 2222): talabati: read failed ;; 12-22 20:22:18.831 I/OneUI   ( 2222): talabati: loaded 3 items from null ;; 12-22 20:23:27.085 W/OneUI   ( 2222): talabati: read failed ;; 12-22 20:23:27.086 I/OneUI   ( 2222): talabati: loaded 3 items from null ;; 12-22 20:23:46.290 I/OneUI   ( 3044): talabati: row added ;; 12-22 20:23:58.630 W/OneUI   ( 3044): talabati: read failed ;; 12-22 20:23:58.632 I/OneUI   ( 3044): talabati: loaded 3 items from null ;; 12-22 20:24:11.818 W/OneUI   ( 3044): talabati: read failed ;; 12-22 20:24:11.819 I/OneUI   ( 3044): talabati: loaded 3 items from null ;; 12-22 20:24:50.200 I/OneUI   ( 3044): talabati: row added ;; 12-22 20:25:04.429 W/OneUI   ( 3044): talabati: read failed ;; 12-22 20:25:04.430 W/OneUI   ( 3044): talabati: parse failed ;; 12-22 20:25:17.685 W/OneUI   ( 3044): talabati: read failed ;; 12-22 20:25:17.690 W/OneUI   ( 3044): talabati: parse failed ;; 
-T5-end-CRASH NO
-T5-done
+T6-bad-before-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
+T6-b-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+T6-b-row-node ('أدوات المهام', '', '[32,76][688,122]', 'hops=0')
+TAP T6-b-row-tap 360,99
+T6-b-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
+T6-b-tools-top topResumedActivity=ActivityRecord{6de9ce5 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
+T6-b-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
+TAP T6-b-tal-tap 360,185
+T6-b-talabati-TEXT تحديث | اختار ملف TALABATI.JSON
+SHOT T6-b-talabati bytes=23344
+T6-b-tal-top topResumedActivity=ActivityRecord{6de9ce5 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
+T6-b-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]')]
+T6-refresh-bad-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
+TAP T6-refresh-bad-tap 360,128
+T6-after-bad-refresh-TEXT تحديث | اختار ملف TALABATI.JSON
+SHOT T6-after-bad-refresh bytes=23341
+T6-bad-top topResumedActivity=ActivityRecord{6de9ce5 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
+T6-bad-rows-still False
+T6-bad-lines 12-22 20:47:33.002 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:47:33.002 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:47:33.002 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:47:46.151 I/OneUI   ( 2924): talabati: row added ;; 12-22 20:47:59.232 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:59.235 W/OneUI   ( 2924): talabati: parse failed ;; 12-22 20:47:59.235 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 20:47:59.235 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.open(Unknown Source:91) ;; 12-22 20:47:59.235 W/OneUI   ( 2924): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 20:48:12.444 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:48:12.446 W/OneUI   ( 2924): talabati: parse failed ;; 12-22 20:48:12.446 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 20:48:12.446 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.open(Unknown Source:91) ;; 12-22 20:4
+T6-ITEM10 bad json keeps the old rows => FAIL :: text=تحديث | اختار ملف TALABATI.JSON
+T6-restored {"updated":"2026-12-22T20:00:00","items"
+T6-verify-final 0
+T6-talabati-final 12-22 20:45:17.231 I/OneUI   ( 2171): talabati: row added ;; 12-22 20:45:35.120 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 12-22 20:46:32.709 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:46:32.710 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:46:32.710 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 12-22 20:46:50.565 I/OneUI   ( 2924): talabati: row added ;; 12-22 20:47:02.449 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:02.451 I/OneUI   ( 2924): talabati: loaded 3 items from null ;; 12-22 20:47:02.451 I/OneUI   ( 2924): talabati: render 0 rows, attached=false ;; 12-22 20:47:15.851 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:15.852 I/OneUI   ( 2924): talabati: loaded 3 items from null ;; 12-22 20:47:15.852 I/OneUI   ( 2924): talabati: render 0 rows, attached=false ;; 12-22 20:47:46.151 I/OneUI   ( 2924): talabati: row added ;; 12-22 20:47:59.232 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:59.235 W/OneUI   ( 2924): talabati: parse failed ;; 12-22 20:48:12.444 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:48:12.446 W/OneUI   ( 2924): talabati: parse failed ;; 
+T6-end-CRASH NO
+T6-done
 ########## DONE ##########
