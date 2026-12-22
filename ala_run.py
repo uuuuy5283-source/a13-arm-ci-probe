@@ -7391,80 +7391,171 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v57r_phase(tag="R"):
-    """v57r: tap the أدوات المهام row and capture exactly what Android starts, second by second."""
+def v60m_phase(tag="V"):
+    """v60m: update to 1000100112 and prove the tools screen stays open (ToolsActivity), with the report and screenshot rows."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
     ROW = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
+    NETROW = u"\u0639\u062f\u0627\u062f \u0633\u0631\u0639\u0629 \u0627\u0644\u0646\u062a"
+    REPORT = u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629"
+    COPYR = u"\u0646\u0633\u062e \u0627\u0644\u062a\u0642\u0631\u064a\u0631"
+    SHOTR = u"\u0644\u0642\u0637\u0629 \u0634\u0627\u0634\u0629"
+    BGROW = u"\u0625\u064a\u0642\u0627\u0641 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
+    TASKS = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    SHOTDIR = "/sdcard/Pictures/Screenshots"
     log(tag + "-start")
 
     def item(n, name, ok, ev):
-        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:400]))
+        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:420]))
 
     def top():
-        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-160:]
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-170:]
 
     def texts(label, save_shot=True):
         r = dump(tag + "-" + label)
         t = top_text(r) or ""
-        log(tag + "-" + label + "-TEXT " + t[:700])
+        log(tag + "-" + label + "-TEXT " + t[:1100])
         if save_shot:
             shot(tag + "-" + label)
         return r, t
 
+    def nodes(r, label, limit=30):
+        out = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            d = (n.get("content-desc") or "").strip()
+            if (t or d) and n.get("clickable") == "true":
+                out.append((t[:40], d[:18], b))
+        log(tag + "-" + label + "-NODES " + repr(out[:limit])[:1800])
+        return out
+
+    def center(b):
+        nums = _re.findall(r"-?\d+", b)
+        if len(nums) >= 4:
+            return ((int(nums[0]) + int(nums[2])) // 2, (int(nums[1]) + int(nums[3])) // 2)
+        return None
+
+    def tap_lbl(r, pat, label, wait=8):
+        for n, b, c in items(r):
+            t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
+            if pat in t and n.get("clickable") == "true":
+                xy = center(b)
+                if xy:
+                    log(tag + "-" + label + "-node " + repr(((n.get("text") or "")[:40], b)))
+                    tap(xy[0], xy[1], tag + "-" + label + "-tap")
+                    time.sleep(wait)
+                    return xy
+        log(tag + "-" + label + "-node none")
+        return None
+
+    def kill_compat(label):
+        r = dump(tag + "-" + label)
+        tx = top_text(r) or ""
+        if u"older version of Android" in tx:
+            for n, b, c in items(r):
+                if (n.get("text") or "").strip() == "OK":
+                    xy = center(b)
+                    if xy:
+                        log(tag + "-" + label + "-ok " + repr(xy))
+                        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+                        time.sleep(4)
+                        return True
+            return False
+        return True
+
+    # 1) update v59 -> v60
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
     shell("pm uninstall %s" % PKG)
     time.sleep(3)
-    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-160:])
-    time.sleep(4)
-    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
-    shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
-    shell("settings put secure enabled_accessibility_services 'null'")
-    shell("settings put secure accessibility_enabled 0")
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-160:])
     time.sleep(3)
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-160:])
+    time.sleep(3)
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
+    vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
+    item(1, "update to 1000100112", "1000100112" in vnew, "ver=" + vnew)
+
+    # accessibility ON for this round
+    shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
+    shell("settings put secure enabled_accessibility_services '%s/local.battery.batch.BatteryService:%s/app.backgroundguard.GuardService:%s/com.mlhg.services.OverlayAccessibilityService'" % (PKG, PKG, PKG))
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(8)
+    log(tag + "-svc " + shell("dumpsys accessibility | grep -c 'Service\\\\['").strip()[:6])
     shell("logcat -c")
 
-    # open settings and dismiss the compat dialog
-    shell("am start -W -n %s" % SETT)
-    time.sleep(8)
-    r0, t0 = texts("sett", save_shot=False)
-    if u"older version of Android" in t0:
-        for n, b, c in items(r0):
-            if (n.get("text") or "").strip() == "OK":
-                nums = _re.findall(r"-?\d+", b)
-                if len(nums) >= 4:
-                    tap((int(nums[0]) + int(nums[2])) // 2, (int(nums[1]) + int(nums[3])) // 2, tag + "-compat-ok")
-                    time.sleep(5)
-                    break
-        r0, t0 = texts("sett2", save_shot=False)
-
-    row = None
-    for n, b, c in items(r0):
-        if ROW in (n.get("text") or "") and n.get("clickable") == "true":
-            nums = _re.findall(r"-?\d+", b)
-            if len(nums) >= 4:
-                row = ((int(nums[0]) + int(nums[2])) // 2, (int(nums[1]) + int(nums[3])) // 2, b)
-                break
-    log(tag + "-row " + (repr(row) if row else "none"))
-
-    # tap and watch every second
+    # 2) settings -> the row -> ToolsActivity must stay on top
     try:
-        shell("logcat -c")
-        if row:
-            tap(row[0], row[1], tag + "-row-tap")
-        for k in range(6):
-            time.sleep(1)
-            log(tag + "-t%d-top " % k + top())
-            rk, tk = texts("t%d" % k, save_shot=True)
-        log(tag + "-start-lines " + shell("logcat -d -v time | grep -iE 'ActivityTaskManager|settingsrow|ToolsActivity|START u0|Displayed|FATAL|AndroidRuntime' | tail -40").replace("\n", " ;; ")[:2500])
-        log(tag + "-acts " + shell("dumpsys activity activities | grep -E 'ResumedActivity|mLastPausedActivity|Hist #' | head -8").replace("\n", " ;; ")[:900])
-        ok = any("ToolsActivity" in (top_text(dump(tag + "-t%d" % k)) or "") for k in range(6))
-        item(1, "tools screen after tap", ok, "top=" + top()[:130])
+        shell("am start -W -n %s" % SETT)
+        time.sleep(8)
+        kill_compat("compat")
+        rs, ts = texts("sett", save_shot=False)
+        nodes(rs, "sett")
+        tap_lbl(rs, ROW, "row", 9)
+        rt, tt = texts("tools")
+        ttop = top()
+        log(tag + "-tools-top " + ttop)
+        nodes(rt, "tools")
+        okrow = (NETROW in tt or REPORT in tt) and ("ToolsActivity" in ttop)
+        item(2, "tools screen stays open", okrow, "top=" + ttop[:130] + " net=" + str(NETROW in tt) + " report=" + str(REPORT in tt) + " copy=" + str(COPYR in tt) + " shot=" + str(SHOTR in tt) + " bg=" + str(BGROW in tt) + " tasks=" + str(TASKS in tt))
+        log(tag + "-tools-lines " + shell("logcat -d -v time | grep -iE 'tools:|settingsrow' | tail -20").replace("\n", " ;; ")[:1600])
     except Exception as e:
-        log(tag + "-tap-EXC " + repr(e)[:250])
+        log(tag + "-t2-EXC " + repr(e)[:200])
+        rt, tt = None, ""
+
+    # 3) the report row
+    try:
+        shell("rm -f /sdcard/Download/LauncherReport-*.txt")
+        if rt is not None and REPORT in tt:
+            tap_lbl(rt, REPORT, "rep", 10)
+            log(tag + "-rep-top " + top())
+            rr, tr = texts("rep-after")
+            log(tag + "-rep-ls " + shell("ls -l /sdcard/Download/LauncherReport-* 2>&1 | tail -3").replace("\n", " ; ")[:300])
+            head = shell("head -40 /sdcard/Download/LauncherReport-*.txt 2>&1")
+            log(tag + "-rep-head " + head.replace("\n", " ;; ")[:3000])
+            item(3, "problem report", "LauncherReport" in head and "No such" not in head, "head=" + head.replace("\n", " ;; ")[:160])
+            shell("input keyevent 4")
+            time.sleep(4)
+            rt = dump(tag + "-tools-again")
+            tt = top_text(rt) or ""
+        else:
+            item(3, "problem report", False, "report row not on the tools screen")
+    except Exception as e:
+        log(tag + "-rep-EXC " + repr(e)[:200])
+
+    # 4) the screenshot row inside tools
+    try:
+        if rt is None or SHOTR not in tt:
+            shell("am start -W -n %s" % SETT)
+            time.sleep(7)
+            kill_compat("compat2")
+            rs2, ts2 = texts("sett2", save_shot=False)
+            tap_lbl(rs2, ROW, "row2", 9)
+            rt = dump(tag + "-tools2")
+            tt = top_text(rt) or ""
+            log(tag + "-tools2-top " + top())
+        b4 = shell("ls %s 2>/dev/null | wc -l" % SHOTDIR).strip()
+        shell("logcat -c")
+        if SHOTR in tt:
+            tap_lbl(rt, SHOTR, "shot", 10)
+            a4 = shell("ls %s 2>/dev/null | wc -l" % SHOTDIR).strip()
+            log(tag + "-shot-files %s -> %s" % (b4, a4))
+            log(tag + "-shot-ls " + shell("ls -l %s 2>&1 | tail -4" % SHOTDIR).replace("\n", " ; ")[:400])
+            log(tag + "-shot-LOG " + shell("logcat -d -v time | grep -iE 'shot:|Screenshot' | tail -12").replace("\n", " ;; ")[:1400])
+            newest = shell("ls -t %s 2>/dev/null | head -1" % SHOTDIR).strip()
+            log(tag + "-shot-newest " + (newest if newest else "none"))
+            item(4, "tools screenshot row", b4 != a4, "files %s->%s newest=%s" % (b4, a4, newest))
+        else:
+            log(tag + "-shot-files %s -> %s" % (b4, b4))
+            item(4, "tools screenshot row", False, "shot row not on the tools screen")
+    except Exception as e:
+        log(tag + "-shot-EXC " + repr(e)[:200])
 
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
+    log(tag + "-LINKER32 " + shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip())
     log(tag + "-done")
 
 
@@ -14197,7 +14288,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V57R_ONLY = ROUND == "v57r"
+    V60M_ONLY = ROUND == "v60m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14306,19 +14397,19 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V57R_ONLY:
+if V60M_ONLY:
     PASS_LIMIT = 300
-    PASS_GREP = "uistop|settingsrow|shot:"
+    PASS_GREP = "uistop|settingsrow|shot:|tools:"
     SHOTS_AT = []
     NOTIF_SHOTS = []
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v57r_phase("R")
+        v60m_phase("V")
     except SystemExit:
         raise
     except Exception as e:
-        log("V57R-EXC " + repr(e)[:400])
+        log("V60M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
