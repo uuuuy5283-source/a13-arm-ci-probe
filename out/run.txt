@@ -1,281 +1,168 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4139: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4368: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4593: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4822: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4946: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5175: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5239: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5468: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5253: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5482: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5358: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5587: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5634: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5863: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5860: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6089: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6082: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6311: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6364: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6593: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8057: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8286: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8206: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8435: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9092: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9321: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9096: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9325: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9097: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9326: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v43 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-Q-start
-Q-decrypt-old 
-Q-old-install Performing Streamed Install
+MODE round=v1029 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+S-start
+S-decrypt-old 
+S-old-install Performing Streamed Install
 Success
-Q-old-ver     versionCode=1000100094 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 08:56:04 ;       firstInstallTime=2026-12-22 08:56:04 ; 
-Q-install Performing Streamed Install
-Success
-Q-new-ver     versionCode=1000100095 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 08:56:09 ;       firstInstallTime=2026-12-22 08:56:04 ; 
-Q-shizuku 
-Q-A-DONE
-Q-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP Q-tasks1-s-d0-tap 582,747
-Q-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP Q-tasks1-taskrow 96,691
-Q-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-Q-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-Q-has-auto False
-Q-auto-FOUND ((360, 1025), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-TAP Q-auto-tap 360,1025
-Q-auto-on-TEXT أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-SHOT Q-auto-on bytes=116837
-Q-after-on-SCR-ON mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-st-after-on-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP Q-st-after-on-taskrow 96,691
-Q-st-after-on-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-Q-au-after-on-FOUND ((360, 1025), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-Q-after-on-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
-Q-B-DONE
-Q-c-SCR-ON mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-C-scr-before mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-C-reinstall Performing Streamed Install
-Success
-Q-C-LOG 12-22 08:58:25.988 I/OneUI   ( 3358): autostop: armed
-Q-C-LOG 12-22 08:58:25.988 I/OneUI   ( 3358): autostop: alarm scheduled
-Q-C-LOG 12-22 08:58:25.988 I/OneUI   ( 3358): uistop: service attached
-Q-C-LOG 12-22 08:58:25.991 I/OneUI   ( 3358): autostop: alarm scheduled
-Q-C-LOG 12-22 08:58:25.991 I/OneUI   ( 3358): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
-Q-C-LOG 12-22 08:58:25.992 I/AlMaham ( 3358): package event: android.intent.action.MY_PACKAGE_REPLACED null
-Q-C-LOG 12-22 08:58:25.993 I/OneUI   ( 3358): autostop: boot run
-Q-C-LOG 12-22 08:58:25.993 I/OneUI   ( 3358): autostop: alarm scheduled
-Q-C-LOG 12-22 08:58:25.994 I/OneUI   ( 3358): autostop skipped: no shizuku and the screen is on
-Q-C-LINES 9
-Q-C-screen-TEXT Gallery | Contacts | WebView Browser Tester | Camera
-SHOT Q-C-after bytes=671307
-Q-C-scr-after mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-after-c-SCR-ON mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-st-after-c-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP Q-st-after-c-taskrow 96,691
-Q-st-after-c-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-Q-au-after-c-FOUND ((360, 1027), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-Q-after-c-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
-Q-C-DONE
-Q-ps-d-b 86
-Q-D-TGT com.android.documentsui running=True
-Q-D-TGT com.android.quicksearchbox running=True
-Q-D-TGT com.android.contacts running=True
-Q-D-TGT com.android.camera2 running=True
-Q-D-TGT com.android.calendar running=True
-Q-D-TGT com.android.gallery3d running=True
-Q-D-TGT org.chromium.webview_shell running=False
-Q-D-TGT com.android.deskclock running=True
-Q-D-TGT com.android.traceur running=True
-Q-d-SCR-OFF mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-scr-before mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-reinstall Performing Streamed Install
-Success
-Q-D-LOG   4.0 12-22 08:59:42.908 I/OneUI   ( 3905): autostop: armed
-Q-D-LOG   4.0 12-22 08:59:42.909 I/OneUI   ( 3905): autostop: alarm scheduled
-Q-D-LOG   4.0 12-22 08:59:42.909 I/OneUI   ( 3905): uistop: service attached
-Q-D-LOG   4.0 12-22 08:59:42.913 I/OneUI   ( 3905): autostop: alarm scheduled
-Q-D-LOG   4.0 12-22 08:59:42.914 I/OneUI   ( 3905): autostop: boot run
-Q-D-LOG   4.0 12-22 08:59:42.915 I/OneUI   ( 3905): autostop: alarm scheduled
-Q-D-LOG   4.0 12-22 08:59:42.916 I/OneUI   ( 3905): autostop: ui route (no shizuku, screen off)
-Q-D-LOG   4.0 12-22 08:59:42.948 I/OneUI   ( 3905): uistop: start with 9
-Q-D-LOG   4.0 12-22 08:59:42.953 I/OneUI   ( 3905): force stop via system: ok=9 fail=0 perm=true ui=true
-Q-D-LOG   4.0 12-22 08:59:42.953 I/OneUI   ( 3905): autostop ran: من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
-Q-D-LOG   4.0 12-22 08:59:42.956 I/OneUI   ( 3905): uistop: overlay up type=2003 target=22
-Q-D-LOG   4.0 12-22 08:59:43.600 I/OneUI   ( 3905): uistop: back 1 top=?
-Q-D-LOG   4.0 12-22 08:59:43.951 I/OneUI   ( 3905): uistop: back 2 top=?
-Q-D-LOG   4.0 12-22 08:59:44.302 I/OneUI   ( 3905): uistop: back 3 top=?
-Q-D-LOG   4.0 12-22 08:59:44.653 I/OneUI   ( 3905): uistop: back ok top=? (backs=3)
-Q-D-LOG   4.0 12-22 08:59:44.657 I/OneUI   ( 3905): uistop: open com.android.documentsui label=Files (1/9)
-Q-D-LOG   4.0 12-22 08:59:44.858 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
-Q-D-SCR   4.0 mWakefulness=Asleep mScreenState=OFF
-Q-D-SCR   8.1 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  12.1 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  16.2 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  20.3 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG  24.3 12-22 09:00:05.662 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
-Q-D-SCR  24.3 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  28.4 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  32.5 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  36.5 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  40.6 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG  44.7 12-22 09:00:26.476 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
-Q-D-SCR  44.7 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  48.8 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  52.8 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  56.9 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  61.0 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG  65.0 12-22 09:00:47.281 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
-Q-D-SCR  65.0 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  69.1 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG  73.2 12-22 09:00:52.282 W/OneUI   ( 3905): uistop: label mismatch expected=Files found=? top=?
-Q-D-LOG  73.2 12-22 09:00:52.282 W/OneUI   ( 3905): uistop: retry full on com.android.documentsui (top=?)
-Q-D-LOG  73.2 12-22 09:00:53.335 I/OneUI   ( 3905): uistop: back 1 top=?
-Q-D-LOG  73.2 12-22 09:00:53.686 I/OneUI   ( 3905): uistop: back 2 top=?
-Q-D-LOG  73.2 12-22 09:00:54.037 I/OneUI   ( 3905): uistop: back 3 top=?
-Q-D-LOG  73.2 12-22 09:00:54.388 I/OneUI   ( 3905): uistop: back ok top=? (backs=3)
-Q-D-LOG  73.2 12-22 09:00:54.390 I/OneUI   ( 3905): uistop: open com.android.documentsui label=Files (1/9)
-Q-D-LOG  73.2 12-22 09:00:54.592 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
-Q-D-SCR  73.2 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  77.2 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  81.3 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  85.4 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  89.5 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG  93.5 12-22 09:01:15.397 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
-Q-D-SCR  93.5 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR  97.6 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 101.7 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 105.7 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 109.8 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG 113.9 12-22 09:01:36.202 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
-Q-D-SCR 113.9 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 117.9 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 122.0 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 126.1 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 130.2 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG 134.2 12-22 09:01:57.007 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
-Q-D-SCR 134.2 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-SCR 138.3 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-LOG 142.4 12-22 09:02:02.008 W/OneUI   ( 3905): uistop: label mismatch expected=Files found=? top=?
-Q-D-LOG 142.4 12-22 09:02:02.008 W/OneUI   ( 3905): uistop: giving up on com.android.documentsui (no confirm dialog) top=?
-Q-D-LOG 142.4 12-22 09:02:02.509 W/OneUI   ( 3905): uistop: pass timeout after 139561ms
-Q-D-LOG 142.4 12-22 09:02:02.509 I/OneUI   ( 3905): uistop: done, stopped 0 of 9
-Q-D-LOG 142.4 12-22 09:02:02.510 I/OneUI   ( 3905): uistop: overlay window down
-Q-D-SCR 142.4 mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-D-FOUND True at 142.4s
-Q-D-scr-after mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-ps-d-a 85
-Q-D-DIFF com.android.settings
-Q-D-DIFF-COUNT 1
-Q-D-alive com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.quicksearchbox com.android.traceur
-Q-after-d-SCR-ON mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-st-after-d-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP Q-st-after-d-taskrow 96,691
-Q-st-after-d-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-Q-au-after-d-FOUND ((360, 1015), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-Q-after-d-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
-Q-D-DONE
-Q-e-SCR-OFF mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-E-scr-before mWakefulness=Asleep mScreenState=OFF
-Failed to write while dumping service display: Broken pipe
-Q-E-reinstall Performing Streamed Install
-Success
-Q-E-started True at 2.0s
-Q-e-SCR-ON mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-E-scr-mid mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-E-LOG   4.0 12-22 09:03:13.762 I/OneUI   ( 5185): autostop: armed
-Q-E-LOG   4.0 12-22 09:03:13.762 I/OneUI   ( 5185): autostop: alarm scheduled
-Q-E-LOG   4.0 12-22 09:03:13.762 I/OneUI   ( 5185): uistop: service attached
-Q-E-LOG   4.0 12-22 09:03:13.765 I/OneUI   ( 5185): autostop: alarm scheduled
-Q-E-LOG   4.0 12-22 09:03:13.768 I/OneUI   ( 5185): autostop: boot run
-Q-E-LOG   4.0 12-22 09:03:13.768 I/OneUI   ( 5185): autostop: alarm scheduled
-Q-E-LOG   4.0 12-22 09:03:13.769 I/OneUI   ( 5185): autostop: ui route (no shizuku, screen off)
-Q-E-LOG   4.0 12-22 09:03:13.799 I/OneUI   ( 5185): uistop: start with 9
-Q-E-LOG   4.0 12-22 09:03:13.805 I/OneUI   ( 5185): autostop ran: من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
-Q-E-LOG   4.0 12-22 09:03:13.808 I/OneUI   ( 5185): uistop: overlay up type=2003 target=22
-Q-E-LOG   4.0 12-22 09:03:14.452 I/OneUI   ( 5185): uistop: back 1 top=?
-Q-E-LOG   4.0 12-22 09:03:14.803 I/OneUI   ( 5185): uistop: back 2 top=?
-Q-E-LOG   4.0 12-22 09:03:15.154 I/OneUI   ( 5185): uistop: back 3 top=?
-Q-E-LOG   4.0 12-22 09:03:15.505 I/OneUI   ( 5185): uistop: back ok top=? (backs=3)
-Q-E-LOG   4.0 12-22 09:03:15.508 I/OneUI   ( 5185): uistop: open com.android.documentsui label=Files (1/9)
-Q-E-LOG   4.0 12-22 09:03:15.709 I/OneUI   ( 5185): uistop: top=? phase=confirm try=0
-Q-E-LOG   4.0 12-22 09:03:15.987 I/OneUI   ( 5185): uistop: settled top=com.android.settings label=Files after 0ms
-Q-E-LOG   4.0 12-22 09:03:16.246 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
-Q-E-LOG   4.0 12-22 09:03:17.075 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
-Q-E-LOG   4.0 12-22 09:03:17.912 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
-Q-E-LOG   4.0 12-22 09:03:18.814 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
-Q-E-LOG   4.0 12-22 09:03:18.817 W/OneUI   ( 5185): uistop: retry full on com.android.documentsui (top=com.android.launcher3)
-Q-E-LOG   4.0 12-22 09:03:19.518 W/OneUI   ( 5185): uistop: abort (screen on)
-Q-E-LOG   4.0 12-22 09:03:19.518 I/OneUI   ( 5185): uistop: done, stopped 0 of 9
-Q-E-LOG   4.0 12-22 09:03:19.519 I/OneUI   ( 5185): uistop: overlay window down
-Q-E-SCR   4.0 mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-E-FOUND True at 4.1s
-Q-E-scr-after mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-after-e-SCR-ON mWakefulness=Awake mScreenState=ON
-Failed to write while dumping service display: Broken pipe
-Q-st-after-e-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP Q-st-after-e-taskrow 96,691
-Q-st-after-e-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-Q-au-after-e-FOUND ((360, 1044), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-Q-after-e-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
-Q-E-DONE
-Q-end-LOGBYTES full=347176 crash=0
-Q-end-CRASH NO
-Q-done
+S-old-ver     versionCode=1027 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 09:22:53 ;       firstInstallTime=2026-12-22 09:22:53 ; 
+S-old-sig signatures=PackageSignatures{594bb2d version:3, signatures:[721c4329], past signatures:[]} ; 
+S-new-install on 30 and above) requires the resources.arsc of installed APKs to be stored uncompressed and aligned on a 4-byte boundary]
+Performing Streamed Install
+S-new-ver     versionCode=1027 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 09:22:53 ;       firstInstallTime=2026-12-22 09:22:53 ; 
+S-new-sig signatures=PackageSignatures{594bb2d version:3, signatures:[721c4329], past signatures:[]} ; 
+S-A-DONE
+S-net-github PING github.com (140.82.114.4) 56(84) bytes of data. ;  ; --- github.com ping statistics --- ; 
+S-net-yt PING www.youtube.com (142.251.154.4) 56(84) bytes of data. ;  ; --- www.youtube.com ping statistics --- ; 
+S-B-DONE
+S-c-activity com.browserlite2/com.browserlite.MainActivity
+S-c-start Starting: Intent { cmp=com.browserlite2/com.browserlite.MainActivity } ; Status: ok ; LaunchState: COLD ; Activity: com.browserlite2/com.browserlite.MainActivity ; TotalTime: 880 ; WaitTime: 881 ; Com
+S-c-perm-perm0-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+S-home-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT S-home bytes=34137
+S-tabs-via True
+S-tabs-yt False
+S-tabs-dm True
+S-tabs-tt True
+S-tab-via-tab (654, 168)
+TAP S-tab-via-tab-tap 654,168
+S-tab-via-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT S-tab-via bytes=34137
+S-tab-via-CRASH no
+S-tab-dm-tab (388, 168)
+TAP S-tab-dm-tab-tap 388,168
+S-tab-dm-TEXT Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT S-tab-dm bytes=76919
+S-tab-dm-CRASH no
+S-tab-tt-tab (255, 168)
+TAP S-tab-tt-tab-tap 255,168
+S-tab-tt-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT S-tab-tt bytes=34575
+S-tab-tt-CRASH no
+S-C-DONE
+S-yt-open-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT S-yt-open bytes=34575
+S-yt-tab none
+S-D-DONE
+S-pick none
+S-YT-FILE nothing
+S-yt-fail-APP 12-22 09:23:40.724 E/AHardwareBuffer( 2319): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:40.724 E/AHardwareBuffer( 2319): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:40.917 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:40.917 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:40.917 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:40.917 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:40.917 W/OpenGLRenderer(  234): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+S-yt-fail-APP 12-22 09:23:42.556 W/BatteryExternalStatsWorker(  234): error reading Bluetooth stats: 9
+S-yt-fail-APP 12-22 09:23:43.689 E/TaskPersister(  234): File error accessing recents directory (directory doesn't exist?).
+S-yt-fail-APP 12-22 09:23:50.018 I/AccessibilityNodeInfoDumper( 2650): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@151ea; boundsInParent: Rect(0, 0 - 140, 62); boundsInScreen: Rect(0,
+S-yt-fail-APP 12-22 09:23:50.018 I/AccessibilityNodeInfoDumper( 2650): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@155ab; boundsInParent: Rect(0, 0 - 124, 62); boundsInScreen: Rect(0,
+S-yt-fail-APP 12-22 09:23:50.018 I/AccessibilityNodeInfoDumper( 2650): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1596c; boundsInParent: Rect(0, 0 - 109, 62); boundsInScreen: Rect(0,
+S-yt-fail-APP 12-22 09:23:50.018 I/AccessibilityNodeInfoDumper( 2650): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15d2d; boundsInParent: Rect(0, 0 - 154, 62); boundsInScreen: Rect(0,
+S-yt-fail-APP 12-22 09:23:51.046 I/ActivityTaskManager(  234): START u0 {flg=0x10000000 cmp=com.browserlite2/com.browserlite.MainActivity} from uid 2000
+S-yt-fail-APP 12-22 09:23:51.113 E/AHardwareBuffer( 2319): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.113 E/AHardwareBuffer( 2319): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.113 E/AHardwareBuffer( 2319): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.113 E/AHardwareBuffer( 2319): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.191 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.192 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.192 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.192 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.234 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.234 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.234 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.234 E/AHardwareBuffer(  234): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:51.714 D/CoreBackPreview(  234): Window{e6d6586 u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback null
+S-yt-fail-APP 12-22 09:23:51.714 W/InputManager-JNI(  234): Input channel object 'e6d6586 com.browserlite2/com.dlm.lite.MainActivity (client)' was disposed without first being removed with the input manager!
+S-yt-fail-APP 12-22 09:23:54.717 E/TaskPersister(  234): File error accessing recents directory (directory doesn't exist?).
+S-yt-fail-APP 12-22 09:23:57.247 I/AccessibilityNodeInfoDumper( 2696): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c351; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-yt-fail-APP 12-22 09:23:58.179 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:58.179 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:58.180 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:23:58.180 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-yt-fail-APP 12-22 09:24:02.246 W/NotificationService(  234): Toast already killed. pkg=com.browserlite2 token=android.os.BinderProxy@6f0fbcf
+S-yt-fail-APP 12-22 09:24:07.294 I/AccessibilityNodeInfoDumper( 2736): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c357; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-yt-fail-APP 12-22 09:24:08.320 I/ActivityTaskManager(  234): START u0 {flg=0x10000000 cmp=com.browserlite2/com.browserlite.MainActivity} from uid 2000
+S-yt-fail-APP 12-22 09:24:14.510 I/AccessibilityNodeInfoDumper( 2773): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c35f; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-yt-fail-APP 12-22 09:24:16.664 I/AccessibilityNodeInfoDumper( 2799): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c367; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-yt-fail-APP 12-22 09:24:18.686 I/AccessibilityNodeInfoDumper( 2825): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c373; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-yt-fail-APPLINES 40
+SHOT S-yt-fail bytes=34498
+S-E-DONE
+S-fallback-start
+S-fb-field ((360, 740), 'android.widget.EditText')
+TAP S-fb-field-tap 360,740
+S-fb-typed-TEXT الصفحة الرئيسية | Via | سناب لايت | مدير التحميل | تيك توك | 🔗 نسخ الرابط | https://download.samplelib.com/mp4/sample-5s.mp4
+SHOT S-fb-typed bytes=78688
+S-fb-analyze none
+S-FB-FILE nothing
+S-fb-fail-APP 12-22 09:23:51.714 D/CoreBackPreview(  234): Window{e6d6586 u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback null
+S-fb-fail-APP 12-22 09:23:51.714 W/InputManager-JNI(  234): Input channel object 'e6d6586 com.browserlite2/com.dlm.lite.MainActivity (client)' was disposed without first being removed with the input manager!
+S-fb-fail-APP 12-22 09:23:54.717 E/TaskPersister(  234): File error accessing recents directory (directory doesn't exist?).
+S-fb-fail-APP 12-22 09:23:57.247 I/AccessibilityNodeInfoDumper( 2696): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c351; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:23:58.179 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:23:58.179 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:23:58.180 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:23:58.180 E/AHardwareBuffer(  547): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:02.246 W/NotificationService(  234): Toast already killed. pkg=com.browserlite2 token=android.os.BinderProxy@6f0fbcf
+S-fb-fail-APP 12-22 09:24:07.294 I/AccessibilityNodeInfoDumper( 2736): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c357; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:08.320 I/ActivityTaskManager(  234): START u0 {flg=0x10000000 cmp=com.browserlite2/com.browserlite.MainActivity} from uid 2000
+S-fb-fail-APP 12-22 09:24:14.510 I/AccessibilityNodeInfoDumper( 2773): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c35f; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:16.664 I/AccessibilityNodeInfoDumper( 2799): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c367; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:18.686 I/AccessibilityNodeInfoDumper( 2825): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c373; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:19.735 I/ActivityTaskManager(  234): START u0 {flg=0x10000000 cmp=com.browserlite2/com.browserlite.MainActivity} from uid 2000
+S-fb-fail-APP 12-22 09:24:26.923 I/AccessibilityNodeInfoDumper( 2872): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c37e; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:28.946 I/AccessibilityNodeInfoDumper( 2898): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c383; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:29.918 D/CoreBackPreview(  234): Window{ea409e5 u0 com.browserlite2/com.browserlite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCa
+S-fb-fail-APP 12-22 09:24:29.936 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.936 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.937 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.937 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.937 W/OpenGLRenderer( 1172): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+S-fb-fail-APP 12-22 09:24:29.940 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.940 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.940 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:29.941 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+S-fb-fail-APP 12-22 09:24:39.291 I/AccessibilityNodeInfoDumper( 2996): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c38f; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:41.454 I/AccessibilityNodeInfoDumper( 3024): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c397; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APP 12-22 09:24:43.472 I/AccessibilityNodeInfoDumper( 3045): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c3a0; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 
+S-fb-fail-APPLINES 30
+S-F-DONE
+SHOT S-final bytes=78770
+S-end-LOGBYTES full=179748 crash=0
+S-end-CRASH NO
+S-done
 ########## DONE ##########
