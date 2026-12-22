@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v1036n_phase(tag="K6"):
-    """v1036n: catcher v1036 - search typed in the right field, download from a card, analyze with a long window."""
+def v1037m_phase(tag="K7"):
+    """v1037m: catcher v1037 - search typed in the right field, download from a card, analyze with a long window."""
     import re as _re
     PKG = "com.browserlite2"
     YT = u"\u064a\u0648\u062a\u064a\u0648\u0628"
@@ -7503,7 +7503,7 @@ def v1036n_phase(tag="K6"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1036", "versionCode=1036" in vnew, "ver=" + vnew)
+    item(1, "update to 1037", "versionCode=1037" in vnew, "ver=" + vnew)
     shell("logcat -c")
     launch()
     r0, t0 = texts("home", save_shot=False)
@@ -7583,7 +7583,7 @@ def v1036n_phase(tag="K6"):
                 break
         log(tag + "-an-elapsed " + str(elapsed))
         log(tag + "-an-result-text " + result[:500])
-        log(tag + "-an-ytdlp " + shell("logcat -d -v time | grep -iE 'yt-dlp|Vidora|ytdlp' | tail -16").replace("\n", " ;; ")[:1800])
+        log(tag + "-an-ytdlp " + shell("logcat -d -v time | grep -iE 'analyze took|yt-dlp|Vidora|ytdlp' | tail -20").replace("\n", " ;; ")[:2000])
         ok4 = (elapsed != -1)
         item(4, "analyze returns a result", ok4, "elapsed=" + str(elapsed) + " text=" + result[:200])
     except Exception as e:
@@ -14325,7 +14325,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V1036N_ONLY = ROUND == "v1036n"
+    V1037M_ONLY = ROUND == "v1037m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14434,7 +14434,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V1036N_ONLY:
+if V1037M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop"
     SHOTS_AT = []
@@ -14442,11 +14442,11 @@ if V1036N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v1036n_phase("K6")
+        v1037m_phase("K7")
     except SystemExit:
         raise
     except Exception as e:
-        log("V1036N-EXC " + repr(e)[:400])
+        log("V1037M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
