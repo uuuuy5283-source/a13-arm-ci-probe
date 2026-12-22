@@ -48,9 +48,8 @@ jobs:
           sudo modprobe ashmem_linux; echo "ashmem_rc=$?"
           lsmod | grep -E 'binder|ashmem'
           ls -l /dev/binder* 2>&1 | head -10
-          cat /proc/filesystems | grep -E 'binder|ashmem'
       - name: boot matrix
-        timeout-minutes: 26
+        timeout-minutes: 18
         run: |
           set +e
           mkdir -p out
@@ -60,63 +59,48 @@ jobs:
           free -m
           lsmod | grep -E 'binder|ashmem'
           sudo docker version --format '{{.Server.Version}}'
-          echo "===== clean pre-cached redroid images (a corrupt cached layer is a candidate cause of exit 129)"
           sudo docker ps -aq | xargs -r sudo docker rm -f
           ids=$(sudo docker images -q 'redroid/redroid*' | sort -u)
-          echo "cached image ids: $ids"
+          echo "cached: $ids"
           for i in $ids; do sudo docker rmi -f "$i" 2>&1 | tail -2; done
-          sudo docker system prune -af 2>&1 | tail -3
-          sudo docker images
+          sudo docker system prune -af 2>&1 | tail -2
           ok=0
           chosen=""
           for img in redroid/redroid:13.0.0-240527 redroid/redroid:14.0.0-latest redroid/redroid:12.0.0-latest; do
-            echo "===== image $img"
-            timeout 420 sudo docker pull "$img"; echo "pull_rc=$?"
-            sudo docker inspect --format 'repo_digests={{.RepoDigests}} created={{.Created}}' "$img" 2>&1
-            for attempt in 1 2 3; do
-              sudo docker rm -f redroid >/dev/null 2>&1
-              sudo rm -rf /home/runner/redroid-data
-              mkdir -p /home/runner/redroid-data
-              sleep 5
-              sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 2048m --memory-swap 2048m "$img" androidboot.redroid_gpu_mode=guest
-              echo "--- $img attempt$attempt run_rc=$?"
-              sleep 5
-              echo "    t+5s: $(sudo docker ps -a --filter name=redroid --format '{{.Status}}')"
+            echo "===== $img"
+            timeout 300 sudo docker pull "$img"; echo "pull_rc=$?"
+            sudo docker rm -f redroid >/dev/null 2>&1
+            sudo rm -rf /home/runner/redroid-data
+            mkdir -p /home/runner/redroid-data
+            sleep 5
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 2048m --memory-swap 2048m "$img" androidboot.redroid_gpu_mode=guest
+            echo "run_rc=$?"
+            sleep 20
+            st=$(sudo docker ps -a --filter name=redroid --format '{{.Status}}')
+            echo "status: $st"
+            sudo docker inspect redroid --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' 2>&1
+            case "$st" in
+              Exited*|Created*)
+                echo "container did not stay up on $img"
+                sudo docker logs redroid 2>&1 | tail -40
+                sudo dmesg 2>&1 | tail -10
+                continue ;;
+            esac
+            adb kill-server >/dev/null 2>&1
+            adb start-server >/dev/null 2>&1
+            for k in $(seq 1 18); do
+              adb connect localhost:5555 >/dev/null 2>&1
+              st2=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              echo "  $img try$k boot='$st2'"
+              if [ "$st2" = "1" ]; then ok=1; break; fi
               sleep 10
-              st=$(sudo docker ps -a --filter name=redroid --format '{{.Status}}')
-              echo "    t+15s status: $st"
-              sudo docker inspect redroid --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}} err={{.State.Error}} started={{.State.StartedAt}} finished={{.State.FinishedAt}}' 2>&1
-              case "$st" in
-                Exited*|Created*)
-                  echo "    container did not stay up on attempt$attempt"
-                  echo "    --- docker logs (last 50)"
-                  sudo docker logs redroid 2>&1 | tail -50
-                  echo "    --- dmesg (last 20)"
-                  sudo dmesg 2>&1 | tail -20
-                  echo "    --- journalctl docker (last 20)"
-                  sudo journalctl -u docker --no-pager 2>&1 | tail -20
-                  continue ;;
-              esac
-              adb kill-server >/dev/null 2>&1
-              adb start-server >/dev/null 2>&1
-              for k in $(seq 1 30); do
-                adb connect localhost:5555 >/dev/null 2>&1
-                st2=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-                echo "  $img attempt$attempt try$k boot='$st2'"
-                if [ "$st2" = "1" ]; then ok=1; break; fi
-                s3=$(sudo docker ps -a --filter name=redroid --format '{{.Status}}')
-                case "$s3" in
-                  Exited*) echo "    container exited during boot: $s3"; sudo docker logs redroid 2>&1 | tail -30; break ;;
-                esac
-                sleep 10
-              done
-              [ "$ok" = "1" ] && break
             done
             if [ "$ok" = "1" ]; then chosen="$img"; break; fi
-            echo "image $img failed all 3 attempts"
+            echo "no boot on $img"
+            sudo docker logs redroid 2>&1 | tail -30
           done
           if [ "$ok" != "1" ]; then
-            echo "BOOT-FAILED: no redroid image booted after every attempt"
+            echo "BOOT-FAILED: no redroid image booted"
             sudo docker images
             exit 1
           fi
