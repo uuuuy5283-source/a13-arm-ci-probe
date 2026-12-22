@@ -3703,6 +3703,12 @@ def v36b_phase(tag="M"):
                 c = (cc, t)
                 break
         log(tag + "-" + label + "-confirm " + (str(c) if c else "none"))
+        tgts = ["com.android.documentsui", "com.android.quicksearchbox", "com.android.contacts",
+                "com.android.camera2", "com.android.calendar", "com.android.gallery3d",
+                "org.chromium.webview_shell", "com.android.deskclock", "com.android.traceur"]
+        psnow = shell("ps -A -o NAME")
+        for t in tgts:
+            log(tag + "-" + label + "-TGT " + t + " running=" + str(t in psnow))
         if not c:
             return
         shell("logcat -c")
@@ -9967,6 +9973,7 @@ if ROUND:
     V35B_ONLY = ROUND == "v35b"
     V36_ONLY = ROUND == "v36"
     V36B_ONLY = ROUND == "v36b"
+    V36C_ONLY = ROUND == "v36c"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -9990,6 +9997,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V36C_ONLY:
+    try:
+        v36b_phase("K")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V36C-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V36B_ONLY:
