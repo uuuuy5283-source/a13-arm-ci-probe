@@ -32,108 +32,224 @@
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v40 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-M-start
-M-decrypt-old 
-M-old-install Performing Streamed Install
+MODE round=v41 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+N-start
+N-decrypt-old 
+N-old-install Performing Streamed Install
 Success
-M-old-ver     versionCode=1000100091 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 05:51:04 ;       firstInstallTime=2026-12-22 05:51:04 ; 
-M-install Performing Streamed Install
+N-old-ver     versionCode=1000100092 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 05:56:49 ;       firstInstallTime=2026-12-22 05:56:49 ; 
+N-install Performing Streamed Install
 Success
-M-new-ver     versionCode=1000100092 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 05:51:09 ;       firstInstallTime=2026-12-22 05:51:04 ; 
-M-appops-before SYSTEM_ALERT_WINDOW: default; rejectTime=+2s922ms ago
-M-appops-set 
-M-appops-after SYSTEM_ALERT_WINDOW: allow; rejectTime=+2s972ms ago
-M-A-DONE
-M-t-ov-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP M-t-ov-s-d0-tap 582,747
-M-t-ov-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP M-t-ov-taskrow 96,691
-M-t-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-M-fs-ov-FOUND ((360, 963), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP M-ov-tap 360,963
-M-ov-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+N-new-ver     versionCode=1000100093 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 05:56:53 ;       firstInstallTime=2026-12-22 05:56:49 ; 
+N-appops-before SYSTEM_ALERT_WINDOW: default; rejectTime=+2s970ms ago
+N-appops-set 
+N-appops-after SYSTEM_ALERT_WINDOW: allow; rejectTime=+3s27ms ago
+N-A-DONE
+N-t-ov-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP N-t-ov-s-d0-tap 582,747
+N-t-ov-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP N-t-ov-taskrow 96,691
+N-t-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+N-fs-ov-FOUND ((360, 1087), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP N-ov-tap 360,1087
+N-ov-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
 النظام هو اللي بيقرر ينفّذ.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-M-ov-confirm ((582, 823), 'أوقف')
-M-ov-TGT com.android.documentsui running=True
-M-ov-TGT com.android.quicksearchbox running=True
-M-ov-TGT com.android.contacts running=True
-M-ov-TGT com.android.camera2 running=True
-M-ov-TGT com.android.calendar running=True
-M-ov-TGT com.android.gallery3d running=True
-M-ov-TGT org.chromium.webview_shell running=False
-M-ov-TGT com.android.deskclock running=True
-M-ov-TGT com.android.traceur running=True
-M-ps-ov-b 86
-TAP M-ov-confirm-tap 582,823
-SHOT M-ov-mid3 bytes=64427
-M-ov-mid3-TEXT Calendar | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Calendar, Contacts, and Notifications | Storage & cache | 131 kB used in internal storage
-M-ov-ULOG   7.2 12-22 05:52:43.509 I/OneUI   ( 2248): uistop: start with 9
-M-ov-ULOG   7.2 12-22 05:52:43.510 I/OneUI   ( 2248): force stop via system: ok=9 fail=0 perm=true ui=true
-M-ov-ULOG   7.2 12-22 05:52:43.512 I/OneUI   ( 2248): uistop: overlay up type=2003 target=22
-M-ov-ULOG   7.2 12-22 05:52:43.760 I/OneUI   ( 2248): uistop: top=com.oneuiport.launcher phase=stop try=0
-M-ov-ULOG   7.2 12-22 05:52:44.176 I/OneUI   ( 2248): uistop: back ok top=com.oneuiport.launcher (backs=0)
-M-ov-ULOG   7.2 12-22 05:52:44.181 I/OneUI   ( 2248): uistop: startActivity com.android.documentsui flags=872480768 (1/9)
-M-ov-ULOG   7.2 12-22 05:52:44.527 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:44.693 I/OneUI   ( 2248): uistop: settled top=com.android.settings after 0ms
-M-ov-ULOG   7.2 12-22 05:52:44.700 I/OneUI   ( 2248): uistop: pressed force stop on com.android.documentsui after 524ms
-M-ov-ULOG   7.2 12-22 05:52:44.952 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:45.154 I/OneUI   ( 2248): uistop: confirm dialog: ok
-M-ov-ULOG   7.2 12-22 05:52:45.154 I/OneUI   ( 2248): uistop: confirmed com.android.documentsui (1)
-M-ov-ULOG   7.2 12-22 05:52:45.155 I/OneUI   ( 2248): uistop: top=? phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:45.489 I/OneUI   ( 2248): uistop: confirmed com.android.quicksearchbox (2) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:45.489 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:45.493 I/OneUI   ( 2248): uistop: confirmed com.android.contacts (3) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:45.694 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:45.699 I/OneUI   ( 2248): uistop: confirmed com.android.camera2 (4) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:46.017 I/OneUI   ( 2248): uistop: back 1 top=com.android.settings
-M-ov-ULOG   7.2 12-22 05:52:46.357 I/OneUI   ( 2248): uistop: back ok top=com.oneuiport.launcher (backs=0)
-M-ov-ULOG   7.2 12-22 05:52:46.361 I/OneUI   ( 2248): uistop: startActivity com.android.calendar flags=872480768 (5/9)
-M-ov-ULOG   7.2 12-22 05:52:46.363 I/OneUI   ( 2248): uistop: back ok top=com.oneuiport.launcher (backs=0)
-M-ov-ULOG   7.2 12-22 05:52:46.365 I/OneUI   ( 2248): uistop: startActivity com.android.calendar flags=872480768 (5/9)
-M-ov-ULOG   7.2 12-22 05:52:46.427 I/OneUI   ( 2248): uistop: back ok top=com.oneuiport.launcher (backs=1)
-M-ov-ULOG   7.2 12-22 05:52:46.429 I/OneUI   ( 2248): uistop: startActivity com.android.calendar flags=872480768 (5/9)
-M-ov-ULOG   7.2 12-22 05:52:46.687 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:46.698 I/OneUI   ( 2248): uistop: settled top=com.android.settings after 0ms
-M-ov-ULOG   7.2 12-22 05:52:46.698 I/OneUI   ( 2248): uistop: top=com.android.settings phase=stop try=0
-M-ov-ULOG   7.2 12-22 05:52:46.701 I/OneUI   ( 2248): uistop: pressed force stop on com.android.calendar after 274ms
-M-ov-ULOG   7.2 12-22 05:52:46.764 I/OneUI   ( 2248): uistop: back 1 top=com.android.settings
-M-ov-ULOG   7.2 12-22 05:52:46.829 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:46.965 I/OneUI   ( 2248): uistop: top=com.oneuiport.launcher phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:46.972 I/OneUI   ( 2248): uistop: top=com.oneuiport.launcher phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:47.157 I/OneUI   ( 2248): uistop: back ok top=com.oneuiport.launcher (backs=1)
-M-ov-ULOG   7.2 12-22 05:52:47.161 I/OneUI   ( 2248): uistop: startActivity com.android.calendar flags=872480768 (5/9)
-M-ov-ULOG   7.2 12-22 05:52:47.426 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:47.628 I/OneUI   ( 2248): uistop: settled top=com.android.settings after 0ms
-M-ov-ULOG   7.2 12-22 05:52:47.644 I/OneUI   ( 2248): uistop: pressed force stop on com.android.calendar after 487ms
-M-ov-ULOG   7.2 12-22 05:52:47.820 I/OneUI   ( 2248): uistop: confirm dialog: ok
-M-ov-ULOG   7.2 12-22 05:52:47.820 I/OneUI   ( 2248): uistop: confirmed com.android.calendar (5)
-M-ov-ULOG   7.2 12-22 05:52:48.083 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:48.091 I/OneUI   ( 2248): uistop: confirmed com.android.gallery3d (6) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:48.091 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:48.095 I/OneUI   ( 2248): uistop: confirmed org.chromium.webview_shell (7) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:48.229 I/OneUI   ( 2248): uistop: confirmed com.android.deskclock (8) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:48.229 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:48.233 I/OneUI   ( 2248): uistop: confirmed com.android.traceur (9) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:48.296 I/OneUI   ( 2248): uistop: top=com.android.settings phase=confirm try=0
-M-ov-ULOG   7.2 12-22 05:52:48.299 I/OneUI   ( 2248): uistop: confirmed ? (10) via disabled button
-M-ov-ULOG   7.2 12-22 05:52:48.320 I/OneUI   ( 2248): uistop: done, stopped 10 of 9
-M-ov-ULOG   7.2 12-22 05:52:48.321 I/OneUI   ( 2248): uistop: overlay window down
-M-ov-ULOG   7.2 12-22 05:52:49.698 I/OneUI   ( 2248): uistop: service attached
-M-ov-DONELINE at 7s
-M-ov-elapsed 7.2
-SHOT M-ov-final bytes=64263
-M-ov-final-TEXT Calendar | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Calendar, Contacts, and Notifications | Storage & cache | 131 kB used in internal storage
-M-ps-ov-a 84
-M-DIFF-ov com.android.calendar com.android.documentsui
-M-DIFF-COUNT-ov 2
-M-ov-alive com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
-M-B-DONE
-M-end-LOGBYTES full=150020 crash=0
-M-end-CRASH NO
-M-done
+N-ov-confirm ((582, 823), 'أوقف')
+N-ov-TGT com.android.documentsui running=True
+N-ov-TGT com.android.quicksearchbox running=True
+N-ov-TGT com.android.contacts running=True
+N-ov-TGT com.android.camera2 running=True
+N-ov-TGT com.android.calendar running=True
+N-ov-TGT com.android.gallery3d running=True
+N-ov-TGT org.chromium.webview_shell running=False
+N-ov-TGT com.android.deskclock running=True
+N-ov-TGT com.android.traceur running=True
+N-ps-ov-b 86
+TAP N-ov-confirm-tap 582,823
+SHOT N-ov-mid3 bytes=131527
+N-ov-mid3-TEXT Contacts | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Contacts and Phone | Storage & cache | 188 kB used in internal storage
+N-ov-ULOG   7.9 12-22 05:58:27.093 I/OneUI   ( 2251): uistop: start with 9
+N-ov-ULOG   7.9 12-22 05:58:27.094 I/OneUI   ( 2251): force stop via system: ok=9 fail=0 perm=true ui=true
+N-ov-ULOG   7.9 12-22 05:58:27.096 I/OneUI   ( 2251): uistop: overlay up type=2003 target=22
+N-ov-ULOG   7.9 12-22 05:58:27.344 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=stop try=0
+N-ov-ULOG   7.9 12-22 05:58:27.763 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=0)
+N-ov-ULOG   7.9 12-22 05:58:27.768 I/OneUI   ( 2251): uistop: open com.android.documentsui label=Files (1/9)
+N-ov-ULOG   7.9 12-22 05:58:28.045 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:28.280 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Files after 0ms
+N-ov-ULOG   7.9 12-22 05:58:28.285 I/OneUI   ( 2251): uistop: pressed force stop on com.android.documentsui after 522ms
+N-ov-ULOG   7.9 12-22 05:58:28.538 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:28.548 I/OneUI   ( 2251): uistop: confirm dialog: ok
+N-ov-ULOG   7.9 12-22 05:58:28.548 I/OneUI   ( 2251): uistop: confirmed com.android.documentsui (1)
+N-ov-ULOG   7.9 12-22 05:58:28.549 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:28.874 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:29.402 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG   7.9 12-22 05:58:29.486 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:29.753 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG   7.9 12-22 05:58:29.756 I/OneUI   ( 2251): uistop: open com.android.quicksearchbox label=Search (2/9)
+N-ov-ULOG   7.9 12-22 05:58:29.760 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:30.152 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Search after 1200ms
+N-ov-ULOG   7.9 12-22 05:58:30.152 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+N-ov-ULOG   7.9 12-22 05:58:30.156 I/OneUI   ( 2251): uistop: pressed force stop on com.android.quicksearchbox after 403ms
+N-ov-ULOG   7.9 12-22 05:58:30.540 I/OneUI   ( 2251): uistop: confirm dialog: ok
+N-ov-ULOG   7.9 12-22 05:58:30.540 I/OneUI   ( 2251): uistop: confirmed com.android.quicksearchbox (2)
+N-ov-ULOG   7.9 12-22 05:58:30.614 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:30.805 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:30.940 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:31.420 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG   7.9 12-22 05:58:31.680 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:31.702 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:31.771 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG   7.9 12-22 05:58:31.775 I/OneUI   ( 2251): uistop: open com.android.contacts label=Contacts (3/9)
+N-ov-ULOG   7.9 12-22 05:58:32.007 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:32.152 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Contacts after 800ms
+N-ov-ULOG   7.9 12-22 05:58:32.158 I/OneUI   ( 2251): uistop: pressed force stop on com.android.contacts after 387ms
+N-ov-ULOG   7.9 12-22 05:58:32.339 I/OneUI   ( 2251): uistop: confirm dialog: ok
+N-ov-ULOG   7.9 12-22 05:58:32.339 I/OneUI   ( 2251): uistop: confirmed com.android.contacts (3)
+N-ov-ULOG   7.9 12-22 05:58:32.415 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:32.610 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:32.610 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:32.615 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:33.189 I/OneUI   ( 2251): uistop: back 1 top=?
+N-ov-ULOG   7.9 12-22 05:58:33.409 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:33.411 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:33.411 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:33.415 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:33.539 I/OneUI   ( 2251): uistop: back 2 top=?
+N-ov-ULOG   7.9 12-22 05:58:33.889 I/OneUI   ( 2251): uistop: back 3 top=?
+N-ov-ULOG   7.9 12-22 05:58:33.984 I/OneUI   ( 2251): uistop: service attached
+N-ov-ULOG   7.9 12-22 05:58:34.217 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:34.219 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:34.221 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:34.223 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG   7.9 12-22 05:58:34.239 I/OneUI   ( 2251): uistop: back ok top=com.android.settings (backs=3)
+N-ov-ULOG   7.9 12-22 05:58:34.242 I/OneUI   ( 2251): uistop: open com.android.camera2 label=Camera (4/9)
+N-ov-ULOG   7.9 12-22 05:58:34.442 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+SHOT N-ov-mid6 bytes=60121
+N-ov-mid6-TEXT WebView Shell | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Location | Storage & cache | 36.86 kB used in internal storage
+N-ov-ULOG  15.1 12-22 05:58:35.078 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:35.081 W/OneUI   ( 2251): uistop: label mismatch expected=Camera found=No data used|Mobile data & Wi‑Fi|188 kB used in internal storage|Storage & cache|Contacts and Phone| top=co
+N-ov-ULOG  15.1 12-22 05:58:35.081 W/OneUI   ( 2251): uistop: retry full on com.android.camera2 (top=com.android.settings)
+N-ov-ULOG  15.1 12-22 05:58:35.081 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:35.084 W/OneUI   ( 2251): uistop: label mismatch expected=Camera found=No data used|Mobile data & Wi‑Fi|188 kB used in internal storage|Storage & cache|Contacts and Phone| top=co
+N-ov-ULOG  15.1 12-22 05:58:35.084 W/OneUI   ( 2251): uistop: giving up on com.android.camera2 (no confirm dialog) top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:35.084 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:35.087 W/OneUI   ( 2251): uistop: label mismatch expected=Camera found=No data used|Mobile data & Wi‑Fi|188 kB used in internal storage|Storage & cache|Contacts and Phone| top=co
+N-ov-ULOG  15.1 12-22 05:58:35.087 W/OneUI   ( 2251): uistop: retry full on com.android.calendar (top=com.android.settings)
+N-ov-ULOG  15.1 12-22 05:58:35.087 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:35.090 W/OneUI   ( 2251): uistop: label mismatch expected=Camera found=No data used|Mobile data & Wi‑Fi|188 kB used in internal storage|Storage & cache|Contacts and Phone| top=co
+N-ov-ULOG  15.1 12-22 05:58:35.090 W/OneUI   ( 2251): uistop: giving up on com.android.calendar (no confirm dialog) top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:35.293 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:36.136 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:36.203 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:36.208 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:36.210 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:36.210 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:36.486 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG  15.1 12-22 05:58:36.490 I/OneUI   ( 2251): uistop: open com.android.gallery3d label=Gallery (6/9)
+N-ov-ULOG  15.1 12-22 05:58:36.561 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG  15.1 12-22 05:58:36.564 I/OneUI   ( 2251): uistop: open com.android.gallery3d label=Gallery (6/9)
+N-ov-ULOG  15.1 12-22 05:58:36.566 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG  15.1 12-22 05:58:36.568 I/OneUI   ( 2251): uistop: open com.android.gallery3d label=Gallery (6/9)
+N-ov-ULOG  15.1 12-22 05:58:36.569 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG  15.1 12-22 05:58:36.570 I/OneUI   ( 2251): uistop: open com.android.gallery3d label=Gallery (6/9)
+N-ov-ULOG  15.1 12-22 05:58:36.760 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Gallery after 2000ms
+N-ov-ULOG  15.1 12-22 05:58:36.760 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+N-ov-ULOG  15.1 12-22 05:58:36.766 I/OneUI   ( 2251): uistop: pressed force stop on com.android.gallery3d after 197ms
+N-ov-ULOG  15.1 12-22 05:58:36.819 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:37.006 I/OneUI   ( 2251): uistop: confirm dialog: ok
+N-ov-ULOG  15.1 12-22 05:58:37.006 I/OneUI   ( 2251): uistop: confirmed com.android.gallery3d (4)
+N-ov-ULOG  15.1 12-22 05:58:37.008 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:37.010 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:37.204 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:37.209 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:37.347 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:37.861 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:38.074 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.078 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.269 I/OneUI   ( 2251): uistop: back 2 top=?
+N-ov-ULOG  15.1 12-22 05:58:38.335 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.335 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.335 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.619 I/OneUI   ( 2251): uistop: back 3 top=?
+N-ov-ULOG  15.1 12-22 05:58:38.936 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.936 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:38.968 I/OneUI   ( 2251): uistop: back ok top=? (backs=3)
+N-ov-ULOG  15.1 12-22 05:58:38.973 I/OneUI   ( 2251): uistop: open org.chromium.webview_shell label=WebView Shell (7/9)
+N-ov-ULOG  15.1 12-22 05:58:39.136 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:39.136 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:39.136 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:39.173 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:39.801 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:39.802 W/OneUI   ( 2251): uistop: label mismatch expected=WebView Shell found=? top=?
+N-ov-ULOG  15.1 12-22 05:58:39.802 W/OneUI   ( 2251): uistop: retry full on org.chromium.webview_shell (top=?)
+N-ov-ULOG  15.1 12-22 05:58:39.802 I/OneUI   ( 2251): uistop: top=? phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:39.802 W/OneUI   ( 2251): uistop: label mismatch expected=WebView Shell found=? top=?
+N-ov-ULOG  15.1 12-22 05:58:39.802 W/OneUI   ( 2251): uistop: giving up on org.chromium.webview_shell (no confirm dialog) top=?
+N-ov-ULOG  15.1 12-22 05:58:40.002 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:40.002 W/OneUI   ( 2251): uistop: label mismatch expected=WebView Shell found=? top=?
+N-ov-ULOG  15.1 12-22 05:58:40.002 W/OneUI   ( 2251): uistop: retry full on com.android.deskclock (top=?)
+N-ov-ULOG  15.1 12-22 05:58:40.002 I/OneUI   ( 2251): uistop: top=? phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:40.002 W/OneUI   ( 2251): uistop: label mismatch expected=WebView Shell found=? top=?
+N-ov-ULOG  15.1 12-22 05:58:40.002 W/OneUI   ( 2251): uistop: giving up on com.android.deskclock (no confirm dialog) top=?
+N-ov-ULOG  15.1 12-22 05:58:40.002 I/OneUI   ( 2251): uistop: top=? phase=confirm try=0
+N-ov-ULOG  15.1 12-22 05:58:40.002 W/OneUI   ( 2251): uistop: label mismatch expected=WebView Shell found=? top=?
+N-ov-ULOG  15.1 12-22 05:58:40.002 W/OneUI   ( 2251): uistop: retry full on com.android.traceur (top=?)
+N-ov-ULOG  15.1 12-22 05:58:40.002 I/OneUI   ( 2251): uistop: top=? phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:40.668 I/OneUI   ( 2251): uistop: back 1 top=?
+N-ov-ULOG  15.1 12-22 05:58:40.806 I/OneUI   ( 2251): uistop: top=? phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:40.852 I/OneUI   ( 2251): uistop: back 1 top=?
+N-ov-ULOG  15.1 12-22 05:58:40.852 I/OneUI   ( 2251): uistop: back 1 top=?
+N-ov-ULOG  15.1 12-22 05:58:41.019 I/OneUI   ( 2251): uistop: back 2 top=?
+N-ov-ULOG  15.1 12-22 05:58:41.052 I/OneUI   ( 2251): uistop: back 1 top=?
+N-ov-ULOG  15.1 12-22 05:58:41.052 I/OneUI   ( 2251): uistop: back 1 top=?
+N-ov-ULOG  15.1 12-22 05:58:41.185 I/OneUI   ( 2251): uistop: service attached
+N-ov-ULOG  15.1 12-22 05:58:41.203 I/OneUI   ( 2251): uistop: back 2 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:41.205 I/OneUI   ( 2251): uistop: back 2 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:41.222 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=WebView Shell after 2000ms
+N-ov-ULOG  15.1 12-22 05:58:41.410 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=2)
+N-ov-ULOG  15.1 12-22 05:58:41.414 I/OneUI   ( 2251): uistop: open com.android.traceur label=System Tracing (9/9)
+N-ov-ULOG  15.1 12-22 05:58:41.476 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG  15.1 12-22 05:58:41.477 I/OneUI   ( 2251): uistop: open com.android.traceur label=System Tracing (9/9)
+N-ov-ULOG  15.1 12-22 05:58:41.478 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+N-ov-ULOG  15.1 12-22 05:58:41.480 I/OneUI   ( 2251): uistop: open com.android.traceur label=System Tracing (9/9)
+N-ov-ULOG  15.1 12-22 05:58:41.483 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:41.745 I/OneUI   ( 2251): uistop: back 3 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:41.876 I/OneUI   ( 2251): uistop: back 3 top=com.android.settings
+N-ov-ULOG  15.1 12-22 05:58:41.883 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:41.888 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=1
+N-ov-ULOG  15.1 12-22 05:58:41.890 I/OneUI   ( 2251): uistop: top=com.oneuiport.launcher phase=confirm try=1
+SHOT N-ov-mid12 bytes=66047
+N-ov-mid12-TEXT System Tracing | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 45.06 kB used in internal storage
+N-ov-ULOG  20.3 12-22 05:58:42.150 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=3)
+N-ov-ULOG  20.3 12-22 05:58:42.153 I/OneUI   ( 2251): uistop: open com.android.traceur label=System Tracing (9/9)
+N-ov-ULOG  20.3 12-22 05:58:42.275 I/OneUI   ( 2251): uistop: back ok top=com.android.settings (backs=3)
+N-ov-ULOG  20.3 12-22 05:58:42.277 I/OneUI   ( 2251): uistop: open com.android.traceur label=System Tracing (9/9)
+N-ov-ULOG  20.3 12-22 05:58:42.673 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=System Tracing after 400ms
+N-ov-ULOG  20.3 12-22 05:58:42.677 I/OneUI   ( 2251): uistop: pressed force stop on com.android.traceur after 402ms
+N-ov-ULOG  20.3 12-22 05:58:43.006 I/OneUI   ( 2251): uistop: confirm dialog: ok
+N-ov-ULOG  20.3 12-22 05:58:43.006 I/OneUI   ( 2251): uistop: confirmed com.android.traceur (5)
+N-ov-ULOG  20.3 12-22 05:58:43.089 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  20.3 12-22 05:58:43.403 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  20.3 12-22 05:58:43.407 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  20.3 12-22 05:58:43.413 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  20.3 12-22 05:58:43.415 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+N-ov-ULOG  20.3 12-22 05:58:43.506 I/OneUI   ( 2251): uistop: done, stopped 5 of 9
+N-ov-ULOG  20.3 12-22 05:58:43.507 I/OneUI   ( 2251): uistop: overlay window down
+N-ov-ULOG  20.3 12-22 05:58:46.358 I/OneUI   ( 2251): uistop: service attached
+N-ov-DONELINE at 20s
+N-ov-elapsed 20.3
+SHOT N-ov-final bytes=65918
+N-ov-final-TEXT System Tracing | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 45.06 kB used in internal storage
+N-ps-ov-a 81
+N-DIFF-ov com.android.contacts com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.android.traceur
+N-DIFF-COUNT-ov 5
+N-ov-alive com.android.calendar com.android.deskclock com.android.providers.calendar com.android.settings
+N-B-DONE
+N-end-LOGBYTES full=347679 crash=0
+N-end-CRASH NO
+N-done
 ########## DONE ##########
