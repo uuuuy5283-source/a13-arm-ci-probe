@@ -3716,8 +3716,14 @@ def v36b_phase(tag="M"):
         t0 = time.time()
         tap(c[0][0], c[0][1], tag + "-" + label + "-confirm-tap")
         lastn = 0
+        shots_at = [6, 12, 20, 30, 40]
         while time.time() - t0 < 200:
             time.sleep(3)
+            el = time.time() - t0
+            while shots_at and el >= shots_at[0]:
+                ms = shots_at.pop(0)
+                shot(tag + "-" + label + "-mid%d" % ms)
+                log(tag + "-" + label + "-mid%d-TEXT " % ms + alltext(dump(tag + "-" + label + "-mid%d" % ms))[:260])
             lc = shell("logcat -d -v time | grep -E 'uistop|force stop via system' | tail -400")
             lines = lc.splitlines()
             for l in lines[lastn:]:
@@ -9985,6 +9991,7 @@ if ROUND:
     V36C_ONLY = ROUND == "v36c"
     V37_ONLY = ROUND == "v37"
     V38_ONLY = ROUND == "v38"
+    V38B_ONLY = ROUND == "v38b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10008,6 +10015,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V38B_ONLY:
+    try:
+        v36b_phase("J")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V38B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V38_ONLY:
