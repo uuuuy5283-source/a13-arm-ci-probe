@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1149       12895          46        2184       14791
+Mem:           15941        1155       12889          44        2182       14785
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -11,28 +11,27 @@ Total reclaimed space: 2.636GB
 ===== redroid/redroid:13.0.0-240527
 13.0.0-240527: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
-4fb8aea32c9d: Verifying Checksum
 4fb8aea32c9d: Download complete
 4fb8aea32c9d: Pull complete
 Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-d4ab2f7038b41b3f4ec12a8ca6e284456024ee90ec016bfaad1c1766e952db3c
+1d38bcd8731ba9fd087790cb82dc889826e650a938739a9fe901e009b1e86513
 run_rc=0
-status: Exited (129) 17 seconds ago
+status: Exited (129) 18 seconds ago
 exit=129 oom=false
 container did not stay up on redroid/redroid:13.0.0-240527
-[   86.978106] DEBUG:       #11 pc 0000000000006364  /system/bin/vdc (main+784) (BuildId: ad2d019cb7c2f08480456ba240f1394a)
-[   86.978381] DEBUG:       #12 pc 000000000004a1f4  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+96) (BuildId: 4e07915368c859b1910c68c84a8de75f)
-[   86.993672] init: powerctl_shutdown_time_ms:2237:0
-[   86.994096] init: Reboot ending, jumping to kernel
-[   87.377760] docker0: port 1(veth9e0367f) entered disabled state
-[   87.377841] veth1f0adca: renamed from eth0
-[   87.417660] docker0: port 1(veth9e0367f) entered disabled state
-[   87.421551] veth9e0367f (unregistering): left allmulticast mode
-[   87.421555] veth9e0367f (unregistering): left promiscuous mode
-[   87.421559] docker0: port 1(veth9e0367f) entered disabled state
+[  172.078659] init: sync() after umount...
+[  172.080143] init: sync() after umount took1ms
+[  172.180404] init: powerctl_shutdown_time_ms:1820:0
+[  172.180476] init: Reboot ending, jumping to kernel
+[  172.390461] docker0: port 1(veth6ab6b1f) entered disabled state
+[  172.390508] veth67492a4: renamed from eth0
+[  172.404257] docker0: port 1(veth6ab6b1f) entered disabled state
+[  172.405085] veth6ab6b1f (unregistering): left allmulticast mode
+[  172.405089] veth6ab6b1f (unregistering): left promiscuous mode
+[  172.405092] docker0: port 1(veth6ab6b1f) entered disabled state
 ===== redroid/redroid:14.0.0-latest
 14.0.0-latest: Pulling from redroid/redroid
 9c8dcfd35064: Pulling fs layer
@@ -43,7 +42,7 @@ Digest: sha256:a3e654caad74faed03cd5ead057a989e06f507778cda678e5d3b9772e0092f1c
 Status: Downloaded newer image for redroid/redroid:14.0.0-latest
 docker.io/redroid/redroid:14.0.0-latest
 pull_rc=0
-2bf2cec5e551acd84da0c4fd02a5a57df97352256320c9b96ecb8ff41616535b
+1dd8e851a549fa84566451f435f945afd91e204bc3454e186106023616d5d696
 run_rc=0
 status: Up 20 seconds
 exit=0 oom=false
@@ -69,13 +68,14 @@ no boot on redroid/redroid:14.0.0-latest
 ===== redroid/redroid:12.0.0-latest
 12.0.0-latest: Pulling from redroid/redroid
 fe7545716e43: Pulling fs layer
+fe7545716e43: Verifying Checksum
 fe7545716e43: Download complete
 fe7545716e43: Pull complete
 Digest: sha256:52332b2d74f337982d5ac281a8020ec297fb1ea05cbdcdaaa9c19a2065ae1adc
 Status: Downloaded newer image for redroid/redroid:12.0.0-latest
 docker.io/redroid/redroid:12.0.0-latest
 pull_rc=0
-d253af5b1f8ed542101e417c99e5622f17c5dfbb1f95e86af4dbc308f6a7129c
+4a72c2cc16b4a817d3472f50a264720ba2dd6dcc47b7bea122cd484ad32371a1
 run_rc=0
 status: Up 20 seconds
 exit=0 oom=false
