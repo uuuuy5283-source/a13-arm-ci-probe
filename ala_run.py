@@ -7391,14 +7391,25 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def avc3m_phase(tag="V3"):
-    """avc3m: voice app v1.1 - update over v1.0, close command, end-of-queue behaviour, next command."""
-    import re as _re, base64 as _b64
-    MAIN = "com.mediavoice.cmds"
-    TEST = "com.mediavoice.cmds.test"
-    TESTCMD = "com.mediavoice.cmds.TESTCMD"
-    TESTRECV = "com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver"
-    TOKEN = "avc-test-2026"
+def v66m_phase(tag="T8"):
+    """v66m: launcher v66 - open-chat logging, bad json must keep the rows, then restore."""
+    import re as _re
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    ROW = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
+    TAL = u"\u0637\u0644\u0628\u0627\u062a\u064a"
+    PICK = u"\u0627\u062e\u062a\u0627\u0631 \u0645\u0644\u0641"
+    REFRESH = u"\u062a\u062d\u062f\u064a\u062b"
+    LASTREAD = u"\u0622\u062e\u0631 \u0642\u0631\u0627\u0621\u0629"
+    OPENCHAT = u"\u0627\u0641\u062a\u062d \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629"
+    T1 = u"\u0627\u0644\u0644\u0627\u0646\u0634\u0631"
+    T2 = u"\u0627\u0644\u0644\u0627\u0642\u0637"
+    T3 = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a"
+    DLDIR = u"\u0627\u0644\u062a\u0646\u0632\u064a\u0644\u0627\u062a"
+    GOOD = u'{"updated":"2026-12-22T20:00:00","items":[{"title":"\u0627\u0644\u0644\u0627\u0646\u0634\u0631: \u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a","status":"\u062e\u0644\u0635","note":"v60 \u0627\u062a\u0633\u0644\u0645"},{"title":"\u0627\u0644\u0644\u0627\u0642\u0637: \u0645\u062d\u0631\u0643 \u064a\u0648\u062a\u064a\u0648\u0628","status":"\u0634\u063a\u0627\u0644","note":"v1034d"},{"title":"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a","status":"\u0645\u0633\u062a\u0646\u064a \u0631\u062f\u0643","note":"\u0633\u0643\u0631\u064a\u0646 \u0627\u0644\u0646\u0635 \u0627\u0644\u0639\u0631\u0628\u064a"}]}'
+    BAD = u"this is not json at all\n\u0646\u0635 \u0639\u0627\u062f\u064a"
+    D1 = "/sdcard/Download/talabati.json"
+    D2 = "/sdcard/Download/Instinct/talabati.json"
     log(tag + "-start")
 
     def item(n, name, ok, ev):
@@ -7415,118 +7426,256 @@ def avc3m_phase(tag="V3"):
             shot(tag + "-" + label)
         return r, t
 
-    def avc(label, n=60):
-        log(tag + "-" + label + "-AVC " + shell("logcat -d -s AVC | tail -n %d" % n).replace("\n", " ;; ")[:3500])
-
-    def launch(pkg):
-        act = shell("cmd package resolve-activity --brief %s | tail -1" % pkg).strip()
-        if act:
-            shell("am start -W -n %s" % act)
-        time.sleep(6)
-        return act
-
-    def bc(text, label, wait=8):
-        b64 = _b64.b64encode(text.encode("utf-8")).decode()
-        shell("logcat -c")
-        out = shell("am broadcast -a %s -n %s --es token %s --es text64 %s" % (TESTCMD, TESTRECV, TOKEN, b64))
-        log(tag + "-" + label + "-bc " + out.replace("\n", " ; ")[:250])
-        time.sleep(wait)
-        avc(label, 25)
+    def allnodes(r, label, limit=40):
+        out = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            d = (n.get("content-desc") or "").strip()
+            if t or d or n.get("clickable") == "true":
+                out.append((t[:34], d[:16], n.get("clickable"), b))
+        log(tag + "-" + label + "-NODES " + repr(out[:limit])[:2400])
         return out
 
-    def ver(pkg):
-        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % pkg).replace("\n", " ; ")[:220]
+    def center(b):
+        m = _re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b or "")
+        if not m:
+            return None
+        x1, y1, x2, y2 = map(int, m.groups())
+        return ((x1 + x2) // 2, (y1 + y2) // 2)
 
-    def sig(pkg):
-        return shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % pkg)[:120]
+    def pmap(root):
+        pm = {}
+        for p in root.iter():
+            for ch in p:
+                pm[ch] = p
+        return pm
 
-    # 0) decrypt the two extra apks
-    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:120])
-    log(tag + "-decrypt-test " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in avc-test.enc -out /tmp/apk/test.apk -pass env:CUE_KEY 2>&1").strip()[:120])
-    log(tag + "-md5-new " + local("md5sum /tmp/apk/ala.apk 2>&1").strip()[:80])
-    log(tag + "-md5-old " + local("md5sum /tmp/apk/old.apk 2>&1").strip()[:80])
-    log(tag + "-md5-test " + local("md5sum /tmp/apk/test.apk 2>&1").strip()[:80])
+    def tap_pat(r, pats, label, wait=8, first=False):
+        if r is None:
+            log(tag + "-" + label + "-node none")
+            return None
+        pm = pmap(r)
+        hit = None
+        for n, b, c in items(r):
+            t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
+            for p in pats:
+                if p in t:
+                    hit = n
+                    break
+            if hit is not None:
+                break
+        if hit is None:
+            log(tag + "-" + label + "-node none")
+            return None
+        xy = center(hit.get("bounds"))
+        cur = hit
+        hops = 0
+        while cur is not None and hops < 8:
+            if cur.get("clickable") == "true":
+                xy = center(cur.get("bounds")) or xy
+                break
+            cur = pm.get(cur)
+            hops += 1
+        log(tag + "-" + label + "-node " + repr(((hit.get("text") or "")[:38], (hit.get("content-desc") or "")[:20], hit.get("bounds"), "hops=" + str(hops))))
+        if xy is None:
+            return None
+        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+        time.sleep(wait)
+        return xy
 
-    # 1) install v1.0 then v1.1 (update), then the test build
-    shell("pm uninstall %s" % MAIN)
-    shell("pm uninstall %s" % TEST)
-    time.sleep(2)
-    log(tag + "-install-old " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-120:])
+    def tap_exact_text(r, want, label, wait=8):
+        if r is None:
+            log(tag + "-" + label + "-node none")
+            return None
+        pm = pmap(r)
+        hit = None
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == want:
+                hit = n
+                break
+        if hit is None:
+            log(tag + "-" + label + "-node none(exact)")
+            return None
+        xy = center(hit.get("bounds"))
+        cur = hit
+        hops = 0
+        while cur is not None and hops < 8:
+            if cur.get("clickable") == "true":
+                xy = center(cur.get("bounds")) or xy
+                break
+            cur = pm.get(cur)
+            hops += 1
+        log(tag + "-" + label + "-node " + repr((want, hit.get("bounds"), "hops=" + str(hops))))
+        if xy is None:
+            return None
+        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+        time.sleep(wait)
+        return xy
+
+    def kill_compat(label):
+        r = dump(tag + "-" + label)
+        tx = top_text(r) or ""
+        if u"older version of Android" in tx:
+            for n, b, c in items(r):
+                if (n.get("text") or "").strip() == "OK":
+                    xy = center(n.get("bounds"))
+                    if xy:
+                        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+                        time.sleep(4)
+                        return True
+        return True
+
+    def oneui(label, pat="talabati", n=30):
+        log(tag + "-" + label + "-ONEUI " + shell("logcat -d -s OneUI | grep -iE '%s' | tail -n %d" % (pat, n)).replace("\n", " ;; ")[:3000])
+
+    def open_talabati(label):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(7)
+        kill_compat(label + "-compat")
+        rs, ts = texts(label + "-sett", save_shot=False)
+        tap_pat(rs, [ROW], label + "-row", 9)
+        rt, tt = texts(label + "-tools", save_shot=False)
+        log(tag + "-" + label + "-tools-top " + top())
+        tap_pat(rt, [TAL], label + "-tal", 9)
+        rq, tq = texts(label + "-talabati")
+        log(tag + "-" + label + "-tal-top " + top())
+        allnodes(rq, label + "-talabati")
+        return rq, tq
+
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
     time.sleep(3)
-    log(tag + "-old-ver " + ver(MAIN))
-    log(tag + "-install-new " + run(["install", "-r", "-g", ALA]).strip()[-120:])
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-140:])
     time.sleep(3)
-    log(tag + "-new-ver " + ver(MAIN))
-    log(tag + "-new-sig " + sig(MAIN))
-    log(tag + "-install-test " + run(["install", "-r", "-g", "/tmp/apk/test.apk"]).strip()[-120:])
-    time.sleep(2)
-    log(tag + "-test-ver " + ver(TEST))
-    perms = ["android.permission.RECORD_AUDIO", "android.permission.READ_MEDIA_AUDIO",
-             "android.permission.READ_MEDIA_VIDEO", "android.permission.POST_NOTIFICATIONS"]
-    for p in (MAIN, TEST):
-        for pm in perms:
-            shell("pm grant %s %s" % (p, pm))
-    v = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % MAIN).strip()
-    fit_old = shell("dumpsys package %s | grep -m1 -oE 'firstInstallTime=[0-9-]+ [0-9:]+'" % MAIN).strip()
-    upd = ("versionCode=2" in v)
-    log(tag + "-update-check " + v + " " + fit_old)
-    item(1, "update v1.0 -> v1.1 (same firstInstallTime)", upd, "ver=" + v + " " + fit_old)
-
-    # 2) airplane + media (already on the device from the last round, re-push to be safe)
-    shell("mkdir -p /sdcard/Music")
-    for f in ["test-song-one.mp3", "test-song-two.mp3", "test-video-one.mp4"]:
-        run(["push", f, "/sdcard/Music/" + f])
-        shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/%s" % f)
-    shell("cmd connectivity airplane-mode enable")
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-140:])
     time.sleep(3)
-    am = shell("settings get global airplane_mode_on").strip()
-    log(tag + "-airplane " + am)
-    log(tag + "-req " + shell("dumpsys package %s | sed -n '/requested permissions/,/install permissions/p'" % MAIN).replace("\n", " ;; ")[:900])
-    item(2, "airplane on and media present", am == "1", "airplane_mode_on=" + am)
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
+    vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
+    item(1, "update to 1000100118", "1000100118" in vnew, "ver=" + vnew)
 
-    # 3) launch the test build and play one track, then watch what happens AFTER it ends
-    act = launch(TEST)
-    log(tag + "-act " + act[:120])
-    rt, tt = texts("main")
-    log(tag + "-lib " + shell("logcat -d -s AVC | grep -m2 'library: scanned'").replace("\n", " ; ")[:200])
-    out = bc(u"\u0634\u063a\u0644 test song one", "play", 6)
-    log(tag + "-play-top " + top())
+    try:
+        open("/tmp/apk/talabati.json", "w").write(GOOD)
+        open("/tmp/apk/talabati-bad.json", "w").write(BAD)
+        shell("mkdir -p /sdcard/Download/Instinct")
+        log(tag + "-push1 " + run(["push", "/tmp/apk/talabati.json", D1]).strip()[-110:])
+        log(tag + "-push2 " + run(["push", "/tmp/apk/talabati.json", D2]).strip()[-110:])
+        log(tag + "-ls1 " + shell("ls -l " + D1 + " 2>&1").replace("\n", " ; ")[:180])
+    except Exception as e:
+        log(tag + "-push-EXC " + repr(e)[:200])
+
+    shell("settings put secure enabled_accessibility_services '%s/local.battery.batch.BatteryService:%s/app.backgroundguard.GuardService:%s/com.mlhg.services.OverlayAccessibilityService'" % (PKG, PKG, PKG))
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(8)
+    log(tag + "-a11y-svc " + shell("dumpsys accessibility | grep -c 'Service\\['").strip()[:6])
     shell("logcat -c")
-    time.sleep(16)
-    after = shell("logcat -d -s AVC")
-    opens = len(_re.findall(r"player: open", after))
-    fin = len(_re.findall(r"player: track finished", after))
-    qfin = "queue finished" in after
-    log(tag + "-after-end opens=%d finished=%d queue_finished=%s" % (opens, fin, qfin))
-    log(tag + "-after-end-AVC " + after.replace("\n", " ;; ")[:2500])
-    shot(tag + "-after-end")
-    ok3 = (opens == 0) and qfin
-    item(3, "no reopen loop after the track ends", ok3, "opens=%d finished=%d queue_finished=%s" % (opens, fin, qfin))
 
-    # 4) play again then ask for the next one
-    bc(u"\u0634\u063a\u0644 test song one", "play2", 4)
-    out = bc(u"\u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647", "next", 6)
-    rn, tn = texts("next")
-    nxt = shell("logcat -d -s AVC | grep -E 'cmd:|reply' | tail -n 6").replace("\n", " ;; ")[:900]
-    log(tag + "-next-log " + nxt)
-    log(tag + "-next-top " + top())
-    ok4 = (u"\u062e\u0644\u0635\u062a \u0627\u0644\u0642\u0627\u0626\u0645\u0629" in nxt) or ("NEXT" in nxt) or ("PLAY_ITEM" in nxt) or ("NEXT_ITEM" in nxt)
-    item(4, "next command answers", ok4, "log=" + nxt[:220])
+    # 2) get the three rows on screen by picking the good file
+    rq2 = None
+    tq2 = ""
+    try:
+        rq, tq = open_talabati("a")
+        tap_pat(rq, [PICK], "pick", 8)
+        log(tag + "-picker-top " + top())
+        rpk, tpk = texts("picker")
+        if rpk is None:
+            rpk, tpk = texts("picker2", save_shot=False)
+        tap_pat(rpk, ["Show roots", "Open navigation drawer", u"\u0625\u0638\u0647\u0627\u0631"], "roots", 4)
+        r1, t1 = texts("picker-roots", save_shot=False)
+        tap_pat(r1, [DLDIR, "Downloads"], "dl", 5)
+        r2, t2 = texts("picker-dl")
+        if "talabati.json" not in t2:
+            tap_pat(r2, ["Show roots", u"\u0625\u0638\u0647\u0627\u0631"], "roots2", 4)
+            r2b, t2b = texts("picker-roots2", save_shot=False)
+            tap_pat(r2b, [DLDIR, "Downloads"], "dl2", 5)
+            r2, t2 = texts("picker-dl2")
+        log(tag + "-picker-dl-has-file " + str("talabati.json" in t2))
+        tap_exact_text(r2, "talabati.json", "file", 10)
+        log(tag + "-after-pick-top " + top())
+        if "documentsui" in top():
+            r3, t3 = texts("picker-dl3", save_shot=False)
+            tap_exact_text(r3, "talabati.json", "file2", 10)
+        rq2, tq2 = texts("after-pick")
+        allnodes(rq2, "after-pick")
+        ok2 = (T1 in tq2) and (T2 in tq2) and (T3 in tq2)
+        log(tag + "-rows-has " + repr([(k, k in tq2) for k in (T1, T2, T3)]))
+        oneui("after-pick", "talabati", 20)
+        item(2, "three rows on screen before the next steps", ok2, "text=" + tq2[:300])
+    except Exception as e:
+        log(tag + "-t2-EXC " + repr(e)[:200])
 
-    # 5) close via broadcast - must actually leave the app
-    out = bc(u"\u0642\u0641\u0644", "close", 9)
-    tc = top()
-    log(tag + "-close-top " + tc)
-    clog = shell("logcat -d -s AVC | grep -E 'close|CLOSE' | tail -n 8").replace("\n", " ;; ")[:900]
-    log(tag + "-close-log " + clog)
-    shot(tag + "-after-close")
-    closed = (MAIN not in tc) and (TEST not in tc)
-    logged = "close: closing app" in clog
-    item(5, "close command actually closes the app", closed and logged, "top=" + tc[:140] + " log=" + clog[:200])
+    # 3) open chat on the first row
+    try:
+        shell("logcat -c")
+        rqo, tqo = texts("before-openchat", save_shot=False)
+        tap_pat(rqo if rqo is not None else rq2, [OPENCHAT], "openchat", 3)
+        t9 = top()
+        ro, to = texts("after-openchat")
+        log(tag + "-openchat-top " + t9)
+        log(tag + "-openchat-text " + to[:300])
+        oneui("openchat", "open chat", 30)
+        oc = shell("logcat -d -s OneUI | grep -iE 'open chat' | tail -n 20").replace("\n", " ;; ")[:2000]
+        log(tag + "-openchat-lines " + oc)
+        toast = shell("dumpsys notification --noredact 2>/dev/null | grep -iE 'toast' | tail -n 6").replace("\n", " ;; ")[:400]
+        log(tag + "-openchat-toast " + toast)
+        toastnode = [t for t in [to] if (u"\u0645\u0634 \u0645\u0648\u062c\u0648\u062f" in t) or ("not found" in t.lower())]
+        got_scan = "open chat scan=" in oc
+        no_pkg = "no instinct package found" in oc
+        failed = "open chat failed" in oc
+        opened = "opened" in oc and not failed
+        ok3 = got_scan and (no_pkg or opened) and not failed
+        log(tag + "-openchat-flags scan=%s nopkg=%s failed=%s opened=%s toast=%s" % (got_scan, no_pkg, failed, opened, bool(toastnode)))
+        item(3, "open chat command path", ok3, "top=" + t9[:110] + " lines=" + oc[:260])
+        shell("input keyevent 4")
+        time.sleep(3)
+    except Exception as e:
+        log(tag + "-t3-EXC " + repr(e)[:200])
 
-    # 6) crash + full log
-    avc("final", 120)
-    c = shell("logcat -d | grep -E 'FATAL EXCEPTION|Process: com.mediavoice' | tail -5")
+    # 4) bad json must keep the three rows
+    try:
+        run(["push", "/tmp/apk/talabati-bad.json", D1])
+        run(["push", "/tmp/apk/talabati-bad.json", D2])
+        log(tag + "-bad-pushed " + shell("head -c 40 " + D1 + " 2>&1")[:100])
+        rb, tb = texts("bad-before", save_shot=False)
+        if REFRESH not in tb:
+            rb, tb = open_talabati("b")
+        shell("logcat -c")
+        tap_pat(rb, [REFRESH], "refresh-bad", 4)
+        rb2, tb2 = texts("after-bad-refresh")
+        log(tag + "-bad-top " + top())
+        kept = (T1 in tb2) and (T2 in tb2) and (T3 in tb2)
+        log(tag + "-bad-rows-still " + str(kept))
+        oneui("bad", "talabati", 30)
+        bad = shell("logcat -d -s OneUI | grep -iE 'talabati' | tail -n 25").replace("\n", " ;; ")[:2600]
+        log(tag + "-bad-lines " + bad)
+        log(tag + "-bad-cache-lines " + shell("logcat -d -s OneUI | grep -iE 'cache' | tail -n 10").replace("\n", " ;; ")[:600])
+        toastb = shell("dumpsys notification --noredact 2>/dev/null | grep -iE 'toast' | tail -n 6").replace("\n", " ;; ")[:400]
+        log(tag + "-bad-toast " + toastb)
+        item(4, "bad json keeps the three rows", kept, "text=" + tb2[:300])
+    except Exception as e:
+        log(tag + "-t4-EXC " + repr(e)[:200])
+
+    # 5) restore the good file and read again
+    try:
+        run(["push", "/tmp/apk/talabati.json", D1])
+        run(["push", "/tmp/apk/talabati.json", D2])
+        log(tag + "-restored " + shell("head -c 40 " + D1 + " 2>&1")[:100])
+        rr, tr = texts("restore-before", save_shot=False)
+        if REFRESH not in tr:
+            rr, tr = open_talabati("r")
+        shell("logcat -c")
+        tap_pat(rr, [REFRESH], "refresh-restore", 4)
+        rr2, tr2 = texts("after-restore")
+        ok5 = (T1 in tr2) and (T2 in tr2) and (T3 in tr2)
+        log(tag + "-restore-rows " + str(ok5))
+        oneui("restore", "talabati", 25)
+        item(5, "good file reads 3 rows again", ok5, "text=" + tr2[:300])
+    except Exception as e:
+        log(tag + "-t5-EXC " + repr(e)[:200])
+
+    log(tag + "-final-oneui " + shell("logcat -d -s OneUI | tail -n 120").replace("\n", " ;; ")[:3500])
+    c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
     log(tag + "-done")
 
@@ -14260,7 +14409,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    AVC3M_ONLY = ROUND == "avc3m"
+    V66M_ONLY = ROUND == "v66m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14369,19 +14518,19 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if AVC3M_ONLY:
+if V66M_ONLY:
     PASS_LIMIT = 320
-    PASS_GREP = "uistop"
+    PASS_GREP = "uistop|settingsrow|tools:|talabati|open chat"
     SHOTS_AT = []
     NOTIF_SHOTS = []
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        avc3m_phase("V3")
+        v66m_phase("T8")
     except SystemExit:
         raise
     except Exception as e:
-        log("AVC3M-EXC " + repr(e)[:400])
+        log("V66M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
