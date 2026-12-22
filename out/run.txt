@@ -1,84 +1,116 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8215: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8210: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8669: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8664: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9022: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9017: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9315: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9310: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9329: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9324: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9434: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9429: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9710: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9705: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9936: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9931: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10158: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10153: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10440: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10435: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12133: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12128: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12282: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12277: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13168: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13163: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13172: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13167: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13173: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13168: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v60n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-W-start
-W-decrypt-old 
-W-old-install Performing Streamed Install
+MODE round=v1034e cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+K-start
+K-install Performing Streamed Install
 Success
-W-old-ver     versionCode=1000100111 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 18:13:18 ; 
-W-new-install Performing Streamed Install
-Success
-W-new-ver     versionCode=1000100112 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 18:13:18 ; 
-W-new-sig signatures=PackageSignatures{83c4561 version:3, signatures:[41882e26], 
-
-W-ITEM1 update to 1000100112 => PASS :: ver=versionCode=1000100112
-Failed to write while dumping service package: Broken pipe firstInstallTime=2026-12-22 18:13:18
-W-a11y-before null | en=0
-W-a11y-comp com.oneuiport.launcher/app.backgroundguard.GuardService com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService com.oneuiport.launcher/local.battery.batch.BatteryService
-W-a11y-svcnames android.accessibilityservice.AccessibilityService app.backgroundguard.GuardService com.mlhg.services.OverlayAccessibilityService local.battery.batch.BatteryService
-W-a11y-set com.oneuiport.launcher/android.accessibilityservice.AccessibilityService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService:com.oneuiport.launcher/local.battery.batch.BatteryService | en=1
-W-a11y-svc 3
-W-a11y-dump      Bound services:{Service[label=المهام (اللانشر) — الطاقة والبطارية وقفل البيانات, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=[TYPE_VIEW_CLICKED, TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=100, requestA11yBtn=false],  ;;                      Service[label=المهام (اللانشر) — قفل بيانات الخلفية, feedbackType[FEEDBACK_GENERIC], capabilities=41, eventTypes=[TYPE_VIEW_CLICKED, TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=400, requestA11yBtn=false],  ;;                      Service[label=Darker — أدوات الهاتف, fee
-W-compat-ok (582, 747)
-TAP W-compat-tap 582,747
-W-sett-TEXT عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham | تسجيل صوتي يدوي — النسخة 1.5 | جاهز للتسجيل
-W-sett-NODES [('', '', 'true', '[64,112][656,278]'), ('عداد سرعة النت', '', 'false', '[96,140][530,183]'), ('بيظهر فوق الشاشة (KB/s) — محتاج خدمة ا', '', 'false', '[96,183][530,250]'), ('', '', 'true', '[530,140][624,194]'), ('', '', 'true', '[64,278][656,444]'), ('تقرير مشكلة', '', 'false', '[96,306][624,349]'), ('لوج الإيقاف + شجرة الشاشة + معلومات ال', '', 'false', '[96,349][624,416]'), ('', '', 'true', '[64,444][656,582]'), ('نسخ التقرير', '', 'false', '[96,472][624,515]'), ('نفس التقرير على الحافظة', '', 'false', '[96,515][624,554]'), ('', '', 'true', '[64,582][656,748]'), ('لقطة شاشة', '', 'false', '[96,610][624,653]'), ('بتتاخد من خدمة الإتاحة ومتحفوظة في Pic', '', 'false', '[96,653][624,720]'), ('', '', 'true', '[64,784][656,930]'), ('إيقاف تطبيقات الخلفية', '', 'false', '[96,812][624,858]'), ('بيفتح كل تطبيق ويقفله — ويكمّل من مكان', '', 'false', '[96,858][624,902]'), ('المهام | Al-Maham', '', 'false', '[44,930][676,1038]'), ('تسجيل صوتي يدوي — النسخة 1.5', '', 'false', '[44,1038][676,1113]'), ('جاهز للتسجيل', '', 'false', '[44,1113][676,1184]')]
-W-row-node none
-W-tools-TEXT عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham | تسجيل صوتي يدوي — النسخة 1.5 | جاهز للتسجيل
-SHOT W-tools bytes=98783
-W-tools-top topResumedActivity=ActivityRecord{dcf9ac7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-W-tools-NODES [('', '', 'true', '[64,112][656,278]'), ('عداد سرعة النت', '', 'false', '[96,140][530,183]'), ('بيظهر فوق الشاشة (KB/s) — محتاج خدمة ا', '', 'false', '[96,183][530,250]'), ('', '', 'true', '[530,140][624,194]'), ('', '', 'true', '[64,278][656,444]'), ('تقرير مشكلة', '', 'false', '[96,306][624,349]'), ('لوج الإيقاف + شجرة الشاشة + معلومات ال', '', 'false', '[96,349][624,416]'), ('', '', 'true', '[64,444][656,582]'), ('نسخ التقرير', '', 'false', '[96,472][624,515]'), ('نفس التقرير على الحافظة', '', 'false', '[96,515][624,554]'), ('', '', 'true', '[64,582][656,748]'), ('لقطة شاشة', '', 'false', '[96,610][624,653]'), ('بتتاخد من خدمة الإتاحة ومتحفوظة في Pic', '', 'false', '[96,653][624,720]'), ('', '', 'true', '[64,784][656,930]'), ('إيقاف تطبيقات الخلفية', '', 'false', '[96,812][624,858]'), ('بيفتح كل تطبيق ويقفله — ويكمّل من مكان', '', 'false', '[96,858][624,902]'), ('المهام | Al-Maham', '', 'false', '[44,930][676,1038]'), ('تسجيل صوتي يدوي — النسخة 1.5', '', 'false', '[44,1038][676,1113]'), ('جاهز للتسجيل', '', 'false', '[44,1113][676,1184]')]
-W-ITEM2 tools screen stays open => PASS :: top=topResumedActivity=ActivityRecord{dcf9ac7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8} net=True report=True copy=True shot=True bg=True tasks=True
-W-tools-lines 12-22 18:13:37.158 I/OneUI   ( 2325): settingsrow: attached above the page ;; 12-22 18:13:38.724 I/OneUI   ( 2325): settingsrow: startActivity pkg=com.oneuiport.launcher comp=ComponentInfo{com.oneuiport.launcher/com.almaham.app.ToolsActivity} t=199848 ;; 12-22 18:13:38.727 I/OneUI   ( 2325): settingsrow: opened com.almaham.app.ToolsActivity ;; 12-22 18:13:38.727 I/OneUI   ( 2325): settingsrow: selfclick -> true ;; 12-22 18:13:38.727 I/OneUI   ( 2325): uistop: settingsrow selfclick -> true ;; 12-22 18:13:38.750 I/OneUI   ( 2325): tools: notification permission ok, no settings jump ;; 
-W-rep-node ('تقرير مشكلة', '[96,306][624,349]', 'click=false', 'hops=2')
-TAP W-rep-tap 360,361
-W-rep-top topResumedActivity=ActivityRecord{9dbe866 u0 android/com.android.internal.app.ChooserActivity} t9}
-W-rep-after-TEXT No apps can perform this action.
-SHOT W-rep-after bytes=73744
-W-rep-ls -rw-rw---- 1 u0_a73 media_rw 8392 2026-12-22 18:13 /sdcard/Download/LauncherReport-20261222-181357.txt ; 
-W-rep-any total 12 ; -rw-rw---- 1 u0_a73 media_rw 8392 2026-12-22 18:13 LauncherReport-20261222-181357.txt ; 
-W-rep-head === Launcher report === ;; time: 2026-12-22 18:13:57 ;; model: redroid redroid13_arm64 ;; android: 13 (sdk 33) ;; app: com.oneuiport.launcher versionName=14.0.05.32-recovery.plus.14 versionCode=1000100112 ;; shizuku: state=0 ;; accessibility service: attached ;; overlay allowed: true ;;  ;; === prefs === ;; uistop_result.last_result:  ;; uistop_result.last_result_at: 0 ;; uistop.i: -1 ;; uistop.s: -1 ;; uistop.sa: -1 ;; uistop.q:  ;; autostop.on: false ;; autostop.last: 0 msg= ;;  ;; === last crash === ;; none recorded ;;  ;; === screen tree === ;; top=com.oneuiport.launcher class=android.widget.Button ;; window 0 type=3 active=false ;;  | clickable=false | com.android.systemui | android.widget.FrameLayout ;;    | clickable=false | com.android.systemui | android.widget.FrameLayout ;;     Back | clickable=true | com.android.systemui | android.widget.ImageView ;;     Overview | clickable=true | com.android.systemui | android.widget.ImageView ;;     Home | clickable=true | com.android.systemui | android.widget.ImageView ;; window 1 type=3 active=false ;;  | clickable=false | com.android.systemui | android.widget.FrameLayout ;;    | clickable=false | com.android.systemui | android.widget.FrameLayout ;;     6:13 | clickable=false | com.android.systemui | android.widget.TextView ;;     One UI Home Port 13 notification: المهام | clickable=false | com.android.systemui | android.widget.ImageView ;;     One UI Home Port 13 notification: | clickable=false | com.android.systemui | android.widget.ImageView ;;     Ethernet. | clickable=false | com.android.systemui | android.widget.ImageView ;;     Battery percentage unknown. | clickable=false | com.android.systemui | android.widget.LinearLayout ;; window 2 type=1 active=true ;;  | clickable=false | com.oneuiport.launcher | android.widget.FrameLayout ;; 
-W-ITEM3 problem report => FAIL :: head==== Launcher report === ;; time: 2026-12-22 18:13:57 ;; model: redroid redroid13_arm64 ;; android: 13 (sdk 33) ;; app: com.oneuiport.launcher versionName=14.0.0
-W-shot-node ('لقطة شاشة', '[96,610][624,653]', 'click=false', 'hops=2')
-TAP W-shot-tap 360,665
-W-shot-files 0 -> 1
-W-shot-ls total 100 ; -rwxrwx--- 1 u0_a73 media_rw 98555 2026-12-22 18:14 Screenshot_20261222_181420_176.png ; 
-W-shot-LOG 12-22 18:14:20.156 I/OneUI   ( 2325): shot: attempt api=33 ;; 12-22 18:14:20.156 I/OneUI   ( 2325): shot: requested, waiting for callback ;; 12-22 18:14:20.186 I/MediaProvider( 1215): Open with lower FS for /storage/emulated/0/Pictures/Screenshots/.pending-1798568060-Screenshot_20261222_181420_176.png. Uid: 10077 ;; 12-22 18:14:20.230 D/MediaProvider( 1215): Moving /storage/emulated/0/Pictures/Screenshots/.pending-1798568060-Screenshot_20261222_181420_176.png to /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png ;; 12-22 18:14:20.234 E/StorageManager( 1215): Failed to set extended attributes for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png to set project id.: Operation not supported on transport endpoint ;; 12-22 18:14:20.234 W/MediaProvider( 1215): Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png ;; 12-22 18:14:20.234 W/MediaProvider( 1215): java.io.IOException: Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png ;; 12-22 18:14:20.237 E/StorageManager( 1215): Failed to set extended attributes for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png to set project id.: Operation not supported on transport endpoint ;; 12-22 18:14:20.237 I/OneUI   ( 2325): shot: saved content://media/external/images/media/1000000021 ;; 12-22 18:14:20.237 W/MediaProvider( 1215): Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png ;; 12-22 18:14:20.
-W-shot-newest Screenshot_20261222_181420_176.png
-W-ITEM4 tools screenshot row => PASS :: files 0->1 newest=Screenshot_20261222_181420_176.png
-W-end-CRASH NO
-W-LINKER32 0
-W-done
+K-ver     versionCode=1034 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 18:20:57 ; 
+K-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+K-yt-tab-node ('يوتيوب', '[455,128][588,208]')
+TAP K-yt-tab-tap 521,168
+K-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+SHOT K-yt bytes=31252
+K-yt-NODES [('الصق لينك الفيديو', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
+K-cp-field-field ('الصق لينك', '[24,151][316,221]')
+TAP K-cp-field-tap 170,186
+K-cp-typed-TEXT فيدورا · تحميل | https://example.com/ala-copy-test | تحليل | نسخ | بحث في يوتيوب | بحث
+SHOT K-cp-typed bytes=66945
+K-cp-btn-node ('نسخ', '[520,138][696,234]')
+TAP K-cp-btn-tap 608,186
+K-cp-after-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | ala-copy-test | فشل: الملف مش موجود على السيرفر (404) | إعادة | حذف
+SHOT K-cp-after bytes=73655
+K-cp-toast False
+K-cp-log 12-22 18:21:35.847 D/CoreBackPreview(  237): Window{e8d2a49 u0 ClipboardOverlay}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@185a97c, mPriority=0} ;; 12-22 18:21:35.856 E/ClipboardService(  237): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0 ;; 12-22 18:21:35.871 E/ClipboardService(  237): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0 ;; 12-22 18:21:42.657 D/CoreBackPreview(  237): Window{e8d2a49 u0 ClipboardOverlay}: Setting back callback null ;; 12-22 18:21:42.683 W/InputManager-JNI(  237): Input 
+K-cp-home-TEXT فيدورا · تحميل | https://example.com/ala-copy-test | تحليل | نسخ | بحث في يوتيوب | بحث
+K-cp-dm-tab-node none(exact)
+K-cp-dm-screen-TEXT فيدورا · تحميل | https://example.com/ala-copy-test | تحليل | نسخ | بحث في يوتيوب | بحث
+K-cp-dm-screen-NODES [('https://example.com/ala-copy-test', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
+K-cp-paste-node none(exact)
+K-cp-pasted-TEXT فيدورا · تحميل | https://example.com/ala-copy-test | تحليل | نسخ | بحث في يوتيوب | بحث
+SHOT K-cp-pasted bytes=32856
+K-cp-pasted-value 'https://example.com/ala-copy-test'
+K-ITEM1 copy link => PASS :: toast=False pasted=https://example.com/ala-copy-test
+K-d-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+K-d-yt-tab-node ('يوتيوب', '[455,128][588,208]')
+TAP K-d-yt-tab-tap 521,168
+K-d-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+K-d-field-field ('الصق لينك', '[24,151][316,221]')
+TAP K-d-field-tap 170,186
+K-d-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
+K-d-analyze-node ('تحليل', '[332,138][508,234]')
+TAP K-d-analyze-tap 420,186
+K-d-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | لينك مباشر — دوس على الكارت عشان ينزّل فورًا | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+K-d-card at 0s
+SHOT K-d-card bytes=85078
+K-d-card-node ('الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل', '[24,410][696,540]')
+TAP K-d-card-tap 360,475
+K-d-0-find 
+K-d-1-find 
+K-d-2-find 
+K-d-3-find 
+K-d-4-find 
+K-d-5-find 
+K-d-6-find 
+K-d-7-find 
+K-d-8-find 
+K-d-9-find 
+K-d-10-find 
+K-d-11-find 
+K-d-12-find 
+K-d-13-find 
+K-D-FILE nothing
+SHOT K-d-done bytes=84927
+K-ITEM2 download file on disk => FAIL :: file=
+K-dm-after-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+K-dm-tab-node none(exact)
+K-dm-row-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+SHOT K-dm-row bytes=50656
+K-dm-row-name True completed True text=فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+K-ITEM3 download manager row => PASS :: text=فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · 
+K-dm-home2-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+K-dm-tab2-node ('مدير التحميل', '[322,128][455,208]')
+TAP K-dm-tab2-tap 388,168
+K-dm-restart-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | test.mp4 | تم  •  22 KB | فتح | حذف | ala-copy-test | فشل: الملف مش موجود على السيرفر (404) | إعادة | حذف
+SHOT K-dm-restart bytes=83207
+K-dm-restart-name True text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | test.mp4 | تم  •  22 KB | فتح | حذف | ala-copy-test | فشل: الملف مش
+K-ITEM4 row survives restart => PASS :: text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في
+K-end-CRASH NO
+K-LINKER32 0
+K-done
 ########## DONE ##########

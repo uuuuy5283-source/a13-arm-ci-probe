@@ -1,119 +1,1336 @@
 --------- beginning of main
-12-22 18:14:20.156 I/OneUI   ( 2325): shot: attempt api=33
-12-22 18:14:20.156 I/OneUI   ( 2325): shot: requested, waiting for callback
-12-22 18:14:20.164 W/Parcel  ( 2325): Expecting binder but got null!
+12-22 18:21:35.829 D/androidtc(  237): Initializing SystemTextClassifier, type = System
+12-22 18:21:35.830 D/CompatibilityChangeReporter( 2282): Compat change id reported: 147798919; UID 10077; state: ENABLED
 --------- beginning of system
-12-22 18:14:20.167 D/CoreBackPreview(  230): Window{ab0f69 u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3bc928f, mPriority=0}
-12-22 18:14:20.179 D/CompatibilityChangeReporter(  230): Compat change id reported: 182734110; UID 10077; state: DISABLED
-12-22 18:14:20.181 W/MediaProvider( 1215): isAppCloneUserPair for user 0: false
-12-22 18:14:20.181 V/MediaProvider( 1215): Inserted id:1000000021 less than next row id backup:1000001000.
-12-22 18:14:20.186 I/MediaProvider( 1215): Open with lower FS for /storage/emulated/0/Pictures/Screenshots/.pending-1798568060-Screenshot_20261222_181420_176.png. Uid: 10077
-12-22 18:14:20.225 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-22 18:14:20.225 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:20.226 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-22 18:14:20.226 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:20.226 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-22 18:14:20.226 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:20.226 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-22 18:14:20.226 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:20.226 E/OpenGLRenderer( 2325): Unable to match the desired swap behavior.
-12-22 18:14:20.230 D/MediaProvider( 1215): Moving /storage/emulated/0/Pictures/Screenshots/.pending-1798568060-Screenshot_20261222_181420_176.png to /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png
-12-22 18:14:20.231 D/CompatibilityChangeReporter(  230): Compat change id reported: 180326732; UID 10077; state: DISABLED
-12-22 18:14:20.232 V/MediaProvider( 1215): Inserted id:1000000021 less than next row id backup:1000001000.
-12-22 18:14:20.234 E/StorageManager( 1215): Failed to set extended attributes for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png to set project id.: Operation not supported on transport endpoint
-12-22 18:14:20.234 W/MediaProvider( 1215): Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png
-12-22 18:14:20.234 W/MediaProvider( 1215): java.io.IOException: Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:712)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider$4.lambda$onUpdate$1(MediaProvider.java:773)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$3D2OHltIfecN7CvhaLyqtkV--uY(Unknown Source:0)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda1.run(Unknown Source:10)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at android.os.Looper.loop(Looper.java:288)
-12-22 18:14:20.234 W/MediaProvider( 1215): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 18:14:20.236 V/MediaProvider( 1215): Inserted id:1000000021 less than next row id backup:1000001000.
-12-22 18:14:20.237 E/StorageManager( 1215): Failed to set extended attributes for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png to set project id.: Operation not supported on transport endpoint
-12-22 18:14:20.237 I/OneUI   ( 2325): shot: saved content://media/external/images/media/1000000021
-12-22 18:14:20.237 W/MediaProvider( 1215): Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png
-12-22 18:14:20.237 W/MediaProvider( 1215): java.io.IOException: Failed to update quota type for /storage/emulated/0/Pictures/Screenshots/Screenshot_20261222_181420_176.png
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:712)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider$4.lambda$onUpdate$1(MediaProvider.java:773)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$3D2OHltIfecN7CvhaLyqtkV--uY(Unknown Source:0)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda1.run(Unknown Source:10)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at android.os.Looper.loop(Looper.java:288)
-12-22 18:14:20.237 W/MediaProvider( 1215): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 18:14:20.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:21.865 I/ProvidersCache( 1241): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-22 18:14:22.095 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:22.164 D/CoreBackPreview(  230): Window{ab0f69 u0 Toast}: Setting back callback null
-12-22 18:14:22.165 W/InputManager-JNI(  230): Input channel object 'ab0f69 Toast (client)' was disposed without first being removed with the input manager!
-12-22 18:14:22.165 W/NotificationService(  230): Toast already killed. pkg=com.oneuiport.launcher token=android.os.BinderProxy@e9a4d9
-12-22 18:14:22.166 W/Parcel  ( 2325): Expecting binder but got null!
-12-22 18:14:22.167 D/CoreBackPreview(  230): Window{42d3d7f u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9c6b595, mPriority=0}
-12-22 18:14:22.225 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-22 18:14:22.225 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:22.225 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-22 18:14:22.225 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:22.225 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
-12-22 18:14:22.225 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:22.225 E/GraphicBufferAllocator( 2325): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
-12-22 18:14:22.225 E/AHardwareBuffer( 2325): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-12-22 18:14:22.226 E/OpenGLRenderer( 2325): Unable to match the desired swap behavior.
-12-22 18:14:22.428 E/TcpSocketTracker(  744): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
-12-22 18:14:22.428 E/TcpSocketTracker(  744): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
-12-22 18:14:22.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:24.099 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:24.166 D/CoreBackPreview(  230): Window{42d3d7f u0 Toast}: Setting back callback null
-12-22 18:14:24.167 W/InputManager-JNI(  230): Input channel object '42d3d7f Toast (client)' was disposed without first being removed with the input manager!
-12-22 18:14:24.168 W/NotificationService(  230): Toast already killed. pkg=com.oneuiport.launcher token=android.os.BinderProxy@f707649
-12-22 18:14:24.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:24.889 W/TransactionTracing(  107): Could not find layer handle 0xb400e3295701bfb0
-12-22 18:14:24.889 W/TransactionTracing(  107): Could not find layer handle 0xb400e32957028010
-12-22 18:14:24.889 W/TransactionTracing(  107): Could not find layer handle 0xb400e32957032ab0
-12-22 18:14:24.889 W/TransactionTracing(  107): Could not find layer handle 0xb400e3295702ac50
-12-22 18:14:25.247 D/PickerSyncController( 1215): Fetching SyncRequestParams. Authority: com.android.providers.media.photopicker. LatestMediaCollectionInfo: Bundle[{last_media_sync_generation=28, media_collection_id=1307:3185297e-b440-4c64-8dff-351d563e45f2:external_primary}]. CachedMediaCollectionInfo: Bundle[{last_media_sync_generation=-1, media_collection_id=null}]
-12-22 18:14:25.247 D/PickerSyncController( 1215): SyncRequestParams. Authority: com.android.providers.media.photopicker. Result: SYNC_TYPE_FULL
-12-22 18:14:25.247 I/PickerSyncController( 1215): Executing SyncReset. authority: com.android.providers.media.photopicker
-12-22 18:14:25.247 I/PickerSyncController( 1215): SyncReset. Authority: com.android.providers.media.photopicker. Result count: 0
-12-22 18:14:25.248 I/PickerSyncController( 1215): Executing SyncAdd. authority: com.android.providers.media.photopicker
-12-22 18:14:25.249 I/PickerSyncController( 1215): Paged sync successful. QueryArgs: Bundle[{}]. Result count: 1. Cursor count: 1
-12-22 18:14:25.250 D/PickerSyncController( 1215): Fetching SyncRequestParams. Null cloud authority. Result: SYNC_TYPE_RESET
-12-22 18:14:25.250 I/PickerSyncController( 1215): Executing SyncReset. authority: null
-12-22 18:14:25.250 I/PickerSyncController( 1215): SyncReset. Authority: null. Result count: 0
-12-22 18:14:25.250 D/PickerSyncController( 1215): Ignoring cache media info for null authority with bundle: null
-12-22 18:14:25.250 I/PickerSyncController( 1215): Executing SyncAlbumReset. authority: com.android.providers.media.photopicker. albumId: null
-12-22 18:14:25.250 I/PickerSyncController( 1215): Successfully executed SyncResetAlbum. authority: com.android.providers.media.photopicker. albumId: null. Result count: 0
-12-22 18:14:25.250 I/PickerSyncController( 1215): Executing SyncAlbumReset. authority: null. albumId: null
-12-22 18:14:25.250 I/PickerSyncController( 1215): Successfully executed SyncResetAlbum. authority: null. albumId: null. Result count: 0
-12-22 18:14:26.102 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:26.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:27.104 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:27.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:28.083 I/ProvidersCache( 1241): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-22 18:14:28.106 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:28.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:29.108 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:29.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:30.112 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:30.195 I/ProvidersCache( 1241): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-22 18:14:30.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:31.114 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:31.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:31.971 E/Netd    (  162): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
-12-22 18:14:31.971 E/TcpSocketMonitor(  162): Failed to poll TCP socket info: No such file or directory
-12-22 18:14:32.116 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:32.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:33.117 D/hwcomposer(   89): VSYNC event status:1
-12-22 18:14:33.164 W/WindowManager(  230): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9baa9a2
-12-22 18:14:33.488 D/hwcomposer(   89): VSYNC event status:0
-12-22 18:14:34.118 D/hwcomposer(   89): VSYNC event status:1
+12-22 18:21:35.831 D/TextClassificationManagerService(  237): Binding to ComponentInfo{android.ext.services/com.android.textclassifier.DefaultTextClassifierService}
+12-22 18:21:35.833 D/CompatibilityChangeReporter(  237): Compat change id reported: 168419799; UID 10074; state: DISABLED
+12-22 18:21:35.833 D/CompatibilityChangeReporter(  237): Compat change id reported: 273564678; UID 10074; state: DISABLED
+12-22 18:21:35.833 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:21:35.836 I/ActivityTaskManager(  237): START u0 {act=android.intent.action.VIEW dat=https://example.com/... flg=0x10000000 cmp=com.browserlite2/com.dlm.lite.MainActivity} from uid 10077
+12-22 18:21:35.836 E/CellBroadcastUtils(  237): getDefaultCellBroadcastReceiverPackageName: no package found
+12-22 18:21:35.837 D/androidtc( 1172): DeviceConfig listener and locale change listener are registered.
+12-22 18:21:35.840 W/ActivityTaskManager(  237): Tried to set launchTime (0) < mLastActivityLaunchTime (113569)
+12-22 18:21:35.840 D/androidtc(  542): Initializing SystemTextClassifier, type = System
+12-22 18:21:35.841 D/libEGL  ( 2282): dlopen (libGLESv2_angle.so) success at 0x72f52a9b
+12-22 18:21:35.842 E/saftm   ( 1172): mmap.cc:249: Error during Unmap / munmap: Invalid argument
+12-22 18:21:35.842 W/Parcel  (  542): Expecting binder but got null!
+12-22 18:21:35.843 D/androidtc( 1172): Loading ModelFile { type=lang_id path=textclassifier/lang_id.model version=1 locales=* isAsset=true}
+12-22 18:21:35.843 I/ActivityTaskManager(  237): START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.android.permissioncontroller cmp=com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity (has extras)} from uid 10077
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 265464455; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 265452344; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 266124927; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 265451093; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 265456536; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 255940284; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 236283604; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 263959004; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 264304459; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 264301586; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 254631730; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 273509367; UID 10071; state: DISABLED
+12-22 18:21:35.843 D/CompatibilityChangeReporter(  237): Compat change id reported: 263259275; UID 10071; state: DISABLED
+12-22 18:21:35.844 D/androidtc( 1172): Loading ModelFile { type=annotator path=textclassifier/annotator.universal.model version=804 locales=* isAsset=true}
+12-22 18:21:35.844 D/CompatibilityChangeReporter(  237): Compat change id reported: 194480991; UID 10071; state: ENABLED
+12-22 18:21:35.844 E/CellBroadcastUtils(  237): getDefaultCellBroadcastReceiverPackageName: no package found
+12-22 18:21:35.845 D/CompatibilityChangeReporter(  237): Compat change id reported: 174042980; UID 10071; state: DISABLED
+12-22 18:21:35.845 D/CompatibilityChangeReporter(  237): Compat change id reported: 184838306; UID 10071; state: DISABLED
+12-22 18:21:35.845 D/CompatibilityChangeReporter(  237): Compat change id reported: 185004937; UID 10071; state: DISABLED
+12-22 18:21:35.845 D/CompatibilityChangeReporter(  237): Compat change id reported: 181136395; UID 10071; state: DISABLED
+12-22 18:21:35.845 D/CompatibilityChangeReporter(  237): Compat change id reported: 174042936; UID 10071; state: DISABLED
+12-22 18:21:35.847 D/CoreBackPreview(  237): Window{e8d2a49 u0 ClipboardOverlay}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@185a97c, mPriority=0}
+12-22 18:21:35.849 D/AutofillManager( 2282): Fill dialog is enabled:false, hints=[]
+12-22 18:21:35.856 W/Parcel  (  542): Expecting binder but got null!
+12-22 18:21:35.856 E/ClipboardService(  237): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0
+12-22 18:21:35.856 E/vold    (   33): Failed to set project id on /data/media/0/Android/data/com.browserlite2/: Operation not supported on transport endpoint
+12-22 18:21:35.856 E/vold    (   33): Failed to set project id on /data/media/0/Android/data/com.browserlite2/files/: Operation not supported on transport endpoint
+12-22 18:21:35.856 E/vold    (   33): Failed to set project id on /data/media/0/Android/data/com.browserlite2/files/d1/: Operation not supported on transport endpoint
+12-22 18:21:35.858 D/CoreBackPreview(  237): Window{7bd7580 u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@84469ac, mPriority=0}
+12-22 18:21:35.861 W/Parcel  ( 2282): Expecting binder but got null!
+12-22 18:21:35.863 D/CoreBackPreview(  237): Window{654e60a u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5647498, mPriority=0}
+12-22 18:21:35.866 D/CompatibilityChangeReporter( 2282): Compat change id reported: 160794467; UID 10077; state: ENABLED
+12-22 18:21:35.868 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:35.868 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.869 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:35.869 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.870 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:35.870 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.870 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:35.870 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.871 E/ClipboardService(  237): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0
+12-22 18:21:35.875 E/OpenGLRenderer(  542): Unable to match the desired swap behavior.
+12-22 18:21:35.876 D/CompatibilityChangeReporter(  548): Compat change id reported: 171228096; UID 10071; state: ENABLED
+12-22 18:21:35.877 D/CompatibilityChangeReporter(  548): Compat change id reported: 210923482; UID 10071; state: DISABLED
+12-22 18:21:35.877 D/CompatibilityChangeReporter(  548): Compat change id reported: 37756858; UID 10071; state: ENABLED
+12-22 18:21:35.881 D/PermissionCache(  110): checking android.permission.READ_FRAME_BUFFER for uid=1000 => granted (84 us)
+12-22 18:21:35.888 D/TrafficStats( 2282): tagSocket(175) with statsTag=0xffffffff, statsUid=-1
+12-22 18:21:35.910 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:35.910 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.910 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:35.910 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.911 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:35.911 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.911 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:35.911 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:35.911 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.911 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.911 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:35.911 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.911 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:35.911 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.911 D/CompatibilityChangeReporter(  548): Compat change id reported: 237531167; UID 10071; state: DISABLED
+12-22 18:21:35.911 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:35.911 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:35.912 E/OpenGLRenderer(  542): Unable to match the desired swap behavior.
+12-22 18:21:35.914 D/CoreBackPreview(  237): Window{3c0d53f u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e197355, mPriority=0}
+12-22 18:21:35.917 E/OpenGLRenderer( 2282): Unable to match the desired swap behavior.
+12-22 18:21:35.950 W/System  ( 2282): A resource failed to call end. 
+12-22 18:21:35.962 W/ServiceManager(  110): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10071 pid=0
+12-22 18:21:35.962 D/PermissionCache(  110): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10071 => denied (111 us)
+12-22 18:21:35.962 W/ServiceManager(  110): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10071 pid=0
+12-22 18:21:35.962 D/PermissionCache(  110): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10071 => denied (141 us)
+12-22 18:21:35.962 W/ServiceManager(  110): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10071 pid=0
+12-22 18:21:35.962 D/PermissionCache(  110): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10071 => denied (79 us)
+12-22 18:21:35.962 W/ServiceManager(  110): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10071 pid=548
+12-22 18:21:35.962 D/PermissionCache(  110): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10071 => denied (304 us)
+12-22 18:21:36.068 D/CompatibilityChangeReporter( 2282): Compat change id reported: 78294732; UID 10077; state: ENABLED
+12-22 18:21:36.139 W/Parcel  (  237): Expecting binder but got null!
+12-22 18:21:36.139 W/Parcel  (  237): Expecting binder but got null!
+12-22 18:21:36.140 D/libEGL  (  237): dlopen (libGLESv2_angle.so) success at 0x16576a951fb91b09
+12-22 18:21:36.140 W/libEGL  (  237): ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+12-22 18:21:36.142 I/ANGLE   (  237): Version (2.1.1 git hash: b93a9f24aa3f), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+12-22 18:21:36.142 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:36.142 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.142 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:36.143 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.143 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:36.143 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.143 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:36.143 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.143 W/OpenGLRenderer(  237): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-22 18:21:36.145 E/HWComposer(  110): getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-22 18:21:36.145 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:36.145 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.145 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:36.145 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.146 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:36.146 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.146 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:36.146 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.147 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:36.147 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.147 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:36.147 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.147 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:36.147 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.147 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:36.147 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:36.196 W/InputManager-JNI(  237): Input channel object '3c0d53f com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (client)' was disposed without first being removed with the input manager!
+12-22 18:21:36.198 W/WindowManager(  237): Failed looking up window session=Session{1580699 548:u0a10071} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6050 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:943 android.view.IWindowSession$Stub.onTransact:1180 
+12-22 18:21:36.198 E/WindowManager(  237): setOnBackInvokedCallback(): No window state for package:com.android.permissioncontroller
+12-22 18:21:36.226 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:21:36.227 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:21:36.257 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e37650
+12-22 18:21:36.324 D/CoreBackPreview(  237): Window{ace1c76 u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a1c69c3, mPriority=0}
+12-22 18:21:36.324 D/CoreBackPreview(  237): Window{654e60a u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@624a240, mPriority=0}
+12-22 18:21:36.394 D/CoreBackPreview(  237): Window{654e60a u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c474035, mPriority=0}
+12-22 18:21:36.457 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25950
+12-22 18:21:36.457 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25950
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e22d10
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e294f0
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23df0
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3eeb0
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23670
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e22bf0
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2db10
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3eeb0
+12-22 18:21:36.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e22d10
+12-22 18:21:36.790 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25d70
+12-22 18:21:36.790 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25d70
+12-22 18:21:36.990 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e248d0
+12-22 18:21:38.523 D/CoreBackPreview(  237): Window{7bd7580 u0 Toast}: Setting back callback null
+12-22 18:21:38.525 W/InputManager-JNI(  237): Input channel object '7bd7580 Toast (client)' was disposed without first being removed with the input manager!
+12-22 18:21:38.526 W/NotificationService(  237): Toast already killed. pkg=com.browserlite2 token=android.os.BinderProxy@736ce0f
+12-22 18:21:38.527 W/Parcel  (  542): Expecting binder but got null!
+12-22 18:21:38.528 D/CoreBackPreview(  237): Window{4c9a0a5 u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@79c3c2b, mPriority=0}
+12-22 18:21:38.532 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:38.532 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:38.533 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:38.533 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:38.533 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:38.533 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:38.533 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:38.533 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:38.533 E/OpenGLRenderer(  542): Unable to match the desired swap behavior.
+12-22 18:21:38.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3cbd0
+12-22 18:21:38.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26c10
+12-22 18:21:38.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26790
+12-22 18:21:38.636 I/PermissionControllerServiceImpl(  548): Updating user sensitive for user 0
+12-22 18:21:38.839 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:21:39.668 E/Netd    (  166): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 18:21:39.668 E/TcpSocketMonitor(  166): Failed to poll TCP socket info: No such file or directory
+12-22 18:21:40.060 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:21:40.060 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:21:41.124 D/CoreBackPreview(  237): Window{4c9a0a5 u0 Toast}: Setting back callback null
+12-22 18:21:41.124 W/InputManager-JNI(  237): Input channel object '4c9a0a5 Toast (client)' was disposed without first being removed with the input manager!
+12-22 18:21:41.126 W/NotificationService(  237): Toast already killed. pkg=com.browserlite2 token=android.os.BinderProxy@12808a2
+12-22 18:21:41.190 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e22d10
+12-22 18:21:41.190 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25290
+12-22 18:21:41.190 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23250
+12-22 18:21:41.531 W/BatteryExternalStatsWorker(  237): error reading Bluetooth stats: 9
+12-22 18:21:42.657 D/CoreBackPreview(  237): Window{e8d2a49 u0 ClipboardOverlay}: Setting back callback null
+12-22 18:21:42.683 W/InputManager-JNI(  237): Input channel object 'e8d2a49 ClipboardOverlay (client)' was disposed without first being removed with the input manager!
+12-22 18:21:42.684 W/InputManager-JNI(  237): Input channel object '[Gesture Monitor] clipboard overlay (client)' was disposed without first being removed with the input manager!
+12-22 18:21:42.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e28110
+12-22 18:21:42.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2a870
+12-22 18:21:42.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e35190
+12-22 18:21:42.852 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:21:42.909 D/AndroidRuntime( 2879): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:21:42.912 I/AndroidRuntime( 2879): Using default boot image
+12-22 18:21:42.912 I/AndroidRuntime( 2879): Leaving lock profiling enabled
+12-22 18:21:42.913 W/app_process( 2879): ART APEX data files are untrusted.
+12-22 18:21:42.913 I/app_process( 2879): Core platform API reporting enabled, enforcing=false
+12-22 18:21:42.973 D/app_process( 2879): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:21:42.973 D/app_process( 2879): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:21:42.978 W/app_process( 2879): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:21:42.990 D/AndroidRuntime( 2879): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:21:42.995 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:42.996 V/UiAutomation( 2879): Init UiAutomation@f199ebd[id=4, flags=0]
+12-22 18:21:42.996 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:21:42.996 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:43.684 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:21:43.857 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:21:43.922 D/hwcomposer(   91): hw_composer sent 84 syncs in 70s
+12-22 18:21:44.062 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:21:44.062 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:21:44.063 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:44.064 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:44.064 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:44.064 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:44.064 I/AccessibilityNodeInfoDumper( 2879): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1956d; boundsInParent: Rect(0, 0 - 140, 62); boundsInScreen: Rect(0, 375 - -53, 437); packageName: com.browserlite2; className: android.widget.TextView; text: تطبيقات; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:44.064 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:44.064 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:44.064 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:44.064 I/AccessibilityNodeInfoDumper( 2879): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1992e; boundsInParent: Rect(0, 0 - 124, 62); boundsInScreen: Rect(0, 375 - -205, 437); packageName: com.browserlite2; className: android.widget.TextView; text: أرشيف; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:44.064 I/AccessibilityNodeInfoDumper( 2879): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19cef; boundsInParent: Rect(0, 0 - 109, 62); boundsInScreen: Rect(0, 375 - -341, 437); packageName: com.browserlite2; className: android.widget.TextView; text: أخرى; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:44.064 I/AccessibilityNodeInfoDumper( 2879): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a0b0; boundsInParent: Rect(0, 0 - 154, 62); boundsInScreen: Rect(0, 375 - -462, 437); packageName: com.browserlite2; className: android.widget.TextView; text: 🔒 خاص; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:44.065 W/AccessibilityNodeInfoDumper( 2879): Fetch time: 4ms
+12-22 18:21:44.066 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:44.067 D/AndroidRuntime( 2879): Shutting down VM
+12-22 18:21:44.068 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:21:44.190 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23df0
+12-22 18:21:44.256 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:21:44.964 W/ProcessState( 2905): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 18:21:44.974 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:21:44.974 I/Gralloc4( 2905): mapper 4.x is not supported
+12-22 18:21:44.974 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:21:44.974 W/Gralloc3( 2905): mapper 3.x is not supported
+12-22 18:21:45.073 D/AutofillManagerService(  237): onBackKeyPressed()
+12-22 18:21:45.086 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:21:45.126 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:45.126 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.126 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:45.127 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.127 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:45.127 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.127 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:45.127 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.132 E/OpenGLRenderer( 2282): Unable to match the desired swap behavior.
+12-22 18:21:45.193 W/Parcel  (  237): Expecting binder but got null!
+12-22 18:21:45.194 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:45.194 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.194 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:45.194 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.194 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:45.194 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.194 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:45.194 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.200 W/Parcel  (  237): Expecting binder but got null!
+12-22 18:21:45.201 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:45.201 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.201 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:45.201 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.201 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:45.201 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.201 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:45.201 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:45.260 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:21:45.455 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:21:45.723 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e32eb0
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e29730
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3baf0
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3cbd0
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e27150
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26790
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3baf0
+12-22 18:21:45.724 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e32eb0
+12-22 18:21:45.727 D/CoreBackPreview(  237): Window{654e60a u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback null
+12-22 18:21:45.727 W/InputManager-JNI(  237): Input channel object '654e60a com.browserlite2/com.dlm.lite.MainActivity (client)' was disposed without first being removed with the input manager!
+12-22 18:21:45.790 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:21:45.856 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e270f0
+12-22 18:21:46.074 W/NotificationHistory(  237): Attempted to add notif for locked/gone/disabled user 0
+12-22 18:21:46.132 D/LocalImageResolver(  542): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-22 18:21:46.135 D/LocalImageResolver(  542): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-22 18:21:48.093 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:21:48.152 D/AndroidRuntime( 2926): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:21:48.155 I/AndroidRuntime( 2926): Using default boot image
+12-22 18:21:48.156 I/AndroidRuntime( 2926): Leaving lock profiling enabled
+12-22 18:21:48.157 W/app_process( 2926): ART APEX data files are untrusted.
+12-22 18:21:48.157 I/app_process( 2926): Core platform API reporting enabled, enforcing=false
+12-22 18:21:48.217 D/app_process( 2926): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:21:48.217 D/app_process( 2926): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:21:48.222 W/app_process( 2926): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:21:48.233 D/AndroidRuntime( 2926): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:21:48.238 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:48.239 V/UiAutomation( 2926): Init UiAutomation@ee93d33[id=5, flags=0]
+12-22 18:21:48.239 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:48.241 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:21:48.730 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:21:49.170 W/WindowManager(  237): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@8b37184
+12-22 18:21:49.245 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:21:49.246 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:21:49.246 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:49.247 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:49.247 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:49.247 I/AccessibilityNodeInfoDumper( 2926): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1211c; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:49.247 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:49.247 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:49.247 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:49.247 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:49.247 W/AccessibilityNodeInfoDumper( 2926): Fetch time: 3ms
+12-22 18:21:49.249 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:49.249 D/AndroidRuntime( 2926): Shutting down VM
+12-22 18:21:49.249 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:21:50.099 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:21:50.154 D/AndroidRuntime( 2949): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:21:50.157 I/AndroidRuntime( 2949): Using default boot image
+12-22 18:21:50.157 I/AndroidRuntime( 2949): Leaving lock profiling enabled
+12-22 18:21:50.159 W/app_process( 2949): ART APEX data files are untrusted.
+12-22 18:21:50.159 I/app_process( 2949): Core platform API reporting enabled, enforcing=false
+12-22 18:21:50.218 D/app_process( 2949): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:21:50.218 D/app_process( 2949): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:21:50.223 W/app_process( 2949): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:21:50.234 D/AndroidRuntime( 2949): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:21:50.240 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:50.240 V/UiAutomation( 2949): Init UiAutomation@42e7205[id=6, flags=0]
+12-22 18:21:50.240 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:21:50.241 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:51.246 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:21:51.246 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:21:51.248 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:51.248 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:51.248 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:51.248 I/AccessibilityNodeInfoDumper( 2949): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12125; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:51.248 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:51.248 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:51.248 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:51.248 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:51.249 W/AccessibilityNodeInfoDumper( 2949): Fetch time: 4ms
+12-22 18:21:51.250 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:51.250 D/AndroidRuntime( 2949): Shutting down VM
+12-22 18:21:51.251 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:21:51.323 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e38130
+12-22 18:21:51.754 W/WindowManager(  237): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f2a8cbd
+12-22 18:21:52.098 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:21:52.150 D/AndroidRuntime( 2972): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:21:52.152 I/AndroidRuntime( 2972): Using default boot image
+12-22 18:21:52.152 I/AndroidRuntime( 2972): Leaving lock profiling enabled
+12-22 18:21:52.154 W/app_process( 2972): ART APEX data files are untrusted.
+12-22 18:21:52.154 I/app_process( 2972): Core platform API reporting enabled, enforcing=false
+12-22 18:21:52.211 D/app_process( 2972): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:21:52.211 D/app_process( 2972): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:21:52.216 W/app_process( 2972): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:21:52.226 D/AndroidRuntime( 2972): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:21:52.232 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:52.232 V/UiAutomation( 2972): Init UiAutomation@973a6d7[id=7, flags=0]
+12-22 18:21:52.233 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:52.234 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:21:52.862 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:21:53.238 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:21:53.238 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:21:53.239 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:53.239 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:53.239 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:53.239 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:53.240 I/AccessibilityNodeInfoDumper( 2972): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1212c; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:53.240 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:53.240 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:53.240 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:53.240 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:53.240 W/AccessibilityNodeInfoDumper( 2972): Fetch time: 3ms
+12-22 18:21:53.241 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:53.242 D/AndroidRuntime( 2972): Shutting down VM
+12-22 18:21:53.242 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:21:53.323 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:21:54.135 W/ProcessState( 2999): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 18:21:54.146 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:21:54.146 I/Gralloc4( 2999): mapper 4.x is not supported
+12-22 18:21:54.146 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:21:54.146 W/Gralloc3( 2999): mapper 3.x is not supported
+12-22 18:21:54.223 D/AutofillManagerService(  237): onBackKeyPressed()
+12-22 18:21:54.259 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:54.259 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.259 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:54.259 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.260 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:54.260 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.260 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:54.260 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.264 E/OpenGLRenderer( 2282): Unable to match the desired swap behavior.
+12-22 18:21:54.278 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:21:54.324 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23b50
+12-22 18:21:54.324 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26910
+12-22 18:21:54.327 W/Parcel  (  237): Expecting binder but got null!
+12-22 18:21:54.328 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:54.328 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.328 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:54.328 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.329 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:54.329 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.329 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:54.329 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.333 W/Parcel  (  237): Expecting binder but got null!
+12-22 18:21:54.333 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:54.333 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.333 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:54.333 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.334 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:54.334 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.334 E/GraphicBufferAllocator(  237): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:54.334 E/AHardwareBuffer(  237): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26c70
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e27150
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e24f30
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e22e30
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e3cbd0
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e24f30
+12-22 18:21:54.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:21:54.860 D/CoreBackPreview(  237): Window{ace1c76 u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback null
+12-22 18:21:54.861 W/InputManager-JNI(  237): Input channel object 'ace1c76 com.browserlite2/com.browserlite.ytdl.YtActivity (client)' was disposed without first being removed with the input manager!
+12-22 18:21:54.923 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e268b0
+12-22 18:21:54.990 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e27090
+12-22 18:21:57.246 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:21:57.303 D/AndroidRuntime( 3013): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:21:57.306 I/AndroidRuntime( 3013): Using default boot image
+12-22 18:21:57.306 I/AndroidRuntime( 3013): Leaving lock profiling enabled
+12-22 18:21:57.308 W/app_process( 3013): ART APEX data files are untrusted.
+12-22 18:21:57.308 I/app_process( 3013): Core platform API reporting enabled, enforcing=false
+12-22 18:21:57.367 D/app_process( 3013): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:21:57.367 D/app_process( 3013): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:21:57.372 W/app_process( 3013): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:21:57.384 D/AndroidRuntime( 3013): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:21:57.390 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:57.391 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:21:57.391 V/UiAutomation( 3013): Init UiAutomation@6a0aae4[id=8, flags=0]
+12-22 18:21:57.392 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:57.863 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:21:58.112 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:21:58.396 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:21:58.397 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:21:58.398 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:58.398 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:58.398 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:58.398 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:21:58.398 I/AccessibilityNodeInfoDumper( 3013): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c35c; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 800 - 664, 800); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:21:58.398 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:58.398 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:21:58.398 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:21:58.399 W/AccessibilityNodeInfoDumper( 3013): Fetch time: 4ms
+12-22 18:21:58.400 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:21:58.401 D/AndroidRuntime( 3013): Shutting down VM
+12-22 18:21:58.401 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:21:58.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2af30
+12-22 18:21:59.255 I/ActivityTaskManager(  237): START u0 {flg=0x30000 cmp=com.browserlite2/com.browserlite.ytdl.YtActivity} from uid 10077
+12-22 18:21:59.256 E/CellBroadcastUtils(  237): getDefaultCellBroadcastReceiverPackageName: no package found
+12-22 18:21:59.259 W/ActivityTaskManager(  237): Tried to set launchTime (0) < mLastActivityLaunchTime (136461)
+12-22 18:21:59.261 D/libEGL  ( 2282): dlopen (libGLESv2_angle.so) success at 0x72f52a9b
+12-22 18:21:59.263 D/AutofillManager( 2282): Fill dialog is enabled:false, hints=[]
+12-22 18:21:59.265 E/ClipboardService(  237): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0
+12-22 18:21:59.267 W/Parcel  ( 2282): Expecting binder but got null!
+12-22 18:21:59.268 D/CoreBackPreview(  237): Window{8b1ee1f u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bb36735, mPriority=0}
+12-22 18:21:59.327 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:59.327 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:59.328 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:59.328 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:59.328 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:21:59.328 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:59.328 E/GraphicBufferAllocator( 2282): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:21:59.328 E/AHardwareBuffer( 2282): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:21:59.332 E/OpenGLRenderer( 2282): Unable to match the desired swap behavior.
+12-22 18:21:59.340 I/ActivityTaskManager(  237): Displayed com.browserlite2/com.browserlite.ytdl.YtActivity: +84ms
+12-22 18:21:59.341 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:21:59.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e29730
+12-22 18:22:00.066 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:22:00.066 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:22:00.105 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:02.107 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:02.258 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:22:07.263 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:09.278 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:22:09.334 D/AndroidRuntime( 3062): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:22:09.336 I/AndroidRuntime( 3062): Using default boot image
+12-22 18:22:09.336 I/AndroidRuntime( 3062): Leaving lock profiling enabled
+12-22 18:22:09.338 W/app_process( 3062): ART APEX data files are untrusted.
+12-22 18:22:09.338 I/app_process( 3062): Core platform API reporting enabled, enforcing=false
+12-22 18:22:09.398 D/app_process( 3062): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:22:09.398 D/app_process( 3062): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:22:09.403 W/app_process( 3062): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:22:09.415 D/AndroidRuntime( 3062): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:22:09.420 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:09.421 V/UiAutomation( 3062): Init UiAutomation@63fe7d0[id=9, flags=0]
+12-22 18:22:09.421 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:22:09.421 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:09.669 E/Netd    (  166): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 18:22:09.669 E/TcpSocketMonitor(  166): Failed to poll TCP socket info: No such file or directory
+12-22 18:22:10.426 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:22:10.426 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:22:10.427 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:22:10.427 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:10.427 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:10.427 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:10.428 I/AccessibilityNodeInfoDumper( 3062): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23acb; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:22:10.428 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:22:10.428 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:10.428 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:10.428 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:10.428 W/AccessibilityNodeInfoDumper( 3062): Fetch time: 3ms
+12-22 18:22:10.429 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:10.430 D/AndroidRuntime( 3062): Shutting down VM
+12-22 18:22:10.431 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:22:10.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25f50
+12-22 18:22:11.285 D/InputMethodManager( 2282): showSoftInput() view=android.widget.EditText{6f08c04 VFED..CL. .F.P..ID 0,13-292,83 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-22 18:22:11.286 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:22:11.288 I/LatinIME( 1188): Starting input. Cursor position = 0,0
+12-22 18:22:11.391 W/InputAttributes( 1188): Unexpected input class: inputType=0x00000010 imeOptions=0x08000005
+12-22 18:22:11.395 D/CoreBackPreview(  237): Window{8b1ee1f u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@81f3bd2, mPriority=0}
+12-22 18:22:11.396 E/GraphicBufferAllocator( 1188): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:22:11.396 E/AHardwareBuffer( 1188): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:11.396 E/GraphicBufferAllocator( 1188): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:22:11.396 E/AHardwareBuffer( 1188): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:11.396 E/GraphicBufferAllocator( 1188): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:22:11.396 E/AHardwareBuffer( 1188): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:11.397 E/GraphicBufferAllocator( 1188): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:22:11.397 E/AHardwareBuffer( 1188): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:11.401 E/OpenGLRenderer( 1188): Unable to match the desired swap behavior.
+12-22 18:22:11.413 D/InsetsController( 2282): show(ime(), fromIme=true)
+12-22 18:22:14.309 D/InputDispatcher(  237): Touch mode switch rejected, caller (pid=0, uid=10077) doesn't own the focused window nor none of the previously interacted window
+12-22 18:22:19.306 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:20.084 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:22:20.084 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:22:22.744 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:22:22.800 D/AndroidRuntime( 3382): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:22:22.803 I/AndroidRuntime( 3382): Using default boot image
+12-22 18:22:22.803 I/AndroidRuntime( 3382): Leaving lock profiling enabled
+12-22 18:22:22.804 W/app_process( 3382): ART APEX data files are untrusted.
+12-22 18:22:22.805 I/app_process( 3382): Core platform API reporting enabled, enforcing=false
+12-22 18:22:22.862 D/app_process( 3382): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:22:22.862 D/app_process( 3382): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:22:22.867 W/app_process( 3382): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:22:22.878 D/AndroidRuntime( 3382): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:22:22.884 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:22.885 V/UiAutomation( 3382): Init UiAutomation@881bf25[id=10, flags=0]
+12-22 18:22:22.885 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:22:22.886 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:23.890 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:22:23.890 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:22:23.891 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:22:23.891 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:23.891 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:23.891 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:23.892 I/AccessibilityNodeInfoDumper( 3382): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23ad8; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:22:23.892 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:22:23.892 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:23.892 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:23.892 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:23.892 W/AccessibilityNodeInfoDumper( 3382): Fetch time: 3ms
+12-22 18:22:23.894 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:23.894 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:22:23.894 D/AndroidRuntime( 3382): Shutting down VM
+12-22 18:22:23.990 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e34e90
+12-22 18:22:25.000 D/TrafficStats( 2282): tagSocket(60) with statsTag=0xffffffff, statsUid=-1
+12-22 18:22:25.057 D/TrafficStats( 2282): tagSocket(179) with statsTag=0xffffffff, statsUid=-1
+12-22 18:22:25.110 D/TrafficStats( 2282): tagSocket(183) with statsTag=0xffffffff, statsUid=-1
+12-22 18:22:25.210 D/TrafficStats( 2282): tagSocket(186) with statsTag=0xffffffff, statsUid=-1
+12-22 18:22:32.782 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:39.669 E/Netd    (  166): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 18:22:39.669 E/TcpSocketMonitor(  166): Failed to poll TCP socket info: No such file or directory
+12-22 18:22:40.099 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:22:40.099 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:22:40.767 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:22:40.826 D/AndroidRuntime( 3423): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:22:40.830 I/AndroidRuntime( 3423): Using default boot image
+12-22 18:22:40.830 I/AndroidRuntime( 3423): Leaving lock profiling enabled
+12-22 18:22:40.831 W/app_process( 3423): ART APEX data files are untrusted.
+12-22 18:22:40.831 I/app_process( 3423): Core platform API reporting enabled, enforcing=false
+12-22 18:22:40.889 D/app_process( 3423): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:22:40.889 D/app_process( 3423): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:22:40.894 W/app_process( 3423): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:22:40.905 D/AndroidRuntime( 3423): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:22:40.911 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:40.911 V/UiAutomation( 3423): Init UiAutomation@7f09a87[id=11, flags=0]
+12-22 18:22:40.912 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:40.913 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:22:41.917 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:22:41.917 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:22:41.919 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:22:41.919 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:41.919 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:41.919 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:22:41.919 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:41.919 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:41.919 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:41.919 W/AccessibilityNodeInfoDumper( 3423): Fetch time: 3ms
+12-22 18:22:41.920 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:22:41.921 D/AndroidRuntime( 3423): Shutting down VM
+12-22 18:22:41.922 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:22:41.990 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e256b0
+12-22 18:22:42.824 W/ProcessState( 3445): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 18:22:42.839 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:22:42.839 I/Gralloc4( 3445): mapper 4.x is not supported
+12-22 18:22:42.839 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:22:42.839 W/Gralloc3( 3445): mapper 3.x is not supported
+12-22 18:22:43.141 D/CompatibilityChangeReporter(  237): Compat change id reported: 149924527; UID 10077; state: ENABLED
+12-22 18:22:43.141 D/CompatibilityChangeReporter(  237): Compat change id reported: 132649864; UID 10077; state: DISABLED
+12-22 18:22:43.141 D/CompatibilityChangeReporter(  237): Compat change id reported: 182734110; UID 10077; state: ENABLED
+12-22 18:22:43.142 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:22:43.143 V/MediaProvider( 1211): Inserted id:1000000020 less than next row id backup:1000001000.
+12-22 18:22:43.145 I/MediaProvider( 1211): Open with lower FS for /storage/emulated/0/Download/BrowserLite/.pending-1798568563-test.mp4. Uid: 10077
+12-22 18:22:43.147 W/MediaProvider( 1211): Ignoring mutation of date_expires from com.browserlite2
+12-22 18:22:43.148 D/MediaProvider( 1211): Moving /storage/emulated/0/Download/BrowserLite/.pending-1798568563-test.mp4 to /storage/emulated/0/Download/BrowserLite/test.mp4
+12-22 18:22:43.148 D/CompatibilityChangeReporter(  237): Compat change id reported: 180326732; UID 10077; state: ENABLED
+12-22 18:22:43.149 V/MediaProvider( 1211): Inserted id:1000000020 less than next row id backup:1000001000.
+12-22 18:22:43.150 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/BrowserLite/test.mp4 to set project id.: Operation not supported on transport endpoint
+12-22 18:22:43.150 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/BrowserLite/test.mp4
+12-22 18:22:43.150 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/BrowserLite/test.mp4
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:708)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onUpdate$1(MediaProvider.java:773)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$3D2OHltIfecN7CvhaLyqtkV--uY(Unknown Source:0)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda1.run(Unknown Source:10)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:43.150 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:43.153 I/SampleTable(  163): There are reordered frames present.
+12-22 18:22:43.156 I/SampleTable(  163): There are reordered frames present.
+12-22 18:22:43.158 V/MediaProvider( 1211): Inserted id:1000000020 less than next row id backup:1000001000.
+12-22 18:22:43.160 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/BrowserLite/test.mp4 to set project id.: Operation not supported on transport endpoint
+12-22 18:22:43.160 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/BrowserLite/test.mp4
+12-22 18:22:43.160 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/BrowserLite/test.mp4
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:708)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onUpdate$1(MediaProvider.java:773)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$3D2OHltIfecN7CvhaLyqtkV--uY(Unknown Source:0)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda1.run(Unknown Source:10)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:22:43.160 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:22:43.195 W/Parcel  (  542): Expecting binder but got null!
+12-22 18:22:43.196 D/CoreBackPreview(  237): Window{692735e u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ccff40c, mPriority=0}
+12-22 18:22:43.261 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:22:43.261 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:43.261 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:22:43.261 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:43.262 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:22:43.262 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:43.262 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:22:43.262 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:22:43.263 E/OpenGLRenderer(  542): Unable to match the desired swap behavior.
+12-22 18:22:47.324 D/CoreBackPreview(  237): Window{692735e u0 Toast}: Setting back callback null
+12-22 18:22:47.324 W/InputManager-JNI(  237): Input channel object '692735e Toast (client)' was disposed without first being removed with the input manager!
+12-22 18:22:47.325 W/NotificationService(  237): Toast already killed. pkg=com.browserlite2 token=android.os.BinderProxy@7671dd1
+12-22 18:22:47.390 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26d90
+12-22 18:22:47.390 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26490
+12-22 18:22:48.176 D/PickerSyncController( 1211): Fetching SyncRequestParams. Authority: com.android.providers.media.photopicker. LatestMediaCollectionInfo: Bundle[{last_media_sync_generation=51, media_collection_id=1307:2abba40f-efdd-47cb-b4c0-87a4da0dd93c:external_primary}]. CachedMediaCollectionInfo: Bundle[{last_media_sync_generation=-1, media_collection_id=null}]
+12-22 18:22:48.176 D/PickerSyncController( 1211): SyncRequestParams. Authority: com.android.providers.media.photopicker. Result: SYNC_TYPE_FULL
+12-22 18:22:48.176 I/PickerSyncController( 1211): Executing SyncReset. authority: com.android.providers.media.photopicker
+12-22 18:22:48.177 I/PickerSyncController( 1211): SyncReset. Authority: com.android.providers.media.photopicker. Result count: 0
+12-22 18:22:48.177 I/PickerSyncController( 1211): Executing SyncAdd. authority: com.android.providers.media.photopicker
+12-22 18:22:48.178 I/PickerSyncController( 1211): Paged sync successful. QueryArgs: Bundle[{}]. Result count: 1. Cursor count: 1
+12-22 18:22:48.179 D/PickerSyncController( 1211): Fetching SyncRequestParams. Null cloud authority. Result: SYNC_TYPE_RESET
+12-22 18:22:48.179 I/PickerSyncController( 1211): Executing SyncReset. authority: null
+12-22 18:22:48.179 I/PickerSyncController( 1211): SyncReset. Authority: null. Result count: 0
+12-22 18:22:48.179 D/PickerSyncController( 1211): Ignoring cache media info for null authority with bundle: null
+12-22 18:22:48.179 I/PickerSyncController( 1211): Executing SyncAlbumReset. authority: com.android.providers.media.photopicker. albumId: null
+12-22 18:22:48.179 I/PickerSyncController( 1211): Successfully executed SyncResetAlbum. authority: com.android.providers.media.photopicker. albumId: null. Result count: 0
+12-22 18:22:48.179 I/PickerSyncController( 1211): Executing SyncAlbumReset. authority: null. albumId: null
+12-22 18:22:48.179 I/PickerSyncController( 1211): Successfully executed SyncResetAlbum. authority: null. albumId: null. Result count: 0
+12-22 18:22:50.778 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:53.156 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:22:58.031 W/WindowManager(  237): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f17be3
+12-22 18:23:00.119 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:23:00.119 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:23:09.669 E/Netd    (  166): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 18:23:09.669 E/TcpSocketMonitor(  166): Failed to poll TCP socket info: No such file or directory
+12-22 18:23:20.122 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:23:20.122 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:23:20.210 W/doh::connection(  166): Connection driver returns some Err: Closed
+12-22 18:23:39.669 E/Netd    (  166): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 18:23:39.669 E/TcpSocketMonitor(  166): Failed to poll TCP socket info: No such file or directory
+12-22 18:23:40.142 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:23:40.143 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:24:00.158 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:24:00.158 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:24:05.218 W/ProcessState( 3524): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 18:24:05.231 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:05.231 I/Gralloc4( 3524): mapper 4.x is not supported
+12-22 18:24:05.232 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:05.232 W/Gralloc3( 3524): mapper 3.x is not supported
+12-22 18:24:05.307 D/AutofillManagerService(  237): onBackKeyPressed()
+12-22 18:24:05.308 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:24:05.327 D/CoreBackPreview(  237): Window{8b1ee1f u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@32923d3, mPriority=0}
+12-22 18:24:06.190 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23df0
+12-22 18:24:08.328 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:24:08.384 D/AndroidRuntime( 3534): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:24:08.388 I/AndroidRuntime( 3534): Using default boot image
+12-22 18:24:08.388 I/AndroidRuntime( 3534): Leaving lock profiling enabled
+12-22 18:24:08.389 W/app_process( 3534): ART APEX data files are untrusted.
+12-22 18:24:08.389 I/app_process( 3534): Core platform API reporting enabled, enforcing=false
+12-22 18:24:08.449 D/app_process( 3534): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:24:08.449 D/app_process( 3534): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:24:08.454 W/app_process( 3534): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:24:08.465 D/AndroidRuntime( 3534): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:24:08.471 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:08.471 V/UiAutomation( 3534): Init UiAutomation@fd5ae9f[id=12, flags=0]
+12-22 18:24:08.472 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:08.473 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:24:09.478 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:24:09.479 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:24:09.480 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:09.480 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:09.480 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:09.480 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:09.481 W/AccessibilityNodeInfoDumper( 3534): Fetch time: 3ms
+12-22 18:24:09.481 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:09.481 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:09.481 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:09.481 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:09.482 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:09.482 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:24:09.482 D/AndroidRuntime( 3534): Shutting down VM
+12-22 18:24:09.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26730
+12-22 18:24:09.669 E/Netd    (  166): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 18:24:09.669 E/TcpSocketMonitor(  166): Failed to poll TCP socket info: No such file or directory
+12-22 18:24:10.336 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:24:10.395 D/AndroidRuntime( 3555): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:24:10.398 I/AndroidRuntime( 3555): Using default boot image
+12-22 18:24:10.398 I/AndroidRuntime( 3555): Leaving lock profiling enabled
+12-22 18:24:10.400 W/app_process( 3555): ART APEX data files are untrusted.
+12-22 18:24:10.400 I/app_process( 3555): Core platform API reporting enabled, enforcing=false
+12-22 18:24:10.460 D/app_process( 3555): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:24:10.460 D/app_process( 3555): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:24:10.465 W/app_process( 3555): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:24:10.476 D/AndroidRuntime( 3555): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:24:10.482 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:10.483 V/UiAutomation( 3555): Init UiAutomation@51ae371[id=13, flags=0]
+12-22 18:24:10.483 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:10.484 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:24:11.488 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:24:11.489 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:24:11.490 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:11.490 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:11.490 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:11.490 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:11.490 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:11.490 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:11.490 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:11.491 W/AccessibilityNodeInfoDumper( 3555): Fetch time: 4ms
+12-22 18:24:11.492 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:11.492 D/AndroidRuntime( 3555): Shutting down VM
+12-22 18:24:11.493 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:24:11.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e278d0
+12-22 18:24:12.392 W/ProcessState( 3577): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 18:24:12.402 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:12.402 I/Gralloc4( 3577): mapper 4.x is not supported
+12-22 18:24:12.402 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:12.402 W/Gralloc3( 3577): mapper 3.x is not supported
+12-22 18:24:12.480 I/ActivityManager(  237): Force stopping com.browserlite2 appid=10077 user=0: from pid 3582
+12-22 18:24:12.480 I/ActivityManager(  237): Killing 2282:com.browserlite2/u0a77 (adj 0): stop com.browserlite2 due to from pid 3582
+12-22 18:24:12.481 I/cr_ChildProcessService( 2318): Destroying ChildProcessService pid=2318
+12-22 18:24:12.481 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:24:12.481 I/ActivityManager(  237): Killing 2318:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a77i0 (adj 0): isolated not needed
+12-22 18:24:12.482 W/ActivityTaskManager(  237): Force removing ActivityRecord{4ccd540 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8 f}}: app died, no saved state
+12-22 18:24:12.483 W/InputManager-JNI(  237): Input channel object '8b1ee1f com.browserlite2/com.browserlite.ytdl.YtActivity (client)' was disposed without first being removed with the input manager!
+12-22 18:24:12.485 D/CompatibilityChangeReporter(  237): Compat change id reported: 175319604; UID 1000; state: ENABLED
+12-22 18:24:12.485 W/ActivityTaskManager(  237): Force removing ActivityRecord{b470f80 u0 com.browserlite2/com.browserlite.MainActivity} t8 f}}: app died, no saved state
+12-22 18:24:12.485 D/CompatibilityChangeReporter(  237): Compat change id reported: 195579280; UID 1000; state: ENABLED
+12-22 18:24:12.485 W/InputManager-JNI(  237): Input channel object 'b12223d com.browserlite2/com.browserlite.MainActivity (client)' was disposed without first being removed with the input manager!
+12-22 18:24:12.486 W/UsageStatsService(  237): Unexpected activity event reported! (com.browserlite2/com.browserlite.MainActivity event : 23 instanceId : 238765059)
+12-22 18:24:12.492 E/KernelCpuUidFreqTimeReader(  237): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+12-22 18:24:12.492 I/Zygote  (  885): Process 2318 exited due to signal 9 (Killed)
+12-22 18:24:12.492 D/CarrierSvcBindHelper(  816): onHandleForceStop: [com.browserlite2]
+12-22 18:24:12.492 W/KernelCpuProcStringReader(  237): File not found. It's normal if not implemented: /proc/uid_cputime/show_uid_stat
+12-22 18:24:12.492 W/KernelCpuProcStringReader(  237): File not found. It's normal if not implemented: /proc/uid_time_in_state
+12-22 18:24:12.492 W/KernelCpuProcStringReader(  237): File not found. It's normal if not implemented: /proc/uid_concurrent_active_time
+12-22 18:24:12.492 W/KernelCpuProcStringReader(  237): File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-22 18:24:12.492 E/KernelCpuSpeedReader(  237): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-22 18:24:12.492 E/system_server(  237): Cannot obtain CPU frequency count
+12-22 18:24:12.492 E/system_server(  237): Cannot obtain CPU frequency count
+12-22 18:24:12.492 E/system_server(  237): Cannot obtain CPU frequency count
+12-22 18:24:12.492 E/system_server(  237): Cannot read thread CPU times for PID 237
+12-22 18:24:12.492 D/CarrierSvcBindHelper(  816): No carrier app for: 0
+12-22 18:24:12.501 V/ActivityManager(  237): Got obituary of 2282:com.browserlite2
+12-22 18:24:12.501 D/ConnectivityService(  237): ConnectivityService NetworkRequestInfo binderDied(uid/pid:10077/2282, [NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]], android.os.BinderProxy@f4b5904)
+12-22 18:24:12.501 D/ConnectivityService(  237): ConnectivityService NetworkRequestInfo binderDied(uid/pid:10077/2282, [NetworkRequest [ LISTEN id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]], android.os.BinderProxy@54c4eed)
+12-22 18:24:12.501 W/ActivityManager(  237): setHasOverlayUi called on unknown pid: 2282
+12-22 18:24:12.501 D/ConnectivityService(  237): releasing NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ] (release request)
+12-22 18:24:12.502 I/Zygote  (  158): Process 2282 exited due to signal 9 (Killed)
+12-22 18:24:12.502 D/EthernetNetworkFactory(  237): eth0: onNetworkUnneeded for request: NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]
+12-22 18:24:12.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26550
+12-22 18:24:12.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26070
+12-22 18:24:12.523 E/ClientCache(  110): failed to get buffer, invalid process token
+12-22 18:24:12.524 V/WindowManager(  237): Unknown focus tokens, dropping reportFocusChanged
+12-22 18:24:12.525 E/BpTransactionCompletedListener(  110): Failed to transact (-32)
+12-22 18:24:12.527 E/GraphicBufferAllocator(  858): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:12.527 E/AHardwareBuffer(  858): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:12.527 E/GraphicBufferAllocator(  858): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:12.527 E/AHardwareBuffer(  858): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:12.527 E/GraphicBufferAllocator(  858): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:12.527 E/AHardwareBuffer(  858): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:12.527 E/GraphicBufferAllocator(  858): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:12.527 E/AHardwareBuffer(  858): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:12.531 E/OpenGLRenderer(  858): Unable to match the desired swap behavior.
+12-22 18:24:12.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25d10
+12-22 18:24:12.590 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e31410
+12-22 18:24:12.657 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e29070
+12-22 18:24:12.856 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e268b0
+12-22 18:24:12.857 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e268b0
+12-22 18:24:15.487 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:24:16.533 D/CompatibilityChangeReporter(  237): Compat change id reported: 161252188; UID 10077; state: DISABLED
+12-22 18:24:16.533 I/ActivityTaskManager(  237): START u0 {flg=0x10000000 cmp=com.browserlite2/com.browserlite.MainActivity} from uid 2000
+12-22 18:24:16.534 E/CellBroadcastUtils(  237): getDefaultCellBroadcastReceiverPackageName: no package found
+12-22 18:24:16.536 V/SplashScreenExceptionList(  237): SplashScreen checking exception for package com.browserlite2 (target sdk:33) -> false
+12-22 18:24:16.536 D/CompatibilityChangeReporter(  237): Compat change id reported: 205907456; UID 10077; state: ENABLED
+12-22 18:24:16.537 W/Parcel  (  542): Expecting binder but got null!
+12-22 18:24:16.538 D/CompatibilityChangeReporter(  237): Compat change id reported: 135634846; UID 10077; state: DISABLED
+12-22 18:24:16.538 D/CompatibilityChangeReporter(  237): Compat change id reported: 143937733; UID 10077; state: ENABLED
+12-22 18:24:16.540 D/CoreBackPreview(  237): Window{1d78391 u0 Splash Screen com.browserlite2}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6cfa964, mPriority=0}
+12-22 18:24:16.542 D/Zygote  (  158): Forked child process 3602
+12-22 18:24:16.542 I/ActivityManager(  237): Start proc 3602:com.browserlite2/u0a77 for next-top-activity {com.browserlite2/com.browserlite.MainActivity}
+12-22 18:24:16.545 D/SplashScreenView(  542): Build android.window.SplashScreenView{94e90b0 V.E...... ......ID 0,0-0,0}
+12-22 18:24:16.545 D/SplashScreenView(  542): Icon: view: android.widget.ImageView{ea96b29 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@77f4eae size: 320
+12-22 18:24:16.545 D/SplashScreenView(  542): Branding: view: android.view.View{3c1b44f G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-22 18:24:16.548 I/Zygote  ( 3602): seccomp disabled by setenforce 0
+12-22 18:24:16.548 W/om.browserlite2( 3602): Using default instruction set features for ARM CPU variant (generic) using conservative defaults
+12-22 18:24:16.550 I/adbd    (  131): jdwp connection from 3602
+12-22 18:24:16.554 D/CompatibilityChangeReporter( 3602): Compat change id reported: 171979766; UID 10077; state: ENABLED
+12-22 18:24:16.560 V/GraphicsEnvironment( 3602): ANGLE Developer option for 'com.browserlite2' set to: 'default'
+12-22 18:24:16.560 V/GraphicsEnvironment( 3602): ANGLE GameManagerService for com.browserlite2: false
+12-22 18:24:16.560 V/GraphicsEnvironment( 3602): Neither updatable production driver nor prerelease driver is supported.
+12-22 18:24:16.561 D/NetworkSecurityConfig( 3602): No Network Security Config specified, using platform default
+12-22 18:24:16.561 D/NetworkSecurityConfig( 3602): No Network Security Config specified, using platform default
+12-22 18:24:16.564 I/WebViewFactory( 3602): Loading com.android.webview version 125.0.6422.113 (code 642211301)
+12-22 18:24:16.565 D/nativeloader( 3602): classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm:/system/product/app/webview/webview.apk!/lib/armeabi-v7a:/product/lib:/system/product/lib
+12-22 18:24:16.585 I/cr_WVCFactoryProvider( 3602): version=125.0.6422.113 (642211301) minSdkVersion=26 isBundle=false multiprocess=true packageId=2
+12-22 18:24:16.596 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:16.596 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.598 I/cr_LibraryLoader( 3602): Successfully loaded native library
+12-22 18:24:16.598 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:16.598 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.598 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:16.598 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.598 E/GraphicBufferAllocator(  542): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:16.598 E/AHardwareBuffer(  542): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.598 I/cr_CachingUmaRecorder( 3602): Flushed 6 samples from 6 histograms, 0 samples were dropped.
+12-22 18:24:16.603 E/OpenGLRenderer(  542): Unable to match the desired swap behavior.
+12-22 18:24:16.607 D/libEGL  ( 3602): dlopen (libGLESv2_angle.so) success at 0x72f52a9b
+12-22 18:24:16.619 D/CompatibilityChangeReporter( 3602): Compat change id reported: 210923482; UID 10077; state: ENABLED
+12-22 18:24:16.628 I/cr_CombinedPProvider( 3602): #registerProvider() provider:WV.G6@cc8ccbf isPolicyCacheEnabled:false policyProvidersSize:0
+12-22 18:24:16.628 D/CompatibilityChangeReporter(  237): Compat change id reported: 161145287; UID 10077; state: DISABLED
+12-22 18:24:16.628 I/cr_PolicyProvider( 3602): #setManagerAndSource() 0
+12-22 18:24:16.630 D/CompatibilityChangeReporter(  237): Compat change id reported: 135634846; UID 99001; state: DISABLED
+12-22 18:24:16.630 D/CompatibilityChangeReporter(  237): Compat change id reported: 143937733; UID 10077; state: ENABLED
+12-22 18:24:16.633 I/cr_CombinedPProvider( 3602): #linkNativeInternal() 1
+12-22 18:24:16.633 D/CompatibilityChangeReporter( 3602): Compat change id reported: 183155436; UID 10077; state: ENABLED
+12-22 18:24:16.633 D/Zygote  (  885): Forked child process 3630
+12-22 18:24:16.633 I/cr_AppResProvider( 3602): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-22 18:24:16.633 I/cr_PolicyProvider( 3602): #notifySettingsAvailable() 0
+12-22 18:24:16.633 I/cr_CombinedPProvider( 3602): #onSettingsAvailable() 0
+12-22 18:24:16.634 I/cr_CombinedPProvider( 3602): #flushPolicies()
+12-22 18:24:16.634 I/Zygote  ( 3630): seccomp disabled by setenforce 0
+12-22 18:24:16.635 W/ocessService0:0( 3630): Using default instruction set features for ARM CPU variant (generic) using conservative defaults
+12-22 18:24:16.637 I/adbd    (  131): jdwp connection from 3630
+12-22 18:24:16.639 I/ActivityManager(  237): Start proc 3630:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.browserlite2/org.chromium.content.app.SandboxedProcessService0:0}
+12-22 18:24:16.641 D/CompatibilityChangeReporter( 3630): Compat change id reported: 171979766; UID 99001; state: ENABLED
+12-22 18:24:16.646 D/NetworkSecurityConfig( 3630): No Network Security Config specified, using platform default
+12-22 18:24:16.646 D/NetworkSecurityConfig( 3630): No Network Security Config specified, using platform default
+12-22 18:24:16.647 I/cr_WebViewApkApp( 3630): version=125.0.6422.113 (642211301) minSdkVersion=26 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-22 18:24:16.647 I/cr_ChildProcessService( 3630): Creating new ChildProcessService pid=3630
+12-22 18:24:16.652 D/CompatibilityChangeReporter(  237): Compat change id reported: 168419799; UID 10053; state: DISABLED
+12-22 18:24:16.652 D/CompatibilityChangeReporter(  237): Compat change id reported: 273564678; UID 10053; state: DISABLED
+12-22 18:24:16.657 D/CompatibilityChangeReporter( 3602): Compat change id reported: 214741472; UID 10077; state: ENABLED
+12-22 18:24:16.661 D/CompatibilityChangeReporter( 3602): Compat change id reported: 171228096; UID 10077; state: ENABLED
+12-22 18:24:16.665 D/ConnectivityService(  237): requestNetwork for uid/pid:10077/3602 activeRequest: null callbackRequest: 42 [NetworkRequest [ REQUEST id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-22 18:24:16.665 D/ConnectivityService(  237): NetReassign [43 : null → 100]
+12-22 18:24:16.666 D/UntrustedWifiNetworkFactory(  237): got request NetworkRequest [ REQUEST id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]
+12-22 18:24:16.666 D/OemPaidWifiNetworkFactory(  237): got request NetworkRequest [ REQUEST id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]
+12-22 18:24:16.666 D/MultiInternetWifiNetworkFactory(  237): got request NetworkRequest [ REQUEST id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]
+12-22 18:24:16.666 D/EthernetNetworkFactory(  237): eth0: onNetworkNeeded for request: NetworkRequest [ REQUEST id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10077 RequestorUid: 10077 RequestorPkg: com.browserlite2 UnderlyingNetworks: Null] ]
+12-22 18:24:16.666 D/EthernetNetworkFactory(  237): IpClient already started
+12-22 18:24:16.666 D/ConnectivityService(  237): NetReassign [no changes]
+12-22 18:24:16.685 W/cr_WebSettings( 3602): setForceDark() is a no-op in an app with targetSdkVersion>=T
+12-22 18:24:16.692 D/TrafficStats( 3602): tagSocket(127) with statsTag=0xffffffff, statsUid=-1
+12-22 18:24:16.693 W/SystemServiceRegistry( 3602): No service published for: usb
+12-22 18:24:16.693 W/cr_media( 3602): BLUETOOTH_CONNECT permission is missing.
+12-22 18:24:16.693 W/cr_media( 3602): getBluetoothAdapter() requires BLUETOOTH permission
+12-22 18:24:16.693 W/cr_media( 3602): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-22 18:24:16.696 D/libEGL  ( 3602): dlopen (libGLESv2_angle.so) success at 0x72f52a9b
+12-22 18:24:16.706 D/vulkan  ( 3602): searching for layers in '/data/app/~~XK-Cyc0KFBk0lwgzMjynDg==/com.browserlite2-BzyvUvRcguV3QuFSEzF8PQ==/lib/arm'
+12-22 18:24:16.706 D/vulkan  ( 3602): searching for layers in '/data/app/~~XK-Cyc0KFBk0lwgzMjynDg==/com.browserlite2-BzyvUvRcguV3QuFSEzF8PQ==/base.apk!/lib/armeabi-v7a'
+12-22 18:24:16.707 W/libEGL  ( 3602): ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+12-22 18:24:16.708 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device VINTF manifest.
+12-22 18:24:16.710 D/CompatibilityChangeReporter( 3602): Compat change id reported: 237531167; UID 10077; state: DISABLED
+12-22 18:24:16.711 I/ANGLE   ( 3602): Version (2.1.1 git hash: b93a9f24aa3f), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+12-22 18:24:16.711 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:16.711 I/Gralloc4( 3602): mapper 4.x is not supported
+12-22 18:24:16.712 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:16.712 W/Gralloc3( 3602): mapper 3.x is not supported
+12-22 18:24:16.713 W/Parcel  ( 3602): Expecting binder but got null!
+12-22 18:24:16.713 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-22 18:24:16.713 I/cr_LibraryLoader( 3630): Successfully loaded native library
+12-22 18:24:16.713 I/cr_CachingUmaRecorder( 3630): Flushed 2 samples from 2 histograms, 0 samples were dropped.
+12-22 18:24:16.713 I/servicemanager(   21): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-22 18:24:16.713 W/Gralloc4( 3602): allocator 4.x is not supported
+12-22 18:24:16.713 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.allocator@3.0::IAllocator/default in either framework or device VINTF manifest.
+12-22 18:24:16.713 W/Gralloc3( 3602): allocator 3.x is not supported
+12-22 18:24:16.715 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:16.715 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.715 D/CoreBackPreview(  237): Window{603a951 u0 com.browserlite2/com.browserlite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@67942b7, mPriority=0}
+12-22 18:24:16.715 W/SystemServiceRegistry( 3630): No service published for: uimode
+12-22 18:24:16.716 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:16.716 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.718 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:16.718 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.720 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:16.720 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.721 W/chromium( 3630): [WARNING:runtime_features.cc(669)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-22 18:24:16.736 D/libEGL  ( 3602): dlopen (libGLESv2_angle.so) success at 0x72f52a9b
+12-22 18:24:16.737 W/OpenGLRenderer( 3602): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-22 18:24:16.749 E/HWComposer(  110): getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-22 18:24:16.749 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:16.749 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.749 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:16.749 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.749 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:16.750 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.750 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:16.750 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:16.754 E/OpenGLRenderer( 3602): Unable to match the desired swap behavior.
+12-22 18:24:16.772 D/TrafficStats( 3602): tagSocket(127) with statsTag=0xffffffff, statsUid=-1
+12-22 18:24:16.991 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:24:16.991 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25b30
+12-22 18:24:17.765 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:17.765 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:17.773 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:24:17.774 W/cr_WebSettings( 3602): setForceDark() is a no-op in an app with targetSdkVersion>=T
+12-22 18:24:17.776 I/VideoCapabilities( 3602): Unsupported profile 4 for video/mp4v-es
+12-22 18:24:17.780 I/ActivityTaskManager(  237): Displayed com.browserlite2/com.browserlite.MainActivity: +1s241ms
+12-22 18:24:17.791 I/OpenGLRenderer( 3602): Davey! duration=1044ms; Flags=1, FrameTimelineVsyncId=20452, IntendedVsync=297344379666, Vsync=297344379666, InputEventId=0, HandleInputStart=297346929879, AnimationStart=297346930967, PerformTraversalsStart=297352373838, DrawStart=297376015455, FrameDeadline=297411046332, FrameInterval=297346927071, FrameStartTime=66666666, SyncQueued=297376620820, SyncStart=297376674361, IssueDrawCommandsStart=297378308443, SwapBuffers=297448110895, FrameCompleted=298388696653, DequeueBufferDuration=0, QueueBufferDuration=136185, GpuCompleted=297448110895, SwapBuffersCompleted=298388696653, DisplayPresentTime=316021394, CommandSubmissionCompleted=297448110895, 
+12-22 18:24:17.793 D/CompatibilityChangeReporter(  237): Compat change id reported: 214016041; UID 10077; state: ENABLED
+12-22 18:24:17.857 I/OpenGLRenderer( 3602): Davey! duration=997ms; Flags=0, FrameTimelineVsyncId=20483, IntendedVsync=297411046332, Vsync=298344379656, InputEventId=0, HandleInputStart=298394380182, AnimationStart=298394381374, PerformTraversalsStart=298394438659, DrawStart=298394660374, FrameDeadline=297544379664, FrameInterval=298394377670, FrameStartTime=66666666, SyncQueued=298394735178, SyncStart=298394772432, IssueDrawCommandsStart=298394828868, SwapBuffers=298395698418, FrameCompleted=298408930554, DequeueBufferDuration=6640, QueueBufferDuration=231995, GpuCompleted=298395698418, SwapBuffersCompleted=298408930554, DisplayPresentTime=1359261968413753344, CommandSubmissionCompleted=298395698418, 
+12-22 18:24:17.924 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26d90
+12-22 18:24:18.194 D/CoreBackPreview(  237): Window{1d78391 u0 Splash Screen com.browserlite2 EXITING}: Setting back callback null
+12-22 18:24:18.195 W/InputManager-JNI(  237): Input channel object '1d78391 Splash Screen com.browserlite2 (client)' was disposed without first being removed with the input manager!
+12-22 18:24:18.244 W/FrameTracker(  542): Missing HWUI jank callback for vsyncId: 20656, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-22 18:24:18.244 W/FrameTracker(  542): Missing HWUI jank callback for vsyncId: 20745, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-22 18:24:18.330 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:24:18.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e23b50
+12-22 18:24:18.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:24:18.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e39510
+12-22 18:24:18.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e39510
+12-22 18:24:18.523 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e2d150
+12-22 18:24:20.173 E/TcpSocketTracker(  754): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:24:20.173 E/TcpSocketTracker(  754): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 18:24:20.340 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:24:20.539 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:24:25.797 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:24:25.853 D/AndroidRuntime( 3708): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:24:25.855 I/AndroidRuntime( 3708): Using default boot image
+12-22 18:24:25.855 I/AndroidRuntime( 3708): Leaving lock profiling enabled
+12-22 18:24:25.857 W/app_process( 3708): ART APEX data files are untrusted.
+12-22 18:24:25.857 I/app_process( 3708): Core platform API reporting enabled, enforcing=false
+12-22 18:24:25.915 D/app_process( 3708): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:24:25.915 D/app_process( 3708): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:24:25.920 W/app_process( 3708): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:24:25.931 D/AndroidRuntime( 3708): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:24:25.936 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:25.937 V/UiAutomation( 3708): Init UiAutomation@ca1ef98[id=14, flags=0]
+12-22 18:24:25.937 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:24:25.938 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:26.925 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:26.942 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:24:26.943 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:24:26.944 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:26.944 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:26.944 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:26.944 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:26.944 I/AccessibilityNodeInfoDumper( 3708): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c397; boundsInParent: Rect(0, 0 - 608, 0); boundsInScreen: Rect(56, 800 - 664, 800); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:24:26.945 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:26.945 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:26.945 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:26.945 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:26.945 W/AccessibilityNodeInfoDumper( 3708): Fetch time: 4ms
+12-22 18:24:26.946 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:26.947 D/AndroidRuntime( 3708): Shutting down VM
+12-22 18:24:26.947 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:24:26.989 D/hwcomposer(   91): hw_composer sent 12 syncs in 163s
+12-22 18:24:27.056 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e25650
+12-22 18:24:27.322 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:27.803 I/ActivityTaskManager(  237): START u0 {flg=0x30000 cmp=com.browserlite2/com.dlm.lite.MainActivity} from uid 10077
+12-22 18:24:27.803 D/CompatibilityChangeReporter(  237): Compat change id reported: 265464455; UID 10077; state: DISABLED
+12-22 18:24:27.803 D/CompatibilityChangeReporter(  237): Compat change id reported: 265452344; UID 10077; state: DISABLED
+12-22 18:24:27.803 D/CompatibilityChangeReporter(  237): Compat change id reported: 266124927; UID 10077; state: DISABLED
+12-22 18:24:27.803 D/CompatibilityChangeReporter(  237): Compat change id reported: 265451093; UID 10077; state: DISABLED
+12-22 18:24:27.803 D/CompatibilityChangeReporter(  237): Compat change id reported: 265456536; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 255940284; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 236283604; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 263959004; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 264304459; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 264301586; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 254631730; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 273509367; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 263259275; UID 10077; state: DISABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 194480991; UID 10077; state: ENABLED
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 174042980; UID 10077; state: DISABLED
+12-22 18:24:27.804 E/CellBroadcastUtils(  237): getDefaultCellBroadcastReceiverPackageName: no package found
+12-22 18:24:27.804 D/CompatibilityChangeReporter(  237): Compat change id reported: 197654537; UID 10077; state: ENABLED
+12-22 18:24:27.805 D/CompatibilityChangeReporter(  237): Compat change id reported: 184838306; UID 10077; state: DISABLED
+12-22 18:24:27.805 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:27.805 D/CompatibilityChangeReporter(  237): Compat change id reported: 185004937; UID 10077; state: DISABLED
+12-22 18:24:27.805 D/CompatibilityChangeReporter(  237): Compat change id reported: 181136395; UID 10077; state: DISABLED
+12-22 18:24:27.805 D/CompatibilityChangeReporter(  237): Compat change id reported: 174042936; UID 10077; state: DISABLED
+12-22 18:24:27.807 W/ActivityTaskManager(  237): Tried to set launchTime (0) < mLastActivityLaunchTime (297174)
+12-22 18:24:27.808 D/CompatibilityChangeReporter(  237): Compat change id reported: 168419799; UID 10077; state: DISABLED
+12-22 18:24:27.808 D/CompatibilityChangeReporter(  237): Compat change id reported: 273564678; UID 10077; state: DISABLED
+12-22 18:24:27.809 D/OomAdjuster(  237): Not killing cached processes
+12-22 18:24:27.813 D/libEGL  ( 3602): dlopen (libGLESv2_angle.so) success at 0x72f52a9b
+12-22 18:24:27.814 I/ActivityTaskManager(  237): START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.android.permissioncontroller cmp=com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity (has extras)} from uid 10077
+12-22 18:24:27.815 E/CellBroadcastUtils(  237): getDefaultCellBroadcastReceiverPackageName: no package found
+12-22 18:24:27.818 D/AutofillManager( 3602): Fill dialog is enabled:false, hints=[]
+12-22 18:24:27.823 E/ClipboardService(  237): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0
+12-22 18:24:27.826 W/Parcel  ( 3602): Expecting binder but got null!
+12-22 18:24:27.827 D/CoreBackPreview(  237): Window{c797602 u0 com.browserlite2/com.dlm.lite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3eeb150, mPriority=0}
+12-22 18:24:27.828 W/ActivityTaskManager(  237): Tried to set launchTime (0) < mLastActivityLaunchTime (136484)
+12-22 18:24:27.830 D/CompatibilityChangeReporter( 3602): Compat change id reported: 160794467; UID 10077; state: ENABLED
+12-22 18:24:27.833 D/AutofillManager(  548): Fill dialog is enabled:false, hints=[]
+12-22 18:24:27.839 D/CoreBackPreview(  237): Window{e8bb514 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4bf63b2, mPriority=0}
+12-22 18:24:27.864 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:27.864 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:27.864 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:27.864 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:27.864 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-22 18:24:27.864 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:27.864 E/GraphicBufferAllocator( 3602): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-22 18:24:27.864 E/AHardwareBuffer( 3602): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-22 18:24:27.869 E/OpenGLRenderer( 3602): Unable to match the desired swap behavior.
+12-22 18:24:28.091 D/CompatibilityChangeReporter( 3602): Compat change id reported: 78294732; UID 10077; state: ENABLED
+12-22 18:24:28.095 D/CoreBackPreview(  237): Window{e8bb514 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback null
+12-22 18:24:28.095 W/InputManager-JNI(  237): Input channel object 'e8bb514 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (client)' was disposed without first being removed with the input manager!
+12-22 18:24:28.123 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e278d0
+12-22 18:24:28.123 W/TransactionTracing(  110): Could not find layer handle 0xb400ed2f78e26490
+12-22 18:24:28.189 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:29.457 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:29.855 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:30.806 E/TaskPersister(  237): File error accessing recents directory (directory doesn't exist?).
+12-22 18:24:31.725 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:32.122 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:33.725 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:34.122 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:35.725 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:35.826 I/ProvidersCache( 1233): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:24:36.122 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:36.823 I/MediaProvider( 1211): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 18:24:36.882 D/AndroidRuntime( 3747): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 18:24:36.885 I/AndroidRuntime( 3747): Using default boot image
+12-22 18:24:36.885 I/AndroidRuntime( 3747): Leaving lock profiling enabled
+12-22 18:24:36.886 W/app_process( 3747): ART APEX data files are untrusted.
+12-22 18:24:36.886 I/app_process( 3747): Core platform API reporting enabled, enforcing=false
+12-22 18:24:36.943 D/app_process( 3747): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 18:24:36.943 D/app_process( 3747): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 18:24:36.948 W/app_process( 3747): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 18:24:36.960 D/AndroidRuntime( 3747): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 18:24:36.965 D/hwcomposer(   91): VSYNC event status:1
+12-22 18:24:36.965 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:36.966 V/UiAutomation( 3747): Init UiAutomation@99e921b[id=15, flags=0]
+12-22 18:24:36.966 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:36.967 D/BatterySaverPolicy(  237): accessibility changed to true, updating policy.
+12-22 18:24:37.322 D/hwcomposer(   91): VSYNC event status:0
+12-22 18:24:37.995 W/MediaProvider( 1211): isAppCloneUserPair for user 0: false
+12-22 18:24:37.995 V/MediaProvider( 1211): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 18:24:37.996 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:37.996 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:37.996 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:37.996 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:37.997 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 18:24:37.997 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:37.997 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at android.os.Looper.loop(Looper.java:288)
+12-22 18:24:37.997 W/MediaProvider( 1211): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 18:24:37.997 I/AccessibilityNodeInfoDumper( 3747): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1524c; boundsInParent: Rect(0, 0 - 140, 62); boundsInScreen: Rect(0, 375 - -53, 437); packageName: com.browserlite2; className: android.widget.TextView; text: تطبيقات; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:24:37.997 I/AccessibilityNodeInfoDumper( 3747): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1560d; boundsInParent: Rect(0, 0 - 124, 62); boundsInScreen: Rect(0, 375 - -205, 437); packageName: com.browserlite2; className: android.widget.TextView; text: أرشيف; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:24:37.997 I/AccessibilityNodeInfoDumper( 3747): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@159ce; boundsInParent: Rect(0, 0 - 109, 62); boundsInScreen: Rect(0, 375 - -341, 437); packageName: com.browserlite2; className: android.widget.TextView; text: أخرى; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:24:37.997 I/AccessibilityNodeInfoDumper( 3747): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15d8f; boundsInParent: Rect(0, 0 - 154, 62); boundsInScreen: Rect(0, 375 - -462, 437); packageName: com.browserlite2; className: android.widget.TextView; text: 🔒 خاص; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 18:24:38.038 W/NotificationHistory(  237): Attempted to add notif for locked/gone/disabled user 0
+12-22 18:24:38.060 W/AccessibilityNodeInfoDumper( 3747): Fetch time: 67ms
+12-22 18:24:38.061 W/WindowMagnificationMgr(  237): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:24:38.062 D/AndroidRuntime( 3747): Shutting down VM
+12-22 18:24:38.062 D/BatterySaverPolicy(  237): accessibility changed to false, updating policy.
+12-22 18:24:38.068 D/LocalImageResolver(  542): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-22 18:24:38.070 D/LocalImageResolver(  542): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-22 18:24:38.958 W/ProcessState( 3768): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 18:24:38.972 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:38.972 I/Gralloc4( 3768): mapper 4.x is not supported
+12-22 18:24:38.972 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 18:24:38.972 W/Gralloc3( 3768): mapper 3.x is not supported
