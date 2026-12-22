@@ -3863,9 +3863,15 @@ def via31_phase(tag="Y"):
         log(tag + "-" + t + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -2" % PKG).replace("\n", " ; ")[:300])
 
     def files(label):
-        out = shell("find %s -type f -newermt '-15 minutes' -printf '%%s %%p\\n' 2>/dev/null | sort -n | tail -8" % DL_DIR).strip()
-        log(tag + "-" + label + "-files " + out.replace("\n", " ; ")[:400])
-        return out
+        out = shell("ls -l %s 2>&1 | tail -10" % DL_DIR).strip()
+        log(tag + "-" + label + "-files " + out.replace("\n", " ; ")[:500])
+        st = shell("stat -c '%%s %%n' %s/test.mp4 2>&1" % DL_DIR).strip()
+        log(tag + "-" + label + "-stat " + st[:200])
+        ls2 = shell("ls -l /sdcard/Android/data/com.browserlite2/files 2>&1 | tail -5").strip()
+        log(tag + "-" + label + "-appfiles " + ls2.replace("\n", " ; ")[:300])
+        if "test.mp4" in out and "No such file" not in st and "cannot" not in st.lower():
+            return st
+        return ""
 
     def launch(label):
         act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
@@ -3896,9 +3902,9 @@ def via31_phase(tag="Y"):
         return None
 
     def wide(label):
-        out = shell("find /sdcard -name '*.mp4' -newermt '-12 minutes' -printf '%%s %%p\\n' 2>/dev/null | sort -n | tail -6").strip()
+        out = shell("ls -l /sdcard/Download/*.mp4 /sdcard/*.mp4 2>&1 | tail -6").strip()
         log(tag + "-" + label + "-WIDE " + out.replace("\n", " ; ")[:400])
-        return out
+        return out if "mp4" in out and "No such file" not in out else ""
 
     def linker_count(label):
         c = shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip()
@@ -10720,6 +10726,7 @@ if ROUND:
     V47B_ONLY = ROUND == "v47b"
     V1031B_ONLY = ROUND == "v1031b"
     V1031C_ONLY = ROUND == "v1031c"
+    V1031D_ONLY = ROUND == "v1031d"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10743,6 +10750,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1031D_ONLY:
+    try:
+        via31_phase("D")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1031D-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V1031C_ONLY:
