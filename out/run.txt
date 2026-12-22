@@ -1,201 +1,281 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3917: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4139: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4371: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4593: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4724: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4946: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5017: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5239: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5031: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5253: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5136: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5358: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5412: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5634: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5638: SyntaxWarning: invalid escape sequence '\['
-  log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
 /home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5860: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6142: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6082: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7835: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6364: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8057: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7984: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8206: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8870: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9092: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8874: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9096: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8875: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9097: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v42 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-P-start
-P-decrypt-old 
-P-old-install Performing Streamed Install
+MODE round=v43 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+Q-start
+Q-decrypt-old 
+Q-old-install Performing Streamed Install
 Success
-P-old-ver     versionCode=1000100093 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 06:04:40 ;       firstInstallTime=2026-12-22 06:04:40 ; 
-P-install Performing Streamed Install
+Q-old-ver     versionCode=1000100094 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 08:56:04 ;       firstInstallTime=2026-12-22 08:56:04 ; 
+Q-install Performing Streamed Install
 Success
-P-new-ver     versionCode=1000100094 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 06:04:44 ;       firstInstallTime=2026-12-22 06:04:40 ; 
-P-appops-before SYSTEM_ALERT_WINDOW: default; rejectTime=+2s970ms ago
-P-appops-set 
-P-appops-after SYSTEM_ALERT_WINDOW: allow; rejectTime=+3s49ms ago
-P-A-DONE
-P-t-ov-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP P-t-ov-s-d0-tap 582,747
-P-t-ov-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP P-t-ov-taskrow 96,691
-P-t-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-P-fs-ov-FOUND ((360, 1023), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP P-ov-tap 360,1023
-P-ov-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
-النظام هو اللي بيقرر ينفّذ.
-
-مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
-
-تحب أكمل؟ | إلغاء | أوقف
-P-ov-confirm ((582, 823), 'أوقف')
-P-ov-TGT com.android.documentsui running=True
-P-ov-TGT com.android.quicksearchbox running=True
-P-ov-TGT com.android.contacts running=True
-P-ov-TGT com.android.camera2 running=True
-P-ov-TGT com.android.calendar running=True
-P-ov-TGT com.android.gallery3d running=True
-P-ov-TGT org.chromium.webview_shell running=False
-P-ov-TGT com.android.deskclock running=True
-P-ov-TGT com.android.traceur running=True
-P-ps-ov-b 86
-TAP P-ov-confirm-tap 582,823
-SHOT P-ov-mid3 bytes=58855
-P-ov-mid3-TEXT Contacts | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Contacts and Phone | Storage & cache | 188 kB used in internal storage
-P-ov-ULOG   9.2 12-22 06:06:18.677 I/OneUI   ( 2279): uistop: start with 9
-P-ov-ULOG   9.2 12-22 06:06:18.678 I/OneUI   ( 2279): force stop via system: ok=9 fail=0 perm=true ui=true
-P-ov-ULOG   9.2 12-22 06:06:18.680 I/OneUI   ( 2279): uistop: overlay up type=2003 target=22
-P-ov-ULOG   9.2 12-22 06:06:19.329 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=0)
-P-ov-ULOG   9.2 12-22 06:06:19.334 I/OneUI   ( 2279): uistop: open com.android.documentsui label=Files (1/9)
-P-ov-ULOG   9.2 12-22 06:06:19.624 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:19.788 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Files after 0ms
-P-ov-ULOG   9.2 12-22 06:06:19.989 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG   9.2 12-22 06:06:19.999 I/OneUI   ( 2279): uistop: pressed force stop on com.android.documentsui after 670ms
-P-ov-ULOG   9.2 12-22 06:06:20.256 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:20.523 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG   9.2 12-22 06:06:20.523 I/OneUI   ( 2279): uistop: confirmed com.android.documentsui (1)
-P-ov-ULOG   9.2 12-22 06:06:21.387 I/OneUI   ( 2279): uistop: back 1 top=com.android.settings
-P-ov-ULOG   9.2 12-22 06:06:21.738 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=1)
-P-ov-ULOG   9.2 12-22 06:06:21.743 I/OneUI   ( 2279): uistop: open com.android.quicksearchbox label=Search (2/9)
-P-ov-ULOG   9.2 12-22 06:06:22.058 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:22.066 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Search after 0ms
-P-ov-ULOG   9.2 12-22 06:06:22.266 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG   9.2 12-22 06:06:22.277 I/OneUI   ( 2279): uistop: pressed force stop on com.android.quicksearchbox after 539ms
-P-ov-ULOG   9.2 12-22 06:06:22.526 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:22.660 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG   9.2 12-22 06:06:22.660 I/OneUI   ( 2279): uistop: confirmed com.android.quicksearchbox (2)
-P-ov-ULOG   9.2 12-22 06:06:23.589 I/OneUI   ( 2279): uistop: back 1 top=com.android.settings
-P-ov-ULOG   9.2 12-22 06:06:23.985 I/OneUI   ( 2279): uistop: back 2 top=?
-P-ov-ULOG   9.2 12-22 06:06:24.335 I/OneUI   ( 2279): uistop: back 3 top=?
-P-ov-ULOG   9.2 12-22 06:06:24.685 I/OneUI   ( 2279): uistop: back ok top=? (backs=3)
-P-ov-ULOG   9.2 12-22 06:06:24.689 I/OneUI   ( 2279): uistop: open com.android.contacts label=Contacts (3/9)
-P-ov-ULOG   9.2 12-22 06:06:24.889 I/OneUI   ( 2279): uistop: top=? phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:25.718 I/OneUI   ( 2279): uistop: top=? phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:26.584 I/OneUI   ( 2279): uistop: top=? phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:26.901 I/OneUI   ( 2279): uistop: service attached
-P-ov-ULOG   9.2 12-22 06:06:26.994 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Contacts after 2000ms
-P-ov-ULOG   9.2 12-22 06:06:27.196 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG   9.2 12-22 06:06:27.201 I/OneUI   ( 2279): uistop: pressed force stop on com.android.contacts after 2516ms
-P-ov-ULOG   9.2 12-22 06:06:27.455 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG   9.2 12-22 06:06:27.588 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG   9.2 12-22 06:06:27.588 I/OneUI   ( 2279): uistop: confirmed com.android.contacts (3)
-SHOT P-ov-mid6 bytes=59645
-P-ov-mid6-TEXT Calendar | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Calendar, Contacts, and Notifications | Storage & cache | 131 kB used in internal storage
-SHOT P-ov-mid12 bytes=70106
-P-ov-mid12-TEXT Calendar | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Calendar, Contacts, and Notifications | Storage & cache | 131 kB used in internal storage
-P-ov-ULOG  17.7 12-22 06:06:28.442 I/OneUI   ( 2279): uistop: back 1 top=com.android.settings
-P-ov-ULOG  17.7 12-22 06:06:28.793 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=1)
-P-ov-ULOG  17.7 12-22 06:06:28.796 I/OneUI   ( 2279): uistop: open com.android.camera2 label=Camera (4/9)
-P-ov-ULOG  17.7 12-22 06:06:29.063 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:29.070 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Camera after 0ms
-P-ov-ULOG  17.7 12-22 06:06:29.270 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG  17.7 12-22 06:06:29.276 I/OneUI   ( 2279): uistop: pressed force stop on com.android.camera2 after 483ms
-P-ov-ULOG  17.7 12-22 06:06:29.521 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:29.655 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG  17.7 12-22 06:06:29.655 I/OneUI   ( 2279): uistop: confirmed com.android.camera2 (4)
-P-ov-ULOG  17.7 12-22 06:06:30.584 I/OneUI   ( 2279): uistop: back 1 top=com.android.settings
-P-ov-ULOG  17.7 12-22 06:06:30.990 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=1)
-P-ov-ULOG  17.7 12-22 06:06:30.994 I/OneUI   ( 2279): uistop: open com.android.calendar label=Calendar (5/9)
-P-ov-ULOG  17.7 12-22 06:06:31.253 I/OneUI   ( 2279): uistop: top=? phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:32.056 I/OneUI   ( 2279): uistop: top=? phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:32.858 I/OneUI   ( 2279): uistop: top=? phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:33.166 I/OneUI   ( 2279): uistop: service attached
-P-ov-ULOG  17.7 12-22 06:06:33.266 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Calendar after 2000ms
-P-ov-ULOG  17.7 12-22 06:06:33.468 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG  17.7 12-22 06:06:33.472 I/OneUI   ( 2279): uistop: pressed force stop on com.android.calendar after 2482ms
-P-ov-ULOG  17.7 12-22 06:06:33.720 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:33.854 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG  17.7 12-22 06:06:33.854 I/OneUI   ( 2279): uistop: confirmed com.android.calendar (5)
-P-ov-ULOG  17.7 12-22 06:06:34.704 I/OneUI   ( 2279): uistop: back 1 top=?
-P-ov-ULOG  17.7 12-22 06:06:35.054 I/OneUI   ( 2279): uistop: back 2 top=?
-P-ov-ULOG  17.7 12-22 06:06:35.329 I/OneUI   ( 2279): uistop: service attached
-P-ov-ULOG  17.7 12-22 06:06:35.406 I/OneUI   ( 2279): uistop: back 3 top=com.android.settings
-P-ov-ULOG  17.7 12-22 06:06:35.758 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=3)
-P-ov-ULOG  17.7 12-22 06:06:35.762 I/OneUI   ( 2279): uistop: open com.android.gallery3d label=Gallery (6/9)
-P-ov-ULOG  17.7 12-22 06:06:35.992 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  17.7 12-22 06:06:36.192 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Gallery after 0ms
-SHOT P-ov-mid20 bytes=63846
-P-ov-mid20-TEXT WebView Shell | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Location | Storage & cache | 36.86 kB used in internal storage
-P-ov-ULOG  22.9 12-22 06:06:36.393 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG  22.9 12-22 06:06:36.399 I/OneUI   ( 2279): uistop: pressed force stop on com.android.gallery3d after 641ms
-P-ov-ULOG  22.9 12-22 06:06:36.654 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  22.9 12-22 06:06:36.791 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG  22.9 12-22 06:06:36.791 I/OneUI   ( 2279): uistop: confirmed com.android.gallery3d (6)
-P-ov-ULOG  22.9 12-22 06:06:37.717 I/OneUI   ( 2279): uistop: back 1 top=com.android.settings
-P-ov-ULOG  22.9 12-22 06:06:38.121 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=1)
-P-ov-ULOG  22.9 12-22 06:06:38.125 I/OneUI   ( 2279): uistop: open org.chromium.webview_shell label=WebView Shell (7/9)
-P-ov-ULOG  22.9 12-22 06:06:38.393 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  22.9 12-22 06:06:38.401 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=WebView Shell after 0ms
-P-ov-ULOG  22.9 12-22 06:06:38.602 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG  22.9 12-22 06:06:38.608 I/OneUI   ( 2279): uistop: pressed force stop on org.chromium.webview_shell after 487ms
-P-ov-ULOG  22.9 12-22 06:06:38.855 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  22.9 12-22 06:06:38.991 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG  22.9 12-22 06:06:38.991 I/OneUI   ( 2279): uistop: confirmed org.chromium.webview_shell (7)
-P-ov-ULOG  22.9 12-22 06:06:39.841 I/OneUI   ( 2279): uistop: back 1 top=?
-P-ov-ULOG  22.9 12-22 06:06:40.191 I/OneUI   ( 2279): uistop: back 2 top=?
-P-ov-ULOG  22.9 12-22 06:06:40.541 I/OneUI   ( 2279): uistop: service attached
-P-ov-ULOG  22.9 12-22 06:06:40.542 I/OneUI   ( 2279): uistop: back 3 top=com.android.settings
-P-ov-ULOG  22.9 12-22 06:06:40.894 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=3)
-P-ov-ULOG  22.9 12-22 06:06:40.897 I/OneUI   ( 2279): uistop: open com.android.deskclock label=Clock (8/9)
-P-ov-ULOG  22.9 12-22 06:06:41.192 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  22.9 12-22 06:06:41.264 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=Clock after 0ms
-P-ov-ULOG  25.9 12-22 06:06:41.464 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG  25.9 12-22 06:06:41.470 I/OneUI   ( 2279): uistop: pressed force stop on com.android.deskclock after 576ms
-P-ov-ULOG  25.9 12-22 06:06:41.721 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  25.9 12-22 06:06:41.856 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG  25.9 12-22 06:06:41.856 I/OneUI   ( 2279): uistop: confirmed com.android.deskclock (8)
-P-ov-ULOG  25.9 12-22 06:06:42.784 I/OneUI   ( 2279): uistop: back 1 top=com.android.settings
-P-ov-ULOG  25.9 12-22 06:06:43.190 I/OneUI   ( 2279): uistop: back ok top=com.oneuiport.launcher (backs=1)
-P-ov-ULOG  25.9 12-22 06:06:43.194 I/OneUI   ( 2279): uistop: open com.android.traceur label=System Tracing (9/9)
-P-ov-ULOG  25.9 12-22 06:06:43.456 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  25.9 12-22 06:06:43.473 I/OneUI   ( 2279): uistop: settled top=com.android.settings label=System Tracing after 0ms
-P-ov-ULOG  25.9 12-22 06:06:43.673 I/OneUI   ( 2279): uistop: top=com.android.settings phase=stop try=0
-P-ov-ULOG  25.9 12-22 06:06:43.679 I/OneUI   ( 2279): uistop: pressed force stop on com.android.traceur after 489ms
-P-ov-ULOG  25.9 12-22 06:06:43.922 I/OneUI   ( 2279): uistop: top=com.android.settings phase=confirm try=0
-P-ov-ULOG  25.9 12-22 06:06:44.057 I/OneUI   ( 2279): uistop: confirm dialog: ok
-P-ov-ULOG  25.9 12-22 06:06:44.057 I/OneUI   ( 2279): uistop: confirmed com.android.traceur (9)
-P-ov-ULOG  29.0 12-22 06:06:44.557 I/OneUI   ( 2279): uistop: done, stopped 9 of 9
-P-ov-ULOG  29.0 12-22 06:06:44.557 I/OneUI   ( 2279): uistop: overlay window down
-P-ov-DONELINE at 29s
-P-ov-elapsed 29.0
-SHOT P-ov-final bytes=65793
-P-ov-final-TEXT System Tracing | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 45.06 kB used in internal storage
-P-ps-ov-a 78
-P-DIFF-ov com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.android.traceur
-P-DIFF-COUNT-ov 8
-P-ov-alive com.android.providers.calendar com.android.settings
-P-B-DONE
-P-end-LOGBYTES full=421511 crash=0
-P-end-CRASH NO
-P-done
+Q-new-ver     versionCode=1000100095 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 08:56:09 ;       firstInstallTime=2026-12-22 08:56:04 ; 
+Q-shizuku 
+Q-A-DONE
+Q-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP Q-tasks1-s-d0-tap 582,747
+Q-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP Q-tasks1-taskrow 96,691
+Q-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-has-auto False
+Q-auto-FOUND ((360, 1025), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+TAP Q-auto-tap 360,1025
+Q-auto-on-TEXT أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
+SHOT Q-auto-on bytes=116837
+Q-after-on-SCR-ON mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-st-after-on-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP Q-st-after-on-taskrow 96,691
+Q-st-after-on-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-au-after-on-FOUND ((360, 1025), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+Q-after-on-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
+Q-B-DONE
+Q-c-SCR-ON mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-C-scr-before mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-C-reinstall Performing Streamed Install
+Success
+Q-C-LOG 12-22 08:58:25.988 I/OneUI   ( 3358): autostop: armed
+Q-C-LOG 12-22 08:58:25.988 I/OneUI   ( 3358): autostop: alarm scheduled
+Q-C-LOG 12-22 08:58:25.988 I/OneUI   ( 3358): uistop: service attached
+Q-C-LOG 12-22 08:58:25.991 I/OneUI   ( 3358): autostop: alarm scheduled
+Q-C-LOG 12-22 08:58:25.991 I/OneUI   ( 3358): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+Q-C-LOG 12-22 08:58:25.992 I/AlMaham ( 3358): package event: android.intent.action.MY_PACKAGE_REPLACED null
+Q-C-LOG 12-22 08:58:25.993 I/OneUI   ( 3358): autostop: boot run
+Q-C-LOG 12-22 08:58:25.993 I/OneUI   ( 3358): autostop: alarm scheduled
+Q-C-LOG 12-22 08:58:25.994 I/OneUI   ( 3358): autostop skipped: no shizuku and the screen is on
+Q-C-LINES 9
+Q-C-screen-TEXT Gallery | Contacts | WebView Browser Tester | Camera
+SHOT Q-C-after bytes=671307
+Q-C-scr-after mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-after-c-SCR-ON mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-st-after-c-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP Q-st-after-c-taskrow 96,691
+Q-st-after-c-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-au-after-c-FOUND ((360, 1027), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+Q-after-c-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
+Q-C-DONE
+Q-ps-d-b 86
+Q-D-TGT com.android.documentsui running=True
+Q-D-TGT com.android.quicksearchbox running=True
+Q-D-TGT com.android.contacts running=True
+Q-D-TGT com.android.camera2 running=True
+Q-D-TGT com.android.calendar running=True
+Q-D-TGT com.android.gallery3d running=True
+Q-D-TGT org.chromium.webview_shell running=False
+Q-D-TGT com.android.deskclock running=True
+Q-D-TGT com.android.traceur running=True
+Q-d-SCR-OFF mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-scr-before mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-reinstall Performing Streamed Install
+Success
+Q-D-LOG   4.0 12-22 08:59:42.908 I/OneUI   ( 3905): autostop: armed
+Q-D-LOG   4.0 12-22 08:59:42.909 I/OneUI   ( 3905): autostop: alarm scheduled
+Q-D-LOG   4.0 12-22 08:59:42.909 I/OneUI   ( 3905): uistop: service attached
+Q-D-LOG   4.0 12-22 08:59:42.913 I/OneUI   ( 3905): autostop: alarm scheduled
+Q-D-LOG   4.0 12-22 08:59:42.914 I/OneUI   ( 3905): autostop: boot run
+Q-D-LOG   4.0 12-22 08:59:42.915 I/OneUI   ( 3905): autostop: alarm scheduled
+Q-D-LOG   4.0 12-22 08:59:42.916 I/OneUI   ( 3905): autostop: ui route (no shizuku, screen off)
+Q-D-LOG   4.0 12-22 08:59:42.948 I/OneUI   ( 3905): uistop: start with 9
+Q-D-LOG   4.0 12-22 08:59:42.953 I/OneUI   ( 3905): force stop via system: ok=9 fail=0 perm=true ui=true
+Q-D-LOG   4.0 12-22 08:59:42.953 I/OneUI   ( 3905): autostop ran: من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
+Q-D-LOG   4.0 12-22 08:59:42.956 I/OneUI   ( 3905): uistop: overlay up type=2003 target=22
+Q-D-LOG   4.0 12-22 08:59:43.600 I/OneUI   ( 3905): uistop: back 1 top=?
+Q-D-LOG   4.0 12-22 08:59:43.951 I/OneUI   ( 3905): uistop: back 2 top=?
+Q-D-LOG   4.0 12-22 08:59:44.302 I/OneUI   ( 3905): uistop: back 3 top=?
+Q-D-LOG   4.0 12-22 08:59:44.653 I/OneUI   ( 3905): uistop: back ok top=? (backs=3)
+Q-D-LOG   4.0 12-22 08:59:44.657 I/OneUI   ( 3905): uistop: open com.android.documentsui label=Files (1/9)
+Q-D-LOG   4.0 12-22 08:59:44.858 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
+Q-D-SCR   4.0 mWakefulness=Asleep mScreenState=OFF
+Q-D-SCR   8.1 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  12.1 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  16.2 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  20.3 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG  24.3 12-22 09:00:05.662 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
+Q-D-SCR  24.3 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  28.4 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  32.5 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  36.5 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  40.6 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG  44.7 12-22 09:00:26.476 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
+Q-D-SCR  44.7 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  48.8 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  52.8 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  56.9 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  61.0 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG  65.0 12-22 09:00:47.281 I/OneUI   ( 3905): uistop: top=? phase=confirm try=0
+Q-D-SCR  65.0 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  69.1 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG  73.2 12-22 09:00:52.282 W/OneUI   ( 3905): uistop: label mismatch expected=Files found=? top=?
+Q-D-LOG  73.2 12-22 09:00:52.282 W/OneUI   ( 3905): uistop: retry full on com.android.documentsui (top=?)
+Q-D-LOG  73.2 12-22 09:00:53.335 I/OneUI   ( 3905): uistop: back 1 top=?
+Q-D-LOG  73.2 12-22 09:00:53.686 I/OneUI   ( 3905): uistop: back 2 top=?
+Q-D-LOG  73.2 12-22 09:00:54.037 I/OneUI   ( 3905): uistop: back 3 top=?
+Q-D-LOG  73.2 12-22 09:00:54.388 I/OneUI   ( 3905): uistop: back ok top=? (backs=3)
+Q-D-LOG  73.2 12-22 09:00:54.390 I/OneUI   ( 3905): uistop: open com.android.documentsui label=Files (1/9)
+Q-D-LOG  73.2 12-22 09:00:54.592 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
+Q-D-SCR  73.2 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  77.2 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  81.3 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  85.4 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  89.5 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG  93.5 12-22 09:01:15.397 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
+Q-D-SCR  93.5 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR  97.6 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 101.7 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 105.7 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 109.8 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG 113.9 12-22 09:01:36.202 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
+Q-D-SCR 113.9 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 117.9 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 122.0 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 126.1 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 130.2 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG 134.2 12-22 09:01:57.007 I/OneUI   ( 3905): uistop: top=? phase=confirm try=1
+Q-D-SCR 134.2 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-SCR 138.3 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-LOG 142.4 12-22 09:02:02.008 W/OneUI   ( 3905): uistop: label mismatch expected=Files found=? top=?
+Q-D-LOG 142.4 12-22 09:02:02.008 W/OneUI   ( 3905): uistop: giving up on com.android.documentsui (no confirm dialog) top=?
+Q-D-LOG 142.4 12-22 09:02:02.509 W/OneUI   ( 3905): uistop: pass timeout after 139561ms
+Q-D-LOG 142.4 12-22 09:02:02.509 I/OneUI   ( 3905): uistop: done, stopped 0 of 9
+Q-D-LOG 142.4 12-22 09:02:02.510 I/OneUI   ( 3905): uistop: overlay window down
+Q-D-SCR 142.4 mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-D-FOUND True at 142.4s
+Q-D-scr-after mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-ps-d-a 85
+Q-D-DIFF com.android.settings
+Q-D-DIFF-COUNT 1
+Q-D-alive com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.quicksearchbox com.android.traceur
+Q-after-d-SCR-ON mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-st-after-d-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP Q-st-after-d-taskrow 96,691
+Q-st-after-d-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-au-after-d-FOUND ((360, 1015), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+Q-after-d-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
+Q-D-DONE
+Q-e-SCR-OFF mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-E-scr-before mWakefulness=Asleep mScreenState=OFF
+Failed to write while dumping service display: Broken pipe
+Q-E-reinstall Performing Streamed Install
+Success
+Q-E-started True at 2.0s
+Q-e-SCR-ON mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-E-scr-mid mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-E-LOG   4.0 12-22 09:03:13.762 I/OneUI   ( 5185): autostop: armed
+Q-E-LOG   4.0 12-22 09:03:13.762 I/OneUI   ( 5185): autostop: alarm scheduled
+Q-E-LOG   4.0 12-22 09:03:13.762 I/OneUI   ( 5185): uistop: service attached
+Q-E-LOG   4.0 12-22 09:03:13.765 I/OneUI   ( 5185): autostop: alarm scheduled
+Q-E-LOG   4.0 12-22 09:03:13.768 I/OneUI   ( 5185): autostop: boot run
+Q-E-LOG   4.0 12-22 09:03:13.768 I/OneUI   ( 5185): autostop: alarm scheduled
+Q-E-LOG   4.0 12-22 09:03:13.769 I/OneUI   ( 5185): autostop: ui route (no shizuku, screen off)
+Q-E-LOG   4.0 12-22 09:03:13.799 I/OneUI   ( 5185): uistop: start with 9
+Q-E-LOG   4.0 12-22 09:03:13.805 I/OneUI   ( 5185): autostop ran: من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
+Q-E-LOG   4.0 12-22 09:03:13.808 I/OneUI   ( 5185): uistop: overlay up type=2003 target=22
+Q-E-LOG   4.0 12-22 09:03:14.452 I/OneUI   ( 5185): uistop: back 1 top=?
+Q-E-LOG   4.0 12-22 09:03:14.803 I/OneUI   ( 5185): uistop: back 2 top=?
+Q-E-LOG   4.0 12-22 09:03:15.154 I/OneUI   ( 5185): uistop: back 3 top=?
+Q-E-LOG   4.0 12-22 09:03:15.505 I/OneUI   ( 5185): uistop: back ok top=? (backs=3)
+Q-E-LOG   4.0 12-22 09:03:15.508 I/OneUI   ( 5185): uistop: open com.android.documentsui label=Files (1/9)
+Q-E-LOG   4.0 12-22 09:03:15.709 I/OneUI   ( 5185): uistop: top=? phase=confirm try=0
+Q-E-LOG   4.0 12-22 09:03:15.987 I/OneUI   ( 5185): uistop: settled top=com.android.settings label=Files after 0ms
+Q-E-LOG   4.0 12-22 09:03:16.246 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
+Q-E-LOG   4.0 12-22 09:03:17.075 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
+Q-E-LOG   4.0 12-22 09:03:17.912 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
+Q-E-LOG   4.0 12-22 09:03:18.814 I/OneUI   ( 5185): uistop: top=com.android.launcher3 phase=stop try=0
+Q-E-LOG   4.0 12-22 09:03:18.817 W/OneUI   ( 5185): uistop: retry full on com.android.documentsui (top=com.android.launcher3)
+Q-E-LOG   4.0 12-22 09:03:19.518 W/OneUI   ( 5185): uistop: abort (screen on)
+Q-E-LOG   4.0 12-22 09:03:19.518 I/OneUI   ( 5185): uistop: done, stopped 0 of 9
+Q-E-LOG   4.0 12-22 09:03:19.519 I/OneUI   ( 5185): uistop: overlay window down
+Q-E-SCR   4.0 mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-E-FOUND True at 4.1s
+Q-E-scr-after mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-after-e-SCR-ON mWakefulness=Awake mScreenState=ON
+Failed to write while dumping service display: Broken pipe
+Q-st-after-e-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP Q-st-after-e-taskrow 96,691
+Q-st-after-e-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-au-after-e-FOUND ((360, 1044), 'الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+Q-after-e-STATUS لاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريس
+Q-E-DONE
+Q-end-LOGBYTES full=347176 crash=0
+Q-end-CRASH NO
+Q-done
 ########## DONE ##########
