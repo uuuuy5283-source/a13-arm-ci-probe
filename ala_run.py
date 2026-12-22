@@ -4660,6 +4660,268 @@ def via33_phase(tag="G"):
     log(tag + "-done")
 
 
+def v48c_phase(tag="Z"):
+    """v48c: a full uninterrupted pass with the counter read from the notification every second, then a separate resume test, plus the battery screens."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    RESUMEW = u"\u0627\u0633\u062a\u0643\u0645\u0627\u0644"
+    LASTROW = u"\u0622\u062e\u0631 \u0645\u0631\u0629"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    APPS = ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+            "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity",
+            "com.android.deskclock/.DeskClock", "com.android.documentsui/.files.FilesActivity"]
+    TGT = ["com.android.documentsui", "com.android.quicksearchbox", "com.android.contacts",
+           "com.android.camera2", "com.android.calendar", "com.android.gallery3d",
+           "org.chromium.webview_shell", "com.android.deskclock", "com.android.traceur"]
+    log(tag + "-start")
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def alive():
+        return shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery|deskclock|documentsui' | sort -u | tr '\n' ' '").strip()[:300]
+
+    def top():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-140:]
+
+    def home_clean():
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+
+    def open_tasks(t):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        return dump(tag + "-" + t)
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def confirmed_count():
+        out = shell("logcat -d -v time | grep -c 'uistop: confirmed'").strip()
+        try:
+            return int(out.splitlines()[-1])
+        except Exception:
+            return 0
+
+    def ndread(el):
+        t1 = shell("dumpsys notification --noredact | grep -oE 'android.title=String \\([^)]{0,90}\\)' | head -2")
+        t2 = shell("dumpsys notification --noredact | grep -oE 'android.text=String \\([^)]{0,120}\\)' | head -2")
+        pr = shell("dumpsys notification --noredact | grep -oE 'progress=[0-9]+' | head -2")
+        log(tag + "-ND %5.1f " % el + (t1.replace("\n", " ; ")[:200]) + " || " + (t2.replace("\n", " ; ")[:260]) + " || " + (pr.replace("\n", " ; ")[:60]))
+
+    def startpass(label):
+        home_clean()
+        open_tasks("t-" + label)
+        rr, f = scroll_find(FSROW, "fs-" + label)
+        if not f:
+            log(tag + "-" + label + "-NOROW")
+            return None
+        tap(f[0][0], f[0][1], tag + "-" + label + "-tap")
+        time.sleep(4)
+        rf = dump(tag + "-" + label + "-dlg")
+        log(tag + "-" + label + "-dlg-TEXT " + alltext(rf)[:700])
+        c = None
+        for n, b, cc in items(rf):
+            t = (n.get("text") or "").strip()
+            if cc and t in CONFIRM:
+                c = (cc, t)
+                break
+        log(tag + "-" + label + "-confirm " + (str(c) if c else "none"))
+        return c
+
+    # A) install old, then new
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:250])
+    log(tag + "-old-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -1" % PKG)[:160])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:250])
+    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -1" % PKG)[:160])
+    log(tag + "-shizuku-ps " + shell("ps -A -o NAME | grep -i shizuku | head -3").replace("\n", " ")[:120])
+    log(tag + "-shizuku-pkg " + shell("pm list packages | grep -i shizuku | head -3").replace("\n", " ")[:120])
+    log(tag + "-A-DONE")
+
+    # B) the battery screens, to see whether a background-restriction row exists at all
+    for act, lbl in (("android.settings.BATTERY_SAVER_SETTINGS", "bsaver"), ("android.settings.POWER_USAGE_SUMMARY", "power")):
+        shell("am start -W -a %s" % act)
+        time.sleep(5)
+        dismiss_any(tag + "-" + lbl + "-d")
+        rb = dump(tag + "-" + lbl)
+        log(tag + "-" + lbl + "-top " + top())
+        log(tag + "-" + lbl + "-TEXT " + alltext(rb)[:1200])
+        shot(tag + "-" + lbl)
+        shell("input keyevent 4")
+        time.sleep(2)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(3)
+    log(tag + "-B-DONE")
+
+    # C) the app-info screen for the button names
+    shell("am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.android.deskclock")
+    time.sleep(5)
+    dismiss_any(tag + "-ai-d")
+    ra = dump(tag + "-ai")
+    log(tag + "-ai-TEXT " + alltext(ra)[:1200])
+    log(tag + "-ai-NODES " + repr([((n.get("text") or "")[:40], b) for n, b, c in items(ra) if (n.get("text") or "").strip()][:14]))
+    shot(tag + "-ai")
+    shell("input keyevent 4")
+    time.sleep(2)
+    log(tag + "-C-DONE")
+
+    # D) the full pass, uninterrupted, with the counter read every second
+    shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(6)
+    for comp in APPS:
+        shell("am start -W -n %s" % comp)
+        time.sleep(3)
+    c = startpass("p1")
+    psnow = shell("ps -A -o NAME")
+    for t in TGT:
+        log(tag + "-TGT " + t + " running=" + str(t in psnow))
+    if not c:
+        log(tag + "-P1-NOCONFIRM")
+    else:
+        shell("logcat -c")
+        b = psnap("b")
+        t0 = time.time()
+        tap(c[0][0], c[0][1], tag + "-p1-confirm-tap")
+        lastn = 0
+        shots_at = [8, 20]
+        while time.time() - t0 < PASS_LIMIT:
+            time.sleep(1)
+            el = time.time() - t0
+            ndread(el)
+            while shots_at and el >= shots_at[0]:
+                shots_at.pop(0)
+                log(tag + "-p1-shot-top " + top())
+                shell("cmd statusbar expand-notifications")
+                time.sleep(2)
+                shot(tag + "-p1-notif%d" % int(el))
+                log(tag + "-p1-notif-TEXT " + alltext(dump(tag + "-p1-notif"))[:600])
+                shell("cmd statusbar collapse")
+            if int(el) % 4 == 0:
+                lc = shell("logcat -d -v time | grep -E '%s' | tail -2500" % PASS_GREP)
+                lines = lc.splitlines()
+                for l in lines[lastn:]:
+                    log(tag + "-ULOG %5.1f %s" % (time.time() - t0, l[:190]))
+                lastn = len(lines)
+                if "done, stopped" in lc:
+                    log(tag + "-DONELINE at %.0fs" % (time.time() - t0))
+                    break
+        log(tag + "-p1-elapsed %.1f" % (time.time() - t0))
+        shot(tag + "-p1-final")
+        log(tag + "-p1-final-TEXT " + alltext(dump(tag + "-p1-final"))[:300])
+        a = psnap("a")
+        gone = [x for x in b if x not in set(a)]
+        log(tag + "-DIFF " + " ".join(gone)[:600])
+        log(tag + "-DIFF-COUNT %d" % len(gone))
+        log(tag + "-alive " + alive())
+        log(tag + "-summary " + shell("logcat -d -v time | grep -iE 'summary saved|stopped [0-9]|done, stopped' | tail -4").replace("\n", " ;; ")[:600])
+        time.sleep(6)
+        log(tag + "-launcher-alive " + str(PKG in shell("ps -A -o NAME")))
+        try:
+            home_clean()
+            open_tasks("post")
+            rr2, f2 = scroll_find(FSROW, "post")
+            txt2 = alltext(rr2)
+            log(tag + "-POST-TEXT " + txt2[:2600])
+            m2 = find(rr2, LASTROW)
+            log(tag + "-POST-last " + (str(m2) if m2 else "none"))
+            shot(tag + "-post")
+        except Exception as e:
+            log(tag + "-POST-EXC " + repr(e)[:200])
+    log(tag + "-D-DONE")
+
+    # E) the resume test, on its own pass
+    c2 = startpass("p2")
+    if not c2:
+        log(tag + "-P2-NOCONFIRM")
+    else:
+        shell("logcat -c")
+        t1 = time.time()
+        tap(c2[0][0], c2[0][1], tag + "-p2-confirm-tap")
+        while time.time() - t1 < 120 and confirmed_count() < 4:
+            time.sleep(1)
+        log(tag + "-p2-cut at %.1fs conf=%d" % (time.time() - t1, confirmed_count()))
+        lcp = shell("logcat -d -v time | grep -E 'uistop: open|uistop: confirmed' | head -6")
+        log(tag + "-p2-first " + lcp.replace("\n", " ;; ")[:600])
+        shell("am force-stop %s" % PKG)
+        time.sleep(3)
+        log(tag + "-p2-ps " + ("alive" if PKG in shell("ps -A -o NAME") else "dead"))
+        shell("am start -W -n %s" % HOME)
+        time.sleep(6)
+        tp = top()
+        log(tag + "-p2-top " + tp)
+        if "oneuiport" not in tp:
+            shell("am start -W -n %s" % HOME)
+            time.sleep(6)
+            log(tag + "-p2-top2 " + top())
+        dismiss_any(tag + "-p2-d")
+        r = dump(tag + "-p2")
+        log(tag + "-p2-TEXT " + alltext(r)[:1500])
+        shot(tag + "-p2")
+        m = find(r, RESUMEW)
+        log(tag + "-p2-btn " + (str(m) if m else "none"))
+        if m:
+            tap(m[0][0], m[0][1], tag + "-p2-btn-tap")
+            time.sleep(9)
+            log(tag + "-p2-after-TEXT " + alltext(dump(tag + "-p2-after"))[:1000])
+            shot(tag + "-p2-after")
+        lcr = shell("logcat -d -v time | grep -E 'uistop: open|uistop: confirmed|resume|summary' | tail -8")
+        log(tag + "-p2-log " + lcr.replace("\n", " ;; ")[:1000])
+        log(tag + "-p2-counts %d" % confirmed_count())
+        a2 = shell("ps -A -o NAME | grep -E 'calendar|camera2|contacts|deskclock|gallery3d|documentsui' | sort -u | tr '\n' ' '")
+        log(tag + "-p2-alive " + a2.strip()[:300])
+    log(tag + "-E-DONE")
+
+    c3 = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
+    log(tag + "-end-CRASH " + ("YES " + c3.replace("\n", " ; ")[:300] if c3.strip() else "NO"))
+    log(tag + "-LINKER32 " + shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip())
+    log(tag + "-done")
+
+
 def v43_phase(tag="Q"):
     """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
     PKG = "com.oneuiport.launcher"
@@ -11312,6 +11574,7 @@ if ROUND:
     V48B_ONLY = ROUND == "v48b"
     V1032B_ONLY = ROUND == "v1032b"
     V1033_ONLY = ROUND == "v1033"
+    V48C_ONLY = ROUND == "v48c"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -11400,6 +11663,22 @@ if V1031_ONLY:
         raise
     except Exception as e:
         log("V1031-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V48C_ONLY:
+    PASS_LIMIT = 420
+    PASS_GREP = "uistop|force stop|autostop|appinfo"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v48c_phase("Z")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V48C-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
