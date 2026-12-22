@@ -1,191 +1,155 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3798: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3779: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4005: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4080: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4227: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5773: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4509: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6202: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5922: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6351: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6808: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7237: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6812: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7241: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6813: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7242: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v31 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-W-start
-W-decrypt-old 
-W-decrypt-shz 
-W-old-install Performing Streamed Install
+MODE round=v32 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+U-start
+U-decrypt-old 
+U-old-install Performing Streamed Install
 Success
-W-old-ver     versionCode=1000100082 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 01:51:23 ;       firstInstallTime=2026-12-22 01:51:23 ; 
-W-upd-install Performing Streamed Install
+U-old-ver     versionCode=1000100083 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 02:19:29 ;       firstInstallTime=2026-12-22 02:19:29 ; 
+U-upd-install Performing Streamed Install
 Success
-W-new-ver     versionCode=1000100083 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 01:51:25 ;       firstInstallTime=2026-12-22 01:51:23 ; 
-W-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-W-A-DONE
-W-a11y 3
-W-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP W-tasks1-s-d0-tap 582,747
-W-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-tasks1-taskrow-tap 96,691
-W-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT W-tasks1 bytes=52483
-W-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-W-has-shz False
-W-has-fs False
-W-has-auto False
-W-B-DONE
-W-t-on-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-t-on-taskrow-tap 96,691
-W-t-on-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-W-fs-on-FOUND ((360, 883), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP W-on-tap 360,883
-W-on-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
+U-new-ver     versionCode=1000100084 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 02:19:32 ;       firstInstallTime=2026-12-22 02:19:29 ; 
+U-A-DONE
+U-a11y-off 0
+U-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP U-tasks1-s-d0-tap 582,747
+U-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP U-tasks1-taskrow-tap 96,691
+U-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-has-fs False
+U-has-auto False
+U-B-DONE
+U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
+U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
+U-t-on-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP U-t-on-taskrow-tap 96,691
+U-t-on-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-fs-on-FOUND ((360, 982), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP U-on-tap 360,982
+U-on-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-SHOT W-on-dlg bytes=131859
-W-on-confirm-btn ((582, 823), 'أوقف')
-W-ps-on-b 86
-TAP W-on-confirm-tap 582,823
-SHOT W-on-mid4 bytes=59912
-W-on-mid4-TEXT App info | Navigate up | Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Notifications | Storage & cache | 225 kB used in internal storage
-SHOT W-on-mid9 bytes=59837
-W-on-mid9-TEXT App info | Navigate up | Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Notifications | Storage & cache | 225 kB used in internal storage
-SHOT W-on-mid16 bytes=59837
-W-on-mid16-TEXT App info | Navigate up | Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Notifications | Storage & cache | 225 kB used in internal storage
-W-on-GONE com.android.documentsui at 22s
-W-on-elapsed 133.0
-W-on-result-TEXT App info | Navigate up | Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Notifications | Storage & cache | 225 kB used in internal storage
-SHOT W-on-result bytes=59317
-W-ps-on-a 85
-W-DIFF-on com.android.documentsui
-W-DIFF-COUNT-on 1
-W-on-alive com.android.calendar com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
-W-on-LOG 12-22 01:53:19.818 I/OneUI   ( 2271): uistop: open com.android.quicksearchbox (2/9)
-W-on-LOG 12-22 01:53:20.142 I/OneUI   ( 2271): uistop: pressed force stop on com.android.quicksearchbox
-W-on-LOG 12-22 01:53:22.896 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:53:27.887 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:53:34.896 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:53:40.940 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:53:46.982 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:53:53.064 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:53:59.110 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:05.151 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:11.191 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:17.238 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:23.280 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:29.325 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:35.363 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:41.409 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:47.449 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:53.483 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:54:59.517 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:55:05.550 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:55:11.588 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:55:17.642 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:55:23.677 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:55:29.716 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG 12-22 01:55:31.736 I/OneUI   ( 2271): uistop: service attached
-W-on-LOG-LINES 30
-W-C-DONE
-W-t-off-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-t-off-taskrow-tap 96,691
-W-t-off-t-d0-TEXT App info | Navigate up | Camera | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Camera and Microphone | Storage & cache | 45.06 kB used in internal storage
-W-fs-off-FOUND none
-W-off-NOROW
-W-D-DONE
-W-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-tasks3-taskrow-tap 96,691
-W-tasks3-t-d0-TEXT Power off | Restart
-W-auto3-FOUND none
-W-st-FOUND none
-W-STATUS Power off | Restart
-W-reinstall Performing Streamed Install
-Success
-W-BOOTLOG 12-22 01:58:25.572 I/OneUI   ( 4949): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
-W-BOOTLOG 12-22 01:58:25.573 I/AlMaham ( 4949): package event: android.intent.action.MY_PACKAGE_REPLACED null
-W-BOOTLOG-LINES 2
-W-tasks4-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-tasks4-taskrow-tap 96,691
-W-tasks4-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-W-st-FOUND ((360, 1011), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-W-STATUS توصل غير لما تفتح التطبيق) | واقف. لو شغّلته: هيقفل الخلفية لوحده مع كل ريستارت، ومع قفل الشاشة، وكل ربع ساعة. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-W-E-DONE
-W-shz-install Performing Streamed Install
-Success
-W-shz-launch Starting: Intent { cmp=moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity } ; Status: ok ; LaunchState: COLD ; Activity: moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity ; TotalTim
-W-shz-startsh ls: /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh: No such file or directory
-W-shz-start sh: /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh: No such file or directory
-W-shz-proc moe.shizuku.privileged.api
-W-tasks5-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-tasks5-taskrow-tap 96,691
-W-tasks5-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-W-shz5-FOUND ((360, 843), 'شيزوكو واقف — دوس هنا وشغّله')
-TAP W-shz5-tap 360,843
-W-shz5-dlg-TEXT شيزوكو واقف | شيزوكو مش شغال دلوقت، ومن غيره الخدمات والإيقاف الجبري مش هيشتغلوا.
-
-دوس «افتح شيزوكو» وشغّله، وبعدين ارجع هنا وادوس تاني. | إلغاء | افتح شيزوكو
-SHOT W-shz5-dlg bytes=125548
-W-shz-grant-CLICKABLE  |  |  |  |  |  | شيزوكو واقف |  |  |  |  | شيزوكو مش شغال دلوقت، ومن غيره الخدمات والإيقاف الجبري مش هيشتغلوا.
-
-دوس «افتح شيزوكو» وشغّله، وبعدين ارجع هنا وادوس تاني. |  |  | إلغاء | افتح شيزوكو
-W-shz-grant-btn none
-W-t-shz-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP W-t-shz-taskrow-tap 96,691
-W-t-shz-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-W-fs-shz-FOUND ((360, 925), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP W-shz-tap 360,925
-W-shz-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
+SHOT U-on-dlg bytes=123851
+U-on-confirm-btn ((582, 823), 'أوقف')
+U-ps-on-b 86
+TAP U-on-confirm-tap 582,823
+SHOT U-on-mid5 bytes=113328
+U-on-mid5-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+صلاحية الإيقاف: ممنوحة
+النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
+SHOT U-on-mid15 bytes=113328
+U-on-mid15-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+صلاحية الإيقاف: ممنوحة
+النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
+U-on-elapsed 47.2
+U-on-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+صلاحية الإيقاف: ممنوحة
+النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
+SHOT U-on-result bytes=113201
+U-ps-on-a 86
+U-DIFF-on 
+U-DIFF-COUNT-on 0
+U-on-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+U-on-FLOG 12-22 02:21:32.550 I/OneUI   ( 2257): force stop via system: ok=9 fail=0 perm=true ui=true
+U-on-FLOG-LINES 1
+U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
+U-C-DONE
+U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
+U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
+U-t-off-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP U-t-off-taskrow-tap 96,691
+U-t-off-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-fs-off-FOUND ((360, 993), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP U-off-tap 360,993
+U-off-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-SHOT W-shz-dlg bytes=130570
-W-shz-confirm-btn ((582, 823), 'أوقف')
-W-ps-shz-b 85
-TAP W-shz-confirm-tap 582,823
-W-shz-elapsed 104.6
-W-shz-result-TEXT App info | Navigate up | Mobile data & Wi‑Fi | No data used | App battery usage | 0% use since last full charge | Open by default | Allow app to open supported links | Unused app settings | Pause app activity if unused | Remove permissions, delete temporary files, and stop notifications | Advanced | Modify system settings | Allowed | version 2.0.002
-SHOT W-shz-result bytes=83783
-W-ps-shz-a 85
-W-DIFF-shz 
-W-DIFF-COUNT-shz 0
-W-shz-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-W-shz-LOG 12-22 02:01:13.785 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:18.189 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:22.582 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:30.617 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:31.759 I/OneUI   ( 4949): uistop: start with 9
-W-shz-LOG 12-22 02:01:31.763 I/OneUI   ( 4949): force stop via ui: queued 9 (system call asked 9)
-W-shz-LOG 12-22 02:01:32.074 I/OneUI   ( 4949): uistop: open com.android.documentsui (1/9)
-W-shz-LOG 12-22 02:01:38.834 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:44.868 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:50.898 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:01:56.926 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:02.961 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:08.993 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:15.030 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:21.064 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:27.098 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:33.138 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:39.173 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:45.204 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:51.235 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:02:57.270 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:03:03.306 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:03:09.338 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:03:15.373 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG 12-22 02:03:17.386 I/OneUI   ( 4949): uistop: service attached
-W-shz-LOG-LINES 30
-W-F-DONE
-W-end-LOGBYTES full=963556 crash=0
-W-end-CRASH NO
-W-done
+SHOT U-off-dlg bytes=124883
+U-off-confirm-btn ((582, 823), 'أوقف')
+U-ps-off-b 86
+TAP U-off-confirm-tap 582,823
+U-off-screenoff
+U-off-elapsed 45.1
+U-off-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+صلاحية الإيقاف: ممنوحة
+النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
+SHOT U-off-result bytes=75645
+U-ps-off-a 86
+U-DIFF-off 
+U-DIFF-COUNT-off 0
+U-off-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+U-off-FLOG 12-22 02:23:48.817 I/OneUI   ( 2257): force stop via system: ok=9 fail=0 perm=true ui=true
+U-off-FLOG-LINES 1
+U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
+U-D-DONE
+U-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP U-tasks3-taskrow-tap 96,691
+U-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-auto-FOUND ((360, 1136), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+TAP U-auto-tap 360,1136
+U-auto-on-TEXT قييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+SHOT U-auto-on bytes=100893
+U-st-FOUND ((360, 1136), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+U-STATUS شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+U-reinstall Performing Streamed Install
+Success
+U-BOOTLOG 12-22 02:25:40.320 I/OneUI   ( 4162): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+U-BOOTLOG 12-22 02:25:40.322 I/AlMaham ( 4162): package event: android.intent.action.MY_PACKAGE_REPLACED null
+U-BOOTLOG 12-22 02:25:40.323 I/OneUI   ( 4162): autostop: boot run
+U-BOOTLOG 12-22 02:25:40.324 I/OneUI   ( 4162): autostop: armed
+U-BOOTLOG 12-22 02:25:40.324 I/OneUI   ( 4162): autostop: alarm scheduled
+U-BOOTLOG 12-22 02:25:40.356 I/OneUI   ( 4162): autostop ran: من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+U-BOOTLOG-LINES 6
+U-tasks4-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP U-tasks4-taskrow-tap 96,691
+U-tasks4-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-st-FOUND ((360, 1011), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+U-STATUS شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
+U-status-before-lock شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
+U-LOCKLOG 12-22 02:26:33.496 I/vol.VolumeDialogImpl(  539): mDialog.dismiss() reason: screen_off from: com.android.systemui.volume.VolumeDialogImpl$7.onScreenOff:3
+U-LOCKLOG 12-22 02:26:33.533 I/OneUI   ( 4162): autostop ran: من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+U-LOCKLOG 12-22 02:26:37.012 I/DisplayPowerController[0](  232): Blocking screen on until initial contents have been drawn.
+U-LOCKLOG 12-22 02:26:37.015 V/DisplayPowerController[0](  232): Brightness [0.39763778] reason changing to: 'manual', previous reason: 'screen_off'.
+U-LOCKLOG 12-22 02:26:37.017 I/DisplayDeviceRepository(  232): Display device changed state: "Built-in Screen", ON
+U-LOCKLOG 12-22 02:26:37.020 I/DisplayDeviceRepository(  232): Display device changed state: "Built-in Screen", ON
+U-LOCKLOG 12-22 02:26:37.020 I/WindowManager(  232): Suppressed redundant power key press while already in the process of turning the screen on.
+U-LOCKLOG 12-22 02:26:37.023 I/DisplayPowerController[0](  232): Unblocked screen on after 10 ms
+U-LOCKLOG 12-22 02:26:37.023 I/LatencyTracker(  232): ACTION_TURN_ON_SCREEN latency=12
+U-LOCKLOG 12-22 02:26:37.026 D/FastPairService(  232): onReceive: ACTION_SCREEN_ON or boot complete.
+U-tasks5-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP U-tasks5-taskrow-tap 96,691
+U-tasks5-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+U-st-FOUND ((360, 1059), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+U-STATUS شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:26 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
+U-status-after-lock شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:26 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
+U-status-changed True
+U-E-DONE
+U-end-LOGBYTES full=213319 crash=0
+U-end-CRASH NO
+U-done
 ########## DONE ##########
