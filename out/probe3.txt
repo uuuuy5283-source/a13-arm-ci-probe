@@ -1,14 +1,36 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1157       12952          44        2117       14784
+Mem:           15941        1167       12875          44        2184       14773
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
 cached: 
 
 Total reclaimed space: 2.636GB
-===== redroid/redroid:13.0.0_64only mode=guest
+########## PASS 1 tries=10
+===== pass1 redroid/redroid:13.0.0-240527 mode=guest
+13.0.0-240527: Pulling from redroid/redroid
+4fb8aea32c9d: Pulling fs layer
+4fb8aea32c9d: Verifying Checksum
+4fb8aea32c9d: Download complete
+4fb8aea32c9d: Pull complete
+Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
+Status: Downloaded newer image for redroid/redroid:13.0.0-240527
+docker.io/redroid/redroid:13.0.0-240527
+pull_rc=0
+68f26ffe71fc0eb16ea6724f81c714b5ba39f0d234cdaa1b9c153f8d494f4734
+run_rc=0
+status: Exited (129) 7 seconds ago
+exit=129 oom=false
+container did not stay up on redroid/redroid:13.0.0-240527
+[  123.062462] docker0: port 1(veth47a95f5) entered disabled state
+[  123.063311] veth10539b5: renamed from eth0
+[  123.082515] docker0: port 1(veth47a95f5) entered disabled state
+[  123.083168] veth47a95f5 (unregistering): left allmulticast mode
+[  123.083171] veth47a95f5 (unregistering): left promiscuous mode
+[  123.083174] docker0: port 1(veth47a95f5) entered disabled state
+===== pass1 redroid/redroid:13.0.0_64only mode=guest
 Error response from daemon: manifest for redroid/redroid:13.0.0_64only not found: manifest unknown: manifest unknown
 pull_rc=1
 Unable to find image 'redroid/redroid:13.0.0_64only' locally
@@ -19,21 +41,98 @@ run_rc=125
 status: 
 
 Error: No such object: redroid
-  redroid/redroid:13.0.0_64only try1 boot=''
-  redroid/redroid:13.0.0_64only try2 boot=''
-  redroid/redroid:13.0.0_64only try3 boot=''
-  redroid/redroid:13.0.0_64only try4 boot=''
-  redroid/redroid:13.0.0_64only try5 boot=''
-  redroid/redroid:13.0.0_64only try6 boot=''
-  redroid/redroid:13.0.0_64only try7 boot=''
-  redroid/redroid:13.0.0_64only try8 boot=''
-  redroid/redroid:13.0.0_64only try9 boot=''
-  redroid/redroid:13.0.0_64only try10 boot=''
-  redroid/redroid:13.0.0_64only try11 boot=''
-  redroid/redroid:13.0.0_64only try12 boot=''
-no boot on redroid/redroid:13.0.0_64only
+container did not stay up on redroid/redroid:13.0.0_64only
 Error response from daemon: No such container: redroid
-===== redroid/redroid:13.0.0-240527 mode=guest
+[  123.062462] docker0: port 1(veth47a95f5) entered disabled state
+[  123.063311] veth10539b5: renamed from eth0
+[  123.082515] docker0: port 1(veth47a95f5) entered disabled state
+[  123.083168] veth47a95f5 (unregistering): left allmulticast mode
+[  123.083171] veth47a95f5 (unregistering): left promiscuous mode
+[  123.083174] docker0: port 1(veth47a95f5) entered disabled state
+===== pass1 redroid/redroid:12.0.0_64only mode=guest
+Error response from daemon: manifest for redroid/redroid:12.0.0_64only not found: manifest unknown: manifest unknown
+pull_rc=1
+Unable to find image 'redroid/redroid:12.0.0_64only' locally
+docker: Error response from daemon: manifest for redroid/redroid:12.0.0_64only not found: manifest unknown: manifest unknown
+
+Run 'docker run --help' for more information
+run_rc=125
+status: 
+
+Error: No such object: redroid
+container did not stay up on redroid/redroid:12.0.0_64only
+Error response from daemon: No such container: redroid
+[  123.062462] docker0: port 1(veth47a95f5) entered disabled state
+[  123.063311] veth10539b5: renamed from eth0
+[  123.082515] docker0: port 1(veth47a95f5) entered disabled state
+[  123.083168] veth47a95f5 (unregistering): left allmulticast mode
+[  123.083171] veth47a95f5 (unregistering): left promiscuous mode
+[  123.083174] docker0: port 1(veth47a95f5) entered disabled state
+===== pass1 redroid/redroid:13.0.0-240527 mode=plain
+13.0.0-240527: Pulling from redroid/redroid
+Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
+Status: Image is up to date for redroid/redroid:13.0.0-240527
+docker.io/redroid/redroid:13.0.0-240527
+pull_rc=0
+3c731c5cc657d753cc62515ee8cb6b93070840e1d7c6e34489545ecd81ee4f67
+run_rc=0
+status: Exited (129) 9 seconds ago
+exit=129 oom=false
+container did not stay up on redroid/redroid:13.0.0-240527
+[  166.802139] docker0: port 1(vethf3a5d45) entered disabled state
+[  166.802575] vethc6401dc: renamed from eth0
+[  166.818172] docker0: port 1(vethf3a5d45) entered disabled state
+[  166.819528] vethf3a5d45 (unregistering): left allmulticast mode
+[  166.819532] vethf3a5d45 (unregistering): left promiscuous mode
+[  166.819535] docker0: port 1(vethf3a5d45) entered disabled state
+===== pass1 redroid/redroid:14.0.0_64only mode=guest
+Error response from daemon: manifest for redroid/redroid:14.0.0_64only not found: manifest unknown: manifest unknown
+pull_rc=1
+Unable to find image 'redroid/redroid:14.0.0_64only' locally
+docker: Error response from daemon: manifest for redroid/redroid:14.0.0_64only not found: manifest unknown: manifest unknown
+
+Run 'docker run --help' for more information
+run_rc=125
+status: 
+
+Error: No such object: redroid
+container did not stay up on redroid/redroid:14.0.0_64only
+Error response from daemon: No such container: redroid
+[  166.802139] docker0: port 1(vethf3a5d45) entered disabled state
+[  166.802575] vethc6401dc: renamed from eth0
+[  166.818172] docker0: port 1(vethf3a5d45) entered disabled state
+[  166.819528] vethf3a5d45 (unregistering): left allmulticast mode
+[  166.819532] vethf3a5d45 (unregistering): left promiscuous mode
+[  166.819535] docker0: port 1(vethf3a5d45) entered disabled state
+===== pass1 redroid/redroid:11.0.0-latest mode=guest
+11.0.0-latest: Pulling from redroid/redroid
+06cb3c383cf0: Pulling fs layer
+06cb3c383cf0: Verifying Checksum
+06cb3c383cf0: Download complete
+06cb3c383cf0: Pull complete
+Digest: sha256:60b0810684be4578733a847be3314c50b70f73bc92405b5a627ebe9b633ebb5e
+Status: Downloaded newer image for redroid/redroid:11.0.0-latest
+docker.io/redroid/redroid:11.0.0-latest
+pull_rc=0
+bf848027167a27fdca8218277a06d05b4826497508648c3c9c7fc400c2e86762
+run_rc=0
+status: Up 12 seconds
+exit=0 oom=false
+  redroid/redroid:11.0.0-latest try1 boot=''
+  redroid/redroid:11.0.0-latest try2 boot=''
+  redroid/redroid:11.0.0-latest try3 boot=''
+  redroid/redroid:11.0.0-latest try4 boot=''
+  redroid/redroid:11.0.0-latest try5 boot=''
+  redroid/redroid:11.0.0-latest try6 boot=''
+  redroid/redroid:11.0.0-latest try7 boot=''
+  redroid/redroid:11.0.0-latest try8 boot=''
+  redroid/redroid:11.0.0-latest try9 boot=''
+  redroid/redroid:11.0.0-latest try10 boot=''
+no boot on redroid/redroid:11.0.0-latest
+pass1 failed, cleaning and retrying
+Total reclaimed space: 3.362GB
+########## PASS 2 tries=10
+===== pass2 redroid/redroid:13.0.0-240527 mode=guest
 13.0.0-240527: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
 4fb8aea32c9d: Verifying Checksum
@@ -43,9 +142,55 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-0706d9c08a637d6a155168bd0cf364b7cea88f56474eb1e37c8352dd02120480
+1c647c68f229bc718248852b522c7b3ba61c783839bb5f0060c8b01d9c19d5f6
 run_rc=0
-status: Up 15 seconds
-exit=0 oom=false
-  redroid/redroid:13.0.0-240527 try1 boot='1'
-BOOT-OK redroid/redroid:13.0.0-240527
+status: Exited (129) 8 seconds ago
+exit=129 oom=false
+container did not stay up on redroid/redroid:13.0.0-240527
+[  321.936882] vethed34996: renamed from eth0
+[  321.963160] docker0: port 1(veth4ef4323) entered disabled state
+[  322.085176] docker0: port 1(veth4ef4323) entered disabled state
+[  322.087816] veth4ef4323 (unregistering): left allmulticast mode
+[  322.087819] veth4ef4323 (unregistering): left promiscuous mode
+[  322.087822] docker0: port 1(veth4ef4323) entered disabled state
+===== pass2 redroid/redroid:13.0.0_64only mode=guest
+Error response from daemon: manifest for redroid/redroid:13.0.0_64only not found: manifest unknown: manifest unknown
+pull_rc=1
+Unable to find image 'redroid/redroid:13.0.0_64only' locally
+docker: Error response from daemon: manifest for redroid/redroid:13.0.0_64only not found: manifest unknown: manifest unknown
+
+Run 'docker run --help' for more information
+run_rc=125
+status: 
+
+Error: No such object: redroid
+container did not stay up on redroid/redroid:13.0.0_64only
+Error response from daemon: No such container: redroid
+[  321.936882] vethed34996: renamed from eth0
+[  321.963160] docker0: port 1(veth4ef4323) entered disabled state
+[  322.085176] docker0: port 1(veth4ef4323) entered disabled state
+[  322.087816] veth4ef4323 (unregistering): left allmulticast mode
+[  322.087819] veth4ef4323 (unregistering): left promiscuous mode
+[  322.087822] docker0: port 1(veth4ef4323) entered disabled state
+===== pass2 redroid/redroid:12.0.0_64only mode=guest
+Error response from daemon: manifest for redroid/redroid:12.0.0_64only not found: manifest unknown: manifest unknown
+pull_rc=1
+Unable to find image 'redroid/redroid:12.0.0_64only' locally
+docker: Error response from daemon: manifest for redroid/redroid:12.0.0_64only not found: manifest unknown: manifest unknown
+
+Run 'docker run --help' for more information
+run_rc=125
+status: 
+
+Error: No such object: redroid
+container did not stay up on redroid/redroid:12.0.0_64only
+Error response from daemon: No such container: redroid
+[  321.936882] vethed34996: renamed from eth0
+[  321.963160] docker0: port 1(veth4ef4323) entered disabled state
+[  322.085176] docker0: port 1(veth4ef4323) entered disabled state
+[  322.087816] veth4ef4323 (unregistering): left allmulticast mode
+[  322.087819] veth4ef4323 (unregistering): left promiscuous mode
+[  322.087822] docker0: port 1(veth4ef4323) entered disabled state
+BOOT-FAILED: no redroid image booted
+REPOSITORY        TAG             IMAGE ID       CREATED       SIZE
+redroid/redroid   13.0.0-240527   08f666061275   2 years ago   1.69GB
