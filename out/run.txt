@@ -1,126 +1,79 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8175: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8202: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8629: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8656: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8982: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9009: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9275: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9302: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9289: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9316: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9394: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9421: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9670: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9697: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9896: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9923: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10118: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10145: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10400: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10427: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12093: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12120: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12242: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12269: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13128: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13155: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13132: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13159: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13133: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13160: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v1034c cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-H-start
-H-install Performing Streamed Install
+MODE round=v57q cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+Q-start
+Q-install Performing Streamed Install
 Success
-H-ver     versionCode=1034 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 17:25:53 ; 
-H-activity com.browserlite2/com.browserlite.MainActivity
-H-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT H-home bytes=33362
-H-home-NODES [('الصفحة الرئيسية', '', '[463,48][640,128]'), ('Via', '', '[588,128][720,208]'), ('يوتيوب', '', '[455,128][588,208]'), ('مدير التحميل', '', '[322,128][455,208]'), ('تيك توك', '', '[189,128][322,208]'), ('🔗 نسخ الرابط', '', '[8,140][181,196]')]
-H-yt-tab-node ('يوتيوب', '[455,128][588,208]')
-TAP H-yt-tab-tap 521,168
-H-yt-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
-H-yt-screen-NODES [('الصق لينك الفيديو', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
-H-s-field ((170, 186), 'android.widget.EditText')
-TAP H-s-field-tap 170,186
-H-s-typed-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-s-typed bytes=64691
-H-s-enter 
-H-s-r0-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-s-r0-top topResumedActivity=ActivityRecord{346f179 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
-H-s-r1-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-s-r1-top topResumedActivity=ActivityRecord{346f179 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
-H-s-r2-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-s-r2-top topResumedActivity=ActivityRecord{346f179 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
-H-s-r3-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-s-r3 bytes=64533
-H-s-r3-top topResumedActivity=ActivityRecord{346f179 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
-H-s-final-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-s-final bytes=64321
-H-ITEM1 youtube search inside app => FAIL :: top=topResumedActivity=ActivityRecord{346f179 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-cp-before-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-cp-btn-node none(exact:نسخ الرابط)
-H-cp-after-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-cp-after bytes=64321
-H-cp-dm-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-cp-dm-tab-node none(exact:مدير التحميل)
-H-cp-dm-screen-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-cp-dm-screen-NODES [('egypt', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
-H-cp-paste-node none(exact:لصق)
-H-cp-pasted-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-cp-pasted bytes=64321
-H-cp-pasted-value 'egypt'
-H-ITEM2 copy then paste => PASS :: value=egypt
-H-d-dm-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-d-dm-tab-node none(exact:مدير التحميل)
-H-d-screen-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-H-d-screen-NODES [('egypt', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
-H-d-field ((170, 186), 'android.widget.EditText')
-TAP H-d-field-tap 170,186
-H-d-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-d-typed bytes=66971
-H-d-typed-NODES [('https://raw.githubusercontent.com/uuuuy5', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
-H-d-go-node none(exact:تحميل)
-H-d-0-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-1-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-2-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-3-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-4-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-5-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-6-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-7-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-8-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-9-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-10-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-11-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-12-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-13-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-14-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-15-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-16-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-17-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-18-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-d-19-stat stat: '/sdcard/Download/BrowserLite/test.mp4': No such file or directory ; stat: '/sdcard/Download/test.mp4': No such file or directory
-H-D-FILE nothing
-SHOT H-d-done bytes=67327
-H-dm-after-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT H-dm-after bytes=67327
-H-dm-after-name True completed False text=فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
-H-ITEM3 download via manager => FAIL :: file= text=فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
-H-dm-home2-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-H-dm-tab2-node ('مدير التحميل', '[322,128][455,208]')
-TAP H-dm-tab2-tap 388,168
-H-dm-restart-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT H-dm-restart bytes=76345
-H-dm-restart-name False text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-H-ITEM4 download row survives restart => FAIL :: text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تن
-H-end-CRASH NO
-H-LINKER32 0
-H-done
+Q-ver     versionCode=1000100109 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 17:33:06 ; 
+Q-svc-off grep: 
+Q-t1-compat-ok (582, 747)
+TAP Q-t1-compat-tap 582,747
+Q-t1-sett-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
+Q-t1-no-row text=One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
+Q-ITEM1 tools screen opens (service off) => FAIL :: net=False report=False shot=False text=One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
+Q-ITEM2 problem report => FAIL :: report row not on screen
+Q-t3-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+Q-t3-row-node ('أدوات المهام', '[32,76][688,122]')
+TAP Q-t3-row-tap 360,99
+Q-t3-tools-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
+SHOT Q-t3-tools bytes=68594
+Q-t3-top topResumedActivity=ActivityRecord{7ce96ff u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
+Q-ITEM3 net counter => FAIL :: net row not on screen
+Q-p1-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+Q-p1-node none
+Q-p1-top topResumedActivity=ActivityRecord{fd9cd94 u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t8}
+Q-p1-after-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+SHOT Q-p1-after bytes=83670
+Q-ITEM4 pdf viewer => FAIL :: top=topResumedActivity=ActivityRecord{fd9cd94 u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t8}
+Q-w1-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+Q-w1-tasks-node ('أدوات المهام', '[32,76][688,122]')
+TAP Q-w1-tasks-tap 360,99
+Q-w1-tasks-screen-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
+Q-w1-top topResumedActivity=ActivityRecord{fc3d57c u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
+Q-w1-after-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
+SHOT Q-w1-after bytes=68855
+Q-ITEM5 recordings screen => FAIL :: top=topResumedActivity=ActivityRecord{fc3d57c u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8} text=One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per
+Q-svc-on grep: 
+Q-t6-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+Q-t6-row-node ('أدوات المهام', '[32,76][688,122]')
+TAP Q-t6-row-tap 360,99
+Q-t6-tools-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
+SHOT Q-t6-tools bytes=68604
+Q-t6-top topResumedActivity=ActivityRecord{1002c81 u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
+Q-ITEM6 screenshot row in tools => FAIL :: shot row not on screen
+Q-end-CRASH NO
+Q-LINKER32 0
+Q-done
 ########## DONE ##########
