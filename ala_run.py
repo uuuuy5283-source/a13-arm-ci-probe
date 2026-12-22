@@ -3614,6 +3614,167 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v35b_phase(tag="O"):
+    """v35b: the notification action buttons (screenshot, recents), and the UiStop with the top activity sampled while it runs."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    APPS = ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+            "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity",
+            "com.android.deskclock/.DeskClock", "com.android.documentsui/.files.FilesActivity"]
+    SHOTDIRS = "/storage/emulated/0/Pictures/Screenshots /storage/emulated/0/DCIM/Screenshots /storage/emulated/0/Pictures /storage/emulated/0/Download/Al-Maham"
+    log(tag + "-start")
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def shotfiles(label):
+        out = shell("ls -l %s 2>/dev/null | grep -v '^total' | tail -14" % SHOTDIRS).replace("\n", " ; ")
+        log(tag + "-" + label + "-FILES " + out[:700])
+        return out
+
+    def top():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-120:]
+
+    def home_clean():
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+
+    def open_tasks(t):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        return dump(tag + "-" + t)
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def alive():
+        return shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery|deskclock|documentsui' | sort -u | tr '\n' ' '").strip()[:300]
+
+    def shade():
+        shell("cmd statusbar expand-notifications")
+        time.sleep(4)
+        return dump(tag + "-shade")
+
+    # A) install v35 fresh
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    home_clean()
+
+    # B) the notification action buttons
+    shotfiles("before")
+    r = shade()
+    log(tag + "-shade-TEXT " + alltext(r)[:600])
+    hit = None
+    for n, b, c in items(r):
+        t = (n.get("text") or "")
+        if c and (u"\u0644\u0642\u0637" in t or u"\u0644\u0642\u0637\u0629" in t or "Screenshot" in t):
+            hit = (c, t)
+            break
+    log(tag + "-shotbtn-text " + (str(hit) if hit else "none"))
+    if hit:
+        tap(hit[0][0], hit[0][1], tag + "-shot-tap-text")
+    else:
+        tap(305, 772, tag + "-shot-tap-coord")
+    time.sleep(8)
+    shotfiles("after")
+    log(tag + "-after-shot-TEXT " + alltext(dump(tag + "-after-shot"))[:400])
+    shot(tag + "-after-shot")
+    log(tag + "-top-after-shot " + top())
+    # recents button
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    home_clean()
+    r = shade()
+    hit2 = None
+    for n, b, c in items(r):
+        t = (n.get("text") or "")
+        if c and (u"\u0627\u0644\u0623\u062e\u064a\u0631" in t or u"\u0627\u062e\u064a\u0631" in t):
+            hit2 = (c, t)
+            break
+    log(tag + "-recentsbtn-text " + (str(hit2) if hit2 else "none"))
+    if hit2:
+        tap(hit2[0][0], hit2[0][1], tag + "-recents-tap-text")
+    else:
+        tap(530, 772, tag + "-recents-tap-coord")
+    time.sleep(5)
+    log(tag + "-top-after-recents " + top())
+    shot(tag + "-after-recents")
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    log(tag + "-B-DONE")
+
+    # C) the other buttons, then a crash check
+    home_clean()
+    r = shade()
+    for want, coord, lab in (("الصوت", (505, 772), "sound"), ("تسهيل", (88, 772), "a11y")):
+        hit3 = None
+        for n, b, c in items(r):
+            t = (n.get("text") or "")
+            if c and want in t:
+                hit3 = (c, t)
+                break
+        log(tag + "-btn-" + lab + " " + (str(hit3) if hit3 else "none"))
+        if hit3:
+            tap(hit3[0][0], hit3[0][1], tag + "-tap-" + lab)
+        else:
+            tap(coord[0], coord[1], tag + "-tap-" + lab)
+        time.sleep(4)
+        log(tag + "-top-after-" + lab + " " + top())
+        shot(tag + "-after-" + lab)
+        shell("cmd statusbar collapse")
+        time.sleep(2)
+        home_clean()
+        r = shade()
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    home_clean()
+    log(tag + "-home-final " + alltext(dump(tag + "-home-final"))[:260])
+    crashlog(tag + "-end")
+    log(tag + "-C-DONE")
+    log(tag + "-done")
+
+
 def v35_phase(tag="P"):
     """v35: the rewritten UiStop, the power panel through the launcher notification buttons, the rows, and the auto switch."""
     PKG = "com.oneuiport.launcher"
@@ -9449,6 +9610,7 @@ if ROUND:
     V34_ONLY = ROUND == "v34"
     V34B_ONLY = ROUND == "v34b"
     V35_ONLY = ROUND == "v35"
+    V35B_ONLY = ROUND == "v35b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -9472,6 +9634,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V35B_ONLY:
+    try:
+        v35b_phase("O")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V35B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V35_ONLY:
