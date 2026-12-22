@@ -7391,16 +7391,21 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v59m_phase(tag="T"):
-    """v59m: update to 1000100111 and the screenshot button (MediaStore save) with node discovery first."""
+def v1034b_phase(tag="G"):
+    """v1034b: catcher search / copy / download-manager, with node discovery before every tap."""
     import re as _re
-    PKG = "com.oneuiport.launcher"
-    SHOTBTN = u"\u0644\u0642\u0637\u0629"
-    SHOTDIR = "/sdcard/Pictures/Screenshots"
+    PKG = "com.browserlite2"
+    YT_TAB = u"\u064a\u0648\u062a\u064a\u0648\u0628"
+    DM_TAB = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    SEARCH = u"\u0628\u062d\u062b"
+    DOWN = u"\u062a\u062d\u0645\u064a\u0644"
+    COPYL = u"\u0646\u0633\u062e"
+    COPIED = u"\u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
+    MP4 = "https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4"
     log(tag + "-start")
 
     def item(n, name, ok, ev):
-        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:420]))
+        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:400]))
 
     def top():
         return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-150:]
@@ -7408,7 +7413,7 @@ def v59m_phase(tag="T"):
     def texts(label, save_shot=True):
         r = dump(tag + "-" + label)
         t = top_text(r) or ""
-        log(tag + "-" + label + "-TEXT " + t[:1200])
+        log(tag + "-" + label + "-TEXT " + t[:1100])
         if save_shot:
             shot(tag + "-" + label)
         return r, t
@@ -7420,83 +7425,146 @@ def v59m_phase(tag="T"):
             d = (n.get("content-desc") or "").strip()
             if (t or d) and n.get("clickable") == "true":
                 out.append((t[:40], d[:20], b))
-        log(tag + "-" + label + "-NODES " + repr(out[:40])[:2200])
+        log(tag + "-" + label + "-NODES " + repr(out[:40])[:2000])
         return out
 
-    def lsdir(label):
-        log(tag + "-" + label + "-ls " + shell("ls -l %s 2>&1" % SHOTDIR).replace("\n", " ; ")[:600])
-        log(tag + "-" + label + "-count " + shell("ls %s 2>/dev/null | wc -l" % SHOTDIR).strip())
+    def launch():
+        act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+        log(tag + "-activity " + act[:120])
+        if act:
+            shell("am start -W -n %s" % act)
+        time.sleep(8)
+        return act
 
-    def shotlines(label):
-        log(tag + "-" + label + "-SHOTLOG " + shell("logcat -d -v time | grep -i 'shot:' | tail -20").replace("\n", " ;; ")[:1600])
-
-    # 1) update 1000100109 -> 1000100110
-    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
-    shell("pm uninstall %s" % PKG)
-    time.sleep(3)
-    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-160:])
-    time.sleep(3)
-    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
-    log(tag + "-old-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
-    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-160:])
-    time.sleep(3)
-    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
-    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
-    vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100111", "1000100111" in vnew, "ver=" + vnew)
-
-    shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
-    shell("settings put secure enabled_accessibility_services '%s/local.battery.batch.BatteryService:%s/app.backgroundguard.GuardService:%s/com.mlhg.services.OverlayAccessibilityService'" % (PKG, PKG, PKG))
-    shell("settings put secure accessibility_enabled 1")
-    time.sleep(7)
-    log(tag + "-svc " + shell("dumpsys accessibility | grep -c 'Service\\\\['").strip()[:6])
-    shell("am start -W -n %s/com.oneuiport.launcher.activities.LauncherActivity" % PKG)
-    time.sleep(5)
-    shell("logcat -c")
-
-    # 2) the notification shade and the screenshot button, with the node tree first
-    try:
-        lsdir("before")
-        shell("cmd statusbar expand-notifications")
-        time.sleep(4)
-        rsh, tsh = texts("shade")
-        nn = nodes(rsh, "shade")
-        cand = None
-        for n, b, c in items(rsh):
-            t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
-            if SHOTBTN in t:
+    def tap_node(r, pat, label, wait=6, exclude=None):
+        for n, b, c in items(r):
+            t = (n.get("text") or "")
+            d = (n.get("content-desc") or "")
+            if pat in (t + " " + d) and n.get("clickable") == "true":
+                if exclude and exclude in t:
+                    continue
                 nums = _re.findall(r"-?\d+", b)
                 if len(nums) >= 4:
-                    cand = ((int(nums[0]) + int(nums[2])) // 2, (int(nums[1]) + int(nums[3])) // 2, b, t.strip()[:40])
+                    x = (int(nums[0]) + int(nums[2])) // 2
+                    y = (int(nums[1]) + int(nums[3])) // 2
+                    log(tag + "-" + label + "-node " + repr((t[:40], d[:20], b)))
+                    tap(x, y, tag + "-" + label + "-tap")
+                    time.sleep(wait)
+                    return (x, y)
+        log(tag + "-" + label + "-node none")
+        return None
+
+    # fresh install of v1034
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-160:])
+    time.sleep(4)
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
+    shell("logcat -c")
+    launch()
+    r0, t0 = texts("home")
+    nodes(r0, "home")
+
+    # 1) search inside the app
+    try:
+        et = find_class(r0, "EditText")
+        log(tag + "-s-field " + (str(et) if et else "none"))
+        if et:
+            tap(et[0][0], et[0][1], tag + "-s-field-tap")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(30):
+                shell("input keyevent 67")
+            shell("input text 'egypt'")
+            time.sleep(3)
+            rt, tt = texts("s-typed")
+            nodes(rt, "s-typed")
+            hit = tap_node(rt, SEARCH, "s-btn", 9, exclude=u"\u0628\u062d\u062b \u0641\u064a")
+            if not hit:
+                log(tag + "-s-enter " + shell("input keyevent 66").strip()[:40])
+                time.sleep(9)
+            for k in range(4):
+                rk, tk = texts("s-r%d" % k, save_shot=(k == 3))
+                tnow = top()
+                log(tag + "-s-r%d-top " % k + tnow)
+                if PKG in tnow and k >= 1:
                     break
-        log(tag + "-shade-btn " + (repr(cand) if cand else "none"))
-        if cand:
-            tap(cand[0], cand[1], tag + "-shade-btn-tap")
-        else:
-            tap(306, 762, tag + "-shade-btn-fallback")
-        time.sleep(6)
-        ra, ta = texts("after")
-        lsdir("after")
-        shotlines("after")
-        # any new file: name, size, PNG signature
-        newest = shell("ls -t %s 2>/dev/null | head -1" % SHOTDIR).strip()
-        log(tag + "-newest " + (newest if newest else "none"))
-        if newest:
-            f = SHOTDIR + "/" + newest
-            log(tag + "-newest-stat " + shell("stat -c '%%s %%y' '%s' 2>&1" % f).strip()[:120])
-            log(tag + "-newest-head " + shell("dd if='%s' bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \\n'" % f).strip()[:40])
-        toast = ""
-        for line in (ta or "").split("|"):
-            if u"\u062a\u0645" in line or "toast" in line.lower():
-                toast = line.strip()[:80]
-        log(tag + "-toast " + (toast if toast else "none"))
-        log(tag + "-after-top " + top())
-        b4 = shell("ls %s 2>/dev/null | wc -l" % SHOTDIR).strip()
-        item(2, "screenshot button", b4 not in ("", "0") and (newest != ""), "count=" + b4 + " newest=" + (newest if newest else "none"))
-        item(3, "screenshot png signature", (shell("dd if='%s/%s' bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \\n'" % (SHOTDIR, newest)).strip()[:8] == "89504e47") if newest else False, "head=" + shell("dd if='%s/%s' bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \\n'" % (SHOTDIR, newest)).strip()[:20] if newest else "no file")
-        shell("cmd statusbar collapse")
+                time.sleep(4)
+            tfin = top()
+            rfin, tfin_txt = texts("s-final")
+            ok = PKG in tfin and ("egypt" in tfin_txt.lower() or u"\u0646\u062a\u0627\u0626\u062c" in tfin_txt)
+            item(1, "search inside app", ok, "top=" + tfin[:110] + " text=" + tfin_txt[:160])
     except Exception as e:
-        log(tag + "-sh-EXC " + repr(e)[:250])
+        log(tag + "-s-EXC " + repr(e)[:200])
+
+    # 2) copy link
+    try:
+        shell("input keyevent 4")
+        time.sleep(3)
+        rc, tc = texts("cp-home", save_shot=False)
+        cand = tap_node(rc, COPYL, "cp-btn", 4)
+        if not cand:
+            shell("am start -W -n %s" % launch())
+            time.sleep(6)
+            rc, tc = texts("cp-home2", save_shot=False)
+            cand = tap_node(rc, COPYL, "cp-btn2", 4)
+        time.sleep(2)
+        ra, ta = texts("cp-after")
+        log(tag + "-cp-toast " + str(COPIED in ta))
+        cliplog = shell("logcat -d -v time | grep -iE 'setPrimaryClip|ClipboardService|clipboard' | tail -12")
+        log(tag + "-cp-log " + cliplog.replace("\n", " ;; ")[:900])
+        log(tag + "-cp-cmd " + shell("cmd clipboard get 2>&1 | head -3").replace("\n", " ; ")[:200])
+        item(2, "copy link", (COPIED in ta) or ("setPrimaryClip" in cliplog), "toast=" + str(COPIED in ta) + " clip=" + cliplog.replace("\n", " ;; ")[:160])
+    except Exception as e:
+        log(tag + "-cp-EXC " + repr(e)[:200])
+
+    # 3) download manager with a real mp4
+    try:
+        shell("rm -f /sdcard/Download/test.mp4 /sdcard/Download/BrowserLite/test.mp4")
+        shell("input keyevent 4")
+        time.sleep(3)
+        rd, td = texts("d-home", save_shot=False)
+        et2 = find_class(rd, "EditText")
+        log(tag + "-d-field " + (str(et2) if et2 else "none"))
+        if et2:
+            tap(et2[0][0], et2[0][1], tag + "-d-field-tap")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(40):
+                shell("input keyevent 67")
+            shell("input text '%s'" % MP4)
+            time.sleep(2)
+            rt2, tt2 = texts("d-typed")
+            nodes(rt2, "d-typed")
+            tap_node(rt2, DOWN, "d-go", 6, exclude=u"\u062a\u062d\u0645\u064a\u0644\u0627\u062a")
+            got = ""
+            for j in range(18):
+                time.sleep(5)
+                st = shell("stat -c '%%s' /sdcard/Download/BrowserLite/test.mp4 /sdcard/Download/test.mp4 2>&1").strip()
+                log(tag + "-d-%d-stat " % j + st.replace("\n", " ; ")[:160])
+                if "test.mp4" in st and "No such" not in st:
+                    got = st
+                    break
+            log(tag + "-D-FILE " + (got if got else "nothing"))
+            shot(tag + "-d-done")
+        # the download manager tab
+        rh, th = texts("dm-home", save_shot=False)
+        tap_node(rh, DM_TAB, "dm-tab", 7)
+        rm, tm = texts("dm-after")
+        log(tag + "-dm-after-name " + str("test.mp4" in tm) + " completed " + str(u"\u0645\u0643\u062a\u0645\u0644" in tm) + " size " + str(("21" in tm or "22" in tm)))
+        item(3, "download manager row", ("test.mp4" in tm) and got, "file=" + got[:80] + " text=" + tm[:180])
+        # restart
+        shell("am force-stop %s" % PKG)
+        time.sleep(4)
+        launch()
+        rr, tr = texts("dm-home2", save_shot=False)
+        tap_node(rr, DM_TAB, "dm-tab2", 7)
+        rs2, ts2 = texts("dm-restart")
+        log(tag + "-dm-restart-name " + str("test.mp4" in ts2) + " text=" + ts2[:300])
+        item(4, "download row survives restart", "test.mp4" in ts2, "text=" + ts2[:200])
+    except Exception as e:
+        log(tag + "-d-EXC " + repr(e)[:200])
 
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
@@ -14233,7 +14301,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V59M_ONLY = ROUND == "v59m"
+    V1034B_ONLY = ROUND == "v1034b"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14342,19 +14410,13 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V59M_ONLY:
-    PASS_LIMIT = 300
-    PASS_GREP = "uistop|settingsrow|shot:"
-    SHOTS_AT = []
-    NOTIF_SHOTS = []
-    NOTIF_DUMP = False
-    POST_PASS = False
+if V1034B_ONLY:
     try:
-        v59m_phase("T")
+        v1034b_phase("G")
     except SystemExit:
         raise
     except Exception as e:
-        log("V59M-EXC " + repr(e)[:400])
+        log("V1034B-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
