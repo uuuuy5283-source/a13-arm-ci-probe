@@ -4167,15 +4167,15 @@ def v36b_phase(tag="M"):
         t0 = time.time()
         tap(c[0][0], c[0][1], tag + "-" + label + "-confirm-tap")
         lastn = 0
-        shots_at = [3, 6, 12, 20, 30, 40, 50]
-        while time.time() - t0 < 200:
+        shots_at = list(SHOTS_AT)
+        while time.time() - t0 < PASS_LIMIT:
             time.sleep(3)
             el = time.time() - t0
             while shots_at and el >= shots_at[0]:
                 ms = shots_at.pop(0)
                 shot(tag + "-" + label + "-mid%d" % ms)
                 log(tag + "-" + label + "-mid%d-TEXT " % ms + alltext(dump(tag + "-" + label + "-mid%d" % ms))[:260])
-            lc = shell("logcat -d -v time | grep -E 'uistop|force stop via system' | tail -400")
+            lc = shell("logcat -d -v time | grep -E '%s' | tail -2500" % PASS_GREP)
             lines = lc.splitlines()
             for l in lines[lastn:]:
                 log(tag + "-" + label + "-ULOG %5.1f %s" % (time.time() - t0, l[:190]))
@@ -10354,6 +10354,9 @@ if boot != "1":
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
 ROUND = ""
 UPDATE_FIRST = False
+PASS_LIMIT = 200
+PASS_GREP = "uistop|force stop via system"
+SHOTS_AT = [3, 6, 12, 20, 30, 40, 50]
 try:
     ROUND = open("round").read().strip()
 except Exception:
@@ -10451,6 +10454,7 @@ if ROUND:
     V42_ONLY = ROUND == "v42"
     V43_ONLY = ROUND == "v43"
     V1029_ONLY = ROUND == "v1029"
+    V45_ONLY = ROUND == "v45"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10474,6 +10478,20 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V45_ONLY:
+    UPDATE_FIRST = True
+    PASS_LIMIT = 420
+    PASS_GREP = "uistop|force stop|autostop"
+    SHOTS_AT = [10, 20, 40, 60, 90, 120, 180, 240, 300]
+    try:
+        v36b_phase("T")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V45-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V1029_ONLY:
