@@ -7374,6 +7374,68 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
+def v54l_phase(tag="L"):
+    """v54l: switch the emulator to ar-EG, then dump the app-info screen texts in Arabic."""
+    log(tag + "-start")
+    log(tag + "-before " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip() + " | " + shell("getprop ro.product.locale").strip())
+    shell("setprop persist.sys.locale ar-EG")
+    shell("setprop persist.sys.language ar")
+    shell("setprop persist.sys.country EG")
+    shell("settings put system system_locales ar-EG")
+    shell("settings put system system_locale ar-EG")
+    log(tag + "-set " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip())
+    log(tag + "-stop " + shell("stop").strip()[:60])
+    time.sleep(4)
+    log(tag + "-start-fw " + shell("start").strip()[:60])
+    for k in range(24):
+        time.sleep(5)
+        bc = shell("getprop sys.boot_completed").strip()
+        log(tag + "-boot%d %s" % (k, bc))
+        if bc == "1":
+            break
+    time.sleep(10)
+    log(tag + "-after " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip())
+    log(tag + "-locales " + shell("getprop | grep -i locale").replace("\n", " ; ")[:400])
+    log(tag + "-cfg " + shell("dumpsys activity settings | grep -i locale | head -3").replace("\n", " ; ")[:200])
+
+    def dumpinfo(pkg, label):
+        shell("am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:%s" % pkg)
+        time.sleep(6)
+        dismiss_any(tag + "-" + label + "-d")
+        r = dump(tag + "-" + label)
+        txt = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            d = (n.get("content-desc") or "").strip()
+            if t or d:
+                txt.append((t[:40], d[:20], bool(c), b))
+        log(tag + "-" + label + "-NODES " + repr(txt[:30])[:2000])
+        log(tag + "-" + label + "-TEXT " + " | ".join([x[0] for x in txt if x[0]])[:1200])
+        shot(tag + "-" + label)
+        allt = " ".join([x[0] for x in txt])
+        for kw, nm in ((u"\u0627\u0644\u0628\u0637\u0627\u0631\u064a\u0629", "battery"), (u"\u0628\u064a\u0627\u0646\u0627\u062a", "data"),
+                       (u"\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a", "notif"), (u"\u0627\u0644\u0623\u0630\u0648\u0646\u0627\u062a", "perms"),
+                       (u"\u0627\u0644\u062a\u062e\u0632\u064a\u0646", "storage"), (u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641", "stop"),
+                       (u"\u062a\u0639\u0637\u064a\u0644", "disable"), (u"\u0641\u062a\u062d", "open")):
+            log(tag + "-" + label + "-KW-" + nm + " " + str(kw in allt))
+        shell("input keyevent 4")
+        time.sleep(2)
+
+    for p in ("com.android.deskclock", "com.android.camera2", "com.android.contacts"):
+        try:
+            dumpinfo(p, p.split(".")[-1])
+        except Exception as e:
+            log(tag + "-" + p + "-EXC " + repr(e)[:150])
+    log(tag + "-settings-lang " + shell("am start -W -a android.settings.LOCALE_SETTINGS").replace("\n", " ; ")[:120])
+    time.sleep(5)
+    rl = dump(tag + "-lang")
+    log(tag + "-lang-TEXT " + " | ".join([(n.get("text") or "").strip() for n, b, c in items(rl) if (n.get("text") or "").strip()])[:600])
+    shot(tag + "-lang")
+    c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION' | tail -2")
+    log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:200] if c.strip() else "NO"))
+    log(tag + "-done")
+
+
 def v43_phase(tag="Q"):
     """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
     PKG = "com.oneuiport.launcher"
@@ -14038,6 +14100,7 @@ if ROUND:
     V53M_ONLY = ROUND == "v53m"
     V53N_ONLY = ROUND == "v53n"
     V54M_ONLY = ROUND == "v54m"
+    V54L_ONLY = ROUND == "v54l"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -14142,6 +14205,22 @@ if V49R_ONLY:
         raise
     except Exception as e:
         log("V49R-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V54L_ONLY:
+    PASS_LIMIT = 120
+    PASS_GREP = "uistop"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v54l_phase("L")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V54L-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
