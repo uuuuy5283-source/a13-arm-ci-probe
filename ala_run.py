@@ -3854,7 +3854,7 @@ def via31_phase(tag="Y"):
     ORIG = u"\u0627\u0644\u0623\u0635\u0644\u064a"
     NONE_Q = u"\u0645\u0641\u064a\u0634 \u062c\u0648\u062f\u0627\u062a"
     YT = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-    MP4 = "https://download.samplelib.com/mp4/sample-5s.mp4"
+    MP4 = "https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4"
     DL_DIR = "/sdcard/Download"
     log(tag + "-start")
 
@@ -3895,6 +3895,11 @@ def via31_phase(tag="Y"):
                 return c
         return None
 
+    def wide(label):
+        out = shell("find /sdcard -name '*.mp4' -newermt '-12 minutes' -printf '%%s %%p\\n' 2>/dev/null | sort -n | tail -6").strip()
+        log(tag + "-" + label + "-WIDE " + out.replace("\n", " ; ")[:400])
+        return out
+
     def linker_count(label):
         c = shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip()
         log(tag + "-" + label + "-LINKER32 " + (c if c else "0"))
@@ -3915,6 +3920,8 @@ def via31_phase(tag="Y"):
     ver("new")
     log(tag + "-A-DONE")
 
+    log(tag + "-net-raw " + shell("ping -c 1 -W 4 raw.githubusercontent.com 2>&1 | head -2").replace("\n", " ; ")[:200])
+    log(tag + "-net-samplelib " + shell("ping -c 1 -W 4 download.samplelib.com 2>&1 | head -2").replace("\n", " ; ")[:200])
     shell("logcat -c")
     act = launch("b")
     r, t = texts("home")
@@ -3974,13 +3981,11 @@ def via31_phase(tag="Y"):
                 if ORIG in tk:
                     log(tag + "-c-CARD at %ds" % (k * 5))
                     shot(tag + "-c-card")
-                    card = None
                     for n, b, c in items(rk):
                         t2 = (n.get("text") or "")
                         if ORIG in t2 or "mp4" in t2.lower():
-                            log(tag + "-c-card-node " + repr((b, bool(c), t2[:60])))
-                            if card is None:
-                                card = ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+                            log(tag + "-c-card-node " + repr((b, bool(c), t2[:70])))
+                    card = find_has(rk, ORIG)
                     break
                 if NONE_Q in tk:
                     log(tag + "-c-NOQUAL at %ds" % (k * 5))
@@ -3991,11 +3996,12 @@ def via31_phase(tag="Y"):
                 tap(card[0], card[1], tag + "-c-card-tap")
                 time.sleep(4)
                 texts("c-after-card")
+                wide("c-tap1")
                 if not files("c-tap1"):
-                    for dy in (60, 120, -60):
+                    for dy in (40, 80, 120, -40, -80):
                         tap(card[0], card[1] + dy, tag + "-c-card-tap2")
                         time.sleep(4)
-                        if files("c-tap2"):
+                        if files("c-tap2") or wide("c-tap2"):
                             break
                 rd = dump(tag + "-c-dl")
                 dbtn = find_exact(rd, DLBTN) or find_has(rd, DLBTN)
@@ -10713,6 +10719,7 @@ if ROUND:
     V1031_ONLY = ROUND == "v1031"
     V47B_ONLY = ROUND == "v47b"
     V1031B_ONLY = ROUND == "v1031b"
+    V1031C_ONLY = ROUND == "v1031c"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10736,6 +10743,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1031C_ONLY:
+    try:
+        via31_phase("C")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1031C-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V1031B_ONLY:
