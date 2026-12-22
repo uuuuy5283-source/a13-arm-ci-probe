@@ -1,129 +1,264 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5844: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7048: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6298: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7502: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6651: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7855: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6944: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8148: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6958: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8162: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7063: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8267: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7339: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8543: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7565: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8769: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7787: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8991: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8069: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9273: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9762: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10966: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9911: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:11115: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10797: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12001: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10801: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12005: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10802: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12006: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v49 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-V-start
-V-decrypt-old 
-V-old-install Performing Streamed Install
+MODE round=v51m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+Q-start
+Q-decrypt-old 
+Q-old-install Performing Streamed Install
 Success
-V-old-ver     versionCode=1000100100 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:00:48 ; 
-V-old-sig signatures=PackageSignatures{d0fa338 version:3, signatures:[41882e26], past signatures:[]}
+Q-old-ver     versionCode=1000100100 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:36:18 ; 
+Q-old-sig signatures=PackageSignatures{87fb24c version:3, signatures:[41882e26], past signatures:[]}
 
-V-install Performing Streamed Install
+Q-install Performing Streamed Install
 Success
-V-new-ver     versionCode=1000100101 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:00:48 ; 
-V-new-sig signatures=PackageSignatures{d0fa338 version:3, signatures:[41882e26], past signatures:[]}
+Q-new-ver     versionCode=1000100103 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:36:18 ; 
+Q-new-sig signatures=PackageSignatures{87fb24c version:3, signatures:[41882e26], past signatures:[]}
 
-V-A-DONE
-V-pre1-svc 3
-V-p1-sett-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP V-p1-sett-d0-tap 582,747
-V-p1-sett-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP V-p1-taskrow 96,691
-V-p1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-V-fs-p1-FOUND ((360, 1075), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP V-p1-tap 360,1075
-V-p1-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
-النظام هو اللي بيقرر ينفّذ.
-
-مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
-
-تحب أكمل؟ | إلغاء | أوقف
-V-p1-confirm ((582, 823), 'أوقف')
-V-ps-b 86
-TAP V-p1-confirm-tap 582,823
-V-p1-ULOG   5.1 12-22 13:02:23.310 I/OneUI   ( 2288): uistop: start with 9 ;; 12-22 13:02:23.314 I/OneUI   ( 2288): uistop: overlay up type=2003 target=22 ;; 12-22 13:02:23.997 I/OneUI   ( 2288): uistop: back ok top=com.oneuiport.launcher (backs=0) ;; 12-22 13:02:24.002 I/OneUI   ( 2288): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:02:24.278 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:24.440 I/OneUI   ( 2288): uistop: settled top=com.android.settings label=Calendar after 0ms ;; 12-22 13:02:24.444 I/OneUI   ( 2288): uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN] ;; 12-22 13:02:24.646 I/OneUI   ( 2288): uistop: top=com.android.settings phase=stop try=0 ;; 12-22 13:02:24.656 I/OneUI   ( 2288): uistop: pressed force stop on com.android.calendar after 659ms ;; 12-22 13:02:24.909 I/OneUI   ( 2288): uistop: top=com.android.settings phase=co
-V-p1-shade-open at 10.2s conf=3
-V-p1-shade-top topResumedActivity=ActivityRecord{5758f39 u0 com.android.settings/.applications.InstalledAppDetails} t19}
-SHOT V-p1-shade bytes=59343
-V-p1-shade-TEXT Clock | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions granted | Storage & cache | 258 kB used in internal storage
-V-p1-shade-GUARD 12-22 13:02:35.751 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (5) app=com.android.contacts ;; 12-22 13:02:36.777 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (10) app=com.android.contacts ;; 12-22 13:02:37.803 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (15) app=com.android.contacts ;; 12-22 13:02:37.803 I/OneUI   ( 2288): uistop: back + reopen app-info com.android.contacts ;; 12-22 13:02:38.636 W/FrameTracker(  545): Missing HWUI jank callback for vsyncId: 14085, CUJ=J<SHADE_EXPAND_COLLAPSE::Collapse> ;; 12-22 13:02:38.636 W/FrameTracker(  545): Missing HWUI jank callback for vsyncId: 14105, CUJ=J<SHADE_EXPAND_COLLAPSE::Collapse> ;; 12-22 13:02:41.836 W/OneUI   ( 2288): uistop: focus not appinfo pkg=? class=android.view.ViewGroup (1) app=com.android.deskclock ;; 12-22 13:02:42.638 W/OneUI   ( 2288): uistop: focus not appinfo pkg=? class=android.view.ViewGroup (5) app=com.android.deskclock ;; 12-22 13:02:42.729 I/AccessibilityNodeInfoDumper( 3171): Skipping invisible child: android.view.accessibility.AccessibilityNodeIn
-V-p1-ULOG  10.2 12-22 13:02:36.777 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (10) app=com.android.contacts ;; 12-22 13:02:36.979 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.184 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.389 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.594 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.799 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.803 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (15) app=com.android.contacts ;; 12-22 13:02:37.803 I/OneUI   ( 2288): uistop: back + reopen app-info com.android.contacts ;; 12-22 13:02:38.706 I/OneUI   ( 2288
-SHOT V-p1-notif bytes=92809
-V-p1-notif-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | 1 minute ago | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
-التسجيل | إيقاف
+Q-shizuku  | 
+Q-A-DONE
+SHOT Q-i1-home bytes=19869
+Q-i1-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
+Q-i1-NODES [('Swipe up or down for all apps', '', True, '[198,1013][521,1047]'), ('مذاكرة', 'اضغط لتعديل الملاحظة واسح', True, '[60,44][544,136]'), ('⋮', 'خيارات الملاحظة وتخصيص ال', True, '[544,44][624,136]'), ('◢', 'اسحب لتصغير المستطيل أو ت', True, '[624,44][680,136]')]
+Q-i1-wallpaper   mName= ;   mName= ; 
+Q-ITEM1 home screen black => PASS :: home opened: Swipe up or down for all apps | مذاكرة | ⋮ | ◢
+Q-i2-edit-TEXT Wallpapers | Widgets | Home screen settings | مذاكرة | ⋮ | ◢
+Q-i2-NODES [('', 'Add page, Button', True, '[135,178][586,887]'), ('', 'Default page, Selected', True, '[317,69][402,154]'), ('Wallpapers', 'Wallpapers, Button', True, '[26,995][244,1140]'), ('Widgets', 'Widgets, Button', True, '[250,995][469,1140]'), ('Home screen settings', 'Home screen settings, But', True, '[475,995][694,1140]'), ('', 'Add page, Button, Home sc', True, '[323,924][397,958]'), ('مذاكرة', 'اضغط لتعديل الملاحظة واسح', True, '[60,44][544,136]'), ('⋮', 'خيارات الملاحظة وتخصيص ال', True, '[544,44][624,136]'), ('◢', 'اسحب لتصغير المستطيل أو ت', True, '[624,44][680,136]')]
+SHOT Q-i2-edit bytes=40688
+Q-i2-wall-node none
+Q-i2-wall-TEXT Wallpapers | Widgets | Home screen settings | مذاكرة | ⋮ | ◢
+Q-i2-wall-top topResumedActivity=ActivityRecord{5b162ad u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
+SHOT Q-i2-wall bytes=40688
+Q-ITEM2 wallpaper tool from edit mode => FAIL :: edit=Wallpapers | Widgets | Home screen settings | مذاكرة | ⋮ | ◢ | after=Wallpapers | Widgets | Home screen settings | مذاكرة | ⋮ | ◢ | top= u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
+Q-i3-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP Q-i3-s-d0-tap 582,747
+Q-i3-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i3-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i3-tasks-row ((96, 691), 'المهام')
+TAP Q-i3-tasks-tap 96,691
+Q-i3-tasks-d-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-i3-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+Q-i3-NODES [('00:00', '', True, '[40,48][680,155]'), ('بدء التسجيل', '', True, '[40,155][680,251]'), ('مجلد التسجيل: «Al-Maham» (افتراضي)', '', True, '[40,251][680,321]'), ('/storage/emulated/0/Download/Al-Maham', '', True, '[40,321][680,378]'), ('تحديد قائمة التسجيل', '', True, '[40,378][680,474]'), ('تسجيلاتي جوه التطبيق', '', True, '[40,474][680,544]'), ('(مفيش تسجيلات)', '', True, '[40,544][680,640]')]
+SHOT Q-i3 bytes=52429
+Q-i3-recstart-node ((360, 203), 'بدء التسجيل')
+TAP Q-i3-recstart-tap 360,203
+Q-i3-rec-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (13 ك.ب)
+SHOT Q-i3-rec bytes=55225
+Q-i3-recstop-node none
+Q-i3-recdone-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (13 ك.ب)
+SHOT Q-i3-recdone bytes=55225
+Q-i3-batt-node none
+Q-i3-batt-top topResumedActivity=ActivityRecord{83e0ab9 u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t9}
+SHOT Q-i3-batt bytes=55225
+Q-i3-appdata-node none
+Q-i3-appdata-top topResumedActivity=ActivityRecord{18935ac u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t9}
+SHOT Q-i3-appdata bytes=79397
+Q-ITEM3 tasks recording/battery/appdata => FAIL :: rec=True recstop=False batt=False appdata=False
+Q-i4-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i4-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i4-tasks-row ((96, 691), 'المهام')
+TAP Q-i4-tasks-tap 96,691
+Q-i4-tasks-d-d0-TEXT 00:43 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (252 ك.ب)
+Q-i4-TEXT 00:45 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (252 ك.ب)
+Q-i4-last-node none
+Q-i4-after-TEXT 00:48 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (252 ك.ب)
+Q-i4-top topResumedActivity=ActivityRecord{1e343a7 u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t10}
+SHOT Q-i4-after bytes=58607
+Q-ITEM4 last button swap => FAIL :: node=None | top=d{1e343a7 u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t10}
+Q-i5-start-top topResumedActivity=ActivityRecord{1e343a7 u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t10}
+Q-i5-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i5-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i5-tasks-row ((96, 691), 'المهام')
+TAP Q-i5-tasks-tap 96,691
+Q-i5-tasks-d-d0-TEXT 01:14 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (497 ك.ب)
+Q-i5-last-node none
+Q-i5-after-TEXT 01:19 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (497 ك.ب)
+Q-i5-top topResumedActivity=ActivityRecord{700fe3f u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t10}
+SHOT Q-i5-after bytes=58085
+Q-i5-LOG 12-22 13:38:57.014 I/AccessibilityNodeInfoDumper( 3292): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cf72e; boundsInParent: Rect(0, 0 - 640, 96); boundsInScreen: Rect(40, 1996 - 680, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: السماح بإشعار اختصارات المهام; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVE
+Q-ITEM5 miui error handling => PASS :: top=d{700fe3f u0 com.oneuiport.launcher/com.almaham.app.MainActivity} t10} | log=12-22 13:38:57.014 I/AccessibilityNodeInfoDumper( 3292): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cf72e; boundsInParent: Rect(0, 0 - 640, 96); boundsInScreen: Rect(40
+Q-i6-shade-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | إيقاف
+وحفظ | إيقاف
 التشغيل | الصوت | لقطة
 شاشة | الأخيرة | تسهيل
-الاستخدام | Silent | الإيقاف الجبري للتطبيقات | اتقفل ٥ من ٩ — جاري: Gallery | 1:02 | Tue, Dec 22
-V-p1-ULOG  30.7 12-22 13:02:46.376 I/OneUI   ( 2288): uistop: confirmed com.android.gallery3d (5) ;; 12-22 13:02:46.642 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:47.313 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (1) app=com.android.gallery3d ;; 12-22 13:02:47.571 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:47.973 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:48.179 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:48.384 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:48.388 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (5) app=com.android.gallery3d ;; 12-22 13:02:48.589 I/OneUI   ( 2288): uisto
-V-p1-ULOG  35.9 12-22 13:02:49.808 I/OneUI   ( 2288): uistop: top=? phase=confirm try=0 ;; 12-22 13:02:50.009 I/OneUI   ( 2288): uistop: top=? phase=confirm try=0 ;; 12-22 13:02:50.033 I/OneUI   ( 2288): uistop: service attached ;; 12-22 13:02:50.210 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:50.416 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:50.419 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (15) app=com.android.gallery3d ;; 12-22 13:02:50.420 I/OneUI   ( 2288): uistop: back + reopen app-info com.android.gallery3d ;; 12-22 13:02:51.323 I/OneUI   ( 2288): uistop: open com.android.gallery3d label=Gallery (5/9) ;; 12-22 13:02:51.524 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:51.528 I/OneUI   ( 2288): uistop: settled top=co
-V-p1-ULOG  45.1 12-22 13:02:57.177 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:57.318 I/OneUI   ( 2288): uistop: settled top=com.android.settings label=Search after 0ms ;; 12-22 13:02:57.318 I/OneUI   ( 2288): uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN] ;; 12-22 13:02:57.518 I/OneUI   ( 2288): uistop: top=com.android.settings phase=stop try=0 ;; 12-22 13:02:57.527 I/OneUI   ( 2288): uistop: pressed force stop on com.android.quicksearchbox after 583ms ;; 12-22 13:02:57.774 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:57.909 I/OneUI   ( 2288): uistop: confirm dialog: ok ;; 12-22 13:02:57.909 I/OneUI   ( 2288): uistop: confirmed com.android.quicksearchbox (7) ;; 12-22 13:02:58.173 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:59.321 I/OneUI   ( 2288): uistop: top=com.android
-V-p1-SUMMARY at 45s
-V-p1-elapsed 45.2 conf=9
-V-ps-a 78
-V-DIFF com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.oneuiport.launcher
-V-DIFF-COUNT 8
-V-summary 12-22 13:03:04.373 I/OneUI   ( 2288): uistop: summary saved (stopped 9, skipped 2, total 9) ;; 
-V-launcher-alive False
-V-post-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP V-post-taskrow 96,691
-V-post-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-V-post-FOUND ((360, 1026), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-V-POST-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | تلقائي: بيفتح كل تطبيق ويقفله (بيقفل الخلفية مع كل ريستارت وقفل الشاشة — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.
-آخر مرة: ١:٠٣ م — اتقفل ٩ / اتخطى ٢ (مفيش زرار أو مقفول) / الإجمالي ٩
-اتخطى: Contacts (مقفول)، Gallery (مقفول)
-V-POST-last ((360, 1181), 'واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.\nآخر مرة: ١:٠٣ م — اتقفل ٩ / اتخطى ٢ (مفيش زرار أو مقفول) / الإجمالي ٩\nاتخطى: Contacts (مقفول)، Gallery (مقفول)')
-SHOT V-post bytes=97682
-V-B-DONE
-V-pre2-svc 3
-V-p2-sett-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP V-p2-taskrow 96,691
-V-p2-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-V-fs-p2-FOUND ((360, 1142), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP V-p2-tap 360,1142
-V-p2-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
-النظام هو اللي بيقرر ينفّذ.
-
-مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
-
-تحب أكمل؟ | إلغاء | أوقف
-V-p2-confirm ((582, 823), 'أوقف')
-TAP V-p2-confirm-tap 582,823
-V-p2-cut at 151.0s conf=1
-V-p2-first 12-22 13:04:59.634 I/OneUI   ( 3450): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:05:03.795 I/OneUI   ( 3450): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:05:05.128 I/OneUI   ( 3450): uistop: open com.android.camera2 label=Camera (2/9) ;; 12-22 13:05:06.463 I/OneUI   ( 3450): uistop: open com.android.contacts label=Contacts (3/9) ;; 12-22 13:05:07.792 I/OneUI   ( 3450): uistop: open com.android.deskclock label=Clock (4/9) ;; 
-V-p2-ps dead
-V-post2-svc 3
-V-p2-top topResumedActivity=ActivityRecord{7c673d7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t36}
-V-p2-d-d0-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
-V-p2-TEXT مذاكرة | ⋮ | ◢
-SHOT V-p2 bytes=13828
-V-p2-btn none
-V-p2-log 12-22 13:05:05.128 I/OneUI   ( 3450): uistop: open com.android.camera2 label=Camera (2/9) ;; 12-22 13:05:06.463 I/OneUI   ( 3450): uistop: open com.android.contacts label=Contacts (3/9) ;; 12-22 13:05:07.792 I/OneUI   ( 3450): uistop: open com.android.deskclock label=Clock (4/9) ;; 12-22 13:05:09.128 I/OneUI   ( 3450): uistop: open com.android.gallery3d label=Gallery (5/9) ;; 12-22 13:05:10.594 I/OneUI   ( 3450): uistop: open com.android.documentsui label=Files (6/9) ;; 12-22 13:05:12.109 I/OneUI   ( 3450): uistop: open com.android.quicksearchbox label=Search (7/9) ;; 12-22 13:05:13.593 I/OneUI   ( 3450): uistop: open org.chromium.webview_shell label=WebView Shell (8/9) ;; 12-22 13:05:14.406 I/OneUI   ( 3450): uistop: summary saved (stopped 1, skipped 8, total 9) ;; 12-22 13:05:15.113 I/OneUI   ( 3450): uistop: open com.oneuiport.launcher label=One UI Home Port 13 (9/9) ;; 12-22 13:05:16.042 I/OneUI   ( 3450): uistop: confirmed com.oneuiport.launcher (1) ;; 
-V-p2-counts 1
-V-p2-alive com.android.providers.calendar
-V-C-DONE
-V-end-CRASH NO
-V-LINKER32 0
-V-done
+الاستخدام | المهام | • | 2 minutes ago | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | Manage | Clear all | 1:39 | Tue, Dec 22
+Q-i6-NODES [('Internet', '', True, '[124,137][268,175]'), ('Off', 'Bluetooth.', True, '[368,96][688,216]'), ('Bluetooth', '', True, '[460,137][644,175]'), ('Off', 'Do Not Disturb.', True, '[32,232][352,352]'), ('Do Not Disturb', '', True, '[124,273][308,311]'), ('', 'Alarm, No alarm set', True, '[368,232][688,352]'), ('Alarm', '', True, '[460,273][604,311]'), ('إيقاف\nوحفظ', 'بدء التسجيل', True, '[583,432][684,528]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', True, '[474,432][575,528]'), ('الصوت', 'الصوت (وسائط، منبه، رنين)', True, '[365,432][466,528]'), ('لقطة\nشاشة', 'لقطة شاشة', True, '[256,432][357,528]'), ('الأخيرة', 'التطبيقات الأخيرة', True, '[146,432][248,528]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل الاستخدام', True, '[36,432][138,528]'), ('إيقاف\nوحفظ', 'بدء التسجيل', True, '[583,532][684,628]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', True, '[474,532][575,628]'), ('الصوت', 'الصوت (وسائط، منبه، رنين)', True, '[365,532][466,628]'), ('لقطة\nشاشة', 'لقطة شاشة', True, '[256,532][357,628]'), ('الأخيرة', 'التطبيقات الأخيرة', True, '[146,532][248,628]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل الاستخدام', True, '[36,532][138,628]'), ('المهام', '', True, '[136,677][193,715]'), ('•', '', True, '[201,681][209,714]'), ('2 minutes ago', '', True, '[217,681][251,714]'), ('التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. ل', '', True, '[136,724][576,764]'), ('', 'Expand', True, '[576,632][688,808]'), ('Manage', 'Manage', True, '[64,836][245,932]'), ('Clear all', 'Clear all notifications.', True, '[475,836][656,932]'), ('1:39', '1:39 PM', True, '[32,0][93,96]'), ('Tue, Dec 22', '', True, '[109,24][568,72]'), ('', 'Applications are using yo', True, '[568,0][680,96]')]
+SHOT Q-i6-shade bytes=86435
+Q-i6-shot-node ((306, 480), 'لقطة\nشاشة')
+TAP Q-i6-shot-tap 306,480
+Q-i6-shots 1 -> 1
+Q-i6-sound-node ((415, 942), 'الصوت')
+TAP Q-i6-sound-tap 415,942
+Q-i6-ringer Ringer mode:  ; - zen mode:ZEN_MODE_OFF ; - ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED,STREAM_DTMF) ; 
+SHOT Q-i6-sound bytes=57725
+Q-ITEM6 screenshot and sound buttons => PASS :: shots 1->1 node=True sound=True ringer=Ringer mode:  ; - zen mode:ZEN_MODE_OFF ; - ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STRE
+Q-i7-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | now | المهام | لقطة الشاشة محتاجة تسهيل الاستخدام. فعّلها من الإعدادات ثم اضغط الزر تاني. | 3 minutes ago | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | إيقاف
+وحفظ | إيقاف
+التشغيل | الصوت | لقطة
+شاشة | الأخيرة | تسهيل
+الاستخدام | 1:39 | Tue, Dec 22
+SHOT Q-i7 bytes=106902
+Q-i7-speed []
+Q-ITEM7 net counter in status bar => FAIL :: speed nodes=[] | text=Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | now | المهام | لقطة الشاشة محتاجة تسهيل 
+Q-i8-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i8-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i8-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i8-svcs-node ((156, 518), 'تفعيل الخدمات')
+TAP Q-i8-svcs-tap 156,518
+Q-i8-TEXT Media volume | Call volume | Ring & notification volume | Alarm volume | Do Not Disturb | Off
+Q-i8-top topResumedActivity=ActivityRecord{4948b2a u0 com.android.settings/.Settings$SoundSettingsActivity} t11}
+SHOT Q-i8 bytes=57725
+Q-ITEM8 enable services row => PASS :: node=((156, 518), 'تفعيل الخدمات') | screen=Media volume | Call volume | Ring & notification volume | Alarm volume | Do Not Disturb | Off
+Q-i9-edit-TEXT Wallpapers | Widgets | Home screen settings | مذاكرة | ⋮ | ◢
+Q-i9-NODES [('', 'Add page, Button', True, '[135,178][586,887]'), ('', 'Default page, Selected', True, '[317,69][402,154]'), ('Wallpapers', 'Wallpapers, Button', True, '[26,995][244,1140]'), ('Widgets', 'Widgets, Button', True, '[250,995][469,1140]'), ('Home screen settings', 'Home screen settings, But', True, '[475,995][694,1140]'), ('', 'Add page, Button, Home sc', True, '[323,924][397,958]'), ('مذاكرة', 'اضغط لتعديل الملاحظة واسح', True, '[60,44][544,136]'), ('⋮', 'خيارات الملاحظة وتخصيص ال', True, '[544,44][624,136]'), ('◢', 'اسحب لتصغير المستطيل أو ت', True, '[624,44][680,136]')]
+Q-i9-widget-node none
+Q-i10-decrypt No environment variable APK_PASS
+Error getting password
+Q-i10-install adb: failed to stat /tmp/apk/id.apk: No such file or directory
+Performing Streamed Install
+Q-i10-pkgs package:com.oneuiport.launcher 
+Q-i10-drawer-TEXT تعديل | Calendar | Camera | Clock | Contacts | Files | Gallery | Home screen settings | Search | Settings | System Tracing | WebView Browser Tester
+SHOT Q-i10-drawer bytes=130896
+Q-i10-top topResumedActivity=ActivityRecord{5b162ad u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
+Q-ITEM10 app list auto update => PASS :: installed; drawer text=تعديل | Calendar | Camera | Clock | Contacts | Files | Gallery | Home screen settings | Search | Settings | System Tracing | WebView Browser Tester
+Q-i14-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i14-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i14-tools-row none
+Q-i14-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i14-NODES [('', 'Navigate up', True, '[0,48][112,160]'), ('Home screen settings', '', True, '[112,78][478,130]'), ('Darker', '', True, '[48,212][176,261]'), ('تعتيم الشاشة بعد تفعيل خدمته بنفسك', '', True, '[48,261][422,297]'), ('عارض PDF', '', True, '[48,353][226,402]'), ('فتح ملف PDF وحفظ نسخة منه داخل اللانشر', '', True, '[48,402][492,438]'), ('تفعيل الخدمات', '', True, '[48,494][265,543]'), ('يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو', '', True, '[48,543][531,579]'), ('', ', Header', True, '[0,607][720,639]'), ('المهام', '', True, '[48,667][145,716]'), ('التسجيل والبطارية وبيانات الخلفية وأزرار الإش', '', True, '[48,716][520,752]'), ('', ', Header', True, '[0,780][720,812]'), ('أداة الخلفية', '', True, '[48,840][223,889]'), ('خلفية سوداء أو صورة من المعرض للرئيسية والقفل', '', True, '[48,889][530,925]'), ('', ', Header', True, '[0,953][720,985]'), ('Home screen grid', '', True, '[48,1013][353,1062]'), ('5X5', '', True, '[48,1062][118,1098]'), ('Apps screen grid', '', True, '[48,1154][337,1184]')]
+SHOT Q-i14 bytes=79397
+Q-i14-newrow none
+Q-ITEM14 bg stop row in tools => FAIL :: row=None opens=False
+Q-i15-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i15-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i15-tasks-row ((96, 691), 'المهام')
+TAP Q-i15-tasks-tap 96,691
+Q-i15-tasks-d-d0-TEXT 04:01 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (1797 ك.ب)
+Q-i15-TEXT 04:04 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (1797 ك.ب)
+Q-i15-NODES [('04:04', '', True, '[40,48][680,155]'), ('إيقاف وحفظ', '', True, '[40,155][680,251]'), ('مجلد التسجيل: «Al-Maham» (افتراضي)', '', True, '[40,251][680,321]'), ('/storage/emulated/0/Download/Al-Maham', '', True, '[40,321][680,378]'), ('تحديد قائمة التسجيل', '', True, '[40,378][680,474]'), ('تسجيلاتي جوه التطبيق', '', True, '[40,474][680,544]'), ('rec_1_20261222_133737.m4a  (1797 ك.ب)', '', True, '[40,544][680,640]')]
+SHOT Q-i15 bytes=56898
+Q-i15-shizuku False
+Q-i15-before contacts=True calendar=True gallery=True
+Q-i15-lock-node none
+Q-i15-after contacts=True calendar=True gallery=True
+Q-i15-LOG 
+SHOT Q-i15-after bytes=57974
+Q-ITEM15 lock from tasks => FAIL :: node=None log=
+Q-i16-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i16-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i16-tasks-row ((96, 691), 'المهام')
+TAP Q-i16-tasks-tap 96,691
+Q-i16-tasks-d-d0-TEXT 04:56 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (2225 ك.ب)
+Q-i16-TEXT 04:59 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (2225 ك.ب)
+Q-i16-before contacts=True calendar=True
+Q-i16-clear-node none
+Q-i16-after contacts=True calendar=True gallery=True
+Q-i16-LOG 
+SHOT Q-i16-after bytes=59415
+Q-ITEM16 clear all => FAIL :: node=None log=
+Q-i17-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i17-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i17-tasks-row ((96, 691), 'المهام')
+TAP Q-i17-tasks-tap 96,691
+Q-i17-tasks-d-d0-TEXT 05:50 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (2652 ك.ب)
+Q-i17-TEXT 05:53 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (2652 ك.ب)
+Q-i17-before contacts=True calendar=True
+Q-i17-card ('[40,48][680,155]', '05:53')
+SHOT Q-i17-mid bytes=70807
+Q-i17-after contacts=True calendar=True gallery=True
+Q-i17-LOG 12-22 13:42:40.787 E/TaskPersister(  229): File error accessing recents directory (directory doesn't exist?). ;; 12-22 13:42:43.854 E/TaskPersister(  229): File error accessing recents directory (directory doesn't exist?). ;; 12-22 13:42:46.909 E/TaskPersister(  229): File error accessing recents directory (directory doesn't exist?). ;; 12-22 13:42:49.986 E/TaskPersister(  229): File error accessing recents directory (directory doesn't exist?). ;; 12-22 13:42:53.068 E/TaskPersister(  229): File error accessing recents directory (directory doesn't exist?). ;; 12-22 13:42:56.187 E/TaskPersister(  229): File error accessing recents directory (directory doesn't exist?). ;; 
+SHOT Q-i17-after bytes=71026
+Q-ITEM17 swipe card away => PASS :: card=('[40,48][680,155]', '05:53')
+Q-i11-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i11-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i11-tasks-row ((96, 691), 'المهام')
+TAP Q-i11-tasks-tap 96,691
+Q-i11-tasks-d-d0-TEXT 07:00 | إيقاف وحفظ | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (3198 ك.ب)
+Q-i11-fs ((360, 1094), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP Q-i11-fs-tap 360,1094
+Q-i11-confirm ((582, 823), 'أوقف')
+TAP Q-i11-confirm-tap 582,823
+SHOT Q-i11-notif bytes=93344
+Q-i11-notif-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | 6 minutes ago | المهام | لقطة الشاشة محتاجة تسهيل الاستخدام. فعّلها من الإعدادات ثم اضغط الزر تاني. | 8 minutes ago | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | إيقاف
+وحفظ | إيقاف
+التشغيل | الصوت | لقطة
+شاشة | الأخيرة | تسهيل
+الاستخدام | 1:45 | Tue, Dec 22
+Q-i11-elapsed 38.6 conf=8
+Q-i11-summary 12-22 13:45:42.235 I/OneUI   ( 2269): uistop: summary saved (stopped 9, skipped 0, total 9) ;; 
+Q-i11-DIFF com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.oneuiport.launcher
+Q-i11-launcher-alive False
+SHOT Q-i11-final bytes=64840
+Q-ITEM11 manual pass => PASS :: conf=9 diff=8 alive=False
+Q-i12-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i12-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i12-auto-row none
+Q-i12-after-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+SHOT Q-i12-after bytes=79397
+Q-i12-ps contacts=False calendar=True
+Q-i12-LOG 12-22 13:45:42.235 I/OneUI   ( 2269): uistop: summary saved (stopped 9, skipped 0, total 9) ;; 
+SHOT Q-i12-notif bytes=37842
+Q-i12-notif-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | NO NOTIFICATIONS | 1:47 | Tue, Dec 22
+Q-i12b-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i12b-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i12b-tasks-row ((96, 691), 'المهام')
+TAP Q-i12b-tasks-tap 96,691
+Q-i12b-tasks-d-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (3885 ك.ب
+Q-i12-post-TEXT أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | تلقائي: بيفتح كل تطبيق ويقفله (بيقفل الخلفية مع كل ريستارت وقفل الشاشة — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.
+آخر مرة: ١:٤٥ م — اتقفل ٩ / اتخطى ٠ (مفيش زرار أو مقفول) / الإجمالي ٩
+Q-i12-POST-last ((360, 1149), 'واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.\nآخر مرة: ١:٤٥ م — اتقفل ٩ / اتخطى ٠ (مفيش زرار أو مقفول) / الإجمالي ٩')
+SHOT Q-i12-post bytes=111504
+Q-ITEM12 auto stop and last time => FAIL :: auto=None ps_contacts=False
+Q-i13-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+Q-i13-sett-TEXT Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid | 5X5 | Apps screen grid
+Q-i13-tasks-row ((96, 691), 'المهام')
+TAP Q-i13-tasks-tap 96,691
+Q-i13-tasks-d-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | rec_1_20261222_133737.m4a  (3885 ك.ب
+TAP Q-i13-fs-tap 360,974
+Q-i13-confirm ((582, 823), 'أوقف')
+TAP Q-i13-confirm-tap 582,823
+Q-i13-cut at 14.3s open=5 conf=2
+Q-i13-cut-ps dead
+Q-i13-top0 topResumedActivity=ActivityRecord{8062c99 u0 com.oneuiport.launcher/.activities.LauncherActivity} t37}
+Q-i13-rs-d-d0-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
+Q-i13-rs-TEXT مذاكرة | ⋮ | ◢
+Q-i13-NODES [('', 'Page 1 of 1 Default page,', True, '[341,1014][378,1048]'), ('مذاكرة', 'اضغط لتعديل الملاحظة واسح', True, '[60,44][544,136]'), ('⋮', 'خيارات الملاحظة وتخصيص ال', True, '[544,44][624,136]'), ('◢', 'اسحب لتصغير المستطيل أو ت', True, '[624,44][680,136]')]
+SHOT Q-i13-rs bytes=13920
+Q-i13-rs-btn none
+Q-i13-rs-log 12-22 13:49:11.681 I/OneUI   ( 5590): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:49:16.037 I/OneUI   ( 5590): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:49:17.020 I/OneUI   ( 5590): uistop: confirmed com.android.calendar (1) ;; 12-22 13:49:20.259 I/OneUI   ( 5590): uistop: open com.android.camera2 label=Camera (2/9) ;; 12-22 13:49:21.769 I/OneUI   ( 5590): uistop: open com.android.contacts label=Contacts (3/9) ;; 12-22 13:49:23.237 I/OneUI   ( 5590): uistop: open com.android.deskclock label=Clock (4/9) ;; 12-22 13:49:24.352 I/OneUI   ( 5590): uistop: confirmed com.android.deskclock (2) ;; 
+Q-ITEM13 resume task => FAIL :: btn=None counts open=5 conf=2
+Q-i18-CRASH NO
+Q-i18-LINKER32 0
+Q-i18-ver     versionCode=1000100103 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:36:18 ; 
+Q-done
 ########## DONE ##########
