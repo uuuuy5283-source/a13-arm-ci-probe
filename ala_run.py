@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v63m_phase(tag="T4"):
-    """v63m: launcher v63 - SAF picker for talabati.json, the three rows, refresh, persistence, open-chat, bad json."""
+def v63n_phase(tag="T5"):
+    """v63n: launcher v63 retry - SAF picker for talabati.json, the three rows, refresh, persistence, open-chat, bad json."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7481,6 +7481,35 @@ def v63m_phase(tag="T4"):
             cur = pm.get(cur)
             hops += 1
         log(tag + "-" + label + "-node " + repr(((hit.get("text") or "")[:38], (hit.get("content-desc") or "")[:20], hit.get("bounds"), "hops=" + str(hops))))
+        if xy is None:
+            return None
+        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+        time.sleep(wait)
+        return xy
+
+    def tap_exact_text(r, want, label, wait=8):
+        if r is None:
+            log(tag + "-" + label + "-node none")
+            return None
+        pm = pmap(r)
+        hit = None
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == want:
+                hit = n
+                break
+        if hit is None:
+            log(tag + "-" + label + "-node none(exact)")
+            return None
+        xy = center(hit.get("bounds"))
+        cur = hit
+        hops = 0
+        while cur is not None and hops < 8:
+            if cur.get("clickable") == "true":
+                xy = center(cur.get("bounds")) or xy
+                break
+            cur = pm.get(cur)
+            hops += 1
+        log(tag + "-" + label + "-node " + repr((want, hit.get("bounds"), "hops=" + str(hops))))
         if xy is None:
             return None
         tap(xy[0], xy[1], tag + "-" + label + "-tap")
@@ -7579,8 +7608,13 @@ def v63m_phase(tag="T4"):
             tap_pat(r2b, [DLDIR, "Downloads"], "dl2", 5)
             r2, t2 = texts("picker-dl2")
         log(tag + "-picker-dl-has-file " + str("talabati.json" in t2))
-        tap_pat(r2, ["talabati.json"], "file", 8)
+        tap_exact_text(r2, "talabati.json", "file", 10)
         log(tag + "-after-pick-top " + top())
+        if "documentsui" in top():
+            log(tag + "-picker-still-open retry")
+            r3, t3 = texts("picker-dl3", save_shot=False)
+            tap_exact_text(r3, "talabati.json", "file2", 10)
+            log(tag + "-after-pick2-top " + top())
         rq2, tq2 = texts("after-pick")
         allnodes(rq2, "after-pick")
     except Exception as e:
@@ -14400,7 +14434,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V63M_ONLY = ROUND == "v63m"
+    V63N_ONLY = ROUND == "v63n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14509,7 +14543,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V63M_ONLY:
+if V63N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|talabati"
     SHOTS_AT = []
@@ -14517,11 +14551,11 @@ if V63M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v63m_phase("T4")
+        v63n_phase("T5")
     except SystemExit:
         raise
     except Exception as e:
-        log("V63M-EXC " + repr(e)[:400])
+        log("V63N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
