@@ -1,45 +1,22 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1204       12879          44        2143       14737
+Mem:           15941        1186       12936          43        2104       14754
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
 13.0.0-240527: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
+4fb8aea32c9d: Verifying Checksum
 4fb8aea32c9d: Download complete
 4fb8aea32c9d: Pull complete
 Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-bf13723a623c871c2d0bbc205d6635b1a27c8163262f55abc637337f158fdeeb
+f7626f63993a5aa615cce1c53106cbd5395376f9d598e4d40cc10cd4116578f5
 --- attempt1 run_rc=0
-    status: Exited (129) 11 seconds ago
-exit=129 oom=false err=
-    container did not stay up on attempt1
-0f5bab22ecd6f1be2981db8f76447d929f67caa03a4cfd60766ae3bc1ef3560e
---- attempt2 run_rc=0
-    status: Exited (129) 11 seconds ago
-exit=129 oom=false err=
-    container did not stay up on attempt2
-f5d649871b262f03b4503f62a9fcc7251811f54c4086a61ebe18323136b8e8db
---- attempt3 run_rc=0
-    status: Exited (129) 12 seconds ago
-exit=129 oom=false err=
-    container did not stay up on attempt3
-first image failed, trying 13.0.0-latest
-13.0.0-latest: Pulling from redroid/redroid
-Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
-Status: Downloaded newer image for redroid/redroid:13.0.0-latest
-docker.io/redroid/redroid:13.0.0-latest
-pull2_rc=0
-7379e542842d513a062a306a15666495c1c3e41e2c1e0d7665e440e75a35381e
---- attempt4 run_rc=0
-    status: Exited (129) 12 seconds ago
-    container did not stay up on attempt4
-6d415216c52705c0fcf51dfb3e4c926d24719d475db00032dfdcf7aac4a23f70
---- attempt5 run_rc=0
-    status: Exited (129) 13 seconds ago
-    container did not stay up on attempt5
-BOOT-FAILED: redroid did not boot after 5 container starts
+    status: Up 15 seconds
+exit=0 oom=false err=
+  attempt1 try1 boot='1'
+BOOT-OK A13guest
