@@ -1,153 +1,87 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8316: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8142: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8770: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8596: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9123: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8949: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9416: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9242: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9430: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9256: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9535: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9361: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9811: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9637: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10037: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9863: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10259: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10085: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10541: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10367: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12234: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12060: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12383: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12209: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13269: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13095: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13273: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13099: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13274: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13100: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v65m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T7-start
-T7-decrypt-old 
-T7-old-install Performing Streamed Install
+MODE round=avc3m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+V3-start
+V3-decrypt-old 
+V3-decrypt-test 
+V3-md5-new 3dc0fdd4692df0081b9c1118508bc15e  /tmp/apk/ala.apk
+V3-md5-old 3500855667bf528d8c207e24e8bb66a8  /tmp/apk/old.apk
+V3-md5-test 07cd5a48d54e9d74fbfc35a9e08c8a43  /tmp/apk/test.apk
+V3-install-old Performing Streamed Install
 Success
-T7-old-ver     versionCode=1000100116 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 23:06:17 ; 
-T7-new-install Performing Streamed Install
+V3-old-ver     versionCode=1 minSdk=24 targetSdk=33 ;       firstInstallTime=2026-12-22 23:18:36 ; 
+V3-install-new Performing Streamed Install
 Success
-T7-new-ver     versionCode=1000100117 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 23:06:17 ; 
-T7-new-sig signatures=PackageSignatures{e38c66f version:3, signatures:[41882e26], 
+V3-new-ver     versionCode=2 minSdk=24 targetSdk=33 ;       firstInstallTime=2026-12-22 23:18:36 ; 
+V3-new-sig signatures=PackageSignatures{b3eb19a version:3, signatures:[daaaee5], p
 
-T7-ITEM1 update to 1000100117 => PASS :: ver=versionCode=1000100117
-Failed to write while dumping service package: Broken pipe
-T7-push1 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 3.5 MB/s (332 bytes in 0.000s)
-T7-push2 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 4.5 MB/s (332 bytes in 0.000s)
-T7-ls1 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 23:06 /sdcard/Download/talabati.json ; 
-T7-ls2 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 23:06 /sdcard/Download/Instinct/talabati.json ; 
-T7-verify-scan 12-22 23:06:25.177 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 23:06:25.177 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:06:25.177 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:06:25.177 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 23:06:25.178 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:06:25.178 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:06:25.188 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 23:06:25.188 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 23:06:25.188 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12
-T7-verify-count 2
-T7-a11y-svc 3
-TAP T7-a-compat-tap 582,747
-T7-a-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T7-a-row-node none
-T7-a-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T7-a-tools-top topResumedActivity=ActivityRecord{c2309e7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T7-a-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T7-a-tal-tap 360,185
-T7-a-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:06:53 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-SHOT T7-a-talabati bytes=66562
-T7-a-tal-top topResumedActivity=ActivityRecord{c2309e7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T7-a-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 23:06:53', '', 'false', '[32,272][688,310]'), ('اللانشر: الإيقاف الجبري', '', 'false', '[32,310][688,353]'), ('خلص · v60 اتسلم', '', 'false', '[32,353][688,389]'), ('افتح المحادثة', '', 'true', '[32,389][688,485]'), ('اللاقط: محرك يوتيوب', '', 'false', '[32,485][688,528]'), ('شغال · v1034d', '', 'false', '[32,528][688,564]'), ('افتح المحادثة', '', 'true', '[32,564][688,660]'), ('مدير الملفات', '', 'false', '[32,660][688,703]'), ('مستني ردك · سكرين النص العربي', '', 'false', '[32,703][688,739]'), ('افتح المحادثة', '', 'true', '[32,739][688,835]')]
-T7-pick-visible True text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:06:53 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-T7-ITEM2 pick button on the talabati screen => PASS :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:06:53 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكر
-T7-pick-node ('اختار ملف TALABATI.JSON', '', '[32,176][688,272]', 'hops=0')
-TAP T7-pick-tap 360,224
-T7-picker-top topResumedActivity=ActivityRecord{4f6d9fe u0 com.android.documentsui/.picker.PickActivity} t8}
-T7-picker-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items
-SHOT T7-picker bytes=33438
-T7-picker-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]')]
-T7-ITEM3 picker opened => PASS :: top=topResumedActivity=ActivityRecord{4f6d9fe u0 com.android.documentsui/.picker.PickActivity} t8}
-T7-roots-node ('', 'Show roots', '[0,48][112,144]', 'hops=0')
-TAP T7-roots-tap 56,96
-T7-picker-roots-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items | Open from | Recent | Documents | Downloads | redroid13_arm64
-T7-picker-roots-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]'), ('Open from', '', 'false', '[32,63][260,128]'), ('', '', 'true', '[0,160][560,272]'), ('Recent', '', 'false', '[128,197][544,235]'), ('', '', 'true', '[0,272][560,384]'), ('Documents', '', 'false', '[128,309][544,347]'), ('', '', 'true', '[0,384][560,496]'), ('Downloads', '', 'false', '[128,421][544,459]'), ('', '', 'true', '[0,546][560,658]'), ('redroid13_arm64', '', 'false', '[128,583][544,621]')]
-T7-dl-node ('Downloads', '', '[128,421][544,459]', 'hops=2')
-TAP T7-dl-tap 280,440
-T7-picker-dl-TEXT Downloads | Images | Audio | Videos | Documents | Files in Downloads | List view | Show roots | Downloads | Search | More options | Instinct | Preview the file talabati.json | talabati.json | 332 B | 11:06 PM
-SHOT T7-picker-dl bytes=47370
-T7-picker-dl-NODES [('Downloads', '', 'false', '[0,144][219,240]'), ('Images', '', 'true', '[48,240][244,336]'), ('Audio', '', 'true', '[260,240][438,336]'), ('Videos', '', 'true', '[454,240][644,336]'), ('Documents', '', 'true', '[660,240][720,336]'), ('Files in Downloads', '', 'false', '[48,336][576,456]'), ('', 'List view', 'true', '[576,348][672,444]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Downloads', '', 'false', '[144,69][344,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('', '', 'true', '[48,464][352,560]'), ('Instinct', '', 'false', '[142,493][234,531]'), ('', '', 'true', '[48,576][352,983]'), ('', 'Preview the file', 'true', '[256,576][352,672]'), ('talabati.json', '', 'false', '[148,896][300,934]'), ('332 B', '', 'false', '[148,934][208,967]'), ('11:06 PM', '', 'false', '[216,934][316,967]')]
-T7-picker-dl-has-file True
-T7-file-node ('talabati.json', '[148,896][300,934]', 'hops=5')
-TAP T7-file-tap 200,779
-T7-after-pick-top topResumedActivity=ActivityRecord{c2309e7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T7-after-pick-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:07:36 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-SHOT T7-after-pick bytes=66382
-T7-after-pick-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 23:07:36', '', 'false', '[32,272][688,310]'), ('اللانشر: الإيقاف الجبري', '', 'false', '[32,310][688,353]'), ('خلص · v60 اتسلم', '', 'false', '[32,353][688,389]'), ('افتح المحادثة', '', 'true', '[32,389][688,485]'), ('اللاقط: محرك يوتيوب', '', 'false', '[32,485][688,528]'), ('شغال · v1034d', '', 'false', '[32,528][688,564]'), ('افتح المحادثة', '', 'true', '[32,564][688,660]'), ('مدير الملفات', '', 'false', '[32,660][688,703]'), ('مستني ردك · سكرين النص العربي', '', 'false', '[32,703][688,739]'), ('افتح المحادثة', '', 'true', '[32,739][688,835]')]
-T7-rows-has [('T1', True), ('T2', True), ('T3', True), ('S1', True), ('S2', True), ('S3', True), ('REFRESH', True), ('LASTREAD', True)]
-T7-ITEM5 three rows after picking => PASS :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:07:36 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-T7-loaded-line 12-22 23:07:36.867 I/OneUI   ( 2170): talabati: persisted=true ;; 12-22 23:07:36.867 I/OneUI   ( 2170): talabati: picked content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.874 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 23:07:36.874 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:07:36.874 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:07:36.876 I/MediaProvider( 1211): Open with lower FS for /storage/emulated/0/Download/talabati.json. Uid: 10019 ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: loaded 3 items from content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: render start list=3 ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:07:36.878 I/OneUI   ( 2170): talabati: row added مدير الملفات ;; 12-22 23:07:36.878 I/OneUI   ( 2170): talabati: render 3 rows, attached=f
-T7-talabati-all 12-22 23:06:35.508 I/OneUI   ( 2170): talabati: row added ;; 12-22 23:06:53.527 I/OneUI   ( 2170): talabati: loaded 3 items from null ;; 12-22 23:06:53.527 I/OneUI   ( 2170): talabati: render start list=3 ;; 12-22 23:06:53.528 I/OneUI   ( 2170): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:06:53.528 I/OneUI   ( 2170): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:06:53.528 I/OneUI   ( 2170): talabati: row added مدير الملفات ;; 12-22 23:06:53.528 I/OneUI   ( 2170): talabati: render 3 rows, attached=false ;; 12-22 23:07:36.866 I/OneUI   ( 2170): talabati: onResult req=4321 res=-1 data=content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.867 I/OneUI   ( 2170): talabati: persisted=true ;; 12-22 23:07:36.867 I/OneUI   ( 2170): talabati: picked content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: loaded 3 items from content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: render start list=3 ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:07:36.878 I/OneUI   ( 2170): talabati: row added مدير الملفات ;; 12-22 23:07:36.878 I/OneUI   ( 2170): talabati: render 3 rows, attached=false ;; 
-T7-refresh-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T7-refresh-tap 360,128
-T7-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:07:51 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-SHOT T7-after-refresh bytes=66733
-T7-refresh-before ' آخر قراءة: 23:07:36 '
-T7-refresh-after ' آخر قراءة: 23:07:51 '
-T7-refresh-rows True
-T7-ITEM7 refresh keeps rows => PASS :: after=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:07:51 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افت
-T7-p-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T7-p-row-node none
-T7-p-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T7-p-tools-top topResumedActivity=ActivityRecord{742b0f7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T7-p-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T7-p-tal-tap 360,185
-T7-p-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:08:20 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-SHOT T7-p-talabati bytes=66481
-T7-p-tal-top topResumedActivity=ActivityRecord{742b0f7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T7-p-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 23:08:20', '', 'false', '[32,272][688,310]'), ('اللانشر: الإيقاف الجبري', '', 'false', '[32,310][688,353]'), ('خلص · v60 اتسلم', '', 'false', '[32,353][688,389]'), ('افتح المحادثة', '', 'true', '[32,389][688,485]'), ('اللاقط: محرك يوتيوب', '', 'false', '[32,485][688,528]'), ('شغال · v1034d', '', 'false', '[32,528][688,564]'), ('افتح المحادثة', '', 'true', '[32,564][688,660]'), ('مدير الملفات', '', 'false', '[32,660][688,703]'), ('مستني ردك · سكرين النص العربي', '', 'false', '[32,703][688,739]'), ('افتح المحادثة', '', 'true', '[32,739][688,835]')]
-T7-persist-rows-before-refresh True
-T7-refresh-p-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T7-refresh-p-tap 360,128
-T7-persist-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:08:34 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-SHOT T7-persist-after-refresh bytes=66680
-T7-ITEM8 rows survive a restart without picking again => PASS :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:08:34 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-T7-openchat-node ('افتح المحادثة', '', '[32,389][688,485]', 'hops=0')
-TAP T7-openchat-tap 360,437
-T7-after-openchat-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:08:34 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغال · v1034d | افتح المحادثة | مدير الملفات | مستني ردك · سكرين النص العربي | افتح المحادثة
-SHOT T7-after-openchat bytes=66678
-T7-openchat-top topResumedActivity=ActivityRecord{742b0f7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T7-openchat-nochat False
-T7-ITEM9 open chat row => FAIL :: top=topResumedActivity=ActivityRecord{742b0f7 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9} changed=False msg=False text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 23:08:34 | اللانشر: الإيقاف الجبري | خلص · v60 اتسلم | افتح المحادثة | اللاقط: محرك يوتيوب | شغ
-T7-bad-pushed this is not json at all
-نص عادي
-T7-bad-before-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T7-b-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-T7-b-row-node ('أدوات المهام', '', '[32,76][688,122]', 'hops=0')
-TAP T7-b-row-tap 360,99
-T7-b-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T7-b-tools-top topResumedActivity=ActivityRecord{915e033 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T7-b-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T7-b-tal-tap 360,185
-T7-b-talabati-TEXT تحديث | اختار ملف TALABATI.JSON
-SHOT T7-b-talabati bytes=23650
-T7-b-tal-top topResumedActivity=ActivityRecord{915e033 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T7-b-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]')]
-T7-refresh-bad-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T7-refresh-bad-tap 360,128
-T7-after-bad-refresh-TEXT تحديث | اختار ملف TALABATI.JSON
-SHOT T7-after-bad-refresh bytes=23649
-T7-bad-top topResumedActivity=ActivityRecord{915e033 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T7-bad-rows-still False
-T7-bad-lines 12-22 23:09:14.778 I/OneUI   ( 2907): talabati: row added ;; 12-22 23:09:27.853 E/StorageManager( 1211): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 23:09:27.853 W/MediaProvider( 1211): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:09:27.853 W/MediaProvider( 1211): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 23:09:27.854 I/MediaProvider( 1211): Open with lower FS for /storage/emulated/0/Download/talabati.json. Uid: 10019 ;; 12-22 23:09:27.855 W/OneUI   ( 2907): talabati: parse failed ;; 12-22 23:09:27.855 W/OneUI   ( 2907): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 23:09:27.855 W/OneUI   ( 2907): 	at com.almaham.app.Talabati.open(Unknown Source:91) ;; 12-22 23:09:27.855 W/OneUI   ( 2907): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 23:09:41.064 I/MediaProvider( 1211): Open with lower FS for /storage/emulated/0/Download/talabati.json. Uid: 10019 ;; 12-22 23:09:41.066 W/OneUI   ( 2907): talabati: parse failed ;; 12-22 23:09:41.066 W/OneUI   ( 2907): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 23:09:41.066 W/OneUI   ( 2907): 	at com.almaham.app.Talabati.open(Unknown Source:91) ;; 12-22 23:09:41.066 W/OneU
-T7-ITEM10 bad json keeps the old rows => FAIL :: text=تحديث | اختار ملف TALABATI.JSON
-T7-restored {"updated":"2026-12-22T20:00:00","items"
-T7-verify-final 0
-T7-talabati-final 12-22 23:07:36.867 I/OneUI   ( 2170): talabati: persisted=true ;; 12-22 23:07:36.867 I/OneUI   ( 2170): talabati: picked content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: loaded 3 items from content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: render start list=3 ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:07:36.877 I/OneUI   ( 2170): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:07:36.878 I/OneUI   ( 2170): talabati: row added مدير الملفات ;; 12-22 23:07:36.878 I/OneUI   ( 2170): talabati: render 3 rows, attached=false ;; 12-22 23:07:51.133 I/OneUI   ( 2170): talabati: loaded 3 items from content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:07:51.133 I/OneUI   ( 2170): talabati: render start list=3 ;; 12-22 23:07:51.134 I/OneUI   ( 2170): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:07:51.134 I/OneUI   ( 2170): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:07:51.134 I/OneUI   ( 2170): talabati: row added مدير الملفات ;; 12-22 23:07:51.134 I/OneUI   ( 2170): talabati: render 3 rows, attached=false ;; 12-22 23:08:08.983 I/OneUI   ( 2907): talabati: row added ;; 12-22 23:08:20.943 I/OneUI   ( 2907): talabati: loaded 3 items from content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:08:20.944 I/OneUI   ( 2907): talabati: render start list=3 ;; 12-22 23:08:20.944 I/OneUI   ( 2907): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:08:20.944 I/OneUI   ( 2907): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:08:20.944 I/OneUI   ( 2907): talabati: row added مدير الملفات ;; 12-22 23:08:20.945 I/OneUI   ( 2907): talabati: render 3 rows, attached=false ;; 12-22 23:08:34.355 I/OneUI   ( 2907): talabati: loaded 3 items from content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json ;; 12-22 23:08:34.355 I/OneUI   ( 2907): talabati: render start list=3 ;; 12-22 23:08:34.356 I/OneUI   ( 2907): talabati: row added اللانشر: الإيقاف الجبري ;; 12-22 23:08:34.356 I/OneUI   ( 2907): talabati: row added اللاقط: محرك يوتيوب ;; 12-22 23:08:34.356 I/OneUI   ( 2907): talabati: row added مدير الملفات ;; 12-22 23:08:34.356 I/OneUI   ( 2907): talaba
-T7-end-CRASH NO
-T7-done
+V3-install-test Performing Streamed Install
+Success
+V3-test-ver     versionCode=2 minSdk=24 targetSdk=33 ;       firstInstallTime=2026-12-22 23:18:44 ; 
+V3-update-check versionCode=2 firstInstallTime=2026-12-22 23:18:36
+V3-ITEM1 update v1.0 -> v1.1 (same firstInstallTime) => PASS :: ver=versionCode=2 firstInstallTime=2026-12-22 23:18:36
+V3-airplane 1
+V3-req     requested permissions: ;;       android.permission.RECORD_AUDIO ;;       android.permission.FOREGROUND_SERVICE ;;       android.permission.FOREGROUND_SERVICE_MICROPHONE ;;       android.permission.POST_NOTIFICATIONS ;;       android.permission.READ_MEDIA_AUDIO ;;       android.permission.READ_MEDIA_VIDEO ;;       android.permission.VIBRATE ;;     install permissions: ;; 
+V3-ITEM2 airplane on and media present => PASS :: airplane_mode_on=1
+V3-act com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity
+V3-main-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | مفيش حاجة شغالة | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+SHOT V3-main bytes=89635
+V3-lib 12-22 23:18:49.906  2481  2504 I AVC     : library: scanned 3 items ; 
+V3-play-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V3-play-AVC --------- beginning of main ;; 12-22 23:18:58.651  2481  2481 I AVC     : match: query="test song one" best=test-song-one score=0.85 ;; 12-22 23:18:58.652  2481  2481 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 23:18:58.666  2481  2481 I AVC     : cmd: "شغل test song one" -> PLAY_ITEM item="test song one" | reply: بشغّل: test-song-one ;; 12-22 23:18:58.667  2481  2481 I AVC     : test: text="شغل test song one" reply="بشغّل: test-song-one" ;; 12-22 23:19:00.738  2481  2481 I AVC     : player: track finished ;; 12-22 23:19:00.739  2481  2481 I AVC     : player: end of queue, stopping ;; 12-22 23:19:00.741  2481  2481 I AVC     : player: queue finished, waiting for the user ;; 
+V3-play-top topResumedActivity=ActivityRecord{bb5db31 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t8}
+V3-after-end opens=0 finished=0 queue_finished=False
+V3-after-end-AVC 
+SHOT V3-after-end bytes=87909
+V3-ITEM3 no reopen loop after the track ends => FAIL :: opens=0 finished=0 queue_finished=False
+V3-play2-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V3-play2-AVC --------- beginning of main ;; 12-22 23:19:20.915  2481  2481 I AVC     : match: query="test song one" best=test-song-one score=0.85 ;; 12-22 23:19:20.915  2481  2481 I AVC     : player: open "test-song-one" video=false at 0ms ;; 12-22 23:19:20.923  2481  2481 I AVC     : cmd: "شغل test song one" -> PLAY_ITEM item="test song one" | reply: بشغّل: test-song-one ;; 12-22 23:19:20.924  2481  2481 I AVC     : test: text="شغل test song one" reply="بشغّل: test-song-one" ;; 12-22 23:19:23.010  2481  2481 I AVC     : player: track finished ;; 12-22 23:19:23.010  2481  2481 I AVC     : player: end of queue, stopping ;; 12-22 23:19:23.013  2481  2481 I AVC     : player: queue finished, waiting for the user ;; 
+V3-next-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V3-next-AVC --------- beginning of main ;; 12-22 23:19:24.982  2481  2481 I AVC     : player: end of queue, stopping ;; 12-22 23:19:24.983  2481  2481 I AVC     : cmd: "اللي بعده" -> NEXT | reply: خلصت القائمة. مفيش اللي بعده. ;; 12-22 23:19:24.983  2481  2481 I AVC     : test: text="اللي بعده" reply="خلصت القائمة. مفيش اللي بعده." ;; 
+V3-next-TEXT أوامر الميديا | محرك الصوت مش موجود على الجهاز | المايك | لقيت 3 أغنية وفيديو في مكتبتك. | بيشتغل دلوقتي | test-song-one | وقف / كمّل | اللي بعده | اللي قبله | المكتبة: 3 أغنية وفيديو | تحديث المكتبة | القوائم | مفيش قوائم لسه. قول: «اعمل قائمة حزين»
+SHOT V3-next bytes=87909
+V3-next-log 12-22 23:19:24.983  2481  2481 I AVC     : cmd: "اللي بعده" -> NEXT | reply: خلصت القائمة. مفيش اللي بعده. ;; 12-22 23:19:24.983  2481  2481 I AVC     : test: text="اللي بعده" reply="خلصت القائمة. مفيش اللي بعده." ;; 
+V3-next-top topResumedActivity=ActivityRecord{bb5db31 u0 com.mediavoice.cmds.test/com.mediavoice.cmds.MainActivity} t8}
+V3-ITEM4 next command answers => PASS :: log=12-22 23:19:24.983  2481  2481 I AVC     : cmd: "اللي بعده" -> NEXT | reply: خلصت القائمة. مفيش اللي بعده. ;; 12-22 23:19:24.983  2481  2481 I AVC     : test: text="اللي بعده" reply="خلصت القائمة. مفيش اللي بعده." ;; 
+V3-close-bc Broadcasting: Intent { act=com.mediavoice.cmds.TESTCMD flg=0x400000 cmp=com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver (has extras) } ; Broadcast completed: result=0 ; 
+V3-close-AVC --------- beginning of main ;; 12-22 23:19:33.235  2481  2481 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 23:19:33.236  2481  2481 I AVC     : test: text="قفل" reply="تمام، هقفل." ;; 12-22 23:19:33.237  2481  2481 I AVC     : close: closing app (voice command) ;; 
+V3-close-top topResumedActivity=ActivityRecord{b19d322 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
+V3-close-log 12-22 23:19:33.235  2481  2481 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 23:19:33.237  2481  2481 I AVC     : close: closing app (voice command) ;; 
+SHOT V3-after-close bytes=670811
+V3-ITEM5 close command actually closes the app => PASS :: top=topResumedActivity=ActivityRecord{b19d322 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7} log=12-22 23:19:33.235  2481  2481 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 23:19:33.237  2481  2481 I AVC     : close: closing app (voice command) ;; 
+V3-final-AVC --------- beginning of main ;; 12-22 23:19:33.235  2481  2481 I AVC     : cmd: "قفل" -> CLOSE | reply: تمام، هقفل. ;; 12-22 23:19:33.236  2481  2481 I AVC     : test: text="قفل" reply="تمام، هقفل." ;; 12-22 23:19:33.237  2481  2481 I AVC     : close: closing app (voice command) ;; 
+V3-end-CRASH NO
+V3-done
 ########## DONE ##########
