@@ -4660,6 +4660,257 @@ def via33_phase(tag="G"):
     log(tag + "-done")
 
 
+def v1034_phase(tag="G"):
+    """v1034: search inside the app, copy link, download manager survival in the app's own download manager tab, and must survive an app restart."""
+    import re as _re
+    PKG = "com.browserlite2"
+    YT_TAB = u"\u064a\u0648\u062a\u064a\u0648\u0628"
+    DM_TAB = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    ANALYZE = u"\u062a\u062d\u0644\u064a\u0644"
+    ORIG = u"\u0627\u0644\u0623\u0635\u0644\u064a"
+    EMPTYW = u"\u0645\u0641\u064a\u0634 \u062a\u0646\u0632\u064a\u0644\u0627\u062a"
+    MP4 = "https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4"
+    SEARCH = u"\u0628\u062d\u062b"
+    COPY = u"\u0646\u0633\u062e"
+    COPIED = u"\u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
+    log(tag + "-start")
+
+    def ver(t):
+        log(tag + "-" + t + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+        log(tag + "-" + t + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -2" % PKG).replace("\n", " ; ")[:200])
+
+    def disk(label):
+        out = shell("ls -lR /sdcard/Download 2>&1 | head -20").strip()
+        log(tag + "-" + label + "-disk " + out.replace("\n", " ; ")[:500])
+
+    def launch(label):
+        act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+        log(tag + "-" + label + "-activity " + act[:120])
+        if act:
+            shell("am start -W -n %s" % act)
+        time.sleep(8)
+        dismiss_perm(tag + "-" + label + "-perm")
+        return act
+
+    def texts(label):
+        r = dump(tag + "-" + label)
+        log(tag + "-" + label + "-TEXT " + (top_text(r) or "")[:900])
+        shot(tag + "-" + label)
+        return r
+
+    def find_has(r, pat):
+        for n, b, c in items(r):
+            if pat in (n.get("text") or "") and c:
+                return c
+        return None
+
+    def find_exact(r, pat):
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == pat and c:
+                return c
+        return None
+
+    def tap_node(r, pat, label):
+        for n, b, c in items(r):
+            t2 = (n.get("text") or "")
+            if pat in t2:
+                nums = _re.findall(r"-?\d+", b)
+                if len(nums) >= 4:
+                    x = (int(nums[0]) + int(nums[2])) // 2
+                    y = (int(nums[1]) + int(nums[3])) // 2
+                    log(tag + "-" + label + "-node " + repr((b, bool(c), t2[:70])))
+                    tap(x, y, tag + "-" + label + "-tap")
+                    return (x, y)
+        return None
+
+    def dmcheck(label):
+        r = dump(tag + "-dm-" + label)
+        txt = top_text(r) or ""
+        log(tag + "-dm-" + label + "-TEXT " + txt[:1200])
+        shot(tag + "-dm-" + label)
+        log(tag + "-dm-" + label + "-empty " + str(EMPTYW in txt))
+        log(tag + "-dm-" + label + "-hasname " + str("test.mp4" in txt))
+        log(tag + "-dm-" + label + "-hassize " + str(("21" in txt and "KB" in txt) or "22" in txt))
+        log(tag + "-dm-" + label + "-rows " + repr([((n.get("text") or "")[:80], b) for n, b, c in items(r) if (n.get("text") or "").strip() and "test" in (n.get("text") or "")][:6]))
+        return txt
+
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-150:])
+    time.sleep(3)
+    ver("old")
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-150:])
+    time.sleep(3)
+    ver("new")
+    shell("rm -f /sdcard/Download/test.mp4 /sdcard/Download/BrowserLite/test.mp4")
+    disk("pre")
+    log(tag + "-A-DONE")
+
+    shell("logcat -c")
+    act = launch("b")
+    r = texts("home")
+    log(tag + "-tabs-yt " + str(bool(find_has(r, YT_TAB))))
+    log(tag + "-tabs-dm " + str(bool(find_has(r, DM_TAB))))
+    dmcheck("before")
+
+    # SEARCH: type in the youtube search box and confirm the results page stays inside the app
+    try:
+        ry = dump(tag + "-s0")
+        sf = find_class(ry, "EditText")
+        log(tag + "-s0-field " + (str(sf) if sf else "none"))
+        if not sf:
+            h2 = find_has(ry, YT_TAB)
+            if h2:
+                tap(h2[0], h2[1], tag + "-s0-yt")
+                time.sleep(7)
+                ry = dump(tag + "-s1")
+                sf = find_class(ry, "EditText")
+                log(tag + "-s1-field " + (str(sf) if sf else "none"))
+        log(tag + "-s0-TEXT " + (top_text(ry) or "")[:400])
+        if sf:
+            tap(sf[0][0], sf[0][1], tag + "-s-field-tap")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(30):
+                shell("input keyevent 67")
+            shell("input text 'egypt'")
+            time.sleep(2)
+            texts("s-typed")
+            g2 = find_exact(dump(tag + "-s-typed2"), SEARCH) or find_has(dump(tag + "-s-typed3"), SEARCH)
+            log(tag + "-s-btn " + (str(g2) if g2 else "none"))
+            if g2:
+                tap(g2[0], g2[1], tag + "-s-btn-tap")
+                for k in range(12):
+                    time.sleep(5)
+                    tk2 = top_text(dump(tag + "-s-r%d" % k)) or ""
+                    tnow = shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()
+                    log(tag + "-s-r%d-TEXT " % k + tk2[:300])
+                    log(tag + "-s-r%d-top " % k + tnow[-140:])
+                    if PKG in tnow and k >= 2:
+                        break
+                shot(tag + "-s-results")
+                tfin = shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()
+                item(2, "search inside app", PKG in tfin, "top=" + tfin[-120:] + " text=" + (top_text(dump(tag + "-s-results2")) or "")[:140])
+    except Exception as e:
+        log(tag + "-s-EXC " + repr(e)[:200])
+
+    # COPY: put a link in the field, tap the copy button, confirm the toast and the clipboard
+    try:
+        shell("input keyevent 4")
+        time.sleep(3)
+        rc = dump(tag + "-cp0")
+        cf = find_class(rc, "EditText")
+        if not cf:
+            h3 = find_has(rc, YT_TAB)
+            if h3:
+                tap(h3[0], h3[1], tag + "-cp0-yt")
+                time.sleep(7)
+                rc = dump(tag + "-cp1")
+                cf = find_class(rc, "EditText")
+        log(tag + "-cp0-field " + (str(cf) if cf else "none"))
+        log(tag + "-cp0-TEXT " + (top_text(rc) or "")[:400])
+        if cf:
+            tap(cf[0][0], cf[0][1], tag + "-cp-field-tap")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(40):
+                shell("input keyevent 67")
+            shell("input text 'https://example.com/ala-test'")
+            time.sleep(2)
+            texts("cp-typed")
+            shell("logcat -c")
+            g3 = find_exact(dump(tag + "-cp-typed2"), COPY) or find_has(dump(tag + "-cp-typed3"), COPY)
+            log(tag + "-cp-btn " + (str(g3) if g3 else "none"))
+            if g3:
+                tap(g3[0], g3[1], tag + "-cp-btn-tap")
+                time.sleep(3)
+                tc = top_text(dump(tag + "-cp-after")) or ""
+                log(tag + "-cp-after-TEXT " + tc[:500])
+                shot(tag + "-cp-after")
+                cliplog = shell("logcat -d -v time | grep -iE 'clipboard|setPrimaryClip' | tail -12")
+                log(tag + "-cp-toast " + str(COPIED in tc))
+                log(tag + "-cp-log " + cliplog.replace("\n", " ;; ")[:800])
+                log(tag + "-cp-cmd " + shell("cmd clipboard get 2>&1 | head -5").replace("\n", " ; ")[:200])
+                item(3, "copy link", (COPIED in tc) or ("ala-test" in cliplog), "toast=" + str(COPIED in tc) + " clip=" + cliplog.replace("\n", " ;; ")[:140])
+    except Exception as e:
+        log(tag + "-cp-EXC " + repr(e)[:200])
+
+    # (a) download one mp4, then look at the download manager tab
+    h = find_exact(r, YT_TAB) or find_has(r, YT_TAB)
+    log(tag + "-yt-tab " + (str(h) if h else "none"))
+    if h:
+        tap(h[0], h[1], tag + "-yt-tab-tap")
+        time.sleep(8)
+    texts("c-screen")
+    rf = dump(tag + "-c-form")
+    et = find_class(rf, "EditText")
+    log(tag + "-c-field " + (str(et) if et else "none"))
+    got = ""
+    if et:
+        tap(et[0][0], et[0][1], tag + "-c-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(4):
+            shell("input keyevent 67")
+        shell("input text '%s'" % MP4)
+        time.sleep(2)
+        g = find_exact(dump(tag + "-c-typed2"), ANALYZE) or find_has(dump(tag + "-c-typed3"), ANALYZE)
+        log(tag + "-c-analyze " + (str(g) if g else "none"))
+        if g:
+            tap(g[0], g[1], tag + "-c-analyze-tap")
+            for k in range(10):
+                time.sleep(5)
+                rk = dump(tag + "-c-a%d" % k)
+                tk = top_text(rk) or ""
+                log(tag + "-c-a%d-TEXT " % k + tk[:400])
+                if ORIG in tk:
+                    log(tag + "-c-CARD at %ds" % (k * 5))
+                    shot(tag + "-c-card")
+                    tap_node(rk, u"\u0627\u0644\u0623\u0635\u0644\u064a \u00b7", "c-card")
+                    for j in range(12):
+                        time.sleep(5)
+                        rt = dump(tag + "-c-d%d" % j)
+                        log(tag + "-c-d%d-TEXT " % j + (top_text(rt) or "")[:300])
+                        st = shell("stat -c '%%s' /sdcard/Download/BrowserLite/test.mp4 /sdcard/Download/test.mp4 2>&1").strip()
+                        log(tag + "-c-d%d-stat " % j + st.replace("\n", " ; ")[:160])
+                        if "test.mp4" in st and "No such" not in st:
+                            got = st
+                            shot(tag + "-c-saved")
+                            break
+                    break
+    log(tag + "-C-FILE " + (got if got else "nothing"))
+    disk("post")
+    time.sleep(3)
+    r2 = dump(tag + "-home2")
+    d2 = find_exact(r2, DM_TAB) or find_has(r2, DM_TAB)
+    log(tag + "-dm-tab " + (str(d2) if d2 else "none"))
+    if d2:
+        tap(d2[0], d2[1], tag + "-dm-tab-tap")
+        time.sleep(6)
+        dmcheck("after")
+    log(tag + "-B-DONE")
+
+    # (b) restart the app and look again
+    shell("am force-stop %s" % PKG)
+    time.sleep(4)
+    log(tag + "-restart-ps " + ("alive" if PKG in shell("ps -A -o NAME") else "dead"))
+    launch("c")
+    r3 = texts("home3")
+    d3 = find_exact(r3, DM_TAB) or find_has(r3, DM_TAB)
+    log(tag + "-dm-tab2 " + (str(d3) if d3 else "none"))
+    if d3:
+        tap(d3[0], d3[1], tag + "-dm-tab2-tap")
+        time.sleep(7)
+        dmcheck("restart")
+    log(tag + "-C-DONE")
+
+    log(tag + "-LINKER32 " + shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip())
+    c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -4" % PKG)
+    log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
+    log(tag + "-done")
+
+
 def v48c_phase(tag="Z"):
     """v48c: a full uninterrupted pass with the counter read from the notification every second, then a separate resume test, plus the battery screens."""
     PKG = "com.oneuiport.launcher"
@@ -7383,456 +7634,6 @@ def v53m_phase(tag="N"):
         item(6, "screenshot button", before != after, "files %s->%s node=%s" % (before, after, bool(m7)))
     except Exception as e:
         log(tag + "-shot-EXC " + repr(e)[:200])
-
-    c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
-    log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
-    log(tag + "-LINKER32 " + shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip())
-    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
-    log(tag + "-done")
-
-
-def v57m_phase(tag="N"):
-    """v53m: the new tasks tools entry, the tools rows, the net counter switch, the resume row, then the recents items."""
-    import re as _re
-    PKG = "com.oneuiport.launcher"
-    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
-    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
-    TOOLSENTRY = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
-    TOOLSENTRY_SUB = u"\u0627\u0644\u062a\u0633\u062c\u064a\u0644\u060c \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
-    TOOLSHDR = u"\u0623\u062f\u0648\u0627\u062a"
-    BGROW = u"\u0625\u064a\u0642\u0627\u0641 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
-    NETROW = u"\u0639\u062f\u0627\u062f \u0633\u0631\u0639\u0629 \u0627\u0644\u0646\u062a"
-    BGAPPS = u"\u0625\u062f\u0627\u0631\u0629 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
-    RESUMEROW = u"\u0627\u0633\u062a\u0643\u0645\u0627\u0644 \u0627\u0644\u0645\u0647\u0645\u0629"
-    CLEARALL = u"\u0645\u0633\u062d \u0627\u0644\u0643\u0644"
-    LOCKW = u"\u0642\u0641\u0644"
-    LASTROW = u"\u0622\u062e\u0631 \u0645\u0631\u0629"
-    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
-    SHOTBTN = u"\u0644\u0642\u0637\u0629"
-    SHZW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
-    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
-    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
-    APPS = ["com.android.contacts/.activities.PeopleActivity", "com.android.calendar/.AllInOneActivity",
-            "com.android.gallery3d/.app.GalleryActivity", "com.android.deskclock/.DeskClock",
-            "com.android.documentsui/.files.FilesActivity", "com.android.settings/.Settings"]
-    log(tag + "-start")
-
-    def alltext(r):
-        seen = []
-        for n, b, c in items(r):
-            t = (n.get("text") or "").strip()
-            if t and t not in seen:
-                seen.append(t)
-        return " | ".join(seen)
-
-    def nodes(r, label, limit=50):
-        out = []
-        for n, b, c in items(r):
-            t = (n.get("text") or "").strip()
-            d = (n.get("content-desc") or "").strip()
-            if t or d:
-                out.append((t[:45], d[:25], bool(c), b))
-        log(tag + "-" + label + "-NODES " + repr(out[:limit])[:2200])
-
-    def top():
-        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-140:]
-
-    def psq(pk):
-        return str(pk in shell("ps -A -o NAME"))
-
-    def item(n, name, ok, ev):
-        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:400]))
-
-    def prep():
-        shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
-        shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
-        shell("settings put secure accessibility_enabled 1")
-        time.sleep(6)
-        log(tag + "-svc " + shell("dumpsys accessibility | grep -c 'Service\\['").strip()[:6])
-
-    def cnt(pat):
-        out = shell("logcat -d -v time | grep -c '%s'" % pat).strip()
-        try:
-            return int(out.splitlines()[-1])
-        except Exception:
-            return 0
-
-    def home_clean():
-        shell("am start -W -n %s" % HOME)
-        time.sleep(3)
-        for k in range(3):
-            shell("input keyevent 4")
-            time.sleep(1)
-        shell("am start -W -n %s" % HOME)
-        time.sleep(3)
-
-    def open_settings(label):
-        shell("am start -W -n %s" % SETT)
-        time.sleep(7)
-        dismiss_any(tag + "-" + label + "-s")
-        r = dump(tag + "-" + label + "-sett")
-        return r
-
-    def tap_text(r, pat, label, wait=6):
-        m = find(r, pat)
-        log(tag + "-" + label + "-node " + (str(m) if m else "none"))
-        if m:
-            tap(m[0][0], m[0][1], tag + "-" + label + "-tap")
-            time.sleep(wait)
-        return m
-
-    def launch_apps():
-        for comp in APPS:
-            shell("am start -W -n %s" % comp)
-            time.sleep(3)
-
-    # install old then new
-    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:80])
-    shell("pm uninstall %s" % PKG)
-    time.sleep(3)
-    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-100:])
-    time.sleep(3)
-    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
-    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-100:])
-    time.sleep(3)
-    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
-    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -1" % PKG)[:160])
-    # direct proof that the repaired manifest exposes the tools activity
-    log(tag + "-act-start " + shell("am start -W -n %s/com.almaham.app.ToolsActivity" % PKG).replace("\n", " ; ")[:400])
-    time.sleep(7)
-    log(tag + "-act-top " + top())
-    ra0 = dump(tag + "-act-tools")
-    log(tag + "-act-TEXT " + alltext(ra0)[:900])
-    shot(tag + "-act-tools")
-    log(tag + "-act-resolve " + shell("cmd package resolve-activity --brief %s/com.almaham.app.ToolsActivity" % PKG).replace("\n", " ; ")[:300])
-    log(tag + "-act-declared " + shell("dumpsys package %s | grep -oE 'com.almaham.app.[A-Za-z]+' | sort -u" % PKG).replace("\n", " ; ")[:600])
-    item(0, "am start ToolsActivity", TOOLSHDR in alltext(ra0), "top=" + top()[:140] + " text=" + alltext(ra0)[:140])
-    shell("input keyevent 4")
-    time.sleep(3)
-    prep()
-    shell("logcat -c")
-
-    # 1) the settings screen and the new entry
-    tools = None
-    try:
-        home_clean()
-        rs = open_settings("i1")
-        t1 = alltext(rs)
-        log(tag + "-i1-TEXT " + t1[:1800])
-        nodes(rs, "i1", 45)
-        shot(tag + "-i1-settings")
-        log(tag + "-i1-entry " + str(TOOLSENTRY in t1) + " sub " + str(TOOLSENTRY_SUB in t1))
-        e = find(rs, TOOLSENTRY)
-        log(tag + "-i1-entry-node " + (str(e) if e else "none"))
-        rows = [((n.get("text") or "")[:30], b) for n, b, c in items(rs) if (n.get("text") or "").strip()]
-        log(tag + "-i1-rows " + repr(rows[:10])[:900])
-        ok1 = bool(e)
-        if e:
-            tries = []
-            sub = find(rs, TOOLSENTRY_SUB)
-            if sub:
-                tries.append(("sub", sub[0][0], sub[0][1]))
-            tries.append(("title", e[0][0], e[0][1]))
-            tries.append(("title_again", e[0][0], e[0][1]))
-            for nm, tx, ty in tries:
-                tap(tx, ty, tag + "-i1-entry-tap-" + nm)
-                time.sleep(8)
-                dismiss_any(tag + "-i1-d-" + nm)
-                rt = dump(tag + "-i1-try-" + nm)
-                log(tag + "-i1-try-" + nm + "-TEXT " + alltext(rt)[:600])
-                log(tag + "-i1-try-" + nm + "-top " + top())
-                if u"Home screen settings" not in alltext(rt):
-                    log(tag + "-i1-NAVIGATED via " + nm)
-                    break
-            if u"Home screen settings" in alltext(dump(tag + "-i1-chk")):
-                log(tag + "-i1-longpress " + str(shell("input swipe 360 144 360 144 1200").strip()[:60]))
-                time.sleep(6)
-                rlp = dump(tag + "-i1-lp")
-                log(tag + "-i1-lp-TEXT " + alltext(rlp)[:600])
-                shot(tag + "-i1-lp")
-                if u"Home screen settings" not in alltext(rlp):
-                    log(tag + "-i1-NAVIGATED via longpress")
-            tools = dump(tag + "-i1-tools")
-            tt = alltext(tools)
-            log(tag + "-i1-tools-TEXT " + tt[:2000])
-            nodes(tools, "i1tools", 50)
-            shot(tag + "-i1-tools")
-            ok1 = ok1 and (TOOLSHDR in tt or BGROW in tt)
-        log(tag + "-i1-settingsrow " + shell("logcat -d -v time | grep -i 'settingsrow' | tail -14").replace("\n", " ;; ")[:1800])
-        item(1, "tasks tools entry", ok1, "entry=" + str(e) + " | tools text=" + alltext(tools)[:150] if tools is not None else "entry=" + str(e))
-    except Exception as e:
-        log(tag + "-i1-EXC " + repr(e)[:200])
-
-    # 2) the tools rows and the force stop screen
-    try:
-        if tools is not None:
-            tt = alltext(tools)
-            log(tag + "-i2-bgrow " + str(BGROW in tt) + " netrow " + str(NETROW in tt) + " bgapps " + str(BGAPPS in tt))
-            m2 = tap_text(tools, BGROW, "i2-bgrow", 8)
-            r2 = dump(tag + "-i2")
-            log(tag + "-i2-TEXT " + alltext(r2)[:900])
-            shot(tag + "-i2")
-            log(tag + "-i2-top " + top())
-            item(2, "tools rows", BGROW in tt and NETROW in tt, "bgrow=%s netrow=%s bgapps=%s after_tap=" % (BGROW in tt, NETROW in tt, BGAPPS in tt) + alltext(r2)[:120])
-            shotrow = find(tools, u"\u0644\u0642\u0637\u0629 \u0634\u0627\u0634\u0629")
-            log(tag + "-i2-shotrow " + (str(shotrow) if shotrow else "none"))
-            if shotrow:
-                b4 = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
-                tap(shotrow[0][0], shotrow[0][1], tag + "-i2-shotrow-tap")
-                time.sleep(8)
-                a4 = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
-                log(tag + "-i2-shotrow-files %s -> %s" % (b4, a4))
-                log(tag + "-i2-shotrow-ls " + shell("ls -l /sdcard/Pictures/Screenshots 2>&1 | tail -4").replace("\n", " ; ")[:300])
-                log(tag + "-i2-shotrow-LOG " + shell("logcat -d -v time | grep -iE 'shot: attempt|shot: saved|shot: fail' | tail -6").replace("\n", " ;; ")[:600])
-                shot(tag + "-i2-shotrow")
-                item(6, "tools screenshot row", b4 != a4, "files %s->%s" % (b4, a4))
-                shell("input keyevent 4")
-                time.sleep(3)
-                tools = dump(tag + "-i2-shotrow-back")
-            log(tag + "-i2-report-rows report=" + str(u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629" in tt) + " copy=" + str(u"\u0646\u0633\u062e \u0627\u0644\u062a\u0642\u0631\u064a\u0631" in tt) + " resume=" + str(RESUMEROW in tt))
-            rep = find(tools, u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629")
-            log(tag + "-i2-report-node " + (str(rep) if rep else "none"))
-            if rep:
-                tap(rep[0][0], rep[0][1], tag + "-i2-report-tap")
-                time.sleep(8)
-                log(tag + "-i2-report-top " + top())
-                rrep = dump(tag + "-i2-report")
-                log(tag + "-i2-report-TEXT " + alltext(rrep)[:800])
-                shot(tag + "-i2-report")
-                log(tag + "-i2-report-ls " + shell("ls -l /sdcard/Download/LauncherReport-* 2>&1 | tail -3").replace("\n", " ; ")[:300])
-                log(tag + "-i2-report-head " + shell("head -50 /sdcard/Download/LauncherReport-*.txt 2>&1").replace("\n", " ;; ")[:2500])
-                shell("input keyevent 4")
-                time.sleep(3)
-                tools = dump(tag + "-i2-report-back")
-            shell("input keyevent 4")
-            time.sleep(3)
-            tools = dump(tag + "-i2-back")
-            log(tag + "-i2-back-TEXT " + alltext(tools)[:800])
-        else:
-            item(2, "tools rows", False, "tools screen not reached")
-    except Exception as e:
-        log(tag + "-i2-EXC " + repr(e)[:200])
-
-    # 3) the net counter switch, then the status bar
-    try:
-        if tools is not None:
-            shell("cmd statusbar collapse")
-            time.sleep(1)
-            m3 = tap_text(tools, NETROW, "i3-net", 5)
-            r3 = dump(tag + "-i3")
-            log(tag + "-i3-TEXT " + alltext(r3)[:800])
-            nodes(r3, "i3", 30)
-            shot(tag + "-i3")
-            shell("input keyevent 4")
-            time.sleep(3)
-            shell("cmd statusbar collapse")
-            time.sleep(2)
-            r3b = dump(tag + "-i3-bar")
-            t3b = alltext(r3b)
-            log(tag + "-i3-bar-TEXT " + t3b[:700])
-            shot(tag + "-i3-bar")
-            sp = _re.findall(r"(\d+[.,]?\d*)\s*(KB/s|kB/s|B/s|MB/s)", t3b)
-            log(tag + "-i3-speed " + repr(sp[:6]))
-            item(3, "net counter", bool(sp), "switch=" + str(m3) + " speed=" + repr(sp[:3]) + " bar=" + t3b[:120])
-        else:
-            item(3, "net counter", False, "tools screen not reached")
-    except Exception as e:
-        log(tag + "-i3-EXC " + repr(e)[:200])
-
-    # 4) the resume row in the tools screen
-    try:
-        prep()
-        launch_apps()
-        home_clean()
-        rs4 = open_settings("i4")
-        tap_text(rs4, TOOLSENTRY, "i4-entry", 8)
-        r4 = dump(tag + "-i4-tools")
-        log(tag + "-i4-tools-TEXT " + alltext(r4)[:1200])
-        f4 = None
-        for k in range(8):
-            rr = dump(tag + "-i4-s%d" % k)
-            f4 = find(rr, FSROW)
-            if f4:
-                break
-            shell("input swipe 360 1000 360 480 300")
-            time.sleep(2)
-        log(tag + "-i4-fs " + (str(f4) if f4 else "none"))
-        if f4:
-            tap(f4[0][0], f4[0][1], tag + "-i4-fs-tap")
-            time.sleep(4)
-            rf4 = dump(tag + "-i4-dlg")
-            c4 = None
-            for n, b, cc in items(rf4):
-                t = (n.get("text") or "").strip()
-                if cc and t in CONFIRM:
-                    c4 = (cc, t)
-                    break
-            log(tag + "-i4-confirm " + (str(c4) if c4 else "none"))
-            if c4:
-                shell("logcat -c")
-                t4 = time.time()
-                tap(c4[0][0], c4[0][1], tag + "-i4-confirm-tap")
-                while time.time() - t4 < 180:
-                    time.sleep(2)
-                    if cnt("uistop: open") >= 4 and cnt("uistop: confirmed") >= 2:
-                        break
-                    if cnt("summary saved") >= 1:
-                        break
-                log(tag + "-i4-cut open=%d conf=%d checkpoint=%d" % (cnt("uistop: open"), cnt("uistop: confirmed"), cnt("checkpoint kept")))
-                shell("am force-stop %s" % PKG)
-                time.sleep(3)
-                prep()
-                home_clean()
-                rs4b = open_settings("i4b")
-                r4b = dump(tag + "-i4b-sett")
-                log(tag + "-i4b-TEXT " + alltext(r4b)[:1000])
-                tap_text(r4b, TOOLSENTRY, "i4b-entry", 8)
-                r4c = dump(tag + "-i4b-tools")
-                log(tag + "-i4b-tools-TEXT " + alltext(r4c)[:1500])
-                nodes(r4c, "i4b", 45)
-                shot(tag + "-i4b-tools")
-                m4 = find(r4c, RESUMEROW)
-                log(tag + "-i4b-resume-node " + (str(m4) if m4 else "none"))
-                if m4:
-                    tap(m4[0][0], m4[0][1], tag + "-i4b-resume-tap")
-                    time.sleep(10)
-                    log(tag + "-i4b-after-TEXT " + alltext(dump(tag + "-i4b-after"))[:1000])
-                    shot(tag + "-i4b-after")
-                log(tag + "-i4b-log " + shell("logcat -d -v time | grep -E 'checkpoint|resume|uistop: open' | tail -8").replace("\n", " ;; ")[:900])
-                log(tag + "-i4-appinfo-ids " + shell("logcat -d -v time | grep -iE 'appinfo ids|matched by id' | tail -8").replace("\n", " ;; ")[:1200])
-                item(4, "resume row", bool(m4), "node=" + str(m4) + " checkpoint_log=%d" % cnt("checkpoint kept"))
-    except Exception as e:
-        log(tag + "-i4-EXC " + repr(e)[:200])
-
-    # recents screen: lock, clear all, swipe
-    try:
-        launch_apps()
-        home_clean()
-        log(tag + "-rec-am " + shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG).replace("\n", " ; ")[:200])
-        time.sleep(7)
-        rr = dump(tag + "-rec")
-        log(tag + "-rec-TEXT " + alltext(rr)[:1500])
-        nodes(rr, "rec", 45)
-        shot(tag + "-rec")
-        log(tag + "-rec-shizuku " + str(SHZW in alltext(rr)))
-        log(tag + "-rec-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
-        shell("logcat -c")
-        m5 = tap_text(rr, LOCKW, "rec-lock", 9)
-        log(tag + "-rec-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar"))
-        log(tag + "-rec-lock-LOG " + shell("logcat -d -v time | grep -iE 'recents kill|fallback|uistop' | tail -8").replace("\n", " ;; ")[:800])
-        shot(tag + "-rec-lock")
-        item(15, "lock from recents", bool(m5), "log=" + shell("logcat -d -v time | grep -iE 'recents kill|fallback' | tail -2").replace("\n", " ;; ")[:200])
-        launch_apps()
-        shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG)
-        time.sleep(7)
-        rrx = dump(tag + "-recx")
-        log(tag + "-recx-TEXT " + alltext(rrx)[:1200])
-        nodes(rrx, "recx", 45)
-        shot(tag + "-recx")
-        mx = find(rrx, u"\u00d7") or find(rrx, "close") or find(rrx, "remove")
-        log(tag + "-recx-x-node " + (str(mx) if mx else "none"))
-        if mx:
-            log(tag + "-recx-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
-            shell("logcat -c")
-            tap(mx[0][0], mx[0][1], tag + "-recx-x-tap")
-            time.sleep(9)
-            log(tag + "-recx-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
-            log(tag + "-recx-LOG " + shell("logcat -d -v time | grep -iE 'recents kill|fallback|uistop' | tail -8").replace("\n", " ;; ")[:800])
-            shot(tag + "-recx-after")
-            item(15, "red cross kill", True, "log=" + shell("logcat -d -v time | grep -iE 'recents kill|fallback' | tail -2").replace("\n", " ;; ")[:200])
-        else:
-            item(15, "red cross kill", False, "no x node; recents text=" + alltext(rrx)[:150])
-        launch_apps()
-        shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG)
-        time.sleep(7)
-        rr2 = dump(tag + "-rec2")
-        log(tag + "-rec2-TEXT " + alltext(rr2)[:1200])
-        m6 = tap_text(rr2, CLEARALL, "rec-clear", 10)
-        log(tag + "-rec-clear-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
-        log(tag + "-rec-clear-LOG " + shell("logcat -d -v time | grep -iE 'clear all|recents|uistop' | tail -8").replace("\n", " ;; ")[:800])
-        shot(tag + "-rec-clear")
-        item(16, "clear all", bool(m6), "after=" + psq("com.android.contacts"))
-        launch_apps()
-        shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG)
-        time.sleep(7)
-        rr3 = dump(tag + "-rec3")
-        nodes(rr3, "rec3", 45)
-        card = None
-        for n, b, c in items(rr3):
-            t = (n.get("text") or "").strip()
-            d = (n.get("content-desc") or "").strip()
-            if c and (t or d) and LOCKW not in t and CLEARALL not in t:
-                card = (b, t or d)
-                break
-        log(tag + "-rec-card " + (repr(card) if card else "none"))
-        if card:
-            nums = [int(x) for x in _re.findall(r"-?\d+", card[0])]
-            cx = (nums[0] + nums[2]) // 2
-            cy = (nums[1] + nums[3]) // 2
-            log(tag + "-rec-swipe-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar"))
-            shell("input swipe %d %d %d %d 400" % (cx, cy, cx, cy + 700))
-            time.sleep(3)
-            shot(tag + "-rec-swipe-mid")
-            time.sleep(8)
-            log(tag + "-rec-swipe-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar"))
-            log(tag + "-rec-swipe-LOG " + shell("logcat -d -v time | grep -iE 'swipe|dismiss|recents|uistop' | tail -8").replace("\n", " ;; ")[:800])
-            shot(tag + "-rec-swipe")
-            item(17, "swipe away", True, "card=" + str(card)[:80])
-        else:
-            item(17, "swipe away", False, "no card node")
-    except Exception as e:
-        log(tag + "-rec-EXC " + repr(e)[:200])
-
-    # screenshot button with the service on
-    try:
-        home_clean()
-        shell("cmd statusbar expand-notifications")
-        time.sleep(3)
-        rsh = dump(tag + "-shot-shade")
-        before = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
-        m7 = tap_text(rsh, SHOTBTN, "shot-btn", 9)
-        after = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
-        log(tag + "-shot-files %s -> %s" % (before, after))
-        shot(tag + "-shot-after")
-        shell("cmd statusbar collapse")
-        item(6, "screenshot button", before != after, "files %s->%s node=%s" % (before, after, bool(m7)))
-    except Exception as e:
-        log(tag + "-shot-EXC " + repr(e)[:200])
-
-    # the newly declared screens: recordings, pdf viewer, save/sd-folder, printer
-    try:
-        home_clean()
-        shell("am start -W -n %s/com.almaham.app.RecordingsActivity" % PKG)
-        time.sleep(8)
-        t_rec = top()
-        log(tag + "-n1-top " + t_rec)
-        rn1 = dump(tag + "-n1")
-        log(tag + "-n1-TEXT " + alltext(rn1)[:800])
-        shot(tag + "-n1-recordings")
-        ok18 = "RecordingsActivity" in t_rec
-        for comp in ["com.almaham.app.SaveActivity", "com.almaham.app.SdFolderActivity", "app.madar.pdf.PrinterActivity"]:
-            nm = comp.split(".")[-1]
-            log(tag + "-n2-" + nm + " " + shell("am start -W -n %s/%s" % (PKG, comp)).replace("\n", " ; ")[:220])
-            time.sleep(4)
-            log(tag + "-n2-" + nm + "-top " + top())
-            shell("input keyevent 4")
-            time.sleep(2)
-        rs7 = open_settings("n3")
-        log(tag + "-n3-TEXT " + alltext(rs7)[:700])
-        pdf = find(rs7, u"\u0639\u0627\u0631\u0636 PDF")
-        log(tag + "-n3-pdf-node " + (str(pdf) if pdf else "none"))
-        if pdf:
-            tap(pdf[0][0], pdf[0][1], tag + "-n3-pdf-tap")
-            time.sleep(9)
-            t_pdf = top()
-            log(tag + "-n3-pdf-top " + t_pdf)
-            rn4 = dump(tag + "-n4")
-            log(tag + "-n4-TEXT " + alltext(rn4)[:700])
-            shot(tag + "-n4-pdf")
-            ok18 = ok18 and ("PdfViewerActivity" in t_pdf or "SettingsLauncherActivity" not in t_pdf)
-        item(18, "new screens", ok18, "recordings top=" + t_rec[:110])
-    except Exception as e:
-        log(tag + "-n-EXC " + repr(e)[:200])
 
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
@@ -14555,6 +14356,7 @@ if ROUND:
     V48B_ONLY = ROUND == "v48b"
     V1032B_ONLY = ROUND == "v1032b"
     V1033_ONLY = ROUND == "v1033"
+    V1034_ONLY = ROUND == "v1034"
     V48C_ONLY = ROUND == "v48c"
     V48D_ONLY = ROUND == "v48d"
     V49_ONLY = ROUND == "v49"
@@ -14570,7 +14372,6 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V57M_ONLY = ROUND == "v57m"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -14675,22 +14476,6 @@ if V49R_ONLY:
         raise
     except Exception as e:
         log("V49R-EXC " + repr(e)[:400])
-    save("ala-logcat-full.txt", shell("logcat -d -v time"))
-    log("########## DONE ##########")
-    raise SystemExit(0)
-if V57M_ONLY:
-    PASS_LIMIT = 300
-    PASS_GREP = "uistop|settingsrow|shot:|am start"
-    SHOTS_AT = []
-    NOTIF_SHOTS = []
-    NOTIF_DUMP = False
-    POST_PASS = False
-    try:
-        v57m_phase("N")
-    except SystemExit:
-        raise
-    except Exception as e:
-        log("V57M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
@@ -14919,6 +14704,16 @@ if V48C_ONLY:
         raise
     except Exception as e:
         log("V48C-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1034_ONLY:
+    try:
+        v1034_phase("G")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1034-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
