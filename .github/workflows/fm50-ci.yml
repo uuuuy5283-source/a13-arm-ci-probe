@@ -155,6 +155,16 @@ jobs:
           adb devices
           echo "boot-step done"
           exit 0
+      - name: focused probe
+        run: |
+          set +e
+          mkdir -p out
+          ALA_APK=/tmp/apk/ala.apk python3 ala_probe.py 2>&1 | tee out/probe56.txt
+          cp /tmp/p0.png out/p0.png 2>/dev/null
+          cp /tmp/p1.png out/p1.png 2>/dev/null
+          cp /tmp/p2.png out/p2.png 2>/dev/null
+          ls -l out/probe56.txt out/p0.png out/p1.png out/p2.png
+          exit 0
       - name: run ala tests
         env:
           CUE_KEY: ${{ secrets.CUE_KEY }}
