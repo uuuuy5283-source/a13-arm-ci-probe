@@ -49,7 +49,7 @@ jobs:
           lsmod | grep -E 'binder|ashmem'
           ls -l /dev/binder* 2>&1 | head -10
       - name: boot matrix
-        timeout-minutes: 18
+        timeout-minutes: 20
         run: |
           set +e
           mkdir -p out
@@ -65,48 +65,58 @@ jobs:
           for i in $ids; do sudo docker rmi -f "$i" 2>&1 | tail -2; done
           sudo docker system prune -af 2>&1 | tail -2
           ok=0
-          chosen=""
-          for img in redroid/redroid:13.0.0-240527 redroid/redroid:14.0.0-latest redroid/redroid:12.0.0-latest; do
-            echo "===== $img"
-            timeout 300 sudo docker pull "$img"; echo "pull_rc=$?"
+          combos="redroid/redroid:13.0.0_64only|guest redroid/redroid:13.0.0-240527|guest redroid/redroid:13.0.0-240527|plain redroid/redroid:12.0.0_64only|guest redroid/redroid:14.0.0_64only|guest redroid/redroid:11.0.0-latest|guest"
+          for combo in $combos; do
+            img="${combo%%|*}"
+            mode="${combo##*|}"
+            echo "===== $img mode=$mode"
+            timeout 240 sudo docker pull "$img"; echo "pull_rc=$?"
             sudo docker rm -f redroid >/dev/null 2>&1
             sudo rm -rf /home/runner/redroid-data
             mkdir -p /home/runner/redroid-data
-            sleep 5
-            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 2048m --memory-swap 2048m "$img" androidboot.redroid_gpu_mode=guest
+            sleep 4
+            if [ "$mode" = "guest" ]; then
+              extra="androidboot.redroid_gpu_mode=guest"
+            else
+              extra="androidboot.redroid_width=720"
+            fi
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 3072m --memory-swap 4096m --security-opt seccomp=unconfined "$img" $extra
             echo "run_rc=$?"
-            sleep 20
+            sleep 15
             st=$(sudo docker ps -a --filter name=redroid --format '{{.Status}}')
             echo "status: $st"
             sudo docker inspect redroid --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' 2>&1
             case "$st" in
               Exited*|Created*)
                 echo "container did not stay up on $img"
-                sudo docker logs redroid 2>&1 | tail -40
-                sudo dmesg 2>&1 | tail -10
+                sudo docker logs redroid 2>&1 | tail -30
+                sudo dmesg 2>&1 | tail -8
                 continue ;;
             esac
             adb kill-server >/dev/null 2>&1
             adb start-server >/dev/null 2>&1
-            for k in $(seq 1 18); do
+            for k in $(seq 1 12); do
               adb connect localhost:5555 >/dev/null 2>&1
               st2=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
               echo "  $img try$k boot='$st2'"
               if [ "$st2" = "1" ]; then ok=1; break; fi
-              sleep 10
+              sleep 7
             done
-            if [ "$ok" = "1" ]; then chosen="$img"; break; fi
+            if [ "$ok" = "1" ]; then
+              chosen="$img"
+              echo "$chosen" > /tmp/chosen
+              echo "$chosen" > out/boot_choice.txt
+              echo "BOOT-OK $chosen"
+              break
+            fi
             echo "no boot on $img"
-            sudo docker logs redroid 2>&1 | tail -30
+            sudo docker logs redroid 2>&1 | tail -25
           done
           if [ "$ok" != "1" ]; then
             echo "BOOT-FAILED: no redroid image booted"
             sudo docker images
             exit 1
           fi
-          echo "$chosen" > /tmp/chosen
-          echo "$chosen" > out/boot_choice.txt
-          echo "BOOT-OK $chosen"
       - name: start redroid
         run: |
           set +e
