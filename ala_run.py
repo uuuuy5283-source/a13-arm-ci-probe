@@ -4191,18 +4191,6 @@ def v36b_phase(tag="M"):
         log(tag + "-DIFF-" + label + " " + " ".join(gone)[:600])
         log(tag + "-DIFF-COUNT-" + label + " %d" % len(gone))
         log(tag + "-" + label + "-alive " + alive())
-        if POST_PASS:
-            time.sleep(8)
-            log(tag + "-" + label + "-PKGS all=" + shell("pm list packages | wc -l").strip() + " third=" + shell("pm list packages -3 | wc -l").strip())
-            log(tag + "-" + label + "-launcher-alive " + str(PKG in shell("ps -A -o NAME")))
-            try:
-                home_clean()
-                open_tasks("post-" + label)
-                rr2, f2 = scroll_find(FSROW, "post-" + label)
-                log(tag + "-" + label + "-POST-TEXT " + alltext(rr2)[:700])
-                shot(tag + "-" + label + "-post")
-            except Exception as e:
-                log(tag + "-" + label + "-POST-EXC " + repr(e)[:200])
 
     # A) install the previous build, then the new one over it, then grant the overlay permission
     if UPDATE_FIRST:
@@ -10369,7 +10357,6 @@ UPDATE_FIRST = False
 PASS_LIMIT = 200
 PASS_GREP = "uistop|force stop via system"
 SHOTS_AT = [3, 6, 12, 20, 30, 40, 50]
-POST_PASS = False
 try:
     ROUND = open("round").read().strip()
 except Exception:
@@ -10469,7 +10456,6 @@ if ROUND:
     V1029_ONLY = ROUND == "v1029"
     V45_ONLY = ROUND == "v45"
     V1030_ONLY = ROUND == "v1030"
-    V46_ONLY = ROUND == "v46"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10493,21 +10479,6 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
-    log("########## DONE ##########")
-    raise SystemExit(0)
-if V46_ONLY:
-    UPDATE_FIRST = True
-    PASS_LIMIT = 420
-    PASS_GREP = "uistop|force stop|autostop"
-    SHOTS_AT = [10, 20, 40, 60, 90, 120, 180, 240, 300]
-    POST_PASS = True
-    try:
-        v36b_phase("W")
-    except SystemExit:
-        raise
-    except Exception as e:
-        log("V46-EXC " + repr(e)[:400])
-    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V1030_ONLY:
