@@ -3614,6 +3614,229 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v36_phase(tag="N"):
+    """v36: the UiStop with the 1x1 overlay window, the overlay permission row if the build shows one, and the usual checks."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    AUTOROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    SHZROW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    OVROW = u"\u0641\u0648\u0642 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    APPS = ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+            "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity",
+            "com.android.deskclock/.DeskClock", "com.android.documentsui/.files.FilesActivity"]
+    log(tag + "-start")
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+
+    def times():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def alive():
+        return shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery|deskclock|documentsui' | sort -u | tr '\n' ' '").strip()[:300]
+
+    def top():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-120:]
+
+    def home_clean():
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+
+    def open_tasks(t):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        return dump(tag + "-" + t)
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def status():
+        r, m = scroll_find(AUTOROW, "st")
+        t = alltext(r)
+        i = t.find(u"\u0634\u063a\u0627\u0644")
+        j = t.find(u"\u0648\u0627\u0642\u0641")
+        k = i if i >= 0 else j
+        seg = t[max(0, k - 40):k + 200] if k >= 0 else t[-260:]
+        log(tag + "-STATUS " + seg[:340])
+        return seg
+
+    # A) v35 then v36
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-120:])
+    time.sleep(2)
+    log(tag + "-old-ver " + times())
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-140:])
+    time.sleep(4)
+    log(tag + "-new-ver " + times())
+    log(tag + "-A-DONE")
+
+    # B) the rows, the overlay permission row, the auto switch
+    r1 = open_tasks("tasks1")
+    log(tag + "-rows-TEXT " + alltext(r1)[:1000])
+    log(tag + "-has-fs " + str(bool(find(r1, FSROW))))
+    log(tag + "-has-auto " + str(bool(find(r1, AUTOROW))))
+    log(tag + "-has-shz " + str(bool(find(r1, SHZROW))))
+    ov = find(r1, OVROW)
+    log(tag + "-has-overlay-row " + str(ov))
+    if not ov:
+        r1b, ov = scroll_find(OVROW, "ovrow", tries=5)
+        log(tag + "-has-overlay-row-scroll " + str(ov))
+    if ov:
+        tap(ov[0][0], ov[0][1], tag + "-ovrow-tap")
+        time.sleep(6)
+        ro = dump(tag + "-ovsettings")
+        log(tag + "-ovsettings-TEXT " + alltext(ro)[:600])
+        shot(tag + "-ovsettings")
+        sw = None
+        for n, b, c in items(ro):
+            if c and (n.get("class") or "").endswith("Switch") or (c and (n.get("checkable") == "true")):
+                sw = c
+                break
+        log(tag + "-ovswitch " + (str(sw) if sw else "none"))
+        if sw:
+            tap(sw[0], sw[1], tag + "-ovswitch-tap")
+            time.sleep(3)
+            log(tag + "-ovafter-TEXT " + alltext(dump(tag + "-ovafter"))[:400])
+        shell("input keyevent 4")
+        time.sleep(2)
+        shell("input keyevent 4")
+        time.sleep(2)
+    r2, au = scroll_find(AUTOROW, "auto")
+    if au:
+        tap(au[0][0], au[0][1], tag + "-auto-tap")
+        time.sleep(8)
+        log(tag + "-auto-on-TEXT " + alltext(dump(tag + "-auto-on"))[-460:])
+    status()
+    shell("logcat -c")
+    log(tag + "-reinstall " + run(["install", "-r", ALA]).strip()[-120:])
+    time.sleep(14)
+    lc = shell("logcat -d -v time | grep -iE 'autostop|boot receiver|MY_PACKAGE' | tail -14")
+    for l in lc.splitlines()[-12:]:
+        log(tag + "-BOOTLOG " + l[:200])
+    log(tag + "-BOOTLOG-LINES %d" % len(lc.splitlines()))
+    log(tag + "-B-DONE")
+
+    # C) the UiStop with the overlay window
+    shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(6)
+    log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+    shell("cmd statusbar expand-notifications")
+    time.sleep(5)
+    rs2 = dump(tag + "-shade2")
+    log(tag + "-shade2-TEXT " + alltext(rs2)[:700])
+    log(tag + "-before-FILES " + shell("ls /storage/emulated/0/Pictures/Screenshots 2>/dev/null | wc -l").strip()[:20])
+    sbtn = None
+    for n, b, cc in items(rs2):
+        t = (n.get("text") or "")
+        if cc and ("لقطة" in t or "Screenshot" in t):
+            sbtn = (cc, t)
+            break
+    log(tag + "-shotbtn " + (str(sbtn) if sbtn else "none"))
+    if sbtn:
+        tap(sbtn[0][0], sbtn[0][1], tag + "-shot-tap")
+    else:
+        tap(305, 772, tag + "-shot-tap-coord")
+    time.sleep(8)
+    log(tag + "-after-FILES " + shell("ls -l /storage/emulated/0/Pictures/Screenshots 2>/dev/null | tail -6").replace("\n", " ; ")[:400])
+    shot(tag + "-after-shot")
+    log(tag + "-top-after-shot " + top())
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    for comp in APPS:
+        shell("am start -W -n %s" % comp)
+        time.sleep(3)
+    home_clean()
+    open_tasks("t-ui")
+    rr, f = scroll_find(FSROW, "fs-ui")
+    if not f:
+        log(tag + "-ui-NOROW")
+    else:
+        tap(f[0][0], f[0][1], tag + "-ui-tap")
+        time.sleep(4)
+        rf = dump(tag + "-ui-dlg")
+        log(tag + "-ui-dlg-TEXT " + alltext(rf)[:900])
+        c = None
+        for n, b, cc in items(rf):
+            t = (n.get("text") or "").strip()
+            if cc and t in CONFIRM:
+                c = (cc, t)
+                break
+        log(tag + "-ui-confirm " + (str(c) if c else "none"))
+        if c:
+            shell("logcat -c")
+            b = psnap("ui-b")
+            t0 = time.time()
+            tap(c[0][0], c[0][1], tag + "-ui-confirm-tap")
+            lastn = 0
+            while time.time() - t0 < 200:
+                time.sleep(3)
+                lc = shell("logcat -d -v time | grep -E 'uistop|force stop via system' | tail -400")
+                lines = lc.splitlines()
+                for l in lines[lastn:]:
+                    log(tag + "-ui-ULOG %5.1f %s" % (time.time() - t0, l[:190]))
+                lastn = len(lines)
+                if "done, stopped" in lc:
+                    log(tag + "-ui-DONELINE at %.0fs" % (time.time() - t0))
+                    break
+            log(tag + "-ui-elapsed %.1f" % (time.time() - t0))
+            log(tag + "-ui-result-TEXT " + alltext(dump(tag + "-ui-result"))[:700])
+            shot(tag + "-ui-result")
+            a = psnap("ui-a")
+            gone = [x for x in b if x not in set(a)]
+            log(tag + "-DIFF-ui " + " ".join(gone)[:700])
+            log(tag + "-DIFF-COUNT-ui %d" % len(gone))
+            log(tag + "-ui-alive " + alive())
+            lc = shell("logcat -d -v time | grep -iE 'uistop|force stop via system|giving up' | tail -80")
+            for l in lc.splitlines():
+                log(tag + "-ui-FLOG " + l[:190])
+            log(tag + "-ui-FLOG-LINES %d" % len(lc.splitlines()))
+    crashlog(tag + "-end")
+    log(tag + "-C-DONE")
+    log(tag + "-done")
+
+
 def v35b_phase(tag="O"):
     """v35b: the notification action buttons (screenshot, recents), and the UiStop with the top activity sampled while it runs."""
     PKG = "com.oneuiport.launcher"
@@ -9611,6 +9834,7 @@ if ROUND:
     V34B_ONLY = ROUND == "v34b"
     V35_ONLY = ROUND == "v35"
     V35B_ONLY = ROUND == "v35b"
+    V36_ONLY = ROUND == "v36"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -9634,6 +9858,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V36_ONLY:
+    try:
+        v36_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V36-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V35B_ONLY:
