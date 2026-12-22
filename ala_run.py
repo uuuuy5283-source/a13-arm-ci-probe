@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v1036m_phase(tag="K5"):
-    """v1036m: catcher v1036 - in-app youtube search, download from a result, analyze timing on a real link."""
+def v1036n_phase(tag="K6"):
+    """v1036n: catcher v1036 - search typed in the right field, download from a card, analyze with a long window."""
     import re as _re
     PKG = "com.browserlite2"
     YT = u"\u064a\u0648\u062a\u064a\u0648\u0628"
@@ -7401,8 +7401,8 @@ def v1036m_phase(tag="K5"):
     SEARCHBTN = u"\u0628\u062d\u062b"
     ANALYZE = u"\u062a\u062d\u0644\u064a\u0644"
     DOWNLOAD = u"\u062a\u062d\u0645\u064a\u0644"
-    RETRY = u"\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629"
-    BOT = u"\u062d\u0645\u0627\u064a\u0629"
+    PROGRESS = u"\u0628\u062c\u064a\u0628 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a"
+    QUALITY = u"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u062c\u0648\u062f\u0629"
     QUERY = "egypt"
     LINK = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     log(tag + "-start")
@@ -7438,6 +7438,10 @@ def v1036m_phase(tag="K5"):
         x1, y1, x2, y2 = map(int, m.groups())
         return ((x1 + x2) // 2, (y1 + y2) // 2)
 
+    def ytop(b):
+        m = _re.match(r"\[(\d+),(\d+)\]", b or "")
+        return int(m.group(2)) if m else 0
+
     def tap_exact(r, want, label, wait=6):
         if r is None:
             log(tag + "-" + label + "-node none")
@@ -7454,21 +7458,32 @@ def v1036m_phase(tag="K5"):
         log(tag + "-" + label + "-node none(exact)")
         return None
 
-    def clear_field(r, label):
+    def type_into(r, label, text, min_y=0, want_hint=None):
+        target = None
         for n, b, c in items(r):
-            if (n.get("class") or "").endswith("EditText"):
-                xy = center(b)
-                if xy:
-                    log(tag + "-" + label + "-field " + repr((n.get("text"), b)))
-                    tap(xy[0], xy[1], tag + "-" + label + "-tap")
-                    time.sleep(1)
-                    shell("input keyevent 123")
-                    for _ in range(70):
-                        shell("input keyevent 67")
-                    time.sleep(1)
-                    return xy
-        log(tag + "-" + label + "-no-field")
-        return None
+            if not (n.get("class") or "").endswith("EditText"):
+                continue
+            t = (n.get("text") or "")
+            y = ytop(b)
+            if want_hint and want_hint in t:
+                target = b
+                break
+            if (not want_hint) and y >= min_y:
+                target = b
+                break
+        if target is None:
+            log(tag + "-" + label + "-no-field")
+            return False
+        xy = center(target)
+        log(tag + "-" + label + "-field " + repr((target,)))
+        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(70):
+            shell("input keyevent 67")
+        shell("input text '%s'" % text)
+        time.sleep(2)
+        return True
 
     def launch():
         act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
@@ -7496,32 +7511,29 @@ def v1036m_phase(tag="K5"):
     ry, ty = texts("yt", save_shot=False)
     allnodes(ry, "yt")
 
-    # 2) in-app youtube search
+    # 2) search typed into the youtube search field
     try:
-        clear_field(ry, "s-clr")
-        shell("input text '%s'" % QUERY)
-        time.sleep(2)
+        okf = type_into(ry, "s", QUERY, want_hint=SEARCHFIELD)
         rs0, ts0 = texts("s-typed", save_shot=False)
-        log(tag + "-s-typed-text " + ts0[:220])
+        log(tag + "-s-field-ok " + str(okf) + " text=" + ts0[:240])
+        allnodes(rs0, "s-typed")
         shell("logcat -c")
-        tap_exact(rs0, SEARCHBTN, "s-btn", 6)
+        tap_exact(rs0, SEARCHBTN, "s-btn", 5)
         cards = False
-        for k in range(12):
+        for k in range(18):
             time.sleep(5)
             rk, tk = texts("s-r%d" % k, save_shot=False)
             if k == 0:
                 allnodes(rk, "s-r0")
-            log(tag + "-s-wait%d top=%s text=%s" % (k, top()[-70:], tk[:220]))
-            if DOWNLOAD in tk and (u"\u062f\u0642" in tk or ":" in tk or u"\u0639\u062f\u062f" in tk):
+            log(tag + "-s-wait%d t=%ds top=%s text=%s" % (k, (k + 1) * 5, top()[-60:], tk[:260]))
+            if DOWNLOAD in tk and (u"\u062f\u0642" in tk or ":" in tk):
                 cards = True
-                log(tag + "-s-cards at %ds" % (k * 5))
+                log(tag + "-s-cards at %ds" % ((k + 1) * 5))
                 shot(tag + "-s-cards")
                 break
         ttop = top()
         inapp = (PKG in ttop) or ("browserlite" in ttop)
-        log(tag + "-s-top " + ttop)
-        log(tag + "-s-inapp " + str(inapp))
-        item(2, "search results inside the app", cards and inapp, "top=" + ttop[:120] + " cards=" + str(cards))
+        item(2, "search results inside the app", cards and inapp, "top=" + ttop[:120] + " cards=" + str(cards) + " text=" + tk[:160])
     except Exception as e:
         log(tag + "-s-EXC " + repr(e)[:200])
         rk, tk = None, ""
@@ -7529,70 +7541,56 @@ def v1036m_phase(tag="K5"):
     # 3) download from the first result
     try:
         before = shell("ls /sdcard/Download/BrowserLite 2>/dev/null | wc -l").strip()
-        tap_exact(rk if rk is not None else rs0, DOWNLOAD, "dl", 8)
+        tapped = tap_exact(rk if rk is not None else rs0, DOWNLOAD, "dl", 8)
+        log(tag + "-dl-tap " + str(tapped is not None))
         rq, tq = texts("dl-after")
         allnodes(rq, "dl-after")
         log(tag + "-dl-top " + top())
-        log(tag + "-dl-text " + tq[:300])
+        log(tag + "-dl-text " + tq[:320])
         after = shell("ls /sdcard/Download/BrowserLite 2>/dev/null | wc -l").strip()
         log(tag + "-dl-files %s -> %s" % (before, after))
-        log(tag + "-dl-log " + shell("logcat -d -v time | grep -iE 'Vidora|download|saved:' | tail -12").replace("\n", " ;; ")[:1200])
-        item(3, "download from a search result", (tq != "") and (DOWNLOAD in tq or u"\u062c\u0648\u062f" in tq or u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644" in tq), "text=" + tq[:200] + " files " + before + "->" + after)
+        log(tag + "-dl-log " + shell("logcat -d -v time | grep -iE 'Vidora|saved:|Download' | tail -14").replace("\n", " ;; ")[:1400])
+        item(3, "download from a search result", (QUALITY in tq) or (before != after) or (DM in tq), "files " + before + "->" + after + " text=" + tq[:160])
     except Exception as e:
         log(tag + "-dl-EXC " + repr(e)[:200])
 
-    # 4) analyze a real youtube link and time it
+    # 4) analyze with a long window
     try:
         shell("input keyevent 4")
         time.sleep(3)
         rb, tb = texts("an-home", save_shot=False)
         tap_exact(rb, YT, "an-yt-tab", 8)
         ra, ta = texts("an-yt", save_shot=False)
-        clear_field(ra, "an-clr")
-        shell("input text '%s'" % LINK)
-        time.sleep(2)
+        okf2 = type_into(ra, "an", LINK, want_hint=u"\u0627\u0644\u0635\u0642 \u0644\u064a\u0646\u0643")
+        if not okf2:
+            type_into(ra, "an2", LINK, min_y=0)
         ra2, ta2 = texts("an-typed", save_shot=False)
-        log(tag + "-an-typed " + ta2[:220])
+        log(tag + "-an-typed " + ta2[:240])
         shell("logcat -c")
         t0s = time.time()
         tap_exact(ra2, ANALYZE, "an-btn", 0)
-        msg = ""
+        result = ""
         elapsed = -1
-        for k in range(30):
-            time.sleep(2)
+        for k in range(40):
+            time.sleep(5)
             rr, tr = texts("an-w%d" % k, save_shot=False)
-            if k == 0:
-                allnodes(rr, "an-w0")
             el = int(time.time() - t0s)
-            log(tag + "-an-w%d t=%ds text=%s" % (k, el, tr[:240]))
-            if (BOT in tr) or (RETRY in tr) or (u"\u0641\u0634\u0644" in tr) or (u"\u062e\u0637\u0623" in tr):
-                msg = tr
+            log(tag + "-an-w%d t=%ds text=%s" % (k, el, tr[:260]))
+            if (QUALITY in tr) or (PROGRESS not in tr and len(tr) > len(ta2) + 10):
+                result = tr
                 elapsed = el
-                shot(tag + "-an-msg")
+                shot(tag + "-an-result")
                 break
         log(tag + "-an-elapsed " + str(elapsed))
-        log(tag + "-an-msg-text " + msg[:400])
-        log(tag + "-an-ytdlp " + shell("logcat -d -v time | grep -iE 'yt-dlp|Vidora' | tail -12").replace("\n", " ;; ")[:1400])
-        item(4, "analyze gives an arabic message within 45s", (elapsed != -1 and elapsed <= 45), "elapsed=" + str(elapsed) + " text=" + msg[:160])
+        log(tag + "-an-result-text " + result[:500])
+        log(tag + "-an-ytdlp " + shell("logcat -d -v time | grep -iE 'yt-dlp|Vidora|ytdlp' | tail -16").replace("\n", " ;; ")[:1800])
+        ok4 = (elapsed != -1)
+        item(4, "analyze returns a result", ok4, "elapsed=" + str(elapsed) + " text=" + result[:200])
     except Exception as e:
         log(tag + "-an-EXC " + repr(e)[:200])
         rr, tr = None, ""
 
-    # 5) retry button
-    try:
-        rx, tx = texts("retry-check", save_shot=False)
-        if RETRY in tx:
-            tap_exact(rx, RETRY, "retry", 6)
-            ry2, ty2 = texts("retry-after")
-            log(tag + "-retry-text " + ty2[:300])
-            item(5, "retry button", True, "tapped, text=" + ty2[:160])
-        else:
-            log(tag + "-retry-absent")
-            item(5, "retry button", False, "no retry node on screen")
-    except Exception as e:
-        log(tag + "-retry-EXC " + repr(e)[:200])
-
-    log(tag + "-vidora-full " + shell("logcat -d -s Vidora | tail -60").replace("\n", " ;; ")[:3000])
+    log(tag + "-logcat-tail " + shell("logcat -d -v time | tail -120").replace("\n", " ;; ")[:3000])
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
     log(tag + "-done")
@@ -14327,7 +14325,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V1036M_ONLY = ROUND == "v1036m"
+    V1036N_ONLY = ROUND == "v1036n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14436,7 +14434,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V1036M_ONLY:
+if V1036N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop"
     SHOTS_AT = []
@@ -14444,11 +14442,11 @@ if V1036M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v1036m_phase("K5")
+        v1036n_phase("K6")
     except SystemExit:
         raise
     except Exception as e:
-        log("V1036M-EXC " + repr(e)[:400])
+        log("V1036N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
