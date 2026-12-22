@@ -1,67 +1,80 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8079: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8170: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8533: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8624: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8886: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8977: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9179: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9270: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9193: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9284: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9298: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9389: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9574: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9665: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9800: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9891: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10022: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10113: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10304: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10395: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:11997: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12088: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12146: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12237: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13032: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13123: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13036: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13127: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13037: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13128: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v57r cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-R-start
-R-install Performing Streamed Install
+MODE round=v60m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+V-start
+V-decrypt-old 
+V-old-install Performing Streamed Install
 Success
-R-ver     versionCode=1000100109 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 17:53:45 ; 
-R-sett-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP R-compat-ok 582,747
-R-sett2-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-R-row none
-R-t0-top topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-t0-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-SHOT R-t0 bytes=65198
-R-t1-top topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-t1-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-SHOT R-t1 bytes=65198
-R-t2-top topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-t2-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-SHOT R-t2 bytes=65198
-R-t3-top topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-t3-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-SHOT R-t3 bytes=65198
-R-t4-top topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-t4-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-SHOT R-t4 bytes=65198
-R-t5-top topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-t5-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-SHOT R-t5 bytes=65198
-R-start-lines 12-22 17:54:13.186 D/AndroidRuntime( 2472): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 17:54:13.189 I/AndroidRuntime( 2472): Using default boot image ;; 12-22 17:54:13.189 I/AndroidRuntime( 2472): Leaving lock profiling enabled ;; 12-22 17:54:13.263 D/AndroidRuntime( 2472): Calling main entry com.android.commands.uiautomator.Launcher ;; 12-22 17:54:14.280 D/AndroidRuntime( 2472): Shutting down VM ;; 12-22 17:54:16.354 D/AndroidRuntime( 2505): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 17:54:16.357 I/AndroidRuntime( 2505): Using default boot image ;; 12-22 17:54:16.357 I/AndroidRuntime( 2505): Leaving lock profiling enabled ;; 12-22 17:54:16.429 D/AndroidRuntime( 2505): Calling main entry com.android.commands.uiautomator.Launcher ;; 12-22 17:54:17.446 D/AndroidRuntime( 2505): Shutting down VM ;; 12-22 17:54:19.510 D/AndroidRuntime( 2537): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 17:54:19.514 I/AndroidRuntime( 2537): Using default boot image ;; 12-22 17:54:19.514 I/AndroidRuntime( 2537): Leaving lock profiling enabled ;; 12-22 17:54:19.592 D/AndroidRuntime( 2537): Calling main entry com.android.commands.uiautomator.Launcher ;; 12-22 17:54:20.610 D/AndroidRuntime( 2537): Shutting down VM ;; 12-22 17:54:22.674 D/AndroidRuntime( 2576): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 17:54:22.678 I/AndroidRuntime( 2576): Using default boot image ;; 12-22 17:54:22.678 I/AndroidRuntime( 2576): Leaving lock profiling enabled ;; 12-22 17:54:22.754 D/AndroidRuntime( 2576): Calling main entry com.android.commands.uiautomator.Launcher ;; 12-22 17:54:23.773 D/AndroidRuntime( 2576): Shutting down VM ;; 12-22 17:54:25.824 D/AndroidRuntime( 2613): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 17:54:25.827 I/AndroidRuntime( 2613): Using default boot image ;; 12-22 17:54:25.827 I/AndroidRuntime( 2613): Leaving lock profiling enabled ;; 12-22 17:54:25.903 D/AndroidRuntime( 2613): Calling main entry com.android.commands.uiautomator.Launcher ;; 12-22 17:54:26.920 D/AndroidRuntime( 2613): Shutting down VM ;; 12-22 17:54:28.976 D/AndroidRuntime( 2651): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 17:54:28.979 I/AndroidRuntime( 2651): Using default boot image ;; 12-22 17:54:28.979 I/AndroidRuntime( 2651): Leaving lock profiling enabled ;; 12-22 17:54:29.056 D/AndroidRuntime( 2651): Calling main entry com.a
-R-acts     mLastPausedActivity: ActivityRecord{b2c85fc u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8} ;;     topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8} ;;       mLastPausedActivity: ActivityRecord{67031d9 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7} ;;   ResumedActivity: ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8} ;; 
-R-ITEM1 tools screen after tap => FAIL :: top=topResumedActivity=ActivityRecord{fdd01ea u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-R-end-CRASH NO
-R-done
+V-old-ver     versionCode=1000100111 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 18:01:41 ; 
+V-new-install Performing Streamed Install
+Success
+V-new-ver     versionCode=1000100112 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 18:01:41 ; 
+V-new-sig signatures=PackageSignatures{6a70242 version:3, signatures:[41882e26], 
+
+V-ITEM1 update to 1000100112 => PASS :: ver=versionCode=1000100112
+Failed to write while dumping service package: Broken pipe
+V-svc grep: 
+V-compat-ok (582, 747)
+TAP V-compat-tap 582,747
+V-sett-TEXT عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham | تسجيل صوتي يدوي — النسخة 1.5 | جاهز للتسجيل
+V-sett-NODES []
+V-row-node none
+V-tools-TEXT عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham | تسجيل صوتي يدوي — النسخة 1.5 | جاهز للتسجيل
+SHOT V-tools bytes=98997
+V-tools-top topResumedActivity=ActivityRecord{f4b3caa u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+V-tools-NODES []
+V-ITEM2 tools screen stays open => PASS :: top=topResumedActivity=ActivityRecord{f4b3caa u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8} net=True report=True copy=True shot=True bg=True tasks=True
+V-tools-lines 12-22 18:01:59.000 I/OneUI   ( 2346): settingsrow: attached above the page ;; 12-22 18:02:00.542 I/OneUI   ( 2346): settingsrow: startActivity pkg=com.oneuiport.launcher comp=ComponentInfo{com.oneuiport.launcher/com.almaham.app.ToolsActivity} t=147776 ;; 12-22 18:02:00.545 I/OneUI   ( 2346): settingsrow: opened com.almaham.app.ToolsActivity ;; 12-22 18:02:00.546 I/OneUI   ( 2346): settingsrow: selfclick -> true ;; 12-22 18:02:00.546 I/OneUI   ( 2346): uistop: settingsrow selfclick -> true ;; 12-22 18:02:00.569 I/OneUI   ( 2346): tools: notification permission ok, no settings jump ;; 
+V-rep-node none
+V-rep-top topResumedActivity=ActivityRecord{f4b3caa u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+V-rep-after-TEXT عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham | تسجيل صوتي يدوي — النسخة 1.5 | جاهز للتسجيل
+SHOT V-rep-after bytes=98997
+V-rep-ls ls: /sdcard/Download/LauncherReport-*: No such file or directory ; 
+V-rep-head head: /sdcard/Download/LauncherReport-*.txt: No such file or directory ;; 
+V-ITEM3 problem report => FAIL :: head=head: /sdcard/Download/LauncherReport-*.txt: No such file or directory ;; 
+V-sett2-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
+V-row2-node ('أدوات المهام', '[32,76][688,122]')
+TAP V-row2-tap 360,99
+V-tools2-top topResumedActivity=ActivityRecord{3d51414 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+V-shot-node none
+V-shot-files 0 -> 0
+V-shot-ls ls: /sdcard/Pictures/Screenshots: No such file or directory ; 
+V-shot-LOG 
+V-shot-newest none
+V-ITEM4 tools screenshot row => FAIL :: files 0->0 newest=
+V-end-CRASH NO
+V-LINKER32 0
+V-done
 ########## DONE ##########
