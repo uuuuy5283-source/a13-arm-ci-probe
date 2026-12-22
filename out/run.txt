@@ -1,261 +1,311 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3785: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3739: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4032: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3799: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4046: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3904: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4151: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4180: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4427: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4406: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4653: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4628: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4875: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4910: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5157: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6603: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6850: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6752: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6999: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7638: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7885: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7642: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7889: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7643: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7890: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v33 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-S-start
-S-decrypt-old 
-S-old-install Performing Streamed Install
+MODE round=v34 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+R-start
+R-decrypt-old 
+R-old-install Performing Streamed Install
 Success
-S-old-ver     versionCode=1000100084 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 03:01:50 ;       firstInstallTime=2026-12-22 03:01:50 ; 
-S-upd-install Performing Streamed Install
+R-old-ver     versionCode=1000100085 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 03:22:41 ;       firstInstallTime=2026-12-22 03:22:41 ; 
+R-upd-install Performing Streamed Install
 Success
-S-new-ver     versionCode=1000100085 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 03:01:54 ;       firstInstallTime=2026-12-22 03:01:50 ; 
-S-A-DONE
-S-a11y-off 0
-S-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP S-tasks1-s-d0-tap 582,747
-S-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP S-tasks1-taskrow 96,691
-S-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-has-fs False
-S-has-auto False
-S-has-shz False
-S-B-DONE
-S-t-plain-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP S-t-plain-taskrow 96,691
-S-t-plain-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-fs-plain-FOUND ((360, 941), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP S-plain-tap 360,941
-S-plain-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
+R-new-ver     versionCode=1000100086 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 03:22:44 ;       firstInstallTime=2026-12-22 03:22:41 ; 
+R-A-DONE
+R-a11y 3
+R-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP R-tasks1-s-d0-tap 582,747
+R-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP R-tasks1-taskrow 96,691
+R-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+R-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+R-has-fs False
+R-has-auto False
+R-has-shz False
+R-B-DONE
+R-launched-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+R-t-ui-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP R-t-ui-taskrow 96,691
+R-t-ui-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+R-fs-ui-FOUND ((360, 870), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP R-ui-tap 360,870
+R-ui-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+النظام هو اللي بيقرر ينفّذ.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-SHOT S-plain-dlg bytes=128898
-S-plain-confirm ((582, 823), 'أوقف')
-S-ps-plain-b 86
-TAP S-plain-confirm-tap 582,823
-SHOT S-plain-mid5 bytes=125972
-S-plain-mid5-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
-
-بعتّ الطلب لـ ٩ تطبيق. | تمام
-SHOT S-plain-mid15 bytes=126264
-S-plain-mid15-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
-
-بعتّ الطلب لـ ٩ تطبيق. | تمام
-S-plain-ULOG   21.2 12-22 03:03:54.403 I/OneUI   ( 2169): force stop via system: ok=9 fail=0 perm=true ui=true
-S-plain-elapsed 21.2
-S-plain-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
-
-بعتّ الطلب لـ ٩ تطبيق. | تمام
-SHOT S-plain-result bytes=126264
-S-ps-plain-a 86
-S-DIFF-plain 
-S-DIFF-COUNT-plain 0
-S-plain-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-S-plain-FLOG 12-22 03:03:54.403 I/OneUI   ( 2169): force stop via system: ok=9 fail=0 perm=true ui=true
-S-plain-FLOG 12-22 03:04:00.559 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-plain-FLOG 12-22 03:04:00.559 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-plain-FLOG 12-22 03:04:10.567 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-plain-FLOG 12-22 03:04:10.567 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-plain-FLOG 12-22 03:04:16.603 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-plain-FLOG 12-22 03:04:16.603 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-plain-FLOG-LINES 7
-S-C-DONE
-S-a11y-on 3
-S-t-ui-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP S-t-ui-taskrow 96,691
-S-t-ui-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-fs-ui-FOUND ((360, 863), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP S-ui-tap 360,863
-S-ui-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
-
-مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
-
-تحب أكمل؟ | إلغاء | أوقف
-SHOT S-ui-dlg bytes=134991
-S-ui-confirm ((582, 823), 'أوقف')
-S-ps-ui-b 86
-TAP S-ui-confirm-tap 582,823
-SHOT S-ui-mid6 bytes=60287
-S-ui-mid6-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
-SHOT S-ui-mid20 bytes=60417
-S-ui-mid20-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
-SHOT S-ui-mid60 bytes=60338
-S-ui-mid60-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
-S-ui-ULOG   66.2 12-22 03:05:49.538 I/OneUI   ( 2169): uistop: start with 9
-S-ui-ULOG   66.2 12-22 03:05:49.539 I/OneUI   ( 2169): force stop via system: ok=9 fail=0 perm=true ui=true
-S-ui-ULOG   66.2 12-22 03:05:49.852 I/OneUI   ( 2169): uistop: open com.android.documentsui (1/9)
-S-ui-ULOG   66.2 12-22 03:05:50.457 I/OneUI   ( 2169): uistop: pressed force stop on com.android.documentsui
-S-ui-ULOG   66.2 12-22 03:05:51.160 I/OneUI   ( 2169): uistop: confirmed com.android.documentsui (1)
-S-ui-ULOG   66.2 12-22 03:05:51.317 I/OneUI   ( 2169): uistop: pressed force stop on com.android.quicksearchbox
-S-ui-ULOG   66.2 12-22 03:05:51.662 I/OneUI   ( 2169): uistop: open com.android.quicksearchbox (2/9)
-S-ui-ULOG   66.2 12-22 03:05:51.983 I/OneUI   ( 2169): uistop: pressed force stop on com.android.quicksearchbox
-S-ui-ULOG   66.2 12-22 03:05:54.913 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.quicksearchbox
-S-ui-ULOG   66.2 12-22 03:05:55.416 I/OneUI   ( 2169): uistop: open com.android.contacts (3/9)
-S-ui-ULOG   66.2 12-22 03:05:55.552 I/OneUI   ( 2169): uistop: pressed force stop on com.android.contacts
-S-ui-ULOG   66.2 12-22 03:05:56.745 I/OneUI   ( 2169): uistop: service attached
-S-ui-ULOG   66.2 12-22 03:05:58.361 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.contacts
-S-ui-ULOG   66.2 12-22 03:05:58.864 I/OneUI   ( 2169): uistop: open com.android.camera2 (4/9)
-S-ui-ULOG   66.2 12-22 03:05:59.018 I/OneUI   ( 2169): uistop: pressed force stop on com.android.camera2
-S-ui-ULOG   66.2 12-22 03:06:01.866 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.camera2
-S-ui-ULOG   66.2 12-22 03:06:02.369 I/OneUI   ( 2169): uistop: open com.android.calendar (5/9)
-S-ui-ULOG   66.2 12-22 03:06:02.500 I/OneUI   ( 2169): uistop: pressed force stop on com.android.calendar
-S-ui-ULOG   66.2 12-22 03:06:05.329 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.calendar
-S-ui-ULOG   66.2 12-22 03:06:05.836 I/OneUI   ( 2169): uistop: open com.android.gallery3d (6/9)
-S-ui-ULOG   66.2 12-22 03:06:05.964 I/OneUI   ( 2169): uistop: pressed force stop on com.android.gallery3d
-S-ui-ULOG   66.2 12-22 03:06:08.810 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.gallery3d
-S-ui-ULOG   66.2 12-22 03:06:09.313 I/OneUI   ( 2169): uistop: open org.chromium.webview_shell (7/9)
-S-ui-ULOG   66.2 12-22 03:06:09.489 I/OneUI   ( 2169): uistop: pressed force stop on org.chromium.webview_shell
-S-ui-ULOG   66.2 12-22 03:06:10.743 I/OneUI   ( 2169): uistop: service attached
-S-ui-ULOG   66.2 12-22 03:06:12.291 W/OneUI   ( 2169): uistop: no confirm dialog for org.chromium.webview_shell
-S-ui-ULOG   66.2 12-22 03:06:12.795 I/OneUI   ( 2169): uistop: open com.android.deskclock (8/9)
-S-ui-ULOG   66.2 12-22 03:06:12.950 I/OneUI   ( 2169): uistop: pressed force stop on com.android.deskclock
-S-ui-ULOG   66.2 12-22 03:06:15.783 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.deskclock
-S-ui-ULOG   66.2 12-22 03:06:16.285 I/OneUI   ( 2169): uistop: open com.android.traceur (9/9)
-S-ui-ULOG   66.2 12-22 03:06:16.417 I/OneUI   ( 2169): uistop: pressed force stop on com.android.traceur
-S-ui-ULOG   66.2 12-22 03:06:19.264 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.traceur
-S-ui-ULOG   66.2 12-22 03:06:19.764 I/OneUI   ( 2169): uistop: done, stopped 1 of 9
-S-ui-ULOG   66.2 12-22 03:06:50.729 I/OneUI   ( 2169): uistop: service attached
-S-ui-DONELINE at 66s
-S-ui-elapsed 66.2
-S-ui-result-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
-SHOT S-ui-result bytes=60338
-S-ps-ui-a 85
-S-DIFF-ui com.android.documentsui
-S-DIFF-COUNT-ui 1
-S-ui-alive com.android.calendar com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
-S-ui-FLOG 12-22 03:05:55.423 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:05:55.444 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:05:55.552 I/OneUI   ( 2169): uistop: pressed force stop on com.android.contacts
-S-ui-FLOG 12-22 03:05:56.735 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:05:56.736 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:05:56.745 I/OneUI   ( 2169): uistop: service attached
-S-ui-FLOG 12-22 03:05:58.361 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.contacts
-S-ui-FLOG 12-22 03:05:58.864 I/OneUI   ( 2169): uistop: open com.android.camera2 (4/9)
-S-ui-FLOG 12-22 03:05:58.870 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
-S-ui-FLOG 12-22 03:05:58.870 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
-S-ui-FLOG 12-22 03:05:58.870 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:05:58.910 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:05:59.018 I/OneUI   ( 2169): uistop: pressed force stop on com.android.camera2
-S-ui-FLOG 12-22 03:06:01.866 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.camera2
-S-ui-FLOG 12-22 03:06:02.369 I/OneUI   ( 2169): uistop: open com.android.calendar (5/9)
-S-ui-FLOG 12-22 03:06:02.375 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
-S-ui-FLOG 12-22 03:06:02.375 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
-S-ui-FLOG 12-22 03:06:02.375 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:06:02.393 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:06:02.500 I/OneUI   ( 2169): uistop: pressed force stop on com.android.calendar
-S-ui-FLOG 12-22 03:06:05.329 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.calendar
-S-ui-FLOG 12-22 03:06:05.836 I/OneUI   ( 2169): uistop: open com.android.gallery3d (6/9)
-S-ui-FLOG 12-22 03:06:05.841 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
-S-ui-FLOG 12-22 03:06:05.841 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
-S-ui-FLOG 12-22 03:06:05.841 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:06:05.857 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:06:05.964 I/OneUI   ( 2169): uistop: pressed force stop on com.android.gallery3d
-S-ui-FLOG 12-22 03:06:08.810 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.gallery3d
-S-ui-FLOG 12-22 03:06:09.313 I/OneUI   ( 2169): uistop: open org.chromium.webview_shell (7/9)
-S-ui-FLOG 12-22 03:06:09.318 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
-S-ui-FLOG 12-22 03:06:09.318 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
-S-ui-FLOG 12-22 03:06:09.318 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:06:09.377 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:06:09.489 I/OneUI   ( 2169): uistop: pressed force stop on org.chromium.webview_shell
-S-ui-FLOG 12-22 03:06:10.733 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:06:10.734 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:06:10.743 I/OneUI   ( 2169): uistop: service attached
-S-ui-FLOG 12-22 03:06:12.291 W/OneUI   ( 2169): uistop: no confirm dialog for org.chromium.webview_shell
-S-ui-FLOG 12-22 03:06:12.795 I/OneUI   ( 2169): uistop: open com.android.deskclock (8/9)
-S-ui-FLOG 12-22 03:06:12.800 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
-S-ui-FLOG 12-22 03:06:12.800 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
-S-ui-FLOG 12-22 03:06:12.800 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:06:12.844 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:06:12.950 I/OneUI   ( 2169): uistop: pressed force stop on com.android.deskclock
-S-ui-FLOG 12-22 03:06:15.783 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.deskclock
-S-ui-FLOG 12-22 03:06:16.285 I/OneUI   ( 2169): uistop: open com.android.traceur (9/9)
-S-ui-FLOG 12-22 03:06:16.291 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
-S-ui-FLOG 12-22 03:06:16.291 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
-S-ui-FLOG 12-22 03:06:16.291 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
-S-ui-FLOG 12-22 03:06:16.310 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
-S-ui-FLOG 12-22 03:06:16.417 I/OneUI   ( 2169): uistop: pressed force stop on com.android.traceur
-S-ui-FLOG 12-22 03:06:19.264 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.traceur
-S-ui-FLOG 12-22 03:06:19.764 I/OneUI   ( 2169): uistop: done, stopped 1 of 9
-S-ui-FLOG 12-22 03:06:50.715 E/KernelCpuUidFreqTimeReader(  237): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
-S-ui-FLOG 12-22 03:06:50.718 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:06:50.719 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:06:50.729 I/OneUI   ( 2169): uistop: service attached
-S-ui-FLOG 12-22 03:06:56.778 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:06:56.778 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-S-ui-FLOG 12-22 03:06:56.788 I/OneUI   ( 2169): uistop: service attached
-S-ui-FLOG-LINES 60
-S-D-DONE
-S-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP S-tasks3-taskrow 96,691
-S-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-auto-FOUND ((360, 945), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-TAP S-auto-tap 360,945
-S-auto-on-TEXT  الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل. | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل)
-SHOT S-auto-on bytes=126081
-S-st-FOUND ((360, 945), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-S-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. ش
-S-reinstall Performing Streamed Install
+SHOT R-ui-dlg bytes=127283
+R-ui-confirm ((582, 823), 'أوقف')
+R-ps-ui-b 86
+TAP R-ui-confirm-tap 582,823
+SHOT R-ui-mid6 bytes=59985
+R-ui-mid6-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
+SHOT R-ui-mid20 bytes=60255
+R-ui-mid20-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
+SHOT R-ui-mid60 bytes=60255
+R-ui-mid60-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
+R-ui-ULOG   66.2 12-22 03:24:47.732 I/OneUI   ( 2195): uistop: start with 9
+R-ui-ULOG   66.2 12-22 03:24:47.733 I/OneUI   ( 2195): force stop via system: ok=9 fail=0 perm=true ui=true
+R-ui-ULOG   66.2 12-22 03:24:48.046 I/OneUI   ( 2195): uistop: open com.android.documentsui (1/9)
+R-ui-ULOG   66.2 12-22 03:24:48.661 I/OneUI   ( 2195): uistop: pressed force stop on com.android.documentsui after 0ms
+R-ui-ULOG   66.2 12-22 03:24:49.564 I/OneUI   ( 2195): uistop: confirmed com.android.documentsui (1)
+R-ui-ULOG   66.2 12-22 03:24:50.179 I/OneUI   ( 2195): uistop: open com.android.quicksearchbox (2/9)
+R-ui-ULOG   66.2 12-22 03:24:53.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.quicksearchbox
+R-ui-ULOG   66.2 12-22 03:24:54.224 I/OneUI   ( 2195): uistop: open com.android.quicksearchbox (2/9)
+R-ui-ULOG   66.2 12-22 03:24:55.365 I/OneUI   ( 2195): uistop: service attached
+R-ui-ULOG   66.2 12-22 03:25:01.725 W/OneUI   ( 2195): uistop: timeout on com.android.quicksearchbox
+R-ui-ULOG   66.2 12-22 03:25:02.229 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:05.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:06.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:08.911 I/OneUI   ( 2195): uistop: service attached
+R-ui-ULOG   66.2 12-22 03:25:09.567 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:10.171 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:13.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:14.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:17.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:18.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:21.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:22.225 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:25.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:26.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:29.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:30.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:33.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:34.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:37.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:38.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:41.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:42.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:45.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:46.226 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:48.911 I/OneUI   ( 2195): uistop: service attached
+R-ui-ULOG   66.2 12-22 03:25:49.569 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   66.2 12-22 03:25:50.173 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   66.2 12-22 03:25:53.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   70.2 12-22 03:25:54.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   70.2 12-22 03:25:57.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   74.3 12-22 03:25:58.221 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   74.3 12-22 03:26:01.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   78.3 12-22 03:26:02.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   78.3 12-22 03:26:05.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   82.4 12-22 03:26:06.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   82.4 12-22 03:26:09.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   86.4 12-22 03:26:10.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   86.4 12-22 03:26:13.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   90.4 12-22 03:26:14.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   90.4 12-22 03:26:17.618 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   94.5 12-22 03:26:18.221 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   94.5 12-22 03:26:21.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG   98.5 12-22 03:26:22.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG   98.5 12-22 03:26:25.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  102.5 12-22 03:26:26.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  102.5 12-22 03:26:29.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  106.6 12-22 03:26:30.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  106.6 12-22 03:26:33.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  110.6 12-22 03:26:34.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  110.6 12-22 03:26:37.623 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  114.7 12-22 03:26:38.225 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  114.7 12-22 03:26:41.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  114.7 12-22 03:26:42.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  118.7 12-22 03:26:45.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  118.7 12-22 03:26:46.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  122.8 12-22 03:26:49.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  122.8 12-22 03:26:50.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  126.8 12-22 03:26:53.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  126.8 12-22 03:26:54.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  130.9 12-22 03:26:57.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  130.9 12-22 03:26:58.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  134.9 12-22 03:27:01.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  134.9 12-22 03:27:02.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  139.0 12-22 03:27:05.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  139.0 12-22 03:27:06.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  143.0 12-22 03:27:09.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  143.0 12-22 03:27:10.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  147.0 12-22 03:27:13.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  147.0 12-22 03:27:14.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  151.1 12-22 03:27:17.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  151.1 12-22 03:27:18.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  155.1 12-22 03:27:21.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  155.1 12-22 03:27:22.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  159.2 12-22 03:27:25.622 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  159.2 12-22 03:27:26.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  163.2 12-22 03:27:29.616 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  163.2 12-22 03:27:30.219 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  167.3 12-22 03:27:33.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  167.3 12-22 03:27:34.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  171.3 12-22 03:27:37.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  171.3 12-22 03:27:38.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  175.4 12-22 03:27:41.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  175.4 12-22 03:27:42.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  179.4 12-22 03:27:45.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  179.4 12-22 03:27:46.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  183.5 12-22 03:27:49.618 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  183.5 12-22 03:27:50.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  187.5 12-22 03:27:53.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  187.5 12-22 03:27:54.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  191.6 12-22 03:27:57.617 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  191.6 12-22 03:27:58.220 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  195.6 12-22 03:28:01.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  195.6 12-22 03:28:02.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  199.7 12-22 03:28:05.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  199.7 12-22 03:28:06.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  203.7 12-22 03:28:09.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  203.7 12-22 03:28:10.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  207.8 12-22 03:28:13.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  207.8 12-22 03:28:14.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  211.9 12-22 03:28:17.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  211.9 12-22 03:28:18.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  215.9 12-22 03:28:21.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  215.9 12-22 03:28:22.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  220.0 12-22 03:28:25.618 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  220.0 12-22 03:28:26.221 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  224.0 12-22 03:28:29.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  224.0 12-22 03:28:30.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  228.1 12-22 03:28:33.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  228.1 12-22 03:28:34.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  232.1 12-22 03:28:37.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  232.1 12-22 03:28:38.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  236.2 12-22 03:28:41.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  236.2 12-22 03:28:42.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-ULOG  240.2 12-22 03:28:45.622 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-ULOG  240.2 12-22 03:28:46.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-elapsed 240.2
+R-ui-result-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 225 kB used in internal storage
+SHOT R-ui-result bytes=60323
+R-ps-ui-a 85
+R-DIFF-ui com.android.documentsui
+R-DIFF-COUNT-ui 1
+R-ui-alive com.android.calendar com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
+R-ui-FLOG 12-22 03:28:30.245 E/AppOps  (  235): 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:225)
+R-ui-FLOG 12-22 03:28:30.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:7636)
+R-ui-FLOG 12-22 03:28:30.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperation(AppOpsService.java:3427)
+R-ui-FLOG 12-22 03:28:30.245 E/AppOps  (  235): 	at com.android.internal.app.IAppOpsService$Stub.onTransact(IAppOpsService.java:479)
+R-ui-FLOG 12-22 03:28:30.245 E/AppOps  (  235): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+R-ui-FLOG 12-22 03:28:30.245 E/AppOps  (  235): 	at android.os.Binder.execTransact(Binder.java:1244)
+R-ui-FLOG 12-22 03:28:33.620 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-FLOG 12-22 03:28:34.223 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): Bad call made by uid 1000. Package "com.android.documentsui" does not belong to uid -1.
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): noteOperation
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4692)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3455)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3443)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.lambda$noteOperation$4(AppOpsService.java:7638)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$oOwUoG55BBmJ6yiwhp3OAq3tQ30(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda3.apply(Unknown Source:32)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:225)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:7636)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperation(AppOpsService.java:3427)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at com.android.internal.app.IAppOpsService$Stub.onTransact(IAppOpsService.java:479)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+R-ui-FLOG 12-22 03:28:34.245 E/AppOps  (  235): 	at android.os.Binder.execTransact(Binder.java:1244)
+R-ui-FLOG 12-22 03:28:37.619 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-FLOG 12-22 03:28:38.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): Bad call made by uid 1000. Package "com.android.documentsui" does not belong to uid -1.
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): noteOperation
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4692)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3455)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3443)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.lambda$noteOperation$4(AppOpsService.java:7638)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$oOwUoG55BBmJ6yiwhp3OAq3tQ30(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda3.apply(Unknown Source:32)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:225)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:7636)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperation(AppOpsService.java:3427)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at com.android.internal.app.IAppOpsService$Stub.onTransact(IAppOpsService.java:479)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+R-ui-FLOG 12-22 03:28:38.244 E/AppOps  (  235): 	at android.os.Binder.execTransact(Binder.java:1244)
+R-ui-FLOG 12-22 03:28:41.621 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-FLOG 12-22 03:28:42.222 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): Bad call made by uid 1000. Package "com.android.documentsui" does not belong to uid -1.
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): noteOperation
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4692)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3455)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3443)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.lambda$noteOperation$4(AppOpsService.java:7638)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$oOwUoG55BBmJ6yiwhp3OAq3tQ30(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda3.apply(Unknown Source:32)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:225)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:7636)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperation(AppOpsService.java:3427)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at com.android.internal.app.IAppOpsService$Stub.onTransact(IAppOpsService.java:479)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+R-ui-FLOG 12-22 03:28:42.244 E/AppOps  (  235): 	at android.os.Binder.execTransact(Binder.java:1244)
+R-ui-FLOG 12-22 03:28:45.622 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-FLOG 12-22 03:28:46.224 I/OneUI   ( 2195): uistop: open com.android.contacts (3/9)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): Bad call made by uid 1000. Package "com.android.documentsui" does not belong to uid -1.
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): noteOperation
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4692)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3455)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3443)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.lambda$noteOperation$4(AppOpsService.java:7638)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$oOwUoG55BBmJ6yiwhp3OAq3tQ30(Unknown Source:0)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda3.apply(Unknown Source:32)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:225)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:7636)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.server.appop.AppOpsService.noteOperation(AppOpsService.java:3427)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at com.android.internal.app.IAppOpsService$Stub.onTransact(IAppOpsService.java:479)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+R-ui-FLOG 12-22 03:28:46.249 E/AppOps  (  235): 	at android.os.Binder.execTransact(Binder.java:1244)
+R-ui-FLOG 12-22 03:28:49.012 I/OneUI   ( 2195): uistop: service attached
+R-ui-FLOG 12-22 03:28:49.565 W/OneUI   ( 2195): uistop: no button yet, reopening com.android.contacts
+R-ui-FLOG-LINES 80
+R-C-DONE
+R-before-SHOTFILES total 0 ; 
+R-home-TEXT Force stop? | If you force stop an app, it may misbehave. | CANCEL | OK
+R-dots None
+R-moreopts None
+R-corner None
+R-panel-opened False
+R-D-DONE
+R-tasks3-s-d0-TEXT App info | Navigate up | Contacts | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Contacts and Phone | Storage & cache | 188 kB used in internal storage
+R-auto-FOUND none
+R-st-FOUND none
+R-STATUS ince last full charge | Open by default | Allow app to open supported links | Unused app settings | Pause app activity if unused | Remove permissions, delete temporary files, and stop notifications | Advanced | Modify system settings | Allowed | version 1.7.34
+R-reinstall Performing Streamed Install
 Success
-S-BOOTLOG 12-22 03:07:56.961 W/dex2oat32( 4175): Method void app.backgroundguard.ShellAudioLink.lambda$bind$6(rikka.shizuku.Shizuku$UserServiceArgs, android.content.ServiceConnection, int, rikka.shizuku.Shizuku
-S-BOOTLOG 12-22 03:07:57.244 D/ShizukuProvider( 4184): Initialize Sui: false
-S-BOOTLOG 12-22 03:07:57.272 I/OneUI   ( 4184): autostop: armed
-S-BOOTLOG 12-22 03:07:57.273 I/OneUI   ( 4184): autostop: alarm scheduled
-S-BOOTLOG 12-22 03:07:57.276 I/OneUI   ( 4184): autostop: alarm scheduled
-S-BOOTLOG 12-22 03:07:57.276 I/OneUI   ( 4184): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
-S-BOOTLOG 12-22 03:07:57.277 I/AlMaham ( 4184): package event: android.intent.action.MY_PACKAGE_REPLACED null
-S-BOOTLOG 12-22 03:07:57.278 I/OneUI   ( 4184): autostop: boot run
-S-BOOTLOG 12-22 03:07:57.278 I/OneUI   ( 4184): autostop: alarm scheduled
-S-BOOTLOG 12-22 03:07:57.279 I/OneUI   ( 4184): autostop skipped: no shizuku
-S-BOOTLOG-LINES 10
-S-tasks4-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP S-tasks4-taskrow 96,691
-S-tasks4-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-st-FOUND ((360, 956), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-S-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. ش
-S-LOCKLOG 12-22 03:08:50.620 I/OneUI   ( 4184): autostop skipped: no shizuku
-S-tasks5-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP S-tasks5-taskrow 96,691
-S-tasks5-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-S-st-FOUND ((360, 932), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-S-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. ش
-S-status-changed False
-S-E-DONE
-S-home-TEXT مذاكرة | ⋮ | ◢
-S-handle ((652, 90), '◢')
-TAP S-handle-tap 652,90
-S-panel-TEXT مذاكرة | ⋮ | ◢
-SHOT S-panel bytes=14492
-S-shot-btn none
-S-end-LOGBYTES full=304713 crash=0
-S-end-CRASH NO
-S-F-DONE
-S-done
+R-BOOTLOG 12-22 03:30:29.322 I/OneUI   ( 4388): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+R-BOOTLOG 12-22 03:30:29.323 I/AlMaham ( 4388): package event: android.intent.action.MY_PACKAGE_REPLACED null
+R-BOOTLOG-LINES 2
+R-tasks4-s-d0-TEXT App info | Navigate up | Mobile data & Wi‑Fi | No data used | App battery usage | 0% use since last full charge | Open by default | Allow app to open supported links | Unused app s
+R-st-FOUND none
+R-STATUS ince last full charge | Open by default | Allow app to open supported links | Unused app settings | Pause app activity if unused | Remove permissions, delete temporary files, and stop notifications | Advanced | Modify system settings | Allowed | version 1.7.34
+R-end-LOGBYTES full=283928 crash=0
+R-end-CRASH NO
+R-E-DONE
+R-done
 ########## DONE ##########
