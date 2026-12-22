@@ -1,176 +1,100 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8209: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8207: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8663: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8661: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9016: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9014: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9309: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9307: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9323: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9321: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9428: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9426: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9704: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9702: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9930: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9928: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10152: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10150: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10434: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10432: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12127: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12125: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12276: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12274: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13162: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13160: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13166: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13164: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13167: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13165: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v1036m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-K5-start
-K5-decrypt-old 
-K5-old-install Performing Streamed Install
+MODE round=v1036n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+K6-start
+K6-decrypt-old 
+K6-old-install Performing Streamed Install
 Success
-K5-old-ver     versionCode=1035 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 21:15:34 ; 
-K5-new-install Performing Streamed Install
+K6-old-ver     versionCode=1035 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 21:27:30 ; 
+K6-new-install Performing Streamed Install
 Success
-K5-new-ver     versionCode=1036 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 21:15:34 ; 
-K5-new-sig signatures=PackageSignatures{f6db50 version:3, signatures:[721c4329], p
+K6-new-ver     versionCode=1036 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 21:27:30 ; 
+K6-new-sig signatures=PackageSignatures{a61bac2 version:3, signatures:[721c4329], 
 
-K5-ITEM1 update to 1036 => PASS :: ver=versionCode=1036
-Failed to write while dumping service package: Broken pipe
-K5-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-K5-yt-tab-node ('يوتيوب', '[455,128][588,208]')
-TAP K5-yt-tab-tap 521,168
-K5-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-yt-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('الصق لينك الفيديو', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
-K5-s-clr-field ('الصق لينك الفيديو', '[24,151][316,221]')
-TAP K5-s-clr-tap 170,186
-K5-s-typed-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-typed-text فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-btn-node ('بحث', '[520,250][696,346]')
-TAP K5-s-btn-tap 608,298
-K5-s-r0-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r0-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('egypt', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
-K5-s-wait0 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r1-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait1 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r2-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait2 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r3-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait3 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r4-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait4 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r5-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait5 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r6-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait6 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r7-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait7 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r8-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait8 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r9-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait9 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r10-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait10 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-r11-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-wait11 top=ecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-s-top topResumedActivity=ActivityRecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
-K5-s-inapp True
-K5-ITEM2 search results inside the app => FAIL :: top=topResumedActivity=ActivityRecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} cards=False
-K5-dl-node none(exact)
-K5-dl-after-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-SHOT K5-dl-after bytes=64419
-K5-dl-after-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('egypt', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
-K5-dl-top topResumedActivity=ActivityRecord{30af8d8 u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
-K5-dl-text فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-dl-files 0 -> 0
-K5-dl-log 
-K5-ITEM3 download from a search result => PASS :: text=فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث files 0->0
-K5-an-home-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-an-yt-tab-node none(exact)
-K5-an-yt-TEXT فيدورا · تحميل | egypt | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-an-clr-field ('egypt', '[24,151][316,221]')
-TAP K5-an-clr-tap 170,186
-K5-an-typed-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-an-typed فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث
-K5-an-btn-node ('تحليل', '[332,138][508,234]')
-TAP K5-an-btn-tap 420,186
-K5-an-w0-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w0-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('https://www.youtube.com/watch?v=dQw4w9Wg', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]'), ('بجيب المعلومات…', '', 'false', '[24,346][696,410]')]
-K5-an-w0 t=6s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w1-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w1 t=10s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w2-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w2 t=14s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w3-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w3 t=18s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w4-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w4 t=22s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | بجيب المعلومات…
-K5-an-w5-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w5 t=26s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w6-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w6 t=30s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w7-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w7 t=34s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w8-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w8 t=38s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w9-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w9 t=42s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w10-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w10 t=46s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w11-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w11 t=50s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w12-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w12 t=54s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w13-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w13 t=58s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w14-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w14 t=62s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w15-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w15 t=66s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w16-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w16 t=70s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w17-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w17 t=74s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w18-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w18 t=78s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w19-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w19 t=82s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w20-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w20 t=86s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w21-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w21 t=90s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w22-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w22 t=94s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w23-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w23 t=98s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w24-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w24 t=102s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w25-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w25 t=106s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w26-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w26 t=110s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w27-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w27 t=114s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w28-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w28 t=118s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w29-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-w29 t=122s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-an-elapsed -1
-K5-an-msg-text 
-K5-an-ytdlp 
-K5-ITEM4 analyze gives an arabic message within 45s => FAIL :: elapsed=-1 text=
-K5-retry-check-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | بحث في يوتيوب | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
-K5-retry-absent
-K5-ITEM5 retry button => FAIL :: no retry node on screen
-K5-vidora-full 
-K5-end-CRASH NO
-K5-done
+K6-ITEM1 update to 1036 => PASS :: ver=versionCode=1036
+K6-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+K6-yt-tab-node ('يوتيوب', '[455,128][588,208]')
+TAP K6-yt-tab-tap 521,168
+K6-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+K6-yt-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('الصق لينك الفيديو', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
+K6-s-field ('[24,263][504,333]',)
+TAP K6-s-tap 264,298
+K6-s-typed-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | egypt | بحث
+K6-s-field-ok True text=فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | egypt | بحث
+K6-s-typed-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('الصق لينك الفيديو', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('egypt', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
+K6-s-btn-node ('بحث', '[520,250][696,346]')
+TAP K6-s-btn-tap 608,298
+K6-s-r0-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | egypt | بحث | نتايج البحث: 10 — دوس تحميل على اللي يعجبك | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son | Ancient Egypt Relics · 24:29 | تحميل | What's Hidden Underneath Egypt's Pyramids... | تحميل
+K6-s-r0-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('الصق لينك الفيديو', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('egypt', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]'), ('نتايج البحث: 10 — دوس تحميل على اللي يعج', '', 'false', '[24,346][696,410]'), ('2026 | Egypt Just Opened A Sealed Chambe', '', 'false', '[264,426][504,497]'), ('Ancient Egypt Relics · 24:29', '', 'false', '[264,497][504,562]'), ('تحميل', '', 'true', '[504,426][680,522]'), ("What's Hidden Underneath Egypt's Pyramid", '', 'false', '[264,610][504,634]'), ('تحميل', '', 'true', '[504,610][680,634]')]
+K6-s-wait0 t=5s top=bcc u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} text=فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | egypt | بحث | نتايج البحث: 10 — دوس تحميل على اللي يعجبك | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son | Ancient Egypt Relics · 24:29 | تحميل | What's Hidden Underne
+K6-s-cards at 5s
+SHOT K6-s-cards bytes=171901
+K6-ITEM2 search results inside the app => PASS :: top=topResumedActivity=ActivityRecord{e1e4bcc u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8} cards=True text=فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | egypt | بحث | نتايج البحث: 10 — دوس تحميل على اللي يعجبك | 2026 | Egypt Just Opened A Sealed Chamber At Saqqa
+K6-dl-node ('تحميل', '[504,426][680,522]')
+TAP K6-dl-tap 592,474
+K6-dl-tap True
+K6-dl-after-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=XRhfJeDAD8E | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تاني أو افتحه في المتصفح. | ↻ إعادة المحاولة
+SHOT K6-dl-after bytes=86110
+K6-dl-after-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('https://www.youtube.com/watch?v=XRhfJeDA', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('egypt', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]'), ('يوتيوب رافض يحلل من غير تسجيل دخول (حماي', '', 'false', '[24,346][696,446]'), ('↻ إعادة المحاولة', '', 'true', '[24,446][696,535]')]
+K6-dl-top topResumedActivity=ActivityRecord{e1e4bcc u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
+K6-dl-text فيدورا · تحميل | https://www.youtube.com/watch?v=XRhfJeDAD8E | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تاني أو افتحه في المتصفح. | ↻ إعادة المحاولة
+K6-dl-files 0 -> 0
+K6-dl-log 12-22 21:28:35.118 E/Vidora  ( 2278): yt-dlp failed (code=1, timeout=false): ;; 12-22 21:28:35.118 E/Vidora  ( 2278): ERROR: [youtube] XRhfJeDAD8E: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies ;; 
+K6-ITEM3 download from a search result => FAIL :: files 0->0 text=فيدورا · تحميل | https://www.youtube.com/watch?v=XRhfJeDAD8E | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تان
+K6-an-home-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=XRhfJeDAD8E | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تاني أو افتحه في المتصفح. | ↻ إعادة المحاولة
+K6-an-yt-tab-node none(exact)
+K6-an-yt-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=XRhfJeDAD8E | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تاني أو افتحه في المتصفح. | ↻ إعادة المحاولة
+K6-an-no-field
+K6-an2-field ('[24,151][316,221]',)
+TAP K6-an2-tap 170,186
+K6-an-typed-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تاني أو افتحه في المتصفح. | ↻ إعادة المحاولة
+K6-an-typed فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | يوتيوب رافض يحلل من غير تسجيل دخول (حماية من البوتات). جرّب فيديو تاني أو افتحه في المتصفح. | ↻ إعادة المحاولة
+K6-an-btn-node ('تحليل', '[332,138][508,234]')
+TAP K6-an-btn-tap 420,186
+K6-an-w0-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | بجيب المعلومات…
+K6-an-w0 t=9s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | بجيب المعلومات…
+K6-an-w1-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | بجيب المعلومات…
+K6-an-w1 t=16s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | بجيب المعلومات…
+K6-an-w2-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
+K6-an-w2 t=23s text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
+SHOT K6-an-result bytes=88468
+K6-an-elapsed 23
+K6-an-result-text فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع · 116.5MB
+K6-an-ytdlp 
+K6-ITEM4 analyze returns a result => PASS :: elapsed=23 text=فيدورا · تحميل | https://www.youtube.com/watch?v=dQw4w9WgXcQ | تحليل | نسخ | egypt | بحث | اختار الجودة | 360p · mp4 · مع الصوت · 11.3MB | 2160p · mp4 · صوت بيتجمع · 229.2MB | 1440p · mp4 · صوت بيتجمع
+K6-logcat-tail 12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6) ;; 12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942) ;; 12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99) ;; 12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201) ;; 12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288) ;; 12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67) ;; 12-22 21:29:05.996 W/AccessibilityNodeInfoDumper( 3686): Fetch time: 3ms ;; 12-22 21:29:05.997 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED ;; 12-22 21:29:05.998 D/AndroidRuntime( 3686): Shutting down VM ;; 12-22 21:29:05.998 D/BatterySaverPolicy(  232): accessibility changed to false, updating policy. ;; 12-22 21:29:10.099 W/doh::connection(  164): Connection driver returns some Err: Closed ;; 12-22 21:29:11.860 I/MediaProvider( 1235): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell ;; 12-22 21:29:11.916 D/AndroidRuntime( 3712): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<< ;; 12-22 21:29:11.919 I/AndroidRuntime( 3712): Using default boot image ;; 12-22 21:29:11.919 I/AndroidRuntime( 3712): Leaving lock profiling enabled ;; 12-22 21:29:11.920 W/app_process( 3712): ART APEX data files are untrusted. ;; 12-22 21:29:11.920 I/app_process( 3712): Core platform API reporting enabled, enforcing=false ;; 12-22 21:29:11.976 D/app_process( 3712): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat ;; 12-22 21:29:11.977 D/app_process( 3712): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat ;; 12-22 21:29:11.981 W/app_process( 3712): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]) ;; 12-22 21:29:11.993 D/AndroidRuntime( 3712): Calling main entry com.android.commands.uiautomator.Launcher ;; 12-22 21:29:11.998 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED ;; 12-22 21:29:11.999 V/UiAutomation( 3712): Init UiAutomation@a1c9e96[id=10, flags=0] ;; 12-22 21:29:11.999 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED ;; 12-22 21:29:12.000 D/BatterySaverPolicy(  232): accessibility changed to true, updating policy. ;; 12-22 21:29:13.011 W/MediaProvider( 1235): isAppCloneUserPair for user 0: false ;; 12-22 21:29:13.011 V/MediaProvider( 1235): Inserted id:1000000018 less than next row id backup:1000001000. ;; 12-22 21:29:13.013 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport 
+K6-end-CRASH NO
+K6-done
 ########## DONE ##########
