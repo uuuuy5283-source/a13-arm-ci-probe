@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1134       12955          45        2136       14806
+Mem:           15941        1109       12964          44        2153       14831
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -12,24 +12,23 @@ Total reclaimed space: 2.636GB
 ===== pass1 redroid/redroid:13.0.0-240527 mode=guest
 13.0.0-240527: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
-4fb8aea32c9d: Verifying Checksum
 4fb8aea32c9d: Download complete
 4fb8aea32c9d: Pull complete
 Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-875091255cfffcaf4bb3133e240f74fddd5a3cab6e691e2684a67fced2451542
+b67df552d277a9349e5c061e44692c986d777f5576f0fd17ee0293210b8c493d
 run_rc=0
 status: Exited (129) 9 seconds ago
 exit=129 oom=false
 container did not stay up on redroid/redroid:13.0.0-240527
-[  199.620354] docker0: port 1(veth1f414e5) entered disabled state
-[  199.620431] veth698a1eb: renamed from eth0
-[  199.790389] docker0: port 1(veth1f414e5) entered disabled state
-[  199.793482] veth1f414e5 (unregistering): left allmulticast mode
-[  199.793486] veth1f414e5 (unregistering): left promiscuous mode
-[  199.793490] docker0: port 1(veth1f414e5) entered disabled state
+[  115.552414] veth6f956ae: renamed from eth0
+[  115.567190] docker0: port 1(vethbb40104) entered disabled state
+[  115.575950] docker0: port 1(vethbb40104) entered disabled state
+[  115.576550] vethbb40104 (unregistering): left allmulticast mode
+[  115.576553] vethbb40104 (unregistering): left promiscuous mode
+[  115.576555] docker0: port 1(vethbb40104) entered disabled state
 ===== pass1 redroid/redroid:12.0.0-240527 mode=guest
 12.0.0-240527: Pulling from redroid/redroid
 fe7545716e43: Pulling fs layer
@@ -40,7 +39,7 @@ Digest: sha256:52332b2d74f337982d5ac281a8020ec297fb1ea05cbdcdaaa9c19a2065ae1adc
 Status: Downloaded newer image for redroid/redroid:12.0.0-240527
 docker.io/redroid/redroid:12.0.0-240527
 pull_rc=0
-aff3b9576215bdcf2c11aaaa9880bbfe07d68e7b6d13e3793bd5e32373be64c7
+85ced41f3ac5c1e743bd380fe288d7ae0ab360142dfd908bbf0eaa543bd83a71
 run_rc=0
 status: Up 12 seconds
 exit=0 oom=false
@@ -65,7 +64,7 @@ Digest: sha256:60b0810684be4578733a847be3314c50b70f73bc92405b5a627ebe9b633ebb5e
 Status: Downloaded newer image for redroid/redroid:11.0.0-240527
 docker.io/redroid/redroid:11.0.0-240527
 pull_rc=0
-b1d608b2f44a0ba7b7ac752999e8b62a673c70d6a4bd4872f8ae3a9e2d468190
+244c07a0addb5f2321fc12835a06b3954f2be101174b0fc2413299c398ea5945
 run_rc=0
 status: Up 12 seconds
 exit=0 oom=false
@@ -86,17 +85,17 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Image is up to date for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-4db02c026dcd8f30aff710dabef40d9a521386e518bd4d689c1d0ab0d1fac0de
+672e307be1cb86063ec639a73963199d6b3c90f748df4db520c149264331065b
 run_rc=0
 status: Exited (129) 9 seconds ago
 exit=129 oom=false
 container did not stay up on redroid/redroid:13.0.0-240527
-[  409.720642] docker0: port 1(veth4027ecc) entered disabled state
-[  409.721420] veth540e460: renamed from eth0
-[  409.752139] docker0: port 1(veth4027ecc) entered disabled state
-[  409.755726] veth4027ecc (unregistering): left allmulticast mode
-[  409.755731] veth4027ecc (unregistering): left promiscuous mode
-[  409.755734] docker0: port 1(veth4027ecc) entered disabled state
+[  325.861170] docker0: port 1(veth3cd37ea) entered disabled state
+[  325.861519] veth86d4686: renamed from eth0
+[  325.874504] docker0: port 1(veth3cd37ea) entered disabled state
+[  325.926046] veth3cd37ea (unregistering): left allmulticast mode
+[  325.926052] veth3cd37ea (unregistering): left promiscuous mode
+[  325.926057] docker0: port 1(veth3cd37ea) entered disabled state
 pass1 failed, cleaning and retrying
 Total reclaimed space: 4.989GB
 ########## PASS 2 tries=10
@@ -110,17 +109,17 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-e2077517dc7c963fff94738c4631cdbe030b6d88635bf2dca86a48e5e234305a
+871a353b68fbe73e3439e9e80db1512a33fb67ed1d4a1a429c2bdc3275ae001d
 run_rc=0
 status: Exited (129) 9 seconds ago
 exit=129 oom=false
 container did not stay up on redroid/redroid:13.0.0-240527
-[  450.750543] docker0: port 1(veth2812072) entered disabled state
-[  450.750617] veth9153544: renamed from eth0
-[  450.764038] docker0: port 1(veth2812072) entered disabled state
-[  450.764736] veth2812072 (unregistering): left allmulticast mode
-[  450.764740] veth2812072 (unregistering): left promiscuous mode
-[  450.764742] docker0: port 1(veth2812072) entered disabled state
+[  367.959106] docker0: port 1(veth864a42b) entered disabled state
+[  367.959165] vethbf209f8: renamed from eth0
+[  368.019317] docker0: port 1(veth864a42b) entered disabled state
+[  368.022126] veth864a42b (unregistering): left allmulticast mode
+[  368.022130] veth864a42b (unregistering): left promiscuous mode
+[  368.022133] docker0: port 1(veth864a42b) entered disabled state
 ===== pass2 redroid/redroid:12.0.0-240527 mode=guest
 12.0.0-240527: Pulling from redroid/redroid
 fe7545716e43: Pulling fs layer
@@ -131,7 +130,7 @@ Digest: sha256:52332b2d74f337982d5ac281a8020ec297fb1ea05cbdcdaaa9c19a2065ae1adc
 Status: Downloaded newer image for redroid/redroid:12.0.0-240527
 docker.io/redroid/redroid:12.0.0-240527
 pull_rc=0
-f28200fded9c35314ff1c07439fd21ef5b3546d69a9148a395cd1e2d1647956a
+463e4bd638dd337558b8a7b7a42efbdb4cc0794a57bb937ba70df2c4cccfe1d6
 run_rc=0
 status: Up 12 seconds
 exit=0 oom=false
