@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1107       13018          43        2100       14834
+Mem:           15941        1124       12960          44        2141       14816
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -14,9 +14,33 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-5e307e168020fdd844b20a24e22cf1356cb4f1e7079984a7e6268a58fc300e57
+4dfdcf58fc3f8094a690fe2bdf92ea974f28deef46b1633f2fc714139f450200
 --- attempt1 run_rc=0
-    status: Up 15 seconds
-exit=0 oom=false err=
-  attempt1 try1 boot='1'
-BOOT-OK A13guest
+    status: Exited (129) 11 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt1
+30dbea6fec5f33eb175d8c5cb2e036ff2727941cfb937260047107511fbf6cf2
+--- attempt2 run_rc=0
+    status: Exited (129) 11 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt2
+f9a328d5e80cfea5b06e3b0373888eab9612526bd2c02eb8c062b88bdc149568
+--- attempt3 run_rc=0
+    status: Exited (129) 12 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt3
+first image failed, trying 13.0.0-latest
+13.0.0-latest: Pulling from redroid/redroid
+Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
+Status: Downloaded newer image for redroid/redroid:13.0.0-latest
+docker.io/redroid/redroid:13.0.0-latest
+pull2_rc=0
+7fc6370ec4bdbc86361bb50d9b3aa0a8c72eb554426560bfe36a6af3980d4b44
+--- attempt4 run_rc=0
+    status: Exited (129) 11 seconds ago
+    container did not stay up on attempt4
+3ddc73b3438a591d77274ea29cab463a82ad94dee6fb344388179e83e49ea6b5
+--- attempt5 run_rc=0
+    status: Exited (129) 12 seconds ago
+    container did not stay up on attempt5
+BOOT-FAILED: redroid did not boot after 5 container starts
