@@ -3614,6 +3614,188 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v34b_phase(tag="Q"):
+    """v34b: same v34 build, clean state first, then the power panel and its screenshot button, the rows, and the auto switch."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    AUTOROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    SHZROW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    SHOTS = "/storage/emulated/0/Pictures/Screenshots"
+    log(tag + "-start")
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def shotfiles(label):
+        out = shell("ls -l %s 2>/dev/null | tail -6" % SHOTS).replace("\n", " ; ")
+        log(tag + "-" + label + "-SHOTFILES " + out[:400])
+        return out
+
+    def clear_dialogs(label):
+        for k in range(4):
+            r = dump(tag + "-" + label + "-clr%d" % k)
+            t = alltext(r)
+            if "Force stop" in t or u"\u0641\u0631\u0636" in t or "CANCEL" in t:
+                hit = None
+                for n, b, c in items(r):
+                    tt = (n.get("text") or "").strip()
+                    if c and tt in ("CANCEL", "Cancel", u"\u0625\u0644\u063a\u0627\u0621"):
+                        hit = c
+                        break
+                log(tag + "-" + label + "-sysdlg CANCEL " + str(bool(hit)))
+                if hit:
+                    tap(hit[0], hit[1], tag + "-" + label + "-cancel")
+                    time.sleep(2)
+                    continue
+            break
+
+    def home_clean(label):
+        clear_dialogs(label)
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+        clear_dialogs(label + "b")
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        r = dump(tag + "-" + label + "-home")
+        log(tag + "-" + label + "-home-TEXT " + alltext(r)[:400])
+        return r
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def open_tasks(t):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        r = dump(tag + "-" + t)
+        if not find(r, FSROW):
+            log(tag + "-" + t + "-retry")
+            shell("input keyevent 4")
+            time.sleep(2)
+            rs = dump(tag + "-" + t + "-sett2")
+            row = find(rs, TASKROW)
+            if row:
+                tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow2")
+                time.sleep(7)
+                dismiss_any(tag + "-" + t + "-t2")
+            r = dump(tag + "-" + t + "-b")
+        return r
+
+    def status():
+        r, m = scroll_find(AUTOROW, "st")
+        t = alltext(r)
+        i = t.find(u"\u0634\u063a\u0627\u0644")
+        j = t.find(u"\u0648\u0627\u0642\u0641")
+        k = i if i >= 0 else j
+        seg = t[max(0, k - 40):k + 200] if k >= 0 else t[-260:]
+        log(tag + "-STATUS " + seg[:340])
+        return seg
+
+    # A) install v34 fresh
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+
+    # B) the panel hunt on a clean home
+    shotfiles("before")
+    rh = home_clean("h")
+    log(tag + "-dots " + str(find(rh, u"\u22ee")))
+    log(tag + "-corner " + str(find(rh, u"\u25e2")))
+    log(tag + "-moreopts " + str(find(rh, "More options")))
+    tried = []
+    for lab, pat in (("dots", u"\u22ee"), ("corner", u"\u25e2"), ("moreopts", "More options")):
+        m = find(dump(tag + "-pre-" + lab), pat)
+        if not m:
+            continue
+        tried.append(lab)
+        tap(m[0][0], m[0][1], tag + "-tap-" + lab)
+        time.sleep(4)
+        rp = dump(tag + "-panel-" + lab)
+        t = alltext(rp)
+        log(tag + "-panel-" + lab + "-TEXT " + t[:800])
+        shot(tag + "-panel-" + lab)
+        hit = None
+        for n, b, c in items(rp):
+            tt = (n.get("text") or "")
+            if c and (u"\u0644\u0642\u0637" in tt or u"\u0635\u0648\u0631\u0629" in tt or "Screenshot" in tt or "shot" in tt.lower() or u"\u062a\u0635\u0648\u064a\u0631" in tt):
+                hit = (c, tt)
+                break
+        log(tag + "-shotbtn-" + lab + " " + (str(hit) if hit else "none"))
+        if hit:
+            tap(hit[0][0], hit[0][1], tag + "-shot-tap")
+            time.sleep(7)
+            shotfiles("after")
+            log(tag + "-after-shot-TEXT " + alltext(dump(tag + "-after-shot"))[:400])
+            shot(tag + "-after-shot")
+            break
+        shell("input keyevent 4")
+        time.sleep(2)
+    log(tag + "-tried " + " ".join(tried))
+    # long press on the dots as a last attempt
+    m = find(dump(tag + "-lp-pre"), u"\u22ee")
+    if m:
+        shell("input swipe %d %d %d %d 900" % (m[0][0], m[0][1], m[0][0], m[0][1]))
+        time.sleep(4)
+        log(tag + "-lp-TEXT " + alltext(dump(tag + "-lp"))[:600])
+        shot(tag + "-lp")
+    log(tag + "-B-DONE")
+
+    # C) the rows and the auto switch
+    r1 = open_tasks("tasks1")
+    log(tag + "-rows-TEXT " + alltext(r1)[:900])
+    log(tag + "-has-fs " + str(bool(find(r1, FSROW))))
+    log(tag + "-has-auto " + str(bool(find(r1, AUTOROW))))
+    log(tag + "-has-shz " + str(bool(find(r1, SHZROW))))
+    r2, au = scroll_find(AUTOROW, "auto")
+    if au:
+        tap(au[0][0], au[0][1], tag + "-auto-tap")
+        time.sleep(8)
+        log(tag + "-auto-on-TEXT " + alltext(dump(tag + "-auto-on"))[-460:])
+        shot(tag + "-auto-on")
+    status()
+    shell("logcat -c")
+    log(tag + "-reinstall " + run(["install", "-r", ALA]).strip()[-120:])
+    time.sleep(14)
+    lc = shell("logcat -d -v time | grep -iE 'autostop|boot receiver|MY_PACKAGE' | tail -14")
+    for l in lc.splitlines()[-12:]:
+        log(tag + "-BOOTLOG " + l[:200])
+    log(tag + "-BOOTLOG-LINES %d" % len(lc.splitlines()))
+    open_tasks("tasks2")
+    status()
+    crashlog(tag + "-end")
+    log(tag + "-C-DONE")
+    log(tag + "-done")
+
+
 def v34_phase(tag="R"):
     """v34: UiStop that should now get past one app, the honest confirm dialog, and finding the power panel and its screenshot button."""
     PKG = "com.oneuiport.launcher"
@@ -8999,6 +9181,7 @@ if ROUND:
     V32B_ONLY = ROUND == "v32b"
     V33_ONLY = ROUND == "v33"
     V34_ONLY = ROUND == "v34"
+    V34B_ONLY = ROUND == "v34b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -9022,6 +9205,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V34B_ONLY:
+    try:
+        v34b_phase("Q")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V34B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V34_ONLY:
