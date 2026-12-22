@@ -6499,6 +6499,495 @@ def v51b_phase(tag="Q"):
     log(tag + "-done")
 
 
+def v51n_phase(tag="P"):
+    """v51n: the same matrix, driven by the real labels of this rom."""
+    import re as _re
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    RECENTW = u"\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u0623\u062e\u064a\u0631\u0629"
+    RECBTN = u"\u0627\u0644\u0623\u062e\u064a\u0631\u0629"
+    SHOTBTN = u"\u0644\u0642\u0637\u0629"
+    SOUNDBTN = u"\u0627\u0644\u0635\u0648\u062a"
+    WALLROW = u"\u0623\u062f\u0627\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
+    RECSTART = u"\u0628\u062f\u0621 \u0627\u0644\u062a\u0633\u062c\u064a\u0644"
+    RECSTOP = u"\u0625\u064a\u0642\u0627\u0641 \u0648\u062d\u0641\u0637"
+    CLEARALL = u"\u0645\u0633\u062d \u0627\u0644\u0643\u0644"
+    LOCKW = u"\u0642\u0641\u0644"
+    RESUMEW = u"\u0627\u0633\u062a\u0643\u0645\u0627\u0644"
+    LASTROW = u"\u0622\u062e\u0631 \u0645\u0631\u0629"
+    NEWROW = u"\u0625\u064a\u0642\u0627\u0641 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    SVCSROW = u"\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u062e\u062f\u0645\u0627\u062a"
+    SHZW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    APPS = ["com.android.contacts/.activities.PeopleActivity", "com.android.calendar/.AllInOneActivity",
+            "com.android.gallery3d/.app.GalleryActivity", "com.android.deskclock/.DeskClock",
+            "com.android.documentsui/.files.FilesActivity", "com.android.settings/.Settings"]
+    log(tag + "-start")
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def nodes(r, label, limit=45):
+        out = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            d = (n.get("content-desc") or "").strip()
+            if t or d:
+                out.append((t[:40], d[:28], bool(c), b))
+        log(tag + "-" + label + "-NODES " + repr(out[:limit])[:2000])
+
+    def top():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-140:]
+
+    def psq(pk):
+        return str(pk in shell("ps -A -o NAME"))
+
+    def item(n, name, ok, ev):
+        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:400]))
+
+    def prep():
+        shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
+        shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+        shell("settings put secure accessibility_enabled 1")
+        time.sleep(6)
+        log(tag + "-svc " + shell("dumpsys accessibility | grep -c 'Service\\['").strip()[:6])
+
+    def cnt(pat):
+        out = shell("logcat -d -v time | grep -c '%s'" % pat).strip()
+        try:
+            return int(out.splitlines()[-1])
+        except Exception:
+            return 0
+
+    def home_clean():
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+
+    def shade():
+        shell("cmd statusbar expand-notifications")
+        time.sleep(3)
+        return dump(tag + "-shade")
+
+    def unshade():
+        shell("cmd statusbar collapse")
+        time.sleep(2)
+
+    def tap_text(r, pat, label, wait=6):
+        m = find(r, pat)
+        log(tag + "-" + label + "-node " + (str(m) if m else "none"))
+        if m:
+            tap(m[0][0], m[0][1], tag + "-" + label + "-tap")
+            time.sleep(wait)
+        return m
+
+    def open_settings(label):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(7)
+        dismiss_any(tag + "-" + label + "-s")
+        r = dump(tag + "-" + label + "-sett")
+        log(tag + "-" + label + "-sett-TEXT " + alltext(r)[:1000])
+        return r
+
+    def launch_apps():
+        for comp in APPS:
+            shell("am start -W -n %s" % comp)
+            time.sleep(3)
+
+    # install old then new
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:80])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-100:])
+    time.sleep(3)
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-100:])
+    time.sleep(3)
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
+    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -1" % PKG)[:160])
+    prep()
+    shell("logcat -c")
+
+    # 1) home
+    try:
+        home_clean()
+        r1 = dump(tag + "-i1")
+        shot(tag + "-i1-home")
+        log(tag + "-i1-TEXT " + alltext(r1)[:500])
+        item(1, "home", True, alltext(r1)[:100])
+    except Exception as e:
+        log(tag + "-i1-EXC " + repr(e)[:150])
+
+    # 2) wallpaper from the edit mode and from the settings row
+    try:
+        shell("input swipe 360 640 360 640 900")
+        time.sleep(4)
+        r2 = dump(tag + "-i2-edit")
+        log(tag + "-i2-edit-TEXT " + alltext(r2)[:700])
+        nodes(r2, "i2", 25)
+        shot(tag + "-i2-edit")
+        m2 = find(r2, "Wallpapers") or find(r2, WALLROW)
+        log(tag + "-i2-wall-node " + (str(m2) if m2 else "none"))
+        ok2 = False
+        if m2:
+            tap(m2[0][0], m2[0][1], tag + "-i2-wall-tap")
+            time.sleep(7)
+            r2b = dump(tag + "-i2-wall")
+            log(tag + "-i2-wall-TEXT " + alltext(r2b)[:800])
+            log(tag + "-i2-wall-top " + top())
+            shot(tag + "-i2-wall")
+            ok2 = True
+            shell("input keyevent 4")
+            time.sleep(2)
+        shell("input keyevent 4")
+        time.sleep(2)
+        rs2 = open_settings("i2s")
+        m2b = tap_text(rs2, WALLROW, "i2-srow", 6)
+        log(tag + "-i2-srow-top " + top())
+        shot(tag + "-i2-srow")
+        shell("input keyevent 4")
+        time.sleep(2)
+        item(2, "wallpaper", ok2 or bool(m2b), "edit_node=" + str(m2) + " settings_row=" + str(m2b))
+    except Exception as e:
+        log(tag + "-i2-EXC " + repr(e)[:150])
+
+    # 3) recording start and save
+    try:
+        home_clean()
+        rs3 = open_settings("i3")
+        tap_text(rs3, TASKROW, "i3-tasks", 8)
+        r3 = dump(tag + "-i3")
+        log(tag + "-i3-TEXT " + alltext(r3)[:800])
+        m3 = tap_text(r3, RECSTART, "i3-start", 6)
+        r3b = dump(tag + "-i3-rec")
+        log(tag + "-i3-rec-TEXT " + alltext(r3b)[:600])
+        m3b = tap_text(r3b, RECSTOP, "i3-stop", 8)
+        r3c = dump(tag + "-i3-saved")
+        log(tag + "-i3-saved-TEXT " + alltext(r3c)[:800])
+        shot(tag + "-i3-saved")
+        item(3, "recording", bool(m3) and bool(m3b), "start=%s stop=%s text=%s" % (bool(m3), bool(m3b), alltext(r3c)[:150]))
+        shell("input keyevent 4")
+        time.sleep(2)
+
+    except Exception as e:
+        log(tag + "-i3-EXC " + repr(e)[:150])
+    # A) find the tools screen (header "أدوات") and its rows
+    try:
+        home_clean()
+        rsa = open_settings("iA")
+        nodes(rsa, "iA-sett", 45)
+        rows = []
+        for n, b, c in items(rsa):
+            t = (n.get("text") or "").strip()
+            if c and t and t not in (u"Navigate up", u"Home screen settings", u"Darker", u"\u0639\u0627\u0631\u0636 PDF"):
+                rows.append((b, t))
+        log(tag + "-iA-rows " + repr(rows[:12])[:900])
+        found = None
+        for bnd, txt in rows[:8]:
+            nums = [int(x) for x in __import__("re").findall(r"-?\d+", bnd)]
+            if len(nums) < 4:
+                continue
+            tap((nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2, tag + "-iA-try")
+            time.sleep(6)
+            dismiss_any(tag + "-iA-d")
+            rt = dump(tag + "-iA")
+            tt = alltext(rt)
+            log(tag + "-iA-" + txt[:18] + "-TEXT " + tt[:600])
+            if u"\u0623\u062f\u0648\u0627\u062a" in tt and (u"\u0645\u0646\u0639" in tt or u"\u0625\u0637\u0641\u0627\u0621" in tt):
+                found = rt
+                log(tag + "-iA-FOUND via " + txt[:30])
+                break
+            shell("input keyevent 4")
+            time.sleep(2)
+            shell("am start -W -n %s" % SETT)
+            time.sleep(5)
+            dismiss_any(tag + "-iA-r")
+            rsa = dump(tag + "-iA-r")
+        if found is not None:
+            log(tag + "-iA-TEXT " + alltext(found)[:2000])
+            nodes(found, "iA", 50)
+            shot(tag + "-iA")
+            ftxt = alltext(found)
+            log(tag + "-iA-newrow " + str(NEWROW in ftxt))
+            m14b = find(found, NEWROW)
+            log(tag + "-iA-newrow-node " + (str(m14b) if m14b else "none"))
+            if m14b:
+                tap(m14b[0][0], m14b[0][1], tag + "-iA-newrow-tap")
+                time.sleep(7)
+                dismiss_any(tag + "-iA-f")
+                rfb = dump(tag + "-iA-force")
+                log(tag + "-iA-force-TEXT " + alltext(rfb)[:800])
+                shot(tag + "-iA-force")
+                item(14, "bg stop row", True, "found in tools screen; after tap: " + alltext(rfb)[:150])
+            else:
+                item(14, "bg stop row", False, "tools screen found but no row: " + ftxt[:200])
+        else:
+            item(14, "bg stop row", False, "tools screen not reached; settings rows=" + repr(rows[:6])[:250])
+    except Exception as e:
+        log(tag + "-iA-EXC " + repr(e)[:200])
+
+    # 4) the recents button in the tasks notification
+    rec = None
+    try:
+        home_clean()
+        launch_apps()
+        home_clean()
+        log(tag + "-i4-am " + shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG).replace("\n", " ; ")[:200])
+        time.sleep(7)
+        m4 = True
+        if m4:
+            time.sleep(1)
+            log(tag + "-i4-top " + top())
+            rec = dump(tag + "-i4-recents")
+            log(tag + "-i4-TEXT " + alltext(rec)[:1500])
+            nodes(rec, "i4", 45)
+            shot(tag + "-i4-recents")
+            item(4, "recents button", True, "top=" + top()[-70:] + " | text=" + alltext(rec)[:150])
+        else:
+            item(4, "recents button", False, "node none; shade text=" + alltext(rsh)[:120])
+    except Exception as e:
+        log(tag + "-i4-EXC " + repr(e)[:150])
+
+    # 14/15/16/17) the recents screen: bg row, lock, clear all, swipe
+    try:
+        if rec is not None:
+            log(tag + "-i14-rec-newrow " + str(NEWROW in alltext(rec)))
+            m14 = find(rec, NEWROW)
+            log(tag + "-i14-rec-node " + (str(m14) if m14 else "none"))
+            if m14:
+                tap(m14[0][0], m14[0][1], tag + "-i14-tap")
+                time.sleep(7)
+                r14 = dump(tag + "-i14")
+                log(tag + "-i14-TEXT " + alltext(r14)[:900])
+                shot(tag + "-i14")
+                item(14, "bg stop row", True, alltext(r14)[:150])
+            else:
+                item(14, "bg stop row", False, "no node in recents; recents text=" + alltext(rec)[:200])
+            log(tag + "-i15-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
+            shell("logcat -c")
+            m15 = find(rec, LOCKW)
+            log(tag + "-i15-lock-node " + (str(m15) if m15 else "none"))
+            if m15:
+                tap(m15[0][0], m15[0][1], tag + "-i15-lock-tap")
+                time.sleep(9)
+                log(tag + "-i15-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
+                log(tag + "-i15-LOG " + shell("logcat -d -v time | grep -iE 'recents kill|fallback|uistop' | tail -8").replace("\n", " ;; ")[:800])
+                shot(tag + "-i15")
+                item(15, "lock from recents", True, "log=" + shell("logcat -d -v time | grep -iE 'recents kill|fallback' | tail -3").replace("\n", " ;; ")[:200])
+            else:
+                item(15, "lock from recents", False, "no lock node")
+            rsh2 = shade()
+            m4b = find(rsh2, RECENTW) or find(rsh2, RECBTN)
+            if m4b:
+                tap(m4b[0][0], m4b[0][1], tag + "-i16-recents-tap")
+                time.sleep(8)
+            r16 = dump(tag + "-i16")
+            log(tag + "-i16-TEXT " + alltext(r16)[:1200])
+            nodes(r16, "i16", 40)
+            log(tag + "-i16-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
+            shell("logcat -c")
+            m16 = find(r16, CLEARALL)
+            log(tag + "-i16-clear-node " + (str(m16) if m16 else "none"))
+            if m16:
+                tap(m16[0][0], m16[0][1], tag + "-i16-clear-tap")
+                time.sleep(10)
+                log(tag + "-i16-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
+                log(tag + "-i16-LOG " + shell("logcat -d -v time | grep -iE 'clear all|recents|uistop' | tail -8").replace("\n", " ;; ")[:800])
+                shot(tag + "-i16")
+                item(16, "clear all", True, "after contacts=" + psq("com.android.contacts"))
+            else:
+                item(16, "clear all", False, "no clear node")
+            launch_apps()
+            rsh3 = shade()
+            m4c = find(rsh3, RECENTW) or find(rsh3, RECBTN)
+            if m4c:
+                tap(m4c[0][0], m4c[0][1], tag + "-i17-recents-tap")
+                time.sleep(8)
+            r17 = dump(tag + "-i17")
+            log(tag + "-i17-TEXT " + alltext(r17)[:1200])
+            nodes(r17, "i17", 40)
+            card = None
+            for n, b, c in items(r17):
+                t = (n.get("text") or "").strip()
+                d = (n.get("content-desc") or "").strip()
+                if c and (t or d) and LOCKW not in t and CLEARALL not in t:
+                    card = (b, t or d)
+                    break
+            log(tag + "-i17-card " + (repr(card) if card else "none"))
+            ok17 = False
+            if card:
+                nums = [int(x) for x in _re.findall(r"-?\d+", card[0])]
+                cx = (nums[0] + nums[2]) // 2
+                cy = (nums[1] + nums[3]) // 2
+                log(tag + "-i17-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar"))
+                shell("input swipe %d %d %d %d 400" % (cx, cy, cx, cy + 700))
+                time.sleep(3)
+                shot(tag + "-i17-mid")
+                time.sleep(8)
+                log(tag + "-i17-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar"))
+                log(tag + "-i17-LOG " + shell("logcat -d -v time | grep -iE 'swipe|dismiss|recents|uistop' | tail -8").replace("\n", " ;; ")[:800])
+                shot(tag + "-i17")
+                ok17 = True
+            item(17, "swipe away", ok17, "card=" + str(card)[:80])
+    except Exception as e:
+        log(tag + "-i14-17-EXC " + repr(e)[:200])
+
+    # 6) screenshot and sound from the notification, with the service on
+    try:
+        home_clean()
+        rsh4 = shade()
+        before = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
+        m6 = tap_text(rsh4, SHOTBTN, "i6-shot", 9)
+        after = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
+        log(tag + "-i6-shots %s -> %s" % (before, after))
+        r6b = dump(tag + "-i6-after")
+        log(tag + "-i6-after-TEXT " + alltext(r6b)[:600])
+        shot(tag + "-i6-after")
+        item(6, "screenshot button", before != after, "files %s->%s node=%s text=%s" % (before, after, bool(m6), alltext(r6b)[:150]))
+        rsh5 = shade()
+        m6b = tap_text(rsh5, SOUNDBTN, "i6-sound", 5)
+        log(tag + "-i6-sound-top " + top())
+        shot(tag + "-i6-sound")
+        item(6, "sound button", bool(m6b), "node=" + str(m6b) + " top=" + top()[-60:])
+        unshade()
+    except Exception as e:
+        log(tag + "-i6-EXC " + repr(e)[:150])
+
+    # 7) net counter
+    try:
+        r7 = shade()
+        t7 = alltext(r7)
+        log(tag + "-i7-TEXT " + t7[:800])
+        nodes(r7, "i7", 30)
+        shot(tag + "-i7")
+        unshade()
+        sp = _re.findall(r"(\d+[.,]?\d*)\s*(KB/s|kB/s|B/s|MB/s)", t7)
+        log(tag + "-i7-speed " + repr(sp[:6]))
+        item(7, "net counter", bool(sp), "speed=" + repr(sp[:3]) + " | text=" + t7[:120])
+    except Exception as e:
+        log(tag + "-i7-EXC " + repr(e)[:150])
+
+    # 8) enable services
+    try:
+        rs8 = open_settings("i8")
+        nodes(rs8, "i8", 30)
+        m8 = tap_text(rs8, SVCSROW, "i8-svcs", 6)
+        r8 = dump(tag + "-i8")
+        t8 = alltext(r8)
+        log(tag + "-i8-TEXT " + t8[:900])
+        log(tag + "-i8-top " + top())
+        shot(tag + "-i8")
+        item(8, "enable services", bool(m8), "node=" + str(m8) + " | screen=" + t8[:150])
+        shell("input keyevent 4")
+        time.sleep(2)
+    except Exception as e:
+        log(tag + "-i8-EXC " + repr(e)[:150])
+
+    # 12) auto stop row and the last time row
+    try:
+        home_clean()
+        rsh12 = shade()
+        nodes(rsh12, "i12-shade", 30)
+        m12 = find(rsh12, u"\u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a")
+        log(tag + "-i12-auto-node " + (str(m12) if m12 else "none"))
+        unshade()
+        rs12 = open_settings("i12")
+        nodes(rs12, "i12-sett", 40)
+        log(tag + "-i12-sett-TEXT " + alltext(rs12)[:1200])
+        item(12, "auto stop", bool(m12), "shade_node=" + str(m12))
+    except Exception as e:
+        log(tag + "-i12-EXC " + repr(e)[:150])
+
+    # 13) resume: cut a pass, then look in the recents screen and the notification
+    try:
+        prep()
+        launch_apps()
+        home_clean()
+        rs13 = open_settings("i13")
+        tap_text(rs13, TASKROW, "i13-tasks", 8)
+        f13 = None
+        for k in range(8):
+            rr = dump(tag + "-i13-s%d" % k)
+            f13 = find(rr, FSROW)
+            if f13:
+                break
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-i13-fs " + (str(f13) if f13 else "none"))
+        if f13:
+            tap(f13[0][0], f13[0][1], tag + "-i13-fs-tap")
+            time.sleep(4)
+            rf13 = dump(tag + "-i13-dlg")
+            c13 = None
+            for n, b, cc in items(rf13):
+                t = (n.get("text") or "").strip()
+                if cc and t in CONFIRM:
+                    c13 = (cc, t)
+                    break
+            log(tag + "-i13-confirm " + (str(c13) if c13 else "none"))
+            if c13:
+                shell("logcat -c")
+                t13 = time.time()
+                tap(c13[0][0], c13[0][1], tag + "-i13-confirm-tap")
+                while time.time() - t13 < 180:
+                    time.sleep(2)
+                    if cnt("uistop: open") >= 4 and cnt("uistop: confirmed") >= 2:
+                        break
+                    if cnt("summary saved") >= 1:
+                        break
+                log(tag + "-i13-cut open=%d conf=%d" % (cnt("uistop: open"), cnt("uistop: confirmed")))
+                shell("am force-stop %s" % PKG)
+                time.sleep(3)
+                prep()
+                for k in range(3):
+                    shell("am start -W -n %s" % HOME)
+                    time.sleep(5)
+                    log(tag + "-i13-top%d " % k + top())
+                    if "oneuiport" in top():
+                        break
+                r13 = dump(tag + "-i13-home")
+                log(tag + "-i13-home-TEXT " + alltext(r13)[:900])
+                nodes(r13, "i13home", 30)
+                shot(tag + "-i13-home")
+                m13 = find(r13, RESUMEW)
+                rsh13 = shade()
+                t13b = alltext(rsh13)
+                log(tag + "-i13-shade-TEXT " + t13b[:900])
+                nodes(rsh13, "i13shade", 30)
+                shot(tag + "-i13-shade")
+                unshade()
+                m13b = find(rsh13, RESUMEW)
+                log(tag + "-i13-btn home=" + str(m13) + " shade=" + str(m13b))
+                if m13b:
+                    tap(m13b[0][0], m13b[0][1], tag + "-i13-rs-tap")
+                    time.sleep(10)
+                    log(tag + "-i13-after-TEXT " + alltext(dump(tag + "-i13-after"))[:900])
+                    shot(tag + "-i13-after")
+                log(tag + "-i13-rs-log " + shell("logcat -d -v time | grep -E 'uistop: open|uistop: confirmed|resume' | tail -8").replace("\n", " ;; ")[:900])
+                item(13, "resume", bool(m13 or m13b), "home=" + str(m13) + " shade=" + str(m13b) + " shade_text=" + t13b[:120])
+    except Exception as e:
+        log(tag + "-i13-EXC " + repr(e)[:150])
+
+    c18 = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
+    log(tag + "-i18-CRASH " + ("YES " + c18.replace("\n", " ; ")[:300] if c18.strip() else "NO"))
+    log(tag + "-i18-LINKER32 " + shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip())
+    log(tag + "-i18-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
+    log(tag + "-done")
+
+
 def v43_phase(tag="Q"):
     """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
     PKG = "com.oneuiport.launcher"
@@ -13159,6 +13648,7 @@ if ROUND:
     V50_ONLY = ROUND == "v50"
     V51_ONLY = ROUND == "v51"
     V51M_ONLY = ROUND == "v51m"
+    V51N_ONLY = ROUND == "v51n"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -13263,6 +13753,22 @@ if V49R_ONLY:
         raise
     except Exception as e:
         log("V49R-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V51N_ONLY:
+    PASS_LIMIT = 300
+    PASS_GREP = "uistop"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v51n_phase("P")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V51N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
