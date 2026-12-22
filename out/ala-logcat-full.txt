@@ -1,164 +1,164 @@
 --------- beginning of main
-12-22 21:29:02.029 E/TcpSocketTracker(  755): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
-12-22 21:29:02.029 E/TcpSocketTracker(  755): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
-12-22 21:29:04.846 I/MediaProvider( 1235): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
-12-22 21:29:04.903 D/AndroidRuntime( 3686): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 21:29:04.906 I/AndroidRuntime( 3686): Using default boot image
-12-22 21:29:04.906 I/AndroidRuntime( 3686): Leaving lock profiling enabled
-12-22 21:29:04.907 W/app_process( 3686): ART APEX data files are untrusted.
-12-22 21:29:04.908 I/app_process( 3686): Core platform API reporting enabled, enforcing=false
-12-22 21:29:04.963 D/app_process( 3686): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-22 21:29:04.964 D/app_process( 3686): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
-12-22 21:29:04.968 W/app_process( 3686): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
-12-22 21:29:04.980 D/AndroidRuntime( 3686): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 21:40:24.788 D/TrafficStats( 2275): tagSocket(60) with statsTag=0xffffffff, statsUid=-1
+12-22 21:40:24.906 D/TrafficStats( 2275): tagSocket(121) with statsTag=0xffffffff, statsUid=-1
+12-22 21:40:25.107 D/TrafficStats( 2275): tagSocket(175) with statsTag=0xffffffff, statsUid=-1
+12-22 21:40:31.705 E/Netd    (  164): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-22 21:40:31.705 E/TcpSocketMonitor(  164): Failed to poll TCP socket info: No such file or directory
+12-22 21:40:31.806 I/MediaProvider( 1265): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 21:40:31.863 D/AndroidRuntime( 3565): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 21:40:31.865 I/AndroidRuntime( 3565): Using default boot image
+12-22 21:40:31.865 I/AndroidRuntime( 3565): Leaving lock profiling enabled
+12-22 21:40:31.867 W/app_process( 3565): ART APEX data files are untrusted.
+12-22 21:40:31.867 I/app_process( 3565): Core platform API reporting enabled, enforcing=false
+12-22 21:40:31.923 D/app_process( 3565): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 21:40:31.923 D/app_process( 3565): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 21:40:31.928 W/app_process( 3565): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 21:40:31.939 D/AndroidRuntime( 3565): Calling main entry com.android.commands.uiautomator.Launcher
 --------- beginning of system
-12-22 21:29:04.985 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:04.986 V/UiAutomation( 3686): Init UiAutomation@7aa65b7[id=9, flags=0]
-12-22 21:29:04.987 D/BatterySaverPolicy(  232): accessibility changed to true, updating policy.
-12-22 21:29:04.987 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:05.833 I/ProvidersCache( 1259): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-22 21:29:05.994 W/MediaProvider( 1235): isAppCloneUserPair for user 0: false
-12-22 21:29:05.994 V/MediaProvider( 1235): Inserted id:1000000018 less than next row id backup:1000001000.
-12-22 21:29:05.995 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-22 21:29:05.996 W/MediaProvider( 1235): Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:05.996 W/MediaProvider( 1235): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 21:29:05.996 I/AccessibilityNodeInfoDumper( 3686): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12140; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:05.996 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-22 21:29:05.996 W/MediaProvider( 1235): Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:05.996 W/MediaProvider( 1235): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288)
-12-22 21:29:05.996 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 21:29:05.996 W/AccessibilityNodeInfoDumper( 3686): Fetch time: 3ms
-12-22 21:29:05.997 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:05.998 D/AndroidRuntime( 3686): Shutting down VM
-12-22 21:29:05.998 D/BatterySaverPolicy(  232): accessibility changed to false, updating policy.
-12-22 21:29:10.099 W/doh::connection(  164): Connection driver returns some Err: Closed
-12-22 21:29:11.860 I/MediaProvider( 1235): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
-12-22 21:29:11.916 D/AndroidRuntime( 3712): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 21:29:11.919 I/AndroidRuntime( 3712): Using default boot image
-12-22 21:29:11.919 I/AndroidRuntime( 3712): Leaving lock profiling enabled
-12-22 21:29:11.920 W/app_process( 3712): ART APEX data files are untrusted.
-12-22 21:29:11.920 I/app_process( 3712): Core platform API reporting enabled, enforcing=false
-12-22 21:29:11.976 D/app_process( 3712): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-22 21:29:11.977 D/app_process( 3712): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
-12-22 21:29:11.981 W/app_process( 3712): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
-12-22 21:29:11.993 D/AndroidRuntime( 3712): Calling main entry com.android.commands.uiautomator.Launcher
-12-22 21:29:11.998 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:11.999 V/UiAutomation( 3712): Init UiAutomation@a1c9e96[id=10, flags=0]
-12-22 21:29:11.999 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:12.000 D/BatterySaverPolicy(  232): accessibility changed to true, updating policy.
-12-22 21:29:13.011 W/MediaProvider( 1235): isAppCloneUserPair for user 0: false
-12-22 21:29:13.011 V/MediaProvider( 1235): Inserted id:1000000018 less than next row id backup:1000001000.
-12-22 21:29:13.013 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-22 21:29:13.013 W/MediaProvider( 1235): Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:13.013 W/MediaProvider( 1235): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 21:29:13.013 I/AccessibilityNodeInfoDumper( 3712): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12150; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:13.013 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-22 21:29:13.013 W/MediaProvider( 1235): Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:13.013 W/MediaProvider( 1235): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288)
-12-22 21:29:13.013 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 21:29:13.014 W/AccessibilityNodeInfoDumper( 3712): Fetch time: 4ms
-12-22 21:29:13.015 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:13.015 D/AndroidRuntime( 3712): Shutting down VM
-12-22 21:29:13.016 D/BatterySaverPolicy(  232): accessibility changed to false, updating policy.
-12-22 21:29:14.858 I/ProvidersCache( 1259): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-22 21:29:18.869 I/MediaProvider( 1235): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
-12-22 21:29:18.930 D/AndroidRuntime( 3746): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 21:29:18.933 I/AndroidRuntime( 3746): Using default boot image
-12-22 21:29:18.933 I/AndroidRuntime( 3746): Leaving lock profiling enabled
-12-22 21:29:18.935 W/app_process( 3746): ART APEX data files are untrusted.
-12-22 21:29:18.935 I/app_process( 3746): Core platform API reporting enabled, enforcing=false
-12-22 21:29:18.995 D/app_process( 3746): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-22 21:29:18.995 D/app_process( 3746): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
-12-22 21:29:19.000 W/app_process( 3746): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
-12-22 21:29:19.011 D/AndroidRuntime( 3746): Calling main entry com.android.commands.uiautomator.Launcher
-12-22 21:29:19.017 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:19.018 V/UiAutomation( 3746): Init UiAutomation@c8ed775[id=11, flags=0]
-12-22 21:29:19.018 D/BatterySaverPolicy(  232): accessibility changed to true, updating policy.
-12-22 21:29:19.019 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:20.024 W/MediaProvider( 1235): isAppCloneUserPair for user 0: false
-12-22 21:29:20.025 V/MediaProvider( 1235): Inserted id:1000000018 less than next row id backup:1000001000.
-12-22 21:29:20.026 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-22 21:29:20.026 W/MediaProvider( 1235): Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:20.026 W/MediaProvider( 1235): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 21:29:20.026 E/StorageManager( 1235): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
-12-22 21:29:20.026 I/AccessibilityNodeInfoDumper( 3746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2245b; boundsInParent: Rect(0, 0 - 672, 89); boundsInScreen: Rect(24, 713 - 696, 634); packageName: com.browserlite2; className: android.widget.TextView; text: 1080p · mp4 · صوت بيتجمع · 77.2MB; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:20.026 I/AccessibilityNodeInfoDumper( 3746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2281c; boundsInParent: Rect(0, 0 - 672, 89); boundsInScreen: Rect(24, 814 - 696, 634); packageName: com.browserlite2; className: android.widget.TextView; text: 720p · mp4 · صوت بيتجمع · 25.2MB; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:20.026 W/MediaProvider( 1235): Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:20.026 W/MediaProvider( 1235): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Handler.handleCallback(Handler.java:942)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Looper.loopOnce(Looper.java:201)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.Looper.loop(Looper.java:288)
-12-22 21:29:20.026 W/MediaProvider( 1235): 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-22 21:29:20.026 I/AccessibilityNodeInfoDumper( 3746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@22bdd; boundsInParent: Rect(0, 0 - 672, 89); boundsInScreen: Rect(24, 915 - 696, 634); packageName: com.browserlite2; className: android.widget.TextView; text: 480p · mp4 · صوت بيتجمع · 13.5MB; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:20.026 I/AccessibilityNodeInfoDumper( 3746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@22f9e; boundsInParent: Rect(0, 0 - 672, 89); boundsInScreen: Rect(24, 1016 - 696, 634); packageName: com.browserlite2; className: android.widget.TextView; text: 240p · mp4 · صوت بيتجمع · 4.1MB; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:20.026 I/AccessibilityNodeInfoDumper( 3746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2335f; boundsInParent: Rect(0, 0 - 672, 89); boundsInScreen: Rect(24, 1117 - 696, 634); packageName: com.browserlite2; className: android.widget.TextView; text: 144p · mp4 · صوت بيتجمع · 2.0MB; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:20.027 I/AccessibilityNodeInfoDumper( 3746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23720; boundsInParent: Rect(0, 0 - 672, 89); boundsInScreen: Rect(24, 1218 - 696, 634); packageName: com.browserlite2; className: android.widget.TextView; text: صوت بس · m4a; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-22 21:29:20.027 W/AccessibilityNodeInfoDumper( 3746): Fetch time: 4ms
-12-22 21:29:20.028 W/WindowMagnificationMgr(  232): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-22 21:29:20.029 D/BatterySaverPolicy(  232): accessibility changed to false, updating policy.
-12-22 21:29:20.029 D/AndroidRuntime( 3746): Shutting down VM
-12-22 21:29:20.929 W/ProcessState( 3768): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-22 21:29:20.947 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-22 21:29:20.947 I/Gralloc4( 3768): mapper 4.x is not supported
-12-22 21:29:20.947 I/hwservicemanager(   22): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
-12-22 21:29:20.947 W/Gralloc3( 3768): mapper 3.x is not supported
+12-22 21:40:31.944 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:31.945 V/UiAutomation( 3565): Init UiAutomation@a06c57e[id=9, flags=0]
+12-22 21:40:31.945 D/BatterySaverPolicy(  231): accessibility changed to true, updating policy.
+12-22 21:40:31.945 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:32.812 I/ProvidersCache( 1243): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 21:40:34.893 W/MediaProvider( 1265): isAppCloneUserPair for user 0: false
+12-22 21:40:34.894 V/MediaProvider( 1265): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 21:40:34.895 E/StorageManager( 1265): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 21:40:34.895 W/MediaProvider( 1265): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:34.895 W/MediaProvider( 1265): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Looper.loop(Looper.java:288)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 21:40:34.895 I/AccessibilityNodeInfoDumper( 3565): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@128c3; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 21:40:34.895 E/StorageManager( 1265): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 21:40:34.895 W/MediaProvider( 1265): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:34.895 W/MediaProvider( 1265): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.Looper.loop(Looper.java:288)
+12-22 21:40:34.895 W/MediaProvider( 1265): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 21:40:34.896 W/AccessibilityNodeInfoDumper( 3565): Fetch time: 3ms
+12-22 21:40:34.897 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:34.899 D/BatterySaverPolicy(  231): accessibility changed to false, updating policy.
+12-22 21:40:34.899 D/AndroidRuntime( 3565): Shutting down VM
+12-22 21:40:40.753 I/MediaProvider( 1265): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 21:40:40.812 D/AndroidRuntime( 3592): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 21:40:40.815 I/AndroidRuntime( 3592): Using default boot image
+12-22 21:40:40.815 I/AndroidRuntime( 3592): Leaving lock profiling enabled
+12-22 21:40:40.816 W/app_process( 3592): ART APEX data files are untrusted.
+12-22 21:40:40.816 I/app_process( 3592): Core platform API reporting enabled, enforcing=false
+12-22 21:40:40.872 D/app_process( 3592): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 21:40:40.872 D/app_process( 3592): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 21:40:40.876 W/app_process( 3592): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 21:40:40.888 D/AndroidRuntime( 3592): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 21:40:40.894 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:40.894 V/UiAutomation( 3592): Init UiAutomation@1be332f[id=10, flags=0]
+12-22 21:40:40.895 D/BatterySaverPolicy(  231): accessibility changed to true, updating policy.
+12-22 21:40:40.895 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:41.822 I/ProvidersCache( 1243): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 21:40:42.120 E/TcpSocketTracker(  756): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 21:40:42.120 E/TcpSocketTracker(  756): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-22 21:40:42.837 W/MediaProvider( 1265): isAppCloneUserPair for user 0: false
+12-22 21:40:42.837 V/MediaProvider( 1265): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 21:40:42.839 E/StorageManager( 1265): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 21:40:42.839 W/MediaProvider( 1265): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:42.839 W/MediaProvider( 1265): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at android.os.Looper.loop(Looper.java:288)
+12-22 21:40:42.839 W/MediaProvider( 1265): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 21:40:42.839 I/AccessibilityNodeInfoDumper( 3592): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@128d2; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24, 410 - 696, 410); packageName: com.browserlite2; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 21:40:42.840 E/StorageManager( 1265): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 21:40:42.840 W/MediaProvider( 1265): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:42.840 W/MediaProvider( 1265): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at android.os.Looper.loop(Looper.java:288)
+12-22 21:40:42.840 W/MediaProvider( 1265): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 21:40:42.840 W/AccessibilityNodeInfoDumper( 3592): Fetch time: 4ms
+12-22 21:40:42.841 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:42.842 D/AndroidRuntime( 3592): Shutting down VM
+12-22 21:40:42.842 D/BatterySaverPolicy(  231): accessibility changed to false, updating policy.
+12-22 21:40:48.192 I/Vidora  ( 2275): analyze took 23s (code=0)
+12-22 21:40:48.728 I/MediaProvider( 1265): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-22 21:40:48.784 D/AndroidRuntime( 3623): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 21:40:48.788 I/AndroidRuntime( 3623): Using default boot image
+12-22 21:40:48.788 I/AndroidRuntime( 3623): Leaving lock profiling enabled
+12-22 21:40:48.790 W/app_process( 3623): ART APEX data files are untrusted.
+12-22 21:40:48.790 I/app_process( 3623): Core platform API reporting enabled, enforcing=false
+12-22 21:40:48.848 D/app_process( 3623): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-22 21:40:48.848 D/app_process( 3623): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-22 21:40:48.854 W/app_process( 3623): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-22 21:40:48.865 D/AndroidRuntime( 3623): Calling main entry com.android.commands.uiautomator.Launcher
+12-22 21:40:48.870 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:48.871 V/UiAutomation( 3623): Init UiAutomation@6d30677[id=11, flags=0]
+12-22 21:40:48.871 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:48.872 D/BatterySaverPolicy(  231): accessibility changed to true, updating policy.
+12-22 21:40:49.877 W/MediaProvider( 1265): isAppCloneUserPair for user 0: false
+12-22 21:40:49.877 V/MediaProvider( 1265): Inserted id:1000000018 less than next row id backup:1000001000.
+12-22 21:40:49.878 E/StorageManager( 1265): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 21:40:49.878 W/MediaProvider( 1265): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:49.878 W/MediaProvider( 1265): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at android.os.Looper.loop(Looper.java:288)
+12-22 21:40:49.878 W/MediaProvider( 1265): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 21:40:49.879 E/StorageManager( 1265): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-22 21:40:49.879 W/MediaProvider( 1265): Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:49.879 W/MediaProvider( 1265): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at android.os.Looper.loop(Looper.java:288)
+12-22 21:40:49.879 W/MediaProvider( 1265): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 21:40:49.879 W/AccessibilityNodeInfoDumper( 3623): Fetch time: 3ms
+12-22 21:40:49.880 W/WindowMagnificationMgr(  231): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:40:49.880 D/AndroidRuntime( 3623): Shutting down VM
+12-22 21:40:49.881 D/BatterySaverPolicy(  231): accessibility changed to false, updating policy.
+12-22 21:40:50.758 I/ProvidersCache( 1243): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 21:40:50.775 W/ProcessState( 3645): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 21:40:50.788 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-22 21:40:50.788 I/Gralloc4( 3645): mapper 4.x is not supported
+12-22 21:40:50.788 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-22 21:40:50.788 W/Gralloc3( 3645): mapper 3.x is not supported
