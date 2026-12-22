@@ -1,131 +1,40 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8452: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8253: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8906: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8707: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9259: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9060: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9552: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9353: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9566: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9367: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9671: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9472: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9947: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9748: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10173: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9974: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10395: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10196: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10677: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10478: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12370: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12171: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12519: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12320: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13405: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13206: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13409: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13210: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13410: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13211: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v57m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-N-start
-N-decrypt-old 
-N-old-install Performing Streamed Install
-Success
-N-old-ver     versionCode=1000100108 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:32:50 ; 
-N-install Performing Streamed Install
-Success
-N-new-ver     versionCode=1000100109 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:32:50 ; 
-N-new-sig signatures=PackageSignatures{b070158 version:3, signatures:[41882e26], past signatures:[]}
-
-N-act-start Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.ToolsActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.oneuiport.launcher/com.almaham.app.ToolsActivity } from null (pid=2403, uid=2000) not exported from uid 10077 ; 	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivity
-N-act-top topResumedActivity=ActivityRecord{6436e9c u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7}
-N-act-TEXT Gallery | Contacts | WebView Browser Tester | Camera
-SHOT N-act-tools bytes=654916
-N-act-resolve priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false ; com.oneuiport.launcher/com.almaham.app.ToolsActivity ; 
-N-act-declared com.almaham.app.BootReceiver ; com.almaham.app.PackageWatch ; 
-N-ITEM0 am start ToolsActivity => FAIL :: top=topResumedActivity=ActivityRecord{6436e9c u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t7} text=Gallery | Contacts | WebView Browser Tester | Camera
-N-svc 3
-N-i1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP N-i1-s-d0-tap 582,747
-N-i1-s-d1-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الا
-N-i1-TEXT One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week
-N-i1-NODES [('', 'One UI Home Port 13', True, '[0,0][720,490]'), ('', 'Navigate up', True, '[0,48][112,160]'), ('One UI Home Port 13', '', True, '[171,650][549,704]'), ('All One UI Home Port 13 notifications', '', True, '[88,816][488,917]'), ('Other', '', True, '[48,1045][688,1083]'), ('المهام — الاختصارات الدائمة', '', True, '[144,1131][510,1184]'), ('About 1 notification per week', '', True, '[144,1241][507,1184]'), ('', 'المهام — الاختصارات الدائ', True, '[544,1099][688,1184]')]
-SHOT N-i1-settings bytes=67064
-N-i1-entry False sub False
-N-i1-entry-node none
-N-i1-rows [('One UI Home Port 13', '[171,650][549,704]'), ('All One UI Home Port 13 notifi', '[88,816][488,917]'), ('Other', '[48,1045][688,1083]'), ('المهام — الاختصارات الدائمة', '[144,1131][510,1184]'), ('About 1 notification per week', '[144,1241][507,1184]')]
-N-i1-settingsrow 12-22 15:33:28.395 I/OneUI   ( 2268): settingsrow: attached above the page ;; 12-22 15:33:29.945 I/OneUI   ( 2268): settingsrow: opened com.almaham.app.ToolsActivity ;; 12-22 15:33:29.945 I/OneUI   ( 2268): settingsrow: selfclick -> true ;; 12-22 15:33:29.945 I/OneUI   ( 2268): uistop: settingsrow selfclick -> true ;; 
-N-ITEM1 tasks tools entry => FAIL :: entry=None
-N-ITEM2 tools rows => FAIL :: tools screen not reached
-N-ITEM3 net counter => FAIL :: tools screen not reached
-N-svc 3
-N-i4-s-d0-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة
-N-i4-entry-node ((360, 99), 'أدوات المهام')
-TAP N-i4-entry-tap 360,99
-N-i4-tools-TEXT One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week
-N-i4-fs none
-N-rec-am Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.RecentAppsActivity } ; Status: ok ; LaunchState: WARM ; Activity: com.oneuiport.launcher/com.almaham.app.RecentAppsActivity ; TotalTime: 2
-N-rec-TEXT Settings | × | مسح الكل
-N-rec-NODES [('Settings', '', True, '[96,129][191,165]'), ('×', '', True, '[191,116][244,177]'), ('مسح الكل', '', True, '[271,1083][449,1156]')]
-SHOT N-rec bytes=135764
-N-rec-shizuku False
-N-rec-before contacts=True calendar=True gallery=True
-N-rec-lock-node none
-N-rec-after contacts=True calendar=True
-N-rec-lock-LOG 
-SHOT N-rec-lock bytes=135764
-N-ITEM15 lock from recents => FAIL :: log=
-N-recx-TEXT Settings | × | مسح الكل
-N-recx-NODES [('Settings', '', True, '[96,129][191,165]'), ('×', '', True, '[191,116][244,177]'), ('مسح الكل', '', True, '[271,1083][449,1156]')]
-SHOT N-recx bytes=135818
-N-recx-x-node ((217, 146), '×')
-N-recx-before contacts=True calendar=True gallery=True
-TAP N-recx-x-tap 217,146
-N-recx-after contacts=True calendar=True gallery=True
-N-recx-LOG 12-22 15:36:35.424 W/OneUI   ( 2268): uistop: focus not appinfo pkg=com.android.documentsui class=android.widget.Button (10) app=com.android.settings ;; 12-22 15:36:35.626 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:36:35.830 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:36:36.034 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:36:36.237 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:36:36.441 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:36:36.444 W/OneUI   ( 2268): uistop: focus not appinfo pkg=com.android.documentsui class=android.widget.Button (15) app=com.android.settings ;; 12-22 15:
-SHOT N-recx-after bytes=49203
-N-ITEM15 red cross kill => PASS :: log=12-22 15:36:25.719 I/OneUI   ( 2268): recents: usage stats empty, shots fallback 5 ;; 12-22 15:36:27.658 I/OneUI   ( 2268): recents: usage stats empty, shots fallback 6 ;; 
-N-rec2-TEXT Files | × | مسح الكل
-N-rec-clear-node ((360, 1119), 'مسح الكل')
-TAP N-rec-clear-tap 360,1119
-N-rec-clear-after contacts=True calendar=False gallery=True
-N-rec-clear-LOG 12-22 15:37:09.511 I/OneUI   ( 2268): recents: usage stats empty, shots fallback 1 ;; 12-22 15:37:09.513 I/OneUI   ( 2268): recents close: added for com.android.settings ;; 12-22 15:37:09.761 E/TaskPersister(  230): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:37:10.445 I/OneUI   ( 2268): uistop: per-app avg=5332ms ;; 12-22 15:37:10.445 I/OneUI   ( 2268): uistop: done, stopped 1 of 1 (skipped 0 no button/stopped, 5332ms) ;; 12-22 15:37:10.445 I/OneUI   ( 2268): uistop: background-stop pressed 0, skipped 1, background-data off 0 ;; 12-22 15:37:10.445 I/OneUI   ( 2268): uistop: overlay window down ;; 12-22 15:37:13.179 E/TaskPersister(  230): File error accessing recents directory (directory doesn't exist?). ;; 
-SHOT N-rec-clear bytes=107602
-N-ITEM16 clear all => PASS :: after=True
-N-rec3-NODES [('Settings', '', True, '[96,129][191,165]'), ('×', '', True, '[191,116][244,177]'), ('مسح الكل', '', True, '[271,1083][449,1156]')]
-N-rec-card ('[96,129][191,165]', 'Settings')
-N-rec-swipe-before contacts=True calendar=True
-SHOT N-rec-swipe-mid bytes=27554
-N-rec-swipe-after contacts=True calendar=True
-N-rec-swipe-LOG 12-22 15:37:55.486 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:37:55.690 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:37:55.894 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:37:56.098 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:37:56.301 I/OneUI   ( 2268): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:37:56.304 W/OneUI   ( 2268): uistop: focus not appinfo pkg=com.android.documentsui class=android.widget.Button (15) app=com.android.settings ;; 12-22 15:37:56.304 I/OneUI   ( 2268): uistop: back + reopen app-info com.android.settings ;; 12-22 15:37:57.215 I/OneUI   ( 2268): uistop: open com.android.settin
-SHOT N-rec-swipe bytes=10856
-N-ITEM17 swipe away => PASS :: card=('[96,129][191,165]', 'Settings')
-N-shot-btn-node ((306, 762), 'لقطة\nشاشة')
-TAP N-shot-btn-tap 306,762
-N-shot-files 1 -> 1
-SHOT N-shot-after bytes=17186
-N-ITEM6 screenshot button => FAIL :: files 1->1 node=True
-N-n1-top topResumedActivity=ActivityRecord{e676b91 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
-N-n1-TEXT Settings | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Camera, Contacts, Location, Music and audio, Nearby devices, Notifications, Phone, and Photos and videos | Storage & cache | 242 kB used in internal storage
-SHOT N-n1-recordings bytes=72514
-N-n2-SaveActivity Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.SaveActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.one
-N-n2-SaveActivity-top topResumedActivity=ActivityRecord{b4d5922 u0 com.android.settings/.applications.InstalledAppDetails} t37}
-N-n2-SdFolderActivity Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.SdFolderActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com
-N-n2-SdFolderActivity-top topResumedActivity=ActivityRecord{e676b91 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
-N-n2-PrinterActivity Starting: Intent { cmp=com.oneuiport.launcher/app.madar.pdf.PrinterActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.on
-N-n2-PrinterActivity-top topResumedActivity=ActivityRecord{e676b91 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
-N-n3-s-d0-TEXT App info | Navigate up | Settings | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Camera, Contacts, Location, Music and audio, Nearby
-N-n3-TEXT عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham | تسجيل صوتي يدوي — النسخة 1.5 | جاهز للتسجيل
-N-n3-pdf-node none
-N-ITEM18 new screens => FAIL :: recordings top=topResumedActivity=ActivityRecord{e676b91 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
-N-end-CRASH NO
-N-LINKER32 0
-N-ver     versionCode=1000100109 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:32:50 ; 
-N-done
-########## DONE ##########
+MODE round=v1034 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+Traceback (most recent call last):
+  File "/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py", line 14646, in <module>
+    if V49B_ONLY:
+       ^^^^^^^^^
+NameError: name 'V49B_ONLY' is not defined. Did you mean: 'V29B_ONLY'?
