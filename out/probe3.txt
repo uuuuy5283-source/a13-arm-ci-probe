@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1094       12976          43        2156       14847
+Mem:           15941        1130       12973          46        2125       14810
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -43,112 +43,9 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-44286c273d7c4f1e2f01b00646aa43e14506cf0fe49a66937b2b84437ebd2f1a
+c0f4916e6709f35e20e9df5ddd5c551ccc4e01781a7dca1be1f715bdc2d2dcb2
 run_rc=0
-status: Exited (129) 12 seconds ago
-exit=129 oom=false
-container did not stay up on redroid/redroid:13.0.0-240527
-[  186.448541] init: remaining_shutdown_time: 303
-[  186.453371] init: Reboot ending, jumping to kernel
-[  186.600597] docker0: port 1(veth90e6ff2) entered disabled state
-[  186.600642] veth67f9eaa: renamed from eth0
-[  186.624387] docker0: port 1(veth90e6ff2) entered disabled state
-[  186.624563] veth90e6ff2 (unregistering): left allmulticast mode
-[  186.624567] veth90e6ff2 (unregistering): left promiscuous mode
-[  186.624569] docker0: port 1(veth90e6ff2) entered disabled state
-===== redroid/redroid:13.0.0-240527 mode=plain
-13.0.0-240527: Pulling from redroid/redroid
-Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
-Status: Image is up to date for redroid/redroid:13.0.0-240527
-docker.io/redroid/redroid:13.0.0-240527
-pull_rc=0
-dd34cc1acd9e6e6b051671ba71756e82d85af673f0433bf6ba958b8b18479d7e
-run_rc=0
-status: Exited (129) 12 seconds ago
-exit=129 oom=false
-container did not stay up on redroid/redroid:13.0.0-240527
-[  206.130470] init: powerctl_shutdown_time_ms:2419:0
-[  206.130526] init: Reboot ending, jumping to kernel
-[  206.240582] docker0: port 1(veth0012b90) entered disabled state
-[  206.240640] veth13815c0: renamed from eth0
-[  206.271832] docker0: port 1(veth0012b90) entered disabled state
-[  206.273767] veth0012b90 (unregistering): left allmulticast mode
-[  206.273772] veth0012b90 (unregistering): left promiscuous mode
-[  206.273776] docker0: port 1(veth0012b90) entered disabled state
-===== redroid/redroid:12.0.0_64only mode=guest
-Error response from daemon: manifest for redroid/redroid:12.0.0_64only not found: manifest unknown: manifest unknown
-pull_rc=1
-Unable to find image 'redroid/redroid:12.0.0_64only' locally
-docker: Error response from daemon: manifest for redroid/redroid:12.0.0_64only not found: manifest unknown: manifest unknown
-
-Run 'docker run --help' for more information
-run_rc=125
-status: 
-
-Error: No such object: redroid
-  redroid/redroid:12.0.0_64only try1 boot=''
-  redroid/redroid:12.0.0_64only try2 boot=''
-  redroid/redroid:12.0.0_64only try3 boot=''
-  redroid/redroid:12.0.0_64only try4 boot=''
-  redroid/redroid:12.0.0_64only try5 boot=''
-  redroid/redroid:12.0.0_64only try6 boot=''
-  redroid/redroid:12.0.0_64only try7 boot=''
-  redroid/redroid:12.0.0_64only try8 boot=''
-  redroid/redroid:12.0.0_64only try9 boot=''
-  redroid/redroid:12.0.0_64only try10 boot=''
-  redroid/redroid:12.0.0_64only try11 boot=''
-  redroid/redroid:12.0.0_64only try12 boot=''
-no boot on redroid/redroid:12.0.0_64only
-Error response from daemon: No such container: redroid
-===== redroid/redroid:14.0.0_64only mode=guest
-Error response from daemon: manifest for redroid/redroid:14.0.0_64only not found: manifest unknown: manifest unknown
-pull_rc=1
-Unable to find image 'redroid/redroid:14.0.0_64only' locally
-docker: Error response from daemon: manifest for redroid/redroid:14.0.0_64only not found: manifest unknown: manifest unknown
-
-Run 'docker run --help' for more information
-run_rc=125
-status: 
-
-Error: No such object: redroid
-  redroid/redroid:14.0.0_64only try1 boot=''
-  redroid/redroid:14.0.0_64only try2 boot=''
-  redroid/redroid:14.0.0_64only try3 boot=''
-  redroid/redroid:14.0.0_64only try4 boot=''
-  redroid/redroid:14.0.0_64only try5 boot=''
-  redroid/redroid:14.0.0_64only try6 boot=''
-  redroid/redroid:14.0.0_64only try7 boot=''
-  redroid/redroid:14.0.0_64only try8 boot=''
-  redroid/redroid:14.0.0_64only try9 boot=''
-  redroid/redroid:14.0.0_64only try10 boot=''
-  redroid/redroid:14.0.0_64only try11 boot=''
-  redroid/redroid:14.0.0_64only try12 boot=''
-no boot on redroid/redroid:14.0.0_64only
-Error response from daemon: No such container: redroid
-===== redroid/redroid:11.0.0-latest mode=guest
-11.0.0-latest: Pulling from redroid/redroid
-06cb3c383cf0: Pulling fs layer
-06cb3c383cf0: Verifying Checksum
-06cb3c383cf0: Download complete
-06cb3c383cf0: Pull complete
-Digest: sha256:60b0810684be4578733a847be3314c50b70f73bc92405b5a627ebe9b633ebb5e
-Status: Downloaded newer image for redroid/redroid:11.0.0-latest
-docker.io/redroid/redroid:11.0.0-latest
-pull_rc=0
-f9be93b18289ed009b622d17fe116bf6c6b06bb78b58bc105647cbcf6963746a
-run_rc=0
-status: Exited (129) 1 second ago
-exit=129 oom=false
-container did not stay up on redroid/redroid:11.0.0-latest
-[  457.452714] init: powerctl_shutdown_time_ms:13191:0
-[  457.452724] init: Reboot ending, jumping to kernel
-[  457.500165] docker0: port 1(veth209f4fa) entered disabled state
-[  457.500213] vethfab4df6: renamed from eth0
-[  457.506013] docker0: port 1(veth209f4fa) entered disabled state
-[  457.506543] veth209f4fa (unregistering): left allmulticast mode
-[  457.506546] veth209f4fa (unregistering): left promiscuous mode
-[  457.506548] docker0: port 1(veth209f4fa) entered disabled state
-BOOT-FAILED: no redroid image booted
-REPOSITORY        TAG             IMAGE ID       CREATED       SIZE
-redroid/redroid   13.0.0-240527   08f666061275   2 years ago   1.69GB
-redroid/redroid   11.0.0-latest   217f9d576ee6   2 years ago   1.67GB
+status: Up 15 seconds
+exit=0 oom=false
+  redroid/redroid:13.0.0-240527 try1 boot='1'
+BOOT-OK redroid/redroid:13.0.0-240527
