@@ -1,320 +1,223 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4368: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4389: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4822: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4843: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5175: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5196: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5468: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5489: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5482: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5503: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5587: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5608: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5863: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5884: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6089: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6110: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6311: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6332: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6593: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6614: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8286: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8307: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8435: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8456: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9321: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9342: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9325: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9346: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9326: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9347: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v1030 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-U-start
-U-decrypt-old 
-U-old-install Performing Streamed Install
+MODE round=v47 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+X-start
+X-decrypt-old 
+X-old-install Performing Streamed Install
 Success
-U-old-ver     versionCode=1027 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 10:03:37 ;       firstInstallTime=2026-12-22 10:03:37 ; 
-U-old-sig signatures=PackageSignatures{c4d360e version:3, signatures:[721c4329], past signatures:[]} ; 
-U-new-install Performing Streamed Install
+X-old-ver     versionCode=1000100098 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 10:24:11 ;       firstInstallTime=2026-12-22 10:24:11 ; 
+X-install Performing Streamed Install
 Success
-U-new-ver     versionCode=1030 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 10:03:40 ;       firstInstallTime=2026-12-22 10:03:37 ; 
-U-new-sig signatures=PackageSignatures{c4d360e version:3, signatures:[721c4329], past signatures:[]} ; 
-U-A-DONE
-U-net-github PING github.com (140.82.114.3) 56(84) bytes of data. ;  ; --- github.com ping statistics --- ; 
-U-net-yt PING www.youtube.com (142.251.156.4) 56(84) bytes of data. ;  ; --- www.youtube.com ping statistics --- ; 
-U-B-DONE
-U-c-activity com.browserlite2/com.browserlite.MainActivity
-U-c-start Starting: Intent { cmp=com.browserlite2/com.browserlite.MainActivity } ; Status: ok ; LaunchState: COLD ; Activity: com.browserlite2/com.browserlite.MainActivity ; TotalTime: 1268 ; WaitTime: 1269 ; C
-U-c-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-U-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT U-home bytes=33071
-U-tabs-via True
-U-tabs-yt True
-U-tabs-dm True
-U-tabs-tt True
-U-tab-via-tab (654, 168)
-TAP U-tab-via-tab-tap 654,168
-U-tab-via-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT U-tab-via bytes=33071
-U-tab-via-CRASH no
-U-tab-dm-tab (388, 168)
-TAP U-tab-dm-tab-tap 388,168
-U-tab-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT U-tab-dm bytes=75262
-U-tab-dm-CRASH no
-U-tab-tt-tab (255, 168)
-TAP U-tab-tt-tab-tap 255,168
-U-tab-tt-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT U-tab-tt bytes=33634
-U-tab-tt-CRASH no
-U-C-DONE
-U-yt-open-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT U-yt-open bytes=33634
-U-yt-tab (521, 168)
-TAP U-yt-tab-tap 521,168
-U-yt-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل
-SHOT U-yt-screen bytes=23433
-U-yt-screen-APP 12-22 10:03:52.101 W/cr_AWNetworkFetcherTask( 2431): IOException during downloadToFile.
-U-yt-screen-APP 12-22 10:03:52.101 W/cr_AWNetworkFetcherTask( 2431): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-SystemWebView.apk-default-642211301:56)
-U-yt-screen-APPLINES 2
-U-yt-field ((264, 186), 'android.widget.EditText')
-TAP U-yt-field-tap 264,186
-U-yt-typed-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل
-SHOT U-yt-typed bytes=63201
-U-yt-analyze (608, 186)
-TAP U-yt-analyze-tap 608,186
-U-yt-a0-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a1-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a2-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-SHOT U-yt-a2 bytes=95587
-U-yt-a2-APP 12-22 10:05:01.470 E/AHardwareBuffer( 2346): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:04.445 E/TaskPersister(  234): File error accessing recents directory (directory doesn't exist?).
-U-yt-a2-APP 12-22 10:05:16.614 I/AccessibilityNodeInfoDumper( 2867): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca3d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a2-APP 12-22 10:05:18.800 I/AccessibilityNodeInfoDumper( 2899): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca47; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a2-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.757 W/OpenGLRenderer( 1172): Failed to initialize 101010-2 format, error = EGL_SUCCESS
-U-yt-a2-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a2-APP 12-22 10:05:28.636 I/AccessibilityNodeInfoDumper( 2953): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca51; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a2-APP 12-22 10:05:30.787 F/linker  ( 3001): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a2-APP 12-22 10:05:32.574 F/linker  ( 3004): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a2-APP 12-22 10:05:32.576 F/linker  ( 3005): CANNOT LINK EXECUTABLE "uname": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a2-APP 12-22 10:05:38.797 I/AccessibilityNodeInfoDumper( 3030): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca5d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a2-APP 12-22 10:05:46.804 I/AccessibilityNodeInfoDumper( 3054): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca65; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a2-APP 12-22 10:05:54.808 I/AccessibilityNodeInfoDumper( 3081): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca69; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a2-APPLINES 20
-U-yt-a3-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a4-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a5-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-SHOT U-yt-a5 bytes=95714
-U-yt-a5-APP 12-22 10:05:18.800 I/AccessibilityNodeInfoDumper( 2899): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca47; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.757 W/OpenGLRenderer( 1172): Failed to initialize 101010-2 format, error = EGL_SUCCESS
-U-yt-a5-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a5-APP 12-22 10:05:28.636 I/AccessibilityNodeInfoDumper( 2953): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca51; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:05:30.787 F/linker  ( 3001): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a5-APP 12-22 10:05:32.574 F/linker  ( 3004): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a5-APP 12-22 10:05:32.576 F/linker  ( 3005): CANNOT LINK EXECUTABLE "uname": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a5-APP 12-22 10:05:38.797 I/AccessibilityNodeInfoDumper( 3030): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca5d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:05:46.804 I/AccessibilityNodeInfoDumper( 3054): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca65; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:05:54.808 I/AccessibilityNodeInfoDumper( 3081): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca69; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:06:03.007 I/AccessibilityNodeInfoDumper( 3119): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:06:11.023 I/AccessibilityNodeInfoDumper( 3146): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APP 12-22 10:06:19.036 I/AccessibilityNodeInfoDumper( 3172): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca8e; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a5-APPLINES 20
-U-yt-a6-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a7-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a8-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a9-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a10-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-SHOT U-yt-a10 bytes=95354
-U-yt-a10-APP 12-22 10:05:19.757 W/OpenGLRenderer( 1172): Failed to initialize 101010-2 format, error = EGL_SUCCESS
-U-yt-a10-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a10-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a10-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a10-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-a10-APP 12-22 10:05:28.636 I/AccessibilityNodeInfoDumper( 2953): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca51; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:05:30.787 F/linker  ( 3001): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a10-APP 12-22 10:05:32.574 F/linker  ( 3004): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a10-APP 12-22 10:05:32.576 F/linker  ( 3005): CANNOT LINK EXECUTABLE "uname": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a10-APP 12-22 10:05:38.797 I/AccessibilityNodeInfoDumper( 3030): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca5d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:05:46.804 I/AccessibilityNodeInfoDumper( 3054): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca65; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:05:54.808 I/AccessibilityNodeInfoDumper( 3081): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca69; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:03.007 I/AccessibilityNodeInfoDumper( 3119): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:11.023 I/AccessibilityNodeInfoDumper( 3146): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:19.036 I/AccessibilityNodeInfoDumper( 3172): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca8e; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:27.226 I/AccessibilityNodeInfoDumper( 3210): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca96; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:35.231 I/AccessibilityNodeInfoDumper( 3237): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca9d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:43.234 I/AccessibilityNodeInfoDumper( 3264): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1caaa; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:51.239 I/AccessibilityNodeInfoDumper( 3291): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cab4; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APP 12-22 10:06:59.253 I/AccessibilityNodeInfoDumper( 3318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cac0; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a10-APPLINES 20
-U-yt-a11-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a12-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a13-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a14-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a15-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-SHOT U-yt-a15 bytes=95447
-U-yt-a15-APP 12-22 10:05:28.636 I/AccessibilityNodeInfoDumper( 2953): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca51; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:05:30.787 F/linker  ( 3001): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a15-APP 12-22 10:05:32.574 F/linker  ( 3004): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a15-APP 12-22 10:05:32.576 F/linker  ( 3005): CANNOT LINK EXECUTABLE "uname": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-a15-APP 12-22 10:05:38.797 I/AccessibilityNodeInfoDumper( 3030): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca5d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:05:46.804 I/AccessibilityNodeInfoDumper( 3054): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca65; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:05:54.808 I/AccessibilityNodeInfoDumper( 3081): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca69; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:03.007 I/AccessibilityNodeInfoDumper( 3119): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:11.023 I/AccessibilityNodeInfoDumper( 3146): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:19.036 I/AccessibilityNodeInfoDumper( 3172): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca8e; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:27.226 I/AccessibilityNodeInfoDumper( 3210): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca96; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:35.231 I/AccessibilityNodeInfoDumper( 3237): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca9d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:43.234 I/AccessibilityNodeInfoDumper( 3264): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1caaa; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:51.239 I/AccessibilityNodeInfoDumper( 3291): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cab4; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:06:59.253 I/AccessibilityNodeInfoDumper( 3318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cac0; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:07:07.449 I/AccessibilityNodeInfoDumper( 3356): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cac8; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:07:15.455 I/AccessibilityNodeInfoDumper( 3383): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cad3; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:07:23.456 I/AccessibilityNodeInfoDumper( 3410): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cadb; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:07:31.461 I/AccessibilityNodeInfoDumper( 3437): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cae7; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APP 12-22 10:07:39.469 I/AccessibilityNodeInfoDumper( 3463): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1caef; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-a15-APPLINES 20
-U-yt-a16-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a17-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a18-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-yt-a19-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
-U-D-DONE
-U-pick none
-U-YT-FILE nothing
-U-yt-fail-APP 12-22 10:05:01.470 E/AHardwareBuffer( 2346): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:01.482 I/ActivityTaskManager(  234): Displayed com.browserlite2/com.browserlite.ytdl.YtActivity: +38ms
-U-yt-fail-APP 12-22 10:05:04.445 E/TaskPersister(  234): File error accessing recents directory (directory doesn't exist?).
-U-yt-fail-APP 12-22 10:05:16.614 I/AccessibilityNodeInfoDumper( 2867): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca3d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:05:18.800 I/AccessibilityNodeInfoDumper( 2899): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca47; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:05:19.743 D/CoreBackPreview(  234): Window{d13256d u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvoke
-U-yt-fail-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.757 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.757 W/OpenGLRenderer( 1172): Failed to initialize 101010-2 format, error = EGL_SUCCESS
-U-yt-fail-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:19.761 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-yt-fail-APP 12-22 10:05:28.636 I/AccessibilityNodeInfoDumper( 2953): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca51; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:05:30.787 F/linker  ( 3001): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-fail-APP 12-22 10:05:32.574 F/linker  ( 3004): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-fail-APP 12-22 10:05:32.576 F/linker  ( 3005): CANNOT LINK EXECUTABLE "uname": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-yt-fail-APP 12-22 10:05:38.797 I/AccessibilityNodeInfoDumper( 3030): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca5d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:05:46.804 I/AccessibilityNodeInfoDumper( 3054): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca65; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:05:54.808 I/AccessibilityNodeInfoDumper( 3081): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca69; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:03.007 I/AccessibilityNodeInfoDumper( 3119): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:11.023 I/AccessibilityNodeInfoDumper( 3146): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca7f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:19.036 I/AccessibilityNodeInfoDumper( 3172): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca8e; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:27.226 I/AccessibilityNodeInfoDumper( 3210): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca96; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:35.231 I/AccessibilityNodeInfoDumper( 3237): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca9d; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:43.234 I/AccessibilityNodeInfoDumper( 3264): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1caaa; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:51.239 I/AccessibilityNodeInfoDumper( 3291): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cab4; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:06:59.253 I/AccessibilityNodeInfoDumper( 3318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cac0; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:07.449 I/AccessibilityNodeInfoDumper( 3356): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cac8; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:15.455 I/AccessibilityNodeInfoDumper( 3383): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cad3; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:23.456 I/AccessibilityNodeInfoDumper( 3410): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cadb; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:31.461 I/AccessibilityNodeInfoDumper( 3437): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cae7; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:39.469 I/AccessibilityNodeInfoDumper( 3463): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1caef; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:47.670 I/AccessibilityNodeInfoDumper( 3501): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1caf9; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:07:55.679 I/AccessibilityNodeInfoDumper( 3528): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb04; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:08:03.688 I/AccessibilityNodeInfoDumper( 3555): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb0f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:08:11.699 I/AccessibilityNodeInfoDumper( 3582): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb1b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APP 12-22 10:08:13.706 I/AccessibilityNodeInfoDumper( 3609): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb24; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-yt-fail-APPLINES 40
-SHOT U-yt-fail bytes=95599
-U-E-DONE
-U-fallback-start
-TAP U-fb-yt-tab 521,168
-U-fb-field ((264, 186), 'android.widget.EditText')
-TAP U-fb-field-tap 264,186
-U-fb-typed-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل
-SHOT U-fb-typed bytes=61032
-U-fb-analyze (608, 186)
-TAP U-fb-analyze-tap 608,186
-U-fb-a0-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f0-files 
-U-fb-a1-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f1-files 
-U-fb-a2-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f2-files 
-U-fb-a3-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f3-files 
-U-fb-a4-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f4-files 
-U-fb-a5-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f5-files 
-U-fb-a6-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f6-files 
-U-fb-a7-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f7-files 
-U-fb-a8-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f8-files 
-U-fb-a9-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f9-files 
-U-fb-a10-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f10-files 
-U-fb-a11-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f11-files 
-U-fb-a12-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f12-files 
-U-fb-a13-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f13-files 
-U-fb-a14-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | مفيش جودات ظاهرة للينك ده
-U-fb-f14-files 
-U-FB-FILE nothing
-U-fb-fail-APP 12-22 10:08:22.870 E/AHardwareBuffer( 2346): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-fb-fail-APP 12-22 10:08:22.870 E/AHardwareBuffer( 2346): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-fb-fail-APP 12-22 10:08:22.881 I/ActivityTaskManager(  234): Displayed com.browserlite2/com.browserlite.ytdl.YtActivity: +50ms
-U-fb-fail-APP 12-22 10:08:25.833 E/TaskPersister(  234): File error accessing recents directory (directory doesn't exist?).
-U-fb-fail-APP 12-22 10:08:34.001 I/AccessibilityNodeInfoDumper( 3697): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ffc0; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:08:34.938 D/CoreBackPreview(  234): Window{60d9690 u0 com.browserlite2/com.browserlite.ytdl.YtActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvoke
-U-fb-fail-APP 12-22 10:08:34.939 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-fb-fail-APP 12-22 10:08:34.940 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-fb-fail-APP 12-22 10:08:34.940 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-fb-fail-APP 12-22 10:08:34.940 E/AHardwareBuffer( 1172): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
-U-fb-fail-APP 12-22 10:08:44.306 I/AccessibilityNodeInfoDumper( 3770): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ffcd; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:08:46.445 I/AccessibilityNodeInfoDumper( 3797): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ffd3; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:08:47.511 F/linker  ( 3826): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-fb-fail-APP 12-22 10:08:48.872 F/linker  ( 3829): CANNOT LINK EXECUTABLE "file": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-fb-fail-APP 12-22 10:08:48.875 F/linker  ( 3830): CANNOT LINK EXECUTABLE "uname": "/data/data/com.browserlite2/no_backup/ytdl/packages/python/usr/lib/libcrypto.so" is 32-bit instead of 64-bit
-U-fb-fail-APP 12-22 10:08:56.478 I/AccessibilityNodeInfoDumper( 3854): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ffe1; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:04.509 I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ffe8; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:12.550 I/AccessibilityNodeInfoDumper( 3914): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1fff0; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:20.600 I/AccessibilityNodeInfoDumper( 3946): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1fffe; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:28.673 I/AccessibilityNodeInfoDumper( 3978): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20009; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:36.699 I/AccessibilityNodeInfoDumper( 4010): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2000f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:44.731 I/AccessibilityNodeInfoDumper( 4042): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20019; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:09:52.756 I/AccessibilityNodeInfoDumper( 4074): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20025; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:00.789 I/AccessibilityNodeInfoDumper( 4106): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2002f; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:08.817 I/AccessibilityNodeInfoDumper( 4138): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2003c; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:16.846 I/AccessibilityNodeInfoDumper( 4170): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20045; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:24.869 I/AccessibilityNodeInfoDumper( 4202): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2004b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:32.891 I/AccessibilityNodeInfoDumper( 4233): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20058; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:40.917 I/AccessibilityNodeInfoDumper( 4265): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20060; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APP 12-22 10:10:48.942 I/AccessibilityNodeInfoDumper( 4297): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2006b; boundsInParent: Rect(0, 0 - 672, 0); boundsInScreen: Rect(24,
-U-fb-fail-APPLINES 30
-U-F-DONE
-SHOT U-final bytes=65846
-U-end-LOGBYTES full=461214 crash=1105
-U-end-CRASH NO
-U-done
+X-new-ver     versionCode=1000100099 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 10:24:16 ;       firstInstallTime=2026-12-22 10:24:11 ; 
+X-appops-before SYSTEM_ALERT_WINDOW: default; rejectTime=+2s913ms ago
+X-appops-set 
+X-appops-after SYSTEM_ALERT_WINDOW: allow; rejectTime=+2s958ms ago
+X-A-DONE
+X-t-ov-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP X-t-ov-s-d0-tap 582,747
+X-t-ov-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP X-t-ov-taskrow 96,691
+X-t-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+X-fs-ov-FOUND ((360, 958), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP X-ov-tap 360,958
+X-ov-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+النظام هو اللي بيقرر ينفّذ.
+
+مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+X-ov-confirm ((582, 823), 'أوقف')
+X-ov-TGT com.android.documentsui running=True
+X-ov-TGT com.android.quicksearchbox running=True
+X-ov-TGT com.android.contacts running=True
+X-ov-TGT com.android.camera2 running=True
+X-ov-TGT com.android.calendar running=True
+X-ov-TGT com.android.gallery3d running=True
+X-ov-TGT org.chromium.webview_shell running=False
+X-ov-TGT com.android.deskclock running=True
+X-ov-TGT com.android.traceur running=True
+X-ps-ov-b 86
+TAP X-ov-confirm-tap 582,823
+X-ov-ULOG   5.1 12-22 10:25:51.493 I/OneUI   ( 2249): force stop: targets recent=0 rest=10 kept=9
+X-ov-ULOG   5.1 12-22 10:25:51.494 I/OneUI   ( 2249): uistop: start with 9
+X-ov-ULOG   5.1 12-22 10:25:51.499 I/OneUI   ( 2249): uistop: overlay up type=2003 target=22
+X-ov-ULOG   5.1 12-22 10:25:51.499 I/OneUI   ( 2249): force stop via system: ok=9 fail=0 perm=true ui=true
+X-ov-ULOG   5.1 12-22 10:25:52.181 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=0)
+X-ov-ULOG   5.1 12-22 10:25:52.186 I/OneUI   ( 2249): uistop: open com.android.calendar label=Calendar (1/9)
+X-ov-ULOG   5.1 12-22 10:25:52.473 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   5.1 12-22 10:25:52.626 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Calendar after 0ms
+X-ov-ULOG   5.1 12-22 10:25:52.827 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG   5.1 12-22 10:25:52.834 I/OneUI   ( 2249): uistop: pressed force stop on com.android.calendar after 653ms
+X-ov-ULOG   5.1 12-22 10:25:53.093 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   5.1 12-22 10:25:53.304 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG   5.1 12-22 10:25:53.304 I/OneUI   ( 2249): uistop: confirmed com.android.calendar (1)
+X-ov-ULOG   5.1 12-22 10:25:54.223 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG   5.1 12-22 10:25:54.574 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG   5.1 12-22 10:25:54.578 I/OneUI   ( 2249): uistop: open com.android.camera2 label=Camera (2/9)
+X-ov-ULOG   5.1 12-22 10:25:54.837 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   5.1 12-22 10:25:54.843 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Camera after 0ms
+X-ov-ULOG   5.1 12-22 10:25:55.044 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG   5.1 12-22 10:25:55.054 I/OneUI   ( 2249): uistop: pressed force stop on com.android.camera2 after 479ms
+X-ov-ULOG   5.1 12-22 10:25:55.360 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   5.1 12-22 10:25:55.428 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG   5.1 12-22 10:25:55.428 I/OneUI   ( 2249): uistop: confirmed com.android.camera2 (2)
+X-ov-ULOG   5.1 12-22 10:25:56.356 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG   8.1 12-22 10:25:56.758 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG   8.1 12-22 10:25:56.763 I/OneUI   ( 2249): uistop: open com.android.contacts label=Contacts (3/9)
+X-ov-ULOG   8.1 12-22 10:25:57.032 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   8.1 12-22 10:25:57.099 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Contacts after 0ms
+X-ov-ULOG   8.1 12-22 10:25:57.300 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG   8.1 12-22 10:25:57.311 I/OneUI   ( 2249): uistop: pressed force stop on com.android.contacts after 553ms
+X-ov-ULOG   8.1 12-22 10:25:57.558 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   8.1 12-22 10:25:57.693 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG   8.1 12-22 10:25:57.693 I/OneUI   ( 2249): uistop: confirmed com.android.contacts (3)
+X-ov-ULOG   8.1 12-22 10:25:58.556 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG   8.1 12-22 10:25:58.963 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG   8.1 12-22 10:25:58.966 I/OneUI   ( 2249): uistop: open com.android.deskclock label=Clock (4/9)
+X-ov-ULOG   8.1 12-22 10:25:59.293 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG   8.1 12-22 10:25:59.436 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Clock after 0ms
+SHOT X-ov-mid10 bytes=65637
+X-ov-mid10-TEXT Gallery | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Files, Music and audio, and Photos and videos | Storage & cache | 131 kB used in internal storage
+X-ov-ULOG  13.3 12-22 10:25:59.637 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG  13.3 12-22 10:25:59.643 I/OneUI   ( 2249): uistop: pressed force stop on com.android.deskclock after 680ms
+X-ov-ULOG  13.3 12-22 10:25:59.893 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  13.3 12-22 10:26:00.026 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG  13.3 12-22 10:26:00.026 I/OneUI   ( 2249): uistop: confirmed com.android.deskclock (4)
+X-ov-ULOG  13.3 12-22 10:26:00.889 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG  13.3 12-22 10:26:01.294 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG  13.3 12-22 10:26:01.298 I/OneUI   ( 2249): uistop: open com.android.gallery3d label=Gallery (5/9)
+X-ov-ULOG  13.3 12-22 10:26:01.563 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  13.3 12-22 10:26:01.638 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Gallery after 0ms
+X-ov-ULOG  13.3 12-22 10:26:01.839 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG  13.3 12-22 10:26:01.845 I/OneUI   ( 2249): uistop: pressed force stop on com.android.gallery3d after 551ms
+X-ov-ULOG  13.3 12-22 10:26:02.093 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  13.3 12-22 10:26:02.228 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG  13.3 12-22 10:26:02.228 I/OneUI   ( 2249): uistop: confirmed com.android.gallery3d (5)
+X-ov-ULOG  13.3 12-22 10:26:03.080 I/OneUI   ( 2249): uistop: back 1 top=?
+X-ov-ULOG  13.3 12-22 10:26:03.430 I/OneUI   ( 2249): uistop: back 2 top=?
+X-ov-ULOG  13.3 12-22 10:26:03.781 I/OneUI   ( 2249): uistop: back 3 top=?
+X-ov-ULOG  13.3 12-22 10:26:03.803 I/OneUI   ( 2249): uistop: service attached
+X-ov-ULOG  13.3 12-22 10:26:04.156 I/OneUI   ( 2249): uistop: back ok top=com.android.settings (backs=3)
+X-ov-ULOG  13.3 12-22 10:26:04.159 I/OneUI   ( 2249): uistop: open com.android.documentsui label=Files (6/9)
+X-ov-ULOG  13.3 12-22 10:26:04.359 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+SHOT X-ov-notif18 bytes=148071
+X-ov-notif-TEXT Force stop? | If you force stop an app, it may misbehave. | CANCEL | OK
+X-ov-ULOG  23.1 12-22 10:26:05.179 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  23.1 12-22 10:26:06.022 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  23.1 12-22 10:26:06.964 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  23.1 12-22 10:26:06.966 W/OneUI   ( 2249): uistop: label mismatch expected=Files found=No data used|Mobile data & Wi‑Fi|131 kB used in internal storage| top=com.android.settings
+X-ov-ULOG  23.1 12-22 10:26:06.967 W/OneUI   ( 2249): uistop: retry full on com.android.documentsui (top=com.android.settings)
+X-ov-ULOG  23.1 12-22 10:26:08.615 I/OneUI   ( 2249): uistop: back 1 top=com.android.systemui
+X-ov-ULOG  23.1 12-22 10:26:08.966 I/OneUI   ( 2249): uistop: back 2 top=com.android.settings
+X-ov-ULOG  23.1 12-22 10:26:09.362 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=2)
+X-ov-ULOG  23.1 12-22 10:26:09.366 I/OneUI   ( 2249): uistop: open com.android.documentsui label=Files (6/9)
+X-ov-ULOG  23.1 12-22 10:26:09.629 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=1
+X-ov-ULOG  23.1 12-22 10:26:09.706 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Files after 0ms
+X-ov-ULOG  23.1 12-22 10:26:09.906 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=1
+X-ov-ULOG  23.1 12-22 10:26:09.915 I/OneUI   ( 2249): uistop: pressed force stop on com.android.documentsui after 553ms
+X-ov-ULOG  23.1 12-22 10:26:10.115 I/OneUI   ( 2249): uistop: top=? phase=confirm try=1
+X-ov-ULOG  23.1 12-22 10:26:10.955 I/OneUI   ( 2249): uistop: top=? phase=confirm try=1
+X-ov-ULOG  23.1 12-22 10:26:11.635 I/OneUI   ( 2249): uistop: service attached
+X-ov-ULOG  23.1 12-22 10:26:11.821 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=1
+X-ov-ULOG  23.1 12-22 10:26:11.891 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG  23.1 12-22 10:26:11.891 I/OneUI   ( 2249): uistop: confirmed com.android.documentsui (6)
+X-ov-ULOG  23.1 12-22 10:26:12.744 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG  23.1 12-22 10:26:13.161 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG  23.1 12-22 10:26:13.165 I/OneUI   ( 2249): uistop: open com.android.quicksearchbox label=Search (7/9)
+X-ov-ULOG  23.1 12-22 10:26:13.490 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  23.1 12-22 10:26:13.501 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=Search after 0ms
+X-ov-ULOG  23.1 12-22 10:26:13.702 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG  23.1 12-22 10:26:13.708 I/OneUI   ( 2249): uistop: pressed force stop on com.android.quicksearchbox after 547ms
+X-ov-ULOG  23.1 12-22 10:26:13.960 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  23.1 12-22 10:26:14.094 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG  23.1 12-22 10:26:14.094 I/OneUI   ( 2249): uistop: confirmed com.android.quicksearchbox (7)
+SHOT X-ov-mid20 bytes=59367
+X-ov-mid20-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.49 MB used in internal storage
+X-ov-ULOG  28.4 12-22 10:26:15.021 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG  28.4 12-22 10:26:15.428 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG  28.4 12-22 10:26:15.432 I/OneUI   ( 2249): uistop: open org.chromium.webview_shell label=WebView Shell (8/9)
+X-ov-ULOG  28.4 12-22 10:26:15.757 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  28.4 12-22 10:26:15.834 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=WebView Shell after 0ms
+X-ov-ULOG  28.4 12-22 10:26:16.035 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG  28.4 12-22 10:26:16.041 I/OneUI   ( 2249): uistop: pressed force stop on org.chromium.webview_shell after 612ms
+X-ov-ULOG  28.4 12-22 10:26:16.293 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  28.4 12-22 10:26:16.428 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG  28.4 12-22 10:26:16.428 I/OneUI   ( 2249): uistop: confirmed org.chromium.webview_shell (8)
+X-ov-ULOG  28.4 12-22 10:26:16.954 I/OneUI   ( 2249): uistop: saving result before self-stop
+X-ov-ULOG  28.4 12-22 10:26:16.954 I/OneUI   ( 2249): uistop: summary saved (stopped 9, skipped 0, total 9)
+X-ov-ULOG  28.4 12-22 10:26:16.954 I/OneUI   ( 2249): uistop: last_result اتقفل ٩ / اتخطى ٠ (مفيش زرار أو مقفول) / الإجمالي ٩
+X-ov-ULOG  28.4 12-22 10:26:17.421 I/OneUI   ( 2249): uistop: back 1 top=com.android.settings
+X-ov-ULOG  28.4 12-22 10:26:17.773 I/OneUI   ( 2249): uistop: back ok top=com.oneuiport.launcher (backs=1)
+X-ov-ULOG  28.4 12-22 10:26:17.777 I/OneUI   ( 2249): uistop: open com.oneuiport.launcher label=One UI Home Port 13 (9/9)
+X-ov-ULOG  28.4 12-22 10:26:18.021 I/OneUI   ( 2249): uistop: top=? phase=confirm try=0
+X-ov-ULOG  28.4 12-22 10:26:18.822 I/OneUI   ( 2249): uistop: top=? phase=confirm try=0
+X-ov-ULOG  28.4 12-22 10:26:18.905 I/OneUI   ( 2249): uistop: service attached
+X-ov-ULOG  28.4 12-22 10:26:19.030 I/OneUI   ( 2249): uistop: settled top=com.android.settings label=One UI Home Port 13 after 1000ms
+X-ov-ULOG  28.4 12-22 10:26:19.231 I/OneUI   ( 2249): uistop: top=com.android.settings phase=stop try=0
+X-ov-ULOG  28.4 12-22 10:26:19.235 I/OneUI   ( 2249): uistop: pressed force stop on com.oneuiport.launcher after 1462ms
+X-ov-ULOG  28.4 12-22 10:26:19.493 I/OneUI   ( 2249): uistop: top=com.android.settings phase=confirm try=0
+X-ov-ULOG  28.4 12-22 10:26:19.763 I/OneUI   ( 2249): uistop: confirm dialog: ok
+X-ov-ULOG  28.4 12-22 10:26:19.763 I/OneUI   ( 2249): uistop: confirmed com.oneuiport.launcher (9)
+SHOT X-ov-mid40 bytes=65459
+X-ov-mid40-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.49 MB used in internal storage
+SHOT X-ov-notif47 bytes=38227
+X-ov-notif-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | NO NOTIFICATIONS | 10:26 | Tue, Dec 22
+SHOT X-ov-mid60 bytes=65459
+X-ov-mid60-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.49 MB used in internal storage
+SHOT X-ov-mid90 bytes=65217
+X-ov-mid90-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.49 MB used in internal storage
+SHOT X-ov-mid120 bytes=65217
+X-ov-mid120-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.49 MB used in internal storage
+X-ov-elapsed 302.8
+SHOT X-ov-final bytes=65029
+X-ov-final-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.49 MB used in internal storage
+X-ps-ov-a 78
+X-DIFF-ov com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.oneuiport.launcher
+X-DIFF-COUNT-ov 8
+X-ov-alive com.android.providers.calendar com.android.settings
+X-ov-PKGS all=103 third=1
+X-ov-launcher-alive False
+X-post-ov-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP X-post-ov-taskrow 96,691
+X-post-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+X-post-ov-FOUND ((360, 870), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+X-ov-POST-TEXT أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.
+آخر مرة: ١٠:٢٦ ص — اتقفل ٩ / اتخطى ٠ (مفيش زرار أو مقفول) / الإجمالي ٩ | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
+SHOT X-ov-post bytes=127054
+X-B-DONE
+X-end-LOGBYTES full=797313 crash=0
+X-end-CRASH NO
+X-done
 ########## DONE ##########
