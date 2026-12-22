@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v63n_phase(tag="T5"):
-    """v63n: launcher v63 retry - SAF picker for talabati.json, the three rows, refresh, persistence, open-chat, bad json."""
+def v64m_phase(tag="T6"):
+    """v64m: launcher v64 - SAF picker for talabati.json, the three rows, refresh, persistence, open-chat, bad json."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7554,7 +7554,7 @@ def v63n_phase(tag="T5"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100115", "1000100115" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100116", "1000100116" in vnew, "ver=" + vnew)
 
     try:
         open("/tmp/apk/talabati.json", "w").write(GOOD)
@@ -14434,7 +14434,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V63N_ONLY = ROUND == "v63n"
+    V64M_ONLY = ROUND == "v64m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14543,7 +14543,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V63N_ONLY:
+if V64M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|talabati"
     SHOTS_AT = []
@@ -14551,11 +14551,11 @@ if V63N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v63n_phase("T5")
+        v64m_phase("T6")
     except SystemExit:
         raise
     except Exception as e:
-        log("V63N-EXC " + repr(e)[:400])
+        log("V64M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
