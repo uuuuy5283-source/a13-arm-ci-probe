@@ -4494,6 +4494,172 @@ def v48_phase(tag="Y"):
     log(tag + "-done")
 
 
+def via33_phase(tag="G"):
+    """v1033: the download must show up in the app's own download manager tab, and must survive an app restart."""
+    import re as _re
+    PKG = "com.browserlite2"
+    YT_TAB = u"\u064a\u0648\u062a\u064a\u0648\u0628"
+    DM_TAB = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    ANALYZE = u"\u062a\u062d\u0644\u064a\u0644"
+    ORIG = u"\u0627\u0644\u0623\u0635\u0644\u064a"
+    EMPTYW = u"\u0645\u0641\u064a\u0634 \u062a\u0646\u0632\u064a\u0644\u0627\u062a"
+    MP4 = "https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4"
+    log(tag + "-start")
+
+    def ver(t):
+        log(tag + "-" + t + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+        log(tag + "-" + t + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -2" % PKG).replace("\n", " ; ")[:200])
+
+    def disk(label):
+        out = shell("ls -lR /sdcard/Download 2>&1 | head -20").strip()
+        log(tag + "-" + label + "-disk " + out.replace("\n", " ; ")[:500])
+
+    def launch(label):
+        act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+        log(tag + "-" + label + "-activity " + act[:120])
+        if act:
+            shell("am start -W -n %s" % act)
+        time.sleep(8)
+        dismiss_perm(tag + "-" + label + "-perm")
+        return act
+
+    def texts(label):
+        r = dump(tag + "-" + label)
+        log(tag + "-" + label + "-TEXT " + (top_text(r) or "")[:900])
+        shot(tag + "-" + label)
+        return r
+
+    def find_has(r, pat):
+        for n, b, c in items(r):
+            if pat in (n.get("text") or "") and c:
+                return c
+        return None
+
+    def find_exact(r, pat):
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == pat and c:
+                return c
+        return None
+
+    def tap_node(r, pat, label):
+        for n, b, c in items(r):
+            t2 = (n.get("text") or "")
+            if pat in t2:
+                nums = _re.findall(r"-?\d+", b)
+                if len(nums) >= 4:
+                    x = (int(nums[0]) + int(nums[2])) // 2
+                    y = (int(nums[1]) + int(nums[3])) // 2
+                    log(tag + "-" + label + "-node " + repr((b, bool(c), t2[:70])))
+                    tap(x, y, tag + "-" + label + "-tap")
+                    return (x, y)
+        return None
+
+    def dmcheck(label):
+        r = dump(tag + "-dm-" + label)
+        txt = top_text(r) or ""
+        log(tag + "-dm-" + label + "-TEXT " + txt[:1200])
+        shot(tag + "-dm-" + label)
+        log(tag + "-dm-" + label + "-empty " + str(EMPTYW in txt))
+        log(tag + "-dm-" + label + "-hasname " + str("test.mp4" in txt))
+        log(tag + "-dm-" + label + "-hassize " + str(("21" in txt and "KB" in txt) or "22" in txt))
+        log(tag + "-dm-" + label + "-rows " + repr([((n.get("text") or "")[:80], b) for n, b, c in items(r) if (n.get("text") or "").strip() and "test" in (n.get("text") or "")][:6]))
+        return txt
+
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-150:])
+    time.sleep(3)
+    ver("old")
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-150:])
+    time.sleep(3)
+    ver("new")
+    shell("rm -f /sdcard/Download/test.mp4 /sdcard/Download/BrowserLite/test.mp4")
+    disk("pre")
+    log(tag + "-A-DONE")
+
+    shell("logcat -c")
+    act = launch("b")
+    r = texts("home")
+    log(tag + "-tabs-yt " + str(bool(find_has(r, YT_TAB))))
+    log(tag + "-tabs-dm " + str(bool(find_has(r, DM_TAB))))
+    dmcheck("before")
+
+    # (a) download one mp4, then look at the download manager tab
+    h = find_exact(r, YT_TAB) or find_has(r, YT_TAB)
+    log(tag + "-yt-tab " + (str(h) if h else "none"))
+    if h:
+        tap(h[0], h[1], tag + "-yt-tab-tap")
+        time.sleep(8)
+    texts("c-screen")
+    rf = dump(tag + "-c-form")
+    et = find_class(rf, "EditText")
+    log(tag + "-c-field " + (str(et) if et else "none"))
+    got = ""
+    if et:
+        tap(et[0][0], et[0][1], tag + "-c-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(4):
+            shell("input keyevent 67")
+        shell("input text '%s'" % MP4)
+        time.sleep(2)
+        g = find_exact(dump(tag + "-c-typed2"), ANALYZE) or find_has(dump(tag + "-c-typed3"), ANALYZE)
+        log(tag + "-c-analyze " + (str(g) if g else "none"))
+        if g:
+            tap(g[0], g[1], tag + "-c-analyze-tap")
+            for k in range(10):
+                time.sleep(5)
+                rk = dump(tag + "-c-a%d" % k)
+                tk = top_text(rk) or ""
+                log(tag + "-c-a%d-TEXT " % k + tk[:400])
+                if ORIG in tk:
+                    log(tag + "-c-CARD at %ds" % (k * 5))
+                    shot(tag + "-c-card")
+                    tap_node(rk, u"\u0627\u0644\u0623\u0635\u0644\u064a \u00b7", "c-card")
+                    for j in range(12):
+                        time.sleep(5)
+                        rt = dump(tag + "-c-d%d" % j)
+                        log(tag + "-c-d%d-TEXT " % j + (top_text(rt) or "")[:300])
+                        st = shell("stat -c '%%s' /sdcard/Download/BrowserLite/test.mp4 /sdcard/Download/test.mp4 2>&1").strip()
+                        log(tag + "-c-d%d-stat " % j + st.replace("\n", " ; ")[:160])
+                        if "test.mp4" in st and "No such" not in st:
+                            got = st
+                            shot(tag + "-c-saved")
+                            break
+                    break
+    log(tag + "-C-FILE " + (got if got else "nothing"))
+    disk("post")
+    time.sleep(3)
+    r2 = dump(tag + "-home2")
+    d2 = find_exact(r2, DM_TAB) or find_has(r2, DM_TAB)
+    log(tag + "-dm-tab " + (str(d2) if d2 else "none"))
+    if d2:
+        tap(d2[0], d2[1], tag + "-dm-tab-tap")
+        time.sleep(6)
+        dmcheck("after")
+    log(tag + "-B-DONE")
+
+    # (b) restart the app and look again
+    shell("am force-stop %s" % PKG)
+    time.sleep(4)
+    log(tag + "-restart-ps " + ("alive" if PKG in shell("ps -A -o NAME") else "dead"))
+    launch("c")
+    r3 = texts("home3")
+    d3 = find_exact(r3, DM_TAB) or find_has(r3, DM_TAB)
+    log(tag + "-dm-tab2 " + (str(d3) if d3 else "none"))
+    if d3:
+        tap(d3[0], d3[1], tag + "-dm-tab2-tap")
+        time.sleep(7)
+        dmcheck("restart")
+    log(tag + "-C-DONE")
+
+    log(tag + "-LINKER32 " + shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip())
+    c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -4" % PKG)
+    log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
+    log(tag + "-done")
+
+
 def v43_phase(tag="Q"):
     """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
     PKG = "com.oneuiport.launcher"
@@ -11144,6 +11310,8 @@ if ROUND:
     V1032_ONLY = ROUND == "v1032"
     V48_ONLY = ROUND == "v48"
     V48B_ONLY = ROUND == "v48b"
+    V1032B_ONLY = ROUND == "v1032b"
+    V1033_ONLY = ROUND == "v1033"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -11232,6 +11400,26 @@ if V1031_ONLY:
         raise
     except Exception as e:
         log("V1031-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1033_ONLY:
+    try:
+        via33_phase("G")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1033-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1032B_ONLY:
+    try:
+        via32_phase("F")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1032B-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
