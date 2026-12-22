@@ -7391,169 +7391,112 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v57n_phase(tag="P"):
-    """v57n: focused re-run of the v57 tools screen with clean navigation (fresh install, no app-info detours)."""
+def v58m_phase(tag="S"):
+    """v58m: update to 1000100110 and the screenshot button (MediaStore save) with node discovery first."""
     import re as _re
     PKG = "com.oneuiport.launcher"
-    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
-    ROW = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
-    NETROW = u"\u0639\u062f\u0627\u062f \u0633\u0631\u0639\u0629 \u0627\u0644\u0646\u062a"
-    REPORT = u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629"
-    COPYR = u"\u0646\u0633\u062e \u0627\u0644\u062a\u0642\u0631\u064a\u0631"
-    SHOTR = u"\u0644\u0642\u0637\u0629 \u0634\u0627\u0634\u0629"
-    BGROW = u"\u0625\u064a\u0642\u0627\u0641 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
-    PDFROW = u"\u0639\u0627\u0631\u0636 PDF"
-    RECS = u"\u062a\u0633\u062c\u064a\u0644\u0627\u062a\u064a"
-    TASKS = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    SHOTBTN = u"\u0644\u0642\u0637\u0629"
+    SHOTDIR = "/sdcard/Pictures/Screenshots"
     log(tag + "-start")
 
-    def texts(label, save_shot=True):
-        r = dump(tag + "-" + label)
-        t = top_text(r) or ""
-        log(tag + "-" + label + "-TEXT " + t[:1100])
-        if save_shot:
-            shot(tag + "-" + label)
-        return r, t
+    def item(n, name, ok, ev):
+        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:420]))
 
     def top():
         return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-150:]
 
-    def item(n, name, ok, ev):
-        log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:400]))
+    def texts(label, save_shot=True):
+        r = dump(tag + "-" + label)
+        t = top_text(r) or ""
+        log(tag + "-" + label + "-TEXT " + t[:1200])
+        if save_shot:
+            shot(tag + "-" + label)
+        return r, t
 
-    def tap_label(r, pat, label, wait=7):
-        m = find(r, pat)
-        log(tag + "-" + label + "-node " + (str(m) if m else "none"))
-        if m:
-            tap(m[0][0], m[0][1], tag + "-" + label + "-tap")
-            time.sleep(wait)
-        return m
+    def nodes(r, label):
+        out = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            d = (n.get("content-desc") or "").strip()
+            if (t or d) and n.get("clickable") == "true":
+                out.append((t[:40], d[:20], b))
+        log(tag + "-" + label + "-NODES " + repr(out[:40])[:2200])
+        return out
 
-    # fresh install of v57
+    def lsdir(label):
+        log(tag + "-" + label + "-ls " + shell("ls -l %s 2>&1" % SHOTDIR).replace("\n", " ; ")[:600])
+        log(tag + "-" + label + "-count " + shell("ls %s 2>/dev/null | wc -l" % SHOTDIR).strip())
+
+    def shotlines(label):
+        log(tag + "-" + label + "-SHOTLOG " + shell("logcat -d -v time | grep -i 'shot:' | tail -20").replace("\n", " ;; ")[:1600])
+
+    # 1) update 1000100109 -> 1000100110
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
     shell("pm uninstall %s" % PKG)
     time.sleep(3)
-    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
-    time.sleep(4)
-    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:200])
-    log(tag + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-160:])
+    time.sleep(3)
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-old-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-160:])
+    time.sleep(3)
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
+    vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
+    item(1, "update to 1000100110", "1000100110" in vnew, "ver=" + vnew)
+
     shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
     shell("settings put secure enabled_accessibility_services '%s/local.battery.batch.BatteryService:%s/app.backgroundguard.GuardService:%s/com.mlhg.services.OverlayAccessibilityService'" % (PKG, PKG, PKG))
     shell("settings put secure accessibility_enabled 1")
-    time.sleep(6)
-    log(tag + "-svc " + shell("dumpsys accessibility | grep -c 'Service\\['").strip()[:6])
+    time.sleep(7)
+    log(tag + "-svc " + shell("dumpsys accessibility | grep -c 'Service\\\\['").strip()[:6])
+    shell("am start -W -n %s/com.oneuiport.launcher.activities.LauncherActivity" % PKG)
+    time.sleep(5)
     shell("logcat -c")
 
-    def open_tools(label):
-        shell("am start -W -n %s" % SETT)
-        time.sleep(7)
-        rs, ts = texts(label + "-sett", save_shot=False)
-        m = find(rs, ROW)
-        log(tag + "-" + label + "-row " + (str(m) if m else "none"))
-        if not m:
-            return None, ts
-        tap(m[0][0], m[0][1], tag + "-" + label + "-row-tap")
-        time.sleep(8)
-        rt, tt = texts(label + "-tools")
-        log(tag + "-" + label + "-top " + top())
-        return rt, tt
-
-    # 1) tools screen opens from the row
+    # 2) the notification shade and the screenshot button, with the node tree first
     try:
-        rt, tt = open_tools("t1")
-        ok = rt is not None and (NETROW in tt or REPORT in tt or SHOTR in tt)
-        item(1, "tools screen opens", ok, "rows=" + str(NETROW in tt) + "/" + str(REPORT in tt) + "/" + str(SHOTR in tt) + "/" + str(BGROW in tt) + " text=" + tt[:200])
-    except Exception as e:
-        log(tag + "-t1-EXC " + repr(e)[:200])
-        rt, tt = None, ""
-
-    # 2) تقرير مشكلة: file on disk plus the first 50 lines
-    try:
-        shell("rm -f /sdcard/Download/LauncherReport-*.txt")
-        if rt is not None and REPORT in tt:
-            tap_label(rt, REPORT, "r1-report", 9)
-            log(tag + "-r1-top " + top())
-            rr, tr = texts("r1-after")
-            log(tag + "-r1-ls " + shell("ls -l /sdcard/Download/LauncherReport-* 2>&1 | tail -3").replace("\n", " ; ")[:300])
-            head = shell("head -50 /sdcard/Download/LauncherReport-*.txt 2>&1")
-            log(tag + "-r1-head " + head.replace("\n", " ;; ")[:3000])
-            item(2, "problem report", "LauncherReport" in head and "No such" not in head, "head=" + head.replace("\n", " ;; ")[:160])
+        lsdir("before")
+        shell("cmd statusbar expand-notifications")
+        time.sleep(4)
+        rsh, tsh = texts("shade")
+        nn = nodes(rsh, "shade")
+        cand = None
+        for n, b, c in items(rsh):
+            t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
+            if SHOTBTN in t:
+                nums = _re.findall(r"-?\d+", b)
+                if len(nums) >= 4:
+                    cand = ((int(nums[0]) + int(nums[2])) // 2, (int(nums[1]) + int(nums[3])) // 2, b, t.strip()[:40])
+                    break
+        log(tag + "-shade-btn " + (repr(cand) if cand else "none"))
+        if cand:
+            tap(cand[0], cand[1], tag + "-shade-btn-tap")
         else:
-            item(2, "problem report", False, "report row not visible")
+            tap(306, 762, tag + "-shade-btn-fallback")
+        time.sleep(6)
+        ra, ta = texts("after")
+        lsdir("after")
+        shotlines("after")
+        # any new file: name, size, PNG signature
+        newest = shell("ls -t %s 2>/dev/null | head -1" % SHOTDIR).strip()
+        log(tag + "-newest " + (newest if newest else "none"))
+        if newest:
+            f = SHOTDIR + "/" + newest
+            log(tag + "-newest-stat " + shell("stat -c '%%s %%y' '%s' 2>&1" % f).strip()[:120])
+            log(tag + "-newest-head " + shell("dd if='%s' bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \\n'" % f).strip()[:40])
+        toast = ""
+        for line in (ta or "").split("|"):
+            if u"\u062a\u0645" in line or "toast" in line.lower():
+                toast = line.strip()[:80]
+        log(tag + "-toast " + (toast if toast else "none"))
+        log(tag + "-after-top " + top())
+        b4 = shell("ls %s 2>/dev/null | wc -l" % SHOTDIR).strip()
+        item(2, "screenshot button", b4 not in ("", "0") and (newest != ""), "count=" + b4 + " newest=" + (newest if newest else "none"))
+        item(3, "screenshot png signature", (shell("dd if='%s/%s' bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \\n'" % (SHOTDIR, newest)).strip()[:8] == "89504e47") if newest else False, "head=" + shell("dd if='%s/%s' bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \\n'" % (SHOTDIR, newest)).strip()[:20] if newest else "no file")
+        shell("cmd statusbar collapse")
     except Exception as e:
-        log(tag + "-r1-EXC " + repr(e)[:200])
-
-    # 3) the لقطة شاشة row inside tools
-    try:
-        rt2, tt2 = open_tools("t2")
-        b4 = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
-        shell("logcat -c")
-        if rt2 is not None and SHOTR in tt2:
-            tap_label(rt2, SHOTR, "s1-shot", 9)
-            a4 = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
-            log(tag + "-s1-files %s -> %s" % (b4, a4))
-            log(tag + "-s1-ls " + shell("ls -l /sdcard/Pictures/Screenshots 2>&1 | tail -4").replace("\n", " ; ")[:300])
-            log(tag + "-s1-LOG " + shell("logcat -d -v time | grep -iE 'shot: attempt|shot: saved|shot: fail|shot: no accessibility' | tail -8").replace("\n", " ;; ")[:800])
-            texts("s1-after")
-            item(3, "tools screenshot row", b4 != a4, "files %s->%s" % (b4, a4))
-        else:
-            log(tag + "-s1-files %s -> %s" % (b4, b4))
-            item(3, "tools screenshot row", False, "shot row not visible")
-    except Exception as e:
-        log(tag + "-s1-EXC " + repr(e)[:200])
-
-    # 4) the net counter switch and the status bar
-    try:
-        rt3, tt3 = open_tools("t3")
-        if rt3 is not None and NETROW in tt3:
-            tap_label(rt3, NETROW, "n1-net", 6)
-            rn, tn = texts("n1-after")
-            log(tag + "-n1-top " + top())
-            shell("cmd statusbar expand-notifications")
-            time.sleep(4)
-            rb, tb = texts("n1-shade")
-            log(tag + "-n1-kbs " + str("KB/s" in tb) + " text=" + tb[:400])
-            shell("cmd statusbar collapse")
-            item(4, "net counter", "KB/s" in tb, "shade=" + tb[:200])
-        else:
-            item(4, "net counter", False, "net row not visible")
-    except Exception as e:
-        log(tag + "-n1-EXC " + repr(e)[:200])
-
-    # 5) عارض PDF from the settings screen
-    try:
-        shell("am start -W -n %s" % SETT)
-        time.sleep(7)
-        rp, tp = texts("p1-sett", save_shot=False)
-        if PDFROW in tp:
-            tap_label(rp, PDFROW, "p1-pdf", 9)
-            log(tag + "-p1-top " + top())
-            texts("p1-after")
-            t2 = top()
-            item(5, "pdf viewer", "PdfViewerActivity" in t2 or "SettingsLauncherActivity" not in t2, "top=" + t2[:130])
-        else:
-            log(tag + "-p1-TEXT " + tp[:400])
-            item(5, "pdf viewer", False, "pdf row not visible")
-    except Exception as e:
-        log(tag + "-p1-EXC " + repr(e)[:200])
-
-    # 6) recordings screen from the app UI
-    try:
-        shell("am start -W -n %s" % SETT)
-        time.sleep(7)
-        rr, tr = texts("w1-sett", save_shot=False)
-        if RECS in tr:
-            tap_label(rr, RECS, "w1-recs", 9)
-        else:
-            tap_label(rr, TASKS, "w1-tasks", 9)
-            rr2, tr2 = texts("w1-tasks-screen", save_shot=False)
-            if RECS in tr2:
-                tap_label(rr2, RECS, "w1-recs2", 9)
-        log(tag + "-w1-top " + top())
-        rr3, tr3 = texts("w1-after")
-        t3 = top()
-        item(6, "recordings screen", "RecordingsActivity" in t3 or u"\u062a\u0633\u062c\u064a\u0644" in tr3, "top=" + t3[:130] + " text=" + tr3[:160])
-    except Exception as e:
-        log(tag + "-w1-EXC " + repr(e)[:200])
+        log(tag + "-sh-EXC " + repr(e)[:250])
 
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
@@ -14290,8 +14233,8 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
+    V58M_ONLY = ROUND == "v58m"
     V49B_ONLY = ROUND == "v49b"
-    V57N_ONLY = ROUND == "v57n"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -14399,7 +14342,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V57N_ONLY:
+if V58M_ONLY:
     PASS_LIMIT = 300
     PASS_GREP = "uistop|settingsrow|shot:"
     SHOTS_AT = []
@@ -14407,11 +14350,11 @@ if V57N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v57n_phase("P")
+        v58m_phase("S")
     except SystemExit:
         raise
     except Exception as e:
-        log("V57N-EXC " + repr(e)[:400])
+        log("V58M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
