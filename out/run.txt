@@ -1,155 +1,80 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3779: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3656: SyntaxWarning: invalid escape sequence '\{'
+  out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3932: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4005: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4158: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4227: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4380: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4509: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4662: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6202: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6355: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6351: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6504: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7237: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7390: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7241: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7394: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7242: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7395: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v32 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-U-start
-U-decrypt-old 
-U-old-install Performing Streamed Install
+MODE round=v32b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+T-start
+T-install Performing Streamed Install
 Success
-U-old-ver     versionCode=1000100083 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 02:19:29 ;       firstInstallTime=2026-12-22 02:19:29 ; 
-U-upd-install Performing Streamed Install
-Success
-U-new-ver     versionCode=1000100084 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 02:19:32 ;       firstInstallTime=2026-12-22 02:19:29 ; 
-U-A-DONE
-U-a11y-off 0
-U-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP U-tasks1-s-d0-tap 582,747
-U-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP U-tasks1-taskrow-tap 96,691
-U-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-has-fs False
-U-has-auto False
-U-B-DONE
-U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
-U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
-U-t-on-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP U-t-on-taskrow-tap 96,691
-U-t-on-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-fs-on-FOUND ((360, 982), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP U-on-tap 360,982
-U-on-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
+T-ver versionCode=1000100084 minSdk=22 targetSdk=22
+T-ps-b0 86
+T-before-killall com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+T-BUCKET-LINES 0
+T-killall 
+T-ps-a0 62
+T-DIFF-killall android.process.acore android.process.media com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.dynsystem com.android.dynsystem:dynsystem com.android.externalstorage com.android.gallery3d com.android.keychain com.android.localtransport com.android.managedprovisioning com.android.onetimeinitializer com.android.packageinstaller com.android.permissioncontroller com.android.printspooler com.android.providers.calendar com.android.provision com.android.quicksearchbox com.android.settings com.android.shell com.android.statementservice com.android.traceur
+T-DIFF-COUNT-killall 24
+T-after-killall com.android.documentsui
+T-A-DONE
+T-ps-b1 72
+T-before-amkill com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+T-amkill-com.android.settings 
+T-amkill-com.android.contacts 
+T-amkill-com.android.calendar 
+T-amkill-com.android.gallery3d 
+T-amkill-com.android.deskclock 
+T-amkill-com.android.documentsui 
+T-ps-a1 66
+T-DIFF-amkill com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.settings
+T-DIFF-COUNT-amkill 6
+T-after-amkill com.android.providers.calendar
+T-B-DONE
+T-ps-b2 72
+T-before-app com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+T-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP T-s-d0-tap 582,747
+T-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP T-taskrow 96,691
+T-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+TAP T-app-tap 360,1004
+T-app-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-SHOT U-on-dlg bytes=123851
-U-on-confirm-btn ((582, 823), 'أوقف')
-U-ps-on-b 86
-TAP U-on-confirm-tap 582,823
-SHOT U-on-mid5 bytes=113328
-U-on-mid5-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
+T-app-confirm ((582, 823), 'أوقف')
+TAP T-app-confirm-tap 582,823
+T-app-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
 صلاحية الإيقاف: ممنوحة
 النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
-SHOT U-on-mid15 bytes=113328
-U-on-mid15-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-صلاحية الإيقاف: ممنوحة
-النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
-U-on-elapsed 47.2
-U-on-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-صلاحية الإيقاف: ممنوحة
-النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
-SHOT U-on-result bytes=113201
-U-ps-on-a 86
-U-DIFF-on 
-U-DIFF-COUNT-on 0
-U-on-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-U-on-FLOG 12-22 02:21:32.550 I/OneUI   ( 2257): force stop via system: ok=9 fail=0 perm=true ui=true
-U-on-FLOG-LINES 1
-U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
-U-C-DONE
-U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
-U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
-U-t-off-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP U-t-off-taskrow-tap 96,691
-U-t-off-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-fs-off-FOUND ((360, 993), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP U-off-tap 360,993
-U-off-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
-
-مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
-
-تحب أكمل؟ | إلغاء | أوقف
-SHOT U-off-dlg bytes=124883
-U-off-confirm-btn ((582, 823), 'أوقف')
-U-ps-off-b 86
-TAP U-off-confirm-tap 582,823
-U-off-screenoff
-U-off-elapsed 45.1
-U-off-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-صلاحية الإيقاف: ممنوحة
-النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
-SHOT U-off-result bytes=75645
-U-ps-off-a 86
-U-DIFF-off 
-U-DIFF-COUNT-off 0
-U-off-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-U-off-FLOG 12-22 02:23:48.817 I/OneUI   ( 2257): force stop via system: ok=9 fail=0 perm=true ui=true
-U-off-FLOG-LINES 1
-U-clean-top topResumedActivity=ActivityRecord{d1b4704 u0 com.oneuiport.launcher/.activities.LauncherActivity} t15}
-U-D-DONE
-U-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP U-tasks3-taskrow-tap 96,691
-U-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-auto-FOUND ((360, 1136), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-TAP U-auto-tap 360,1136
-U-auto-on-TEXT قييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-SHOT U-auto-on bytes=100893
-U-st-FOUND ((360, 1136), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-U-STATUS شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-U-reinstall Performing Streamed Install
-Success
-U-BOOTLOG 12-22 02:25:40.320 I/OneUI   ( 4162): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
-U-BOOTLOG 12-22 02:25:40.322 I/AlMaham ( 4162): package event: android.intent.action.MY_PACKAGE_REPLACED null
-U-BOOTLOG 12-22 02:25:40.323 I/OneUI   ( 4162): autostop: boot run
-U-BOOTLOG 12-22 02:25:40.324 I/OneUI   ( 4162): autostop: armed
-U-BOOTLOG 12-22 02:25:40.324 I/OneUI   ( 4162): autostop: alarm scheduled
-U-BOOTLOG 12-22 02:25:40.356 I/OneUI   ( 4162): autostop ran: من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-U-BOOTLOG-LINES 6
-U-tasks4-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP U-tasks4-taskrow-tap 96,691
-U-tasks4-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-st-FOUND ((360, 1011), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-U-STATUS شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-U-status-before-lock شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:25 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-U-LOCKLOG 12-22 02:26:33.496 I/vol.VolumeDialogImpl(  539): mDialog.dismiss() reason: screen_off from: com.android.systemui.volume.VolumeDialogImpl$7.onScreenOff:3
-U-LOCKLOG 12-22 02:26:33.533 I/OneUI   ( 4162): autostop ran: من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-U-LOCKLOG 12-22 02:26:37.012 I/DisplayPowerController[0](  232): Blocking screen on until initial contents have been drawn.
-U-LOCKLOG 12-22 02:26:37.015 V/DisplayPowerController[0](  232): Brightness [0.39763778] reason changing to: 'manual', previous reason: 'screen_off'.
-U-LOCKLOG 12-22 02:26:37.017 I/DisplayDeviceRepository(  232): Display device changed state: "Built-in Screen", ON
-U-LOCKLOG 12-22 02:26:37.020 I/DisplayDeviceRepository(  232): Display device changed state: "Built-in Screen", ON
-U-LOCKLOG 12-22 02:26:37.020 I/WindowManager(  232): Suppressed redundant power key press while already in the process of turning the screen on.
-U-LOCKLOG 12-22 02:26:37.023 I/DisplayPowerController[0](  232): Unblocked screen on after 10 ms
-U-LOCKLOG 12-22 02:26:37.023 I/LatencyTracker(  232): ACTION_TURN_ON_SCREEN latency=12
-U-LOCKLOG 12-22 02:26:37.026 D/FastPairService(  232): onReceive: ACTION_SCREEN_ON or boot complete.
-U-tasks5-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP U-tasks5-taskrow-tap 96,691
-U-tasks5-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-st-FOUND ((360, 1059), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
-U-STATUS شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:26 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-U-status-after-lock شعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 2:26 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل.
-U-status-changed True
-U-E-DONE
-U-end-LOGBYTES full=213319 crash=0
-U-end-CRASH NO
-U-done
+SHOT T-app-result bytes=113303
+T-app-LOG 12-22 02:52:36.535 I/OneUI   ( 2110): force stop via system: ok=9 fail=0 perm=true ui=true || 
+T-ps-a2 72
+T-DIFF-app 
+T-DIFF-COUNT-app 0
+T-after-app com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+T-C-DONE
+T-end-LOGBYTES full=49449 crash=0
+T-end-CRASH NO
+T-done
 ########## DONE ##########
