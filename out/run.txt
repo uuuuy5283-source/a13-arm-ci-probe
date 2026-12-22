@@ -1,121 +1,113 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8243: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8206: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8697: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8660: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9050: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9013: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9343: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9306: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9357: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9320: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9462: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9425: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9738: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9701: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9964: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9927: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10186: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10149: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10468: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10431: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12161: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12124: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12310: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12273: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13196: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13159: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13200: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13163: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13201: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13164: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v61n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T3-start
-T3-decrypt-old 
-T3-old-install Performing Streamed Install
+MODE round=v1035n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+K4-start
+K4-decrypt-old 
+K4-old-install Performing Streamed Install
 Success
-T3-old-ver     versionCode=1000100113 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 19:37:23 ; 
-T3-new-install Performing Streamed Install
+K4-old-ver versionCode=1034 minSdk=26 targetSdk=33
+K4-new-install Performing Streamed Install
 Success
-T3-new-ver     versionCode=1000100114 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 19:37:23 ; 
-T3-new-sig signatures=PackageSignatures{bf6acf0 version:3, signatures:[41882e26], 
-
-T3-ITEM1 update to 1000100114 => PASS :: ver=versionCode=1000100114
-Failed to write while dumping service package: Broken pipe
-T3-push1 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 3.8 MB/s (332 bytes in 0.000s)
-T3-push2 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 2.2 MB/s (332 bytes in 0.000s)
-T3-ls1 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 19:37 /sdcard/Download/talabati.json ; 
-T3-ls2 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 19:37 /sdcard/Download/Instinct/talabati.json ; 
-T3-cat1 {"updated":"2026-12-22T20:00:00","items":[{"title":"اللانشر: الإيقاف الجبري","status":"خلص","note":"v60 اتسلم"},{"title":"اللاق
-T3-ITEM2 talabati.json pushed in both folders => PASS :: d1/d2 ls logged
-T3-verify-scan 12-22 19:37:24.245 W/dex2oat32( 2097): Verification error in java.lang.String com.almaham.app.Talabati.fromMediaStore(android.content.Context) ;; 12-22 19:37:24.245 W/dex2oat32( 2097): java.lang.String com.almaham.app.Talabati.fromMediaStore(android.content.Context) failed to verify: java.lang.String com.almaham.app.Talabati.fromMediaStore(android.content.Context): [0x34] 'this' argument 'Precise Reference: java.lang.String' not instance of 'Reference: android.content.Context' ;; 12-22 19:37:32.013 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:37:32.013 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:37:32.013 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:37:32.015 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:37:32.016 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:37:32.016 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:37:32.025 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:37:32.025 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:37:32.025 W/MediaProvider( 1234): java.io.IOException: Fail
-T3-verify-count 0
-T3-ITEM2 no VerifyError after install => PASS :: count=0
-T3-a11y-svc 3
-TAP T3-compat-tap 582,747
-T3-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T3-row-node none
-T3-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-SHOT T3-tools bytes=95909
-T3-tools-top topResumedActivity=ActivityRecord{1c8cb7d u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T3-tools-NODES [('', '', 'true', '[64,116][656,254]'), ('طلباتي', '', 'false', '[96,144][624,190]'), ('كل طلباتك المفتوحة وحالتها', '', 'false', '[96,190][624,226]'), ('', '', 'true', '[64,270][656,436]'), ('عداد سرعة النت', '', 'false', '[96,298][530,341]'), ('بيظهر فوق الشاشة (KB/s) — محتاج خدمة', '', 'false', '[96,341][530,408]'), ('', '', 'true', '[530,298][624,352]'), ('', '', 'true', '[64,436][656,602]'), ('تقرير مشكلة', '', 'false', '[96,464][624,507]'), ('لوج الإيقاف + شجرة الشاشة + معلومات ', '', 'false', '[96,507][624,574]'), ('', '', 'true', '[64,602][656,740]'), ('نسخ التقرير', '', 'false', '[96,630][624,673]'), ('نفس التقرير على الحافظة', '', 'false', '[96,673][624,712]'), ('', '', 'true', '[64,740][656,906]'), ('لقطة شاشة', '', 'false', '[96,768][624,811]'), ('بتتاخد من خدمة الإتاحة ومتحفوظة في P', '', 'false', '[96,811][624,878]'), ('', '', 'true', '[64,942][656,1088]'), ('إيقاف تطبيقات الخلفية', '', 'false', '[96,970][624,1016]'), ('بيفتح كل تطبيق ويقفله — ويكمّل من مك', '', 'false', '[96,1016][624,1060]'), ('المهام | Al-Maham', '', 'false', '[44,1088][676,1184]')]
-T3-ITEM3 talabati row in tools => PASS :: text=طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة ال
-T3-tal-node ('طلباتي', '[96,144][624,190]', 'hops=1')
-TAP T3-tal-tap 360,185
-T3-talabati-TEXT تحديث | آخر قراءة: 19:38:01
-SHOT T3-talabati bytes=21232
-T3-tal-top topResumedActivity=ActivityRecord{1c8cb7d u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T3-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('آخر قراءة: 19:38:01', '', 'false', '[32,176][688,214]')]
-T3-tal-lines 12-22 19:37:42.212 I/OneUI   ( 2265): talabati: row added ;; 
-T3-tal-has-T1 False
-T3-tal-has-T2 False
-T3-tal-has-T3 False
-T3-tal-has-S1 False
-T3-tal-has-S2 False
-T3-tal-has-S3 False
-T3-tal-has-REFRESH True
-T3-tal-has-LASTREAD True
-T3-ITEM4 requests screen with 3 rows => FAIL :: text=تحديث | آخر قراءة: 19:38:01
-T3-lastread-line [' آخر قراءة: 19:38:01']
-T3-refresh-node ('تحديث', '[32,80][688,176]', 'hops=0')
-TAP T3-refresh-tap 360,128
-T3-after-refresh-TEXT تحديث | آخر قراءة: 19:38:14
-SHOT T3-after-refresh bytes=21121
-T3-refresh-top topResumedActivity=ActivityRecord{1c8cb7d u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T3-refresh-before ' آخر قراءة: 19:38:01'
-T3-refresh-after ' آخر قراءة: 19:38:14'
-T3-tal-lines2 12-22 19:37:42.212 I/OneUI   ( 2265): talabati: row added ;; 
-T3-ITEM5 refresh works => FAIL :: before= آخر قراءة: 19:38:01 after= آخر قراءة: 19:38:14
-T3-openchat-node none
-T3-after-openchat-TEXT تحديث | آخر قراءة: 19:38:14
-SHOT T3-after-openchat bytes=21121
-T3-openchat-top topResumedActivity=ActivityRecord{1c8cb7d u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T3-openchat-nochat False
-T3-ITEM6 open chat row => FAIL :: top=topResumedActivity=ActivityRecord{1c8cb7d u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8} changed=False msg=False text=تحديث | آخر قراءة: 19:38:14
-T3-bad-pushed this is not json at all
-نص عادي
-T3-bad-before-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T3-sett2-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-T3-row2-node ('أدوات المهام', '[32,76][688,122]', 'hops=0')
-TAP T3-row2-tap 360,99
-T3-tools2-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T3-tal2-node ('طلباتي', '[96,144][624,190]', 'hops=1')
-TAP T3-tal2-tap 360,185
-T3-talabati2-TEXT تحديث
-T3-refresh2-node ('تحديث', '[32,80][688,176]', 'hops=0')
-TAP T3-refresh2-tap 360,128
-T3-after-bad-refresh-TEXT تحديث
-SHOT T3-after-bad-refresh bytes=17065
-T3-bad-top topResumedActivity=ActivityRecord{ae4ce89 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T3-bad-list-still False
-T3-tal-lines3 12-22 19:38:32.862 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:38:32.862 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:38:32.872 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:38:32.872 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:32.872 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:32.873 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:38:32.873 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:32.873 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:46.032 I/OneUI   ( 2265): talabati: row added ;; 12-22 19:38:59.057 W/OneUI   ( 2265): talabati: parse failed ;; 12-22 19:38:59.057 W/OneUI   ( 2265): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 19:38:59.057 W/OneUI   ( 2265): 	at com.almaham.app.Talabati.open(Unknown Source:92) ;; 12-22 19:38:59.057 W/OneUI   ( 2265): 	at com.almaham.
-T3-ITEM7 bad json keeps old list => FAIL :: text=تحديث
-T3-restored {"updated":"2026-12-22T20:00:00","items"
-T3-all-talabati-lines 12-22 19:37:42.212 I/OneUI   ( 2265): talabati: row added ;; 12-22 19:38:32.861 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:38:32.861 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:38:32.861 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:38:32.862 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:38:32.862 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:38:32.862 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 19:38:32.872 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:38:32.872 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:32.872 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:32.873 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 19:38:32.873 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:32.873 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 19:38:46.032 I/OneUI   ( 2265): talabati: row added ;; 12-22 19:38:59.057 W/OneUI   ( 2265): talabati: parse failed ;; 12-22 19:38:59.057 W/OneUI   ( 2265): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 19:38:59.057 W/OneUI   ( 2265): 	at com.almaham.app.Talabati.open(Unknown Source:92) ;; 12-22 19:38:59.057 W/OneUI   ( 2265): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 19:39:12.152 W/OneUI   ( 2265): talabati: parse failed ;; 12-22 19:39:12.152 W/OneUI   ( 2265): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 19:39:12.152 W/OneUI   ( 2265): 	at com.almaham.app.Talabati$Refresh.onClic
-T3-verify-final 33
-T3-end-CRASH NO
-T3-done
+K4-new-ver     versionCode=1035 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 19:50:58 ; 
+K4-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+K4-yt-tab-node ('يوتيوب', '[455,128][588,208]')
+TAP K4-yt-tab-tap 521,168
+K4-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-yt-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('الصق لينك الفيديو', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
+K4-clr-field ('الصق لينك الفيديو', '[24,151][316,221]')
+TAP K4-clr-tap 170,186
+K4-typed-TEXT فيدورا · تحميل | https://example.com/ala-copy-3 | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-typed-fields [('https://example.com/ala-copy-3', '[24,151][316,221]'), ('بحث في يوتيوب', '[24,263][504,333]')]
+K4-cp-btn-node ('نسخ', '[520,138][696,234]')
+TAP K4-cp-btn-tap 608,186
+SHOT K4-toast0 bytes=88766
+K4-toast-a-TEXT فيدورا · تحميل | https://example.com/ala-copy-3 | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-toast-a False
+SHOT K4-toast1 bytes=83934
+K4-toast-b-TEXT فيدورا · تحميل | https://example.com/ala-copy-3 | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-toast-b False
+K4-cp-top topResumedActivity=ActivityRecord{8f852cb u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
+K4-cp-log 12-22 19:51:43.102 D/CoreBackPreview(  235): Window{b159008 u0 ClipboardOverlay}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6f0dd87, mPriority=0} ;; 12-22 19:51:43.110 D/CoreBackPreview(  235): Window{2b375d9 u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9adf67f, mPriority=0} ;; 12-22 19:51:45.772 D/CoreBackPreview(  235): Window{2b375d9 u0 Toast}: Setting back callback null ;; 12-22 19:51:45.833 W/InputManager-JNI(  235): Input channel object '2b375d9 Toast (client)' was disposed without first being removed with the input manager! ;; 12-22 19:51:45.834 W/NotificationService(  235): Toast already killed. pkg=com.browserlite2 token=android.os.BinderProxy@453311e ;; 
+K4-ITEM1 copy toast => FAIL :: a=False b=False text=فيدورا · تحميل | https://example.com/ala-copy-3 | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-home2-TEXT فيدورا · تحميل | https://example.com/ala-copy-3 | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-home2-NODES [('فيدورا · تحميل', '', 'false', '[24,72][696,138]'), ('https://example.com/ala-copy-3', '', 'true', '[24,151][316,221]'), ('تحليل', '', 'true', '[332,138][508,234]'), ('نسخ', '', 'true', '[520,138][696,234]'), ('بحث في يوتيوب', '', 'true', '[24,263][504,333]'), ('بحث', '', 'true', '[520,250][696,346]')]
+K4-dm-tab-node none(exact)
+K4-home3-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+K4-dm-tab2-node ('مدير التحميل', '[322,128][455,208]')
+TAP K4-dm-tab2-tap 388,168
+K4-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT K4-dm bytes=76089
+K4-dm-NODES [('Via', '', 'true', '[630,48][720,128]'), ('يوتيوب', '', 'true', '[540,48][630,128]'), ('مدير التحميل', '', 'true', '[450,48][540,128]'), ('تيك توك', '', 'true', '[359,48][450,128]'), ('🔗 نسخ الرابط', '', 'true', '[178,60][351,116]'), ('📥 التنزيلات', '', 'true', '[8,60][162,116]'), ('مدير التحميل', '', 'false', '[197,164][708,219]'), ('🌐', '', 'true', '[94,146][197,237]'), ('⋮', '', 'true', '[32,140][94,243]'), ('الصق رابط التحميل هنا', '', 'true', '[272,273][704,356]'), ('لصق', '', 'true', '[152,271][272,359]'), ('تحميل', '', 'true', '[24,271][144,359]'), ('الكل', '', 'true', '[603,375][702,437]'), ('جاري', '', 'true', '[483,375][591,437]'), ('فيديو', '', 'true', '[357,375][471,437]'), ('صوت', '', 'true', '[232,375][345,437]'), ('صور', '', 'true', '[119,375][220,437]'), ('مستندات', '', 'true', '[0,375][107,437]'), ('بحث في التنزيلات', '', 'true', '[20,445][700,525]'), ('مفيش تنزيلات هنا\nالصق رابط وادوس ت', '', 'false', '[0,525][720,1184]')]
+K4-dm-list Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+K4-dm-no-copy-row True
+K4-clr2-field ('الصق رابط التحميل هنا', '[272,273][704,356]')
+TAP K4-clr2-tap 488,314
+K4-dm-cleared-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+K4-dm-cleared-fields [('الصق رابط التحميل هنا', '[272,273][704,356]'), ('بحث في التنزيلات', '[20,445][700,525]')]
+K4-paste-node ('لصق', '[152,271][272,359]')
+TAP K4-paste-tap 212,315
+K4-pasted-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://example.com/ala-copy-3 | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT K4-pasted bytes=111090
+K4-pasted-fields [('https://example.com/ala-copy-3', '[272,273][704,356]'), ('بحث في التنزيلات', '[20,445][700,525]')]
+K4-paste-value 'https://example.com/ala-copy-3'
+K4-ITEM2 clipboard holds the copied link => PASS :: pasted=https://example.com/ala-copy-3
+K4-ITEM2 no download row from copy => PASS :: list=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صو
+K4-home4-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://example.com/ala-copy-3 | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+K4-d-yt-tab-node ('يوتيوب', '[540,48][630,128]')
+TAP K4-d-yt-tab-tap 585,88
+K4-d-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-clr3-field ('الصق لينك الفيديو', '[24,151][316,221]')
+TAP K4-clr3-tap 170,186
+K4-d-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
+K4-d-analyze-node ('تحليل', '[332,138][508,234]')
+TAP K4-d-analyze-tap 420,186
+K4-d-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | لينك مباشر — دوس على الكارت عشان ينزّل فورًا | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+K4-d-card at 0s
+TAP K4-d-card-tap 360,475
+K4-saved-line 12-22 19:53:22.004 I/Vidora  ( 2317): saved: /storage/emulated/0/Download/BrowserLite/test.mp4 (22136 bytes) ;; 
+K4-ls total 24 ; -rwxrwx--- 1 u0_a73 media_rw 22136 2026-12-22 19:53 test.mp4 ; 
+K4-head12 00 00 00 20 66 74 79 70 69 73 6f 6d
+K4-head12-ascii 0000000  \0  \0  \0       f   t   y   p   i   s   o   m ; 0000014 ; 
+K4-size 22136
+K4-ITEM3 mp4 on disk with ftyp => FAIL :: head12=00 00 00 20 66 74 79 70 69 73 6f 6d
+K4-end-CRASH NO
+K4-done
 ########## DONE ##########
