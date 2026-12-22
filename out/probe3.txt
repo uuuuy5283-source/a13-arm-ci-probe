@@ -1,17 +1,14 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1105       12953          46        2176       14835
+Mem:           15941        1159       12960          43        2107       14782
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
-===== clean pre-cached redroid images (a corrupt cached layer is a candidate cause of exit 129)
-cached image ids: 
-deleted: sha256:7a7d0d19fafadcb85b317f3e23c52c12dd5100897d20f23cd536d63beb297ec2
+cached: 
 
 Total reclaimed space: 2.636GB
-REPOSITORY   TAG       IMAGE ID   CREATED   SIZE
-===== image redroid/redroid:13.0.0-240527
+===== redroid/redroid:13.0.0-240527
 13.0.0-240527: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
 4fb8aea32c9d: Verifying Checksum
@@ -21,11 +18,9 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-repo_digests=[redroid/redroid@sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e] created=2024-05-27T15:43:43.803275654Z
-5f7da027916aa3f5d7666494db071696b824200d169983822b9113dee8df5844
---- redroid/redroid:13.0.0-240527 attempt1 run_rc=0
-    t+5s: Up 5 seconds
-    t+15s status: Up 15 seconds
-exit=0 oom=false err= started=2026-12-22T16:07:17.692459047Z finished=0001-01-01T00:00:00Z
-  redroid/redroid:13.0.0-240527 attempt1 try1 boot='1'
+4776e8cceb56ef611b26fe6ffb51291d47fdc733c202555b68706cc2b296af21
+run_rc=0
+status: Up 20 seconds
+exit=0 oom=false
+  redroid/redroid:13.0.0-240527 try1 boot='1'
 BOOT-OK redroid/redroid:13.0.0-240527

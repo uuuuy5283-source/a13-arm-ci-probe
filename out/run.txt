@@ -1,67 +1,77 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8172: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8115: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8626: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8569: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8979: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8922: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9272: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9215: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9286: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9229: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9391: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9334: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9667: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9610: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9893: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9836: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10115: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10058: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10397: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10340: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12090: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12033: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12239: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12182: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13125: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13068: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13129: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13072: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13130: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13073: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v57n cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-P-start
-P-install Performing Streamed Install
+MODE round=v59m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+T-start
+T-decrypt-old 
+T-old-install Performing Streamed Install
 Success
-P-ver     versionCode=1000100109 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 16:07:37 ; 
-P-sig signatures=PackageSignatures{2d75950 version:3, signatures:[41882e26], 
+T-old-ver     versionCode=1000100110 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 16:55:19 ; 
+T-old-sig signatures=PackageSignatures{7e56689 version:3, signatures:[41882e26], 
 
-P-svc 3
-P-t1-sett-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-t1-row none
-P-ITEM1 tools screen opens => FAIL :: rows=False/False/False/False text=One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-ITEM2 problem report => FAIL :: report row not visible
-P-t2-sett-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-t2-row none
-P-s1-files 1 -> 1
-P-ITEM3 tools screenshot row => FAIL :: shot row not visible
-P-t3-sett-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-t3-row none
-P-ITEM4 net counter => FAIL :: net row not visible
-P-p1-sett-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-p1-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-ITEM5 pdf viewer => FAIL :: pdf row not visible
-P-w1-sett-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-w1-tasks-node none
-P-w1-tasks-screen-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-w1-top topResumedActivity=ActivityRecord{ffc94bc u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t8}
-P-w1-after-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-SHOT P-w1-after bytes=88102
-P-ITEM6 recordings screen => FAIL :: top=topResumedActivity=ActivityRecord{ffc94bc u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t8} text=One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-P-end-CRASH NO
-P-LINKER32 0
-P-done
+T-new-install Performing Streamed Install
+Success
+T-new-ver     versionCode=1000100111 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 16:55:19 ; 
+T-new-sig signatures=PackageSignatures{7e56689 version:3, signatures:[41882e26], 
+
+T-ITEM1 update to 1000100111 => PASS :: ver=versionCode=1000100111
+Failed to write while dumping service package: Broken pipe
+T-svc grep: 
+T-before-ls ls: /sdcard/Pictures/Screenshots: No such file or directory ; 
+T-before-count 0
+T-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | One UI Home Port 13 | • | now | Alerted | Collapse | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
+التسجيل | إيقاف
+التشغيل | الصوت | لقطة
+شاشة | الأخيرة | تسهيل
+الاستخدام | Manage | Clear all | 4:55 | Tue, Dec 22 | Ethernet. | Battery percentage unknown.
+SHOT T-shade bytes=79580
+T-shade-NODES [('Off', 'Bluetooth.', '[368,96][688,216]'), ('Off', 'Do Not Disturb.', '[32,232][352,352]'), ('', 'Alarm, No alarm set', '[368,232][688,352]'), ('', 'Collapse', '[576,432][688,544]'), ('بدء\nالتسجيل', 'بدء التسجيل', '[583,714][684,810]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', '[474,714][575,810]'), ('الصوت', 'الصوت (وسائط، منبه، ', '[365,714][466,810]'), ('لقطة\nشاشة', 'لقطة شاشة', '[256,714][357,810]'), ('الأخيرة', 'التطبيقات الأخيرة', '[146,714][248,810]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل الاستخ', '[36,714][138,810]'), ('Manage', 'Manage', '[64,838][245,934]'), ('Clear all', 'Clear all notificati', '[475,838][656,934]')]
+T-shade-btn (306, 762, '[256,714][357,810]', 'لقطة\nشاشة لقطة شاشة')
+TAP T-shade-btn-tap 306,762
+T-after-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+SHOT T-after bytes=44499
+T-after-ls total 40 ; -rwxrwx--- 1 u0_a73 media_rw 39279 2026-12-22 16:55 Screenshot_20261222-165546.png ; 
+T-after-count 1
+T-after-SHOTLOG 12-22 16:55:46.927 D/Screenshot( 2569): Saved screenshot: Result{uri=content://media/external/images/media/1000000020, requestId=419bd05f-998c-4dab-a910-39bd458b703c, fileName='Screenshot_20261222-165546.png', timestamp=1797958546784, format=PNG, published=true} ;; 12-22 16:55:48.292 W/FrameTracker( 2569): Missing HWUI jank callback for vsyncId: 6479, CUJ=J<TAKE_SCREENSHOT::Actions> ;; 
+T-newest Screenshot_20261222-165546.png
+T-newest-stat 39279 2026-12-22 16:55:46.918512945 +0000
+T-newest-head 89504e47
+T-toast none
+T-after-top topResumedActivity=ActivityRecord{9aaed30 u0 com.oneuiport.launcher/.activities.LauncherActivity} t8}
+T-ITEM2 screenshot button => PASS :: count=1 newest=Screenshot_20261222-165546.png
+T-ITEM3 screenshot png signature => PASS :: head=89504e47
+T-end-CRASH NO
+T-LINKER32 0
+T-done
 ########## DONE ##########
