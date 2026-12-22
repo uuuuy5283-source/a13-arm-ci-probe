@@ -4168,6 +4168,7 @@ def v36b_phase(tag="M"):
         tap(c[0][0], c[0][1], tag + "-" + label + "-confirm-tap")
         lastn = 0
         shots_at = list(SHOTS_AT)
+        notif_done = 0
         while time.time() - t0 < PASS_LIMIT:
             time.sleep(3)
             el = time.time() - t0
@@ -4175,6 +4176,14 @@ def v36b_phase(tag="M"):
                 ms = shots_at.pop(0)
                 shot(tag + "-" + label + "-mid%d" % ms)
                 log(tag + "-" + label + "-mid%d-TEXT " % ms + alltext(dump(tag + "-" + label + "-mid%d" % ms))[:260])
+            if notif_done < len(NOTIF_SHOTS) and (time.time() - t0) >= NOTIF_SHOTS[notif_done]:
+                notif_done += 1
+                shell("cmd statusbar expand-notifications")
+                time.sleep(2)
+                shot(tag + "-" + label + "-notif%d" % int(time.time() - t0))
+                log(tag + "-" + label + "-notif-TEXT " + alltext(dump(tag + "-" + label + "-notif"))[:500])
+                shell("cmd statusbar collapse")
+                time.sleep(2)
             lc = shell("logcat -d -v time | grep -E '%s' | tail -2500" % PASS_GREP)
             lines = lc.splitlines()
             for l in lines[lastn:]:
@@ -4191,6 +4200,18 @@ def v36b_phase(tag="M"):
         log(tag + "-DIFF-" + label + " " + " ".join(gone)[:600])
         log(tag + "-DIFF-COUNT-" + label + " %d" % len(gone))
         log(tag + "-" + label + "-alive " + alive())
+        if POST_PASS:
+            time.sleep(8)
+            log(tag + "-" + label + "-PKGS all=" + shell("pm list packages | wc -l").strip() + " third=" + shell("pm list packages -3 | wc -l").strip())
+            log(tag + "-" + label + "-launcher-alive " + str(PKG in shell("ps -A -o NAME")))
+            try:
+                home_clean()
+                open_tasks("post-" + label)
+                rr2, f2 = scroll_find(FSROW, "post-" + label)
+                log(tag + "-" + label + "-POST-TEXT " + alltext(rr2)[:2500])
+                shot(tag + "-" + label + "-post")
+            except Exception as e:
+                log(tag + "-" + label + "-POST-EXC " + repr(e)[:200])
 
     # A) install the previous build, then the new one over it, then grant the overlay permission
     if UPDATE_FIRST:
@@ -10357,6 +10378,8 @@ UPDATE_FIRST = False
 PASS_LIMIT = 200
 PASS_GREP = "uistop|force stop via system"
 SHOTS_AT = [3, 6, 12, 20, 30, 40, 50]
+POST_PASS = False
+NOTIF_SHOTS = []
 try:
     ROUND = open("round").read().strip()
 except Exception:
@@ -10456,6 +10479,8 @@ if ROUND:
     V1029_ONLY = ROUND == "v1029"
     V45_ONLY = ROUND == "v45"
     V1030_ONLY = ROUND == "v1030"
+    V46_ONLY = ROUND == "v46"
+    V47_ONLY = ROUND == "v47"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10479,6 +10504,37 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V47_ONLY:
+    UPDATE_FIRST = True
+    PASS_LIMIT = 300
+    PASS_GREP = "uistop|force stop|autostop"
+    SHOTS_AT = [10, 20, 40, 60, 90, 120]
+    NOTIF_SHOTS = [15, 45]
+    POST_PASS = True
+    try:
+        v36b_phase("X")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V47-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V46_ONLY:
+    UPDATE_FIRST = True
+    PASS_LIMIT = 420
+    PASS_GREP = "uistop|force stop|autostop"
+    SHOTS_AT = [10, 20, 40, 60, 90, 120, 180, 240, 300]
+    POST_PASS = True
+    try:
+        v36b_phase("W")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V46-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V1030_ONLY:
