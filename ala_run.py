@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v58m_phase(tag="S"):
-    """v58m: update to 1000100110 and the screenshot button (MediaStore save) with node discovery first."""
+def v59m_phase(tag="T"):
+    """v59m: update to 1000100111 and the screenshot button (MediaStore save) with node discovery first."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SHOTBTN = u"\u0644\u0642\u0637\u0629"
@@ -7443,7 +7443,7 @@ def v58m_phase(tag="S"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100110", "1000100110" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100111", "1000100111" in vnew, "ver=" + vnew)
 
     shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
     shell("settings put secure enabled_accessibility_services '%s/local.battery.batch.BatteryService:%s/app.backgroundguard.GuardService:%s/com.mlhg.services.OverlayAccessibilityService'" % (PKG, PKG, PKG))
@@ -14233,7 +14233,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V58M_ONLY = ROUND == "v58m"
+    V59M_ONLY = ROUND == "v59m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14342,7 +14342,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V58M_ONLY:
+if V59M_ONLY:
     PASS_LIMIT = 300
     PASS_GREP = "uistop|settingsrow|shot:"
     SHOTS_AT = []
@@ -14350,11 +14350,11 @@ if V58M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v58m_phase("S")
+        v59m_phase("T")
     except SystemExit:
         raise
     except Exception as e:
-        log("V58M-EXC " + repr(e)[:400])
+        log("V59M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
