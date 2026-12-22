@@ -7391,44 +7391,52 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v1035m_phase(tag="K3"):
-    """v1035m: catcher v1035 - copy must not start a download, and the mp4 must land in Download/BrowserLite."""
+def v61n_phase(tag="T3"):
+    """v61n: launcher v62 - the talabati row in the tools screen, the requests screen, refresh, open-chat, bad-json."""
     import re as _re
-    PKG = "com.browserlite2"
-    YT = u"\u064a\u0648\u062a\u064a\u0648\u0628"
-    DM = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
-    COPY = u"\u0646\u0633\u062e"
-    PASTE = u"\u0644\u0635\u0642"
-    ANALYZE = u"\u062a\u062d\u0644\u064a\u0644"
-    ORIG = u"\u0627\u0644\u0623\u0635\u0644\u064a"
-    COPIED = u"\u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
-    MP4 = "https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4"
-    COPYURL = "https://example.com/ala-copy-2"
-    DIR = "/sdcard/Download/BrowserLite"
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    ROW = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
+    TAL = u"\u0637\u0644\u0628\u0627\u062a\u064a"
+    TALDESC = u"\u0643\u0644 \u0637\u0644\u0628\u0627\u062a\u0643"
+    REFRESH = u"\u062a\u062d\u062f\u064a\u062b"
+    LASTREAD = u"\u0622\u062e\u0631 \u0642\u0631\u0627\u0621\u0629"
+    OPENCHAT = u"\u0627\u0641\u062a\u062d \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629"
+    T1 = u"\u0627\u0644\u0644\u0627\u0646\u0634\u0631"
+    T2 = u"\u0627\u0644\u0644\u0627\u0642\u0637"
+    T3 = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a"
+    S1 = u"\u062e\u0644\u0635"
+    S2 = u"\u0634\u063a\u0627\u0644"
+    S3 = u"\u0645\u0633\u062a\u0646\u064a \u0631\u062f\u0643"
+    NOCHAT = u"\u0645\u0634 \u0645\u0648\u062c\u0648\u062f"
+    GOOD = u'{"updated":"2026-12-22T20:00:00","items":[{"title":"\u0627\u0644\u0644\u0627\u0646\u0634\u0631: \u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a","status":"\u062e\u0644\u0635","note":"v60 \u0627\u062a\u0633\u0644\u0645"},{"title":"\u0627\u0644\u0644\u0627\u0642\u0637: \u0645\u062d\u0631\u0643 \u064a\u0648\u062a\u064a\u0648\u0628","status":"\u0634\u063a\u0627\u0644","note":"v1034d"},{"title":"\u0645\u062f\u064a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a","status":"\u0645\u0633\u062a\u0646\u064a \u0631\u062f\u0643","note":"\u0633\u0643\u0631\u064a\u0646 \u0627\u0644\u0646\u0635 \u0627\u0644\u0639\u0631\u0628\u064a"}]}'
+    BAD = u"this is not json at all\n\u0646\u0635 \u0639\u0627\u062f\u064a"
+    D1 = "/sdcard/Download/talabati.json"
+    D2 = "/sdcard/Download/Instinct/talabati.json"
     log(tag + "-start")
 
     def item(n, name, ok, ev):
         log(tag + "-ITEM%d %s => %s :: %s" % (n, name, "PASS" if ok else "FAIL", ev[:420]))
 
     def top():
-        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-160:]
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-170:]
 
     def texts(label, save_shot=True):
         r = dump(tag + "-" + label)
         t = top_text(r) or ""
-        log(tag + "-" + label + "-TEXT " + t[:1100])
+        log(tag + "-" + label + "-TEXT " + t[:1200])
         if save_shot:
             shot(tag + "-" + label)
         return r, t
 
-    def allnodes(r, label, limit=30):
+    def allnodes(r, label, limit=40):
         out = []
         for n, b, c in items(r):
             t = (n.get("text") or "").strip()
             d = (n.get("content-desc") or "").strip()
             if t or d or n.get("clickable") == "true":
-                out.append((t[:34], d[:12], n.get("clickable"), b))
-        log(tag + "-" + label + "-NODES " + repr(out[:limit])[:2200])
+                out.append((t[:36], d[:14], n.get("clickable"), b))
+        log(tag + "-" + label + "-NODES " + repr(out[:limit])[:2400])
         return out
 
     def center(b):
@@ -7438,55 +7446,55 @@ def v1035m_phase(tag="K3"):
         x1, y1, x2, y2 = map(int, m.groups())
         return ((x1 + x2) // 2, (y1 + y2) // 2)
 
-    def tap_exact(r, want, label, wait=6):
+    def pmap(root):
+        pm = {}
+        for p in root.iter():
+            for ch in p:
+                pm[ch] = p
+        return pm
+
+    def tap_text(r, pat, label, wait=8):
         if r is None:
             log(tag + "-" + label + "-node none")
             return None
+        pm = pmap(r)
+        hit = None
         for n, b, c in items(r):
-            t = (n.get("text") or "").strip()
-            if t == want:
-                xy = center(b)
-                if xy:
-                    log(tag + "-" + label + "-node " + repr((t, b, "click=" + str(n.get("clickable")))))
-                    tap(xy[0], xy[1], tag + "-" + label + "-tap")
-                    time.sleep(wait)
-                    return xy
-        log(tag + "-" + label + "-node none(exact)")
-        return None
+            t = (n.get("text") or "") + " " + (n.get("content-desc") or "")
+            if pat in t:
+                hit = n
+                break
+        if hit is None:
+            log(tag + "-" + label + "-node none")
+            return None
+        xy = center(hit.get("bounds"))
+        cur = hit
+        hops = 0
+        while cur is not None and hops < 8:
+            if cur.get("clickable") == "true":
+                xy = center(cur.get("bounds")) or xy
+                break
+            cur = pm.get(cur)
+            hops += 1
+        log(tag + "-" + label + "-node " + repr(((hit.get("text") or "")[:38], hit.get("bounds"), "hops=" + str(hops))))
+        if xy is None:
+            return None
+        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+        time.sleep(wait)
+        return xy
 
-    def clear_field(r, label):
-        for n, b, c in items(r):
-            if (n.get("class") or "").endswith("EditText"):
-                xy = center(b)
-                if xy:
-                    log(tag + "-" + label + "-field " + repr((n.get("text"), b)))
-                    tap(xy[0], xy[1], tag + "-" + label + "-tap")
-                    time.sleep(1)
-                    shell("input keyevent 123")
-                    for _ in range(70):
-                        shell("input keyevent 67")
-                    time.sleep(1)
-                    return xy
-        log(tag + "-" + label + "-no-field")
-        return None
-
-    def field_value(r):
-        vals = []
-        for n, b, c in items(r):
-            if (n.get("class") or "").endswith("EditText"):
-                vals.append(((n.get("text") or "").strip(), b))
-        log(tag + "-fieldvals " + repr(vals)[:400])
-        for v, b in vals:
-            if v:
-                return v
-        return ""
-
-    def launch():
-        act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
-        if act:
-            shell("am start -W -n %s" % act)
-        time.sleep(8)
-        return act
+    def kill_compat(label):
+        r = dump(tag + "-" + label)
+        tx = top_text(r) or ""
+        if u"older version of Android" in tx:
+            for n, b, c in items(r):
+                if (n.get("text") or "").strip() == "OK":
+                    xy = center(n.get("bounds"))
+                    if xy:
+                        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+                        time.sleep(4)
+                        return True
+        return True
 
     log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
     shell("pm uninstall %s" % PKG)
@@ -7499,116 +7507,126 @@ def v1035m_phase(tag="K3"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1035", "versionCode=1035" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100114", "1000100114" in vnew, "ver=" + vnew)
+
+    try:
+        open("/tmp/apk/talabati.json", "w").write(GOOD)
+        open("/tmp/apk/talabati-bad.json", "w").write(BAD)
+        shell("mkdir -p /sdcard/Download/Instinct")
+        log(tag + "-push1 " + run(["push", "/tmp/apk/talabati.json", D1]).strip()[-120:])
+        log(tag + "-push2 " + run(["push", "/tmp/apk/talabati.json", D2]).strip()[-120:])
+        log(tag + "-ls1 " + shell("ls -l " + D1 + " 2>&1").replace("\n", " ; ")[:200])
+        log(tag + "-ls2 " + shell("ls -l " + D2 + " 2>&1").replace("\n", " ; ")[:200])
+        log(tag + "-cat1 " + shell("head -c 160 " + D1 + " 2>&1")[:200])
+        okp = "talabati.json" in shell("ls " + D1 + " " + D2 + " 2>&1")
+        item(2, "talabati.json pushed in both folders", okp, "d1/d2 ls logged")
+        log(tag + "-verify-scan " + shell("logcat -d -v time | grep -iE 'VerifyError|Talabati' | tail -20").replace("\n", " ;; ")[:1800])
+        vscan = shell("logcat -d -v time | grep -icE 'VerifyError'").strip()
+        log(tag + "-verify-count " + vscan)
+        item(2, "no VerifyError after install", vscan in ("0", ""), "count=" + vscan)
+    except Exception as e:
+        log(tag + "-push-EXC " + repr(e)[:200])
+        item(2, "talabati.json pushed in both folders", False, repr(e)[:120])
+
+    shell("settings put secure enabled_accessibility_services '%s/local.battery.batch.BatteryService:%s/app.backgroundguard.GuardService:%s/com.mlhg.services.OverlayAccessibilityService'" % (PKG, PKG, PKG))
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(8)
+    log(tag + "-a11y-svc " + shell("dumpsys accessibility | grep -c 'Service\\['").strip()[:6])
     shell("logcat -c")
-    launch()
-    r0, t0 = texts("home", save_shot=False)
-    allnodes(r0, "home")
-    tabs = all([(u"\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" in t0), (YT in t0), (DM in t0)])
-    log(tag + "-tabs-ok " + str(tabs) + " text=" + t0[:200])
 
-    # ---- 2) copy must not download
+    rt = None
+    tt = ""
     try:
-        tap_exact(r0, YT, "yt-tab", 8)
-        ry, ty = texts("yt", save_shot=False)
-        allnodes(ry, "yt")
-        clear_field(ry, "clr")
-        shell("input text '%s'" % COPYURL)
-        time.sleep(2)
-        rt, tt = texts("typed", save_shot=False)
-        log(tag + "-typed-value " + repr(field_value(rt))[:160])
-        shell("logcat -c")
-        tap_exact(rt, COPY, "cp-btn", 7)
-        ra, ta = texts("cp-after")
-        toast = COPIED in ta
-        log(tag + "-cp-toast " + str(toast))
-        log(tag + "-cp-top " + top())
-        log(tag + "-cp-log " + shell("logcat -d -v time | grep -iE 'clip|copy|Vidora|Download' | tail -12").replace("\n", " ;; ")[:900])
-        # the manager must not have a row for this link
-        shell("input keyevent 4")
-        time.sleep(3)
-        rh, th = texts("cp-home", save_shot=False)
-        tap_exact(rh, DM, "cp-dm-tab", 7)
-        rdm, tdm = texts("cp-dm")
-        allnodes(rdm, "cp-dm")
-        nodl = COPYURL not in tdm and "ala-copy-2" not in tdm
-        log(tag + "-cp-no-download " + str(nodl) + " dm-text=" + tdm[:260])
-        # clipboard proof: paste into the manager field
-        clear_field(rdm, "clr2")
-        rd2, td2 = texts("cp-dm-cleared", save_shot=False)
-        tap_exact(rd2, PASTE, "cp-paste", 5)
-        rp, tp = texts("cp-pasted", save_shot=False)
-        val = field_value(rp)
-        log(tag + "-cp-pasted-value " + repr(val)[:200])
-        item(2, "copy: toast + no download", (toast and nodl), "toast=" + str(toast) + " no-dl=" + str(nodl) + " pasted=" + val[:100])
-        item(2, "clipboard holds the link", (val == COPYURL), "pasted=" + val[:120])
+        shell("am start -W -n %s" % SETT)
+        time.sleep(8)
+        kill_compat("compat")
+        rs, ts = texts("sett", save_shot=False)
+        tap_text(rs, ROW, "row", 9)
+        rt, tt = texts("tools")
+        log(tag + "-tools-top " + top())
+        allnodes(rt, "tools")
+        hasrow = TAL in tt and TALDESC in tt
+        item(3, "talabati row in tools", hasrow, "text=" + tt[:260])
     except Exception as e:
-        log(tag + "-cp-EXC " + repr(e)[:200])
+        log(tag + "-t3-EXC " + repr(e)[:200])
 
-    # ---- 3) download and find the file in Download/BrowserLite
+    rq = None
+    tq = ""
     try:
-        shell("input keyevent 4")
-        time.sleep(3)
-        rh2, th2 = texts("d-home", save_shot=False)
-        tap_exact(rh2, YT, "d-yt-tab", 8)
-        rd, td = texts("d-yt", save_shot=False)
-        clear_field(rd, "clr3")
-        shell("input text '%s'" % MP4)
-        time.sleep(2)
-        rd2, td2 = texts("d-typed", save_shot=False)
-        log(tag + "-d-typed-value " + repr(field_value(rd2))[:160])
-        tap_exact(rd2, ANALYZE, "d-analyze", 9)
-        card = False
-        for k in range(10):
-            time.sleep(5)
-            rk, tk = texts("d-a%d" % k, save_shot=False)
-            if ORIG in tk:
-                log(tag + "-d-card at %ds" % (k * 5))
-                shot(tag + "-d-card")
-                for n, b, c in items(rk):
-                    if ORIG in (n.get("text") or ""):
-                        xy = center(b)
-                        if xy:
-                            log(tag + "-d-card-node " + repr(((n.get("text") or "")[:40], b)))
-                            tap(xy[0], xy[1], tag + "-d-card-tap")
-                time.sleep(15)
-                card = True
-                break
-        log(tag + "-d-card-found " + str(card))
-        rpost, tpost = texts("d-post")
-        log(tag + "-d-said " + repr(tpost[-180:]))
-        log(tag + "-vidora-log " + shell("logcat -d -s Vidora | tail -25").replace("\n", " ;; ")[:1800])
-        log(tag + "-saved-line " + shell("logcat -d -v time | grep -E 'saved:' | tail -5").replace("\n", " ;; ")[:800])
-        log(tag + "-ls-dir " + shell("ls -l %s 2>&1 | tail -8" % DIR).replace("\n", " ; ")[:600])
-        log(tag + "-find-dir " + shell("find %s -type f -exec ls -l {} \\; 2>&1 | tail -6" % DIR).replace("\n", " ; ")[:600])
-        newest = shell("ls -t %s 2>/dev/null | head -1" % DIR).strip()
-        log(tag + "-newest " + (newest if newest else "none"))
-        if newest:
-            p = DIR + "/" + newest
-            log(tag + "-head4 " + shell("od -An -tx1 -N4 '%s' 2>&1" % p).strip()[:80])
-            log(tag + "-size " + shell("stat -c %%s '%s' 2>&1" % p).strip()[:40])
-            log(tag + "-file " + shell("ls -l '%s' 2>&1" % p).strip()[:200])
-        item(3, "mp4 lands in Download/BrowserLite", bool(newest), "newest=" + newest[:120])
-        # manager row
-        shell("input keyevent 4")
-        time.sleep(3)
-        rm, tm = texts("dm-after", save_shot=False)
-        tap_exact(rm, DM, "dm-tab", 7)
-        rm2, tm2 = texts("dm-row")
-        log(tag + "-dm-row-text " + tm2[:300])
-        log(tag + "-dm-row-check " + str(("test.mp4" in tm2) and (u"\u062a\u0645" in tm2)))
-        item(3, "manager row name/size/done", ("test.mp4" in tm2) and (u"\u062a\u0645" in tm2), "text=" + tm2[:200])
-        shell("am force-stop %s" % PKG)
-        time.sleep(4)
-        launch()
-        rr, tr = texts("dm-home2", save_shot=False)
-        tap_exact(rr, DM, "dm-tab2", 7)
-        rs2, ts2 = texts("dm-restart")
-        log(tag + "-dm-restart-text " + ts2[:300])
-        item(3, "row survives restart", "test.mp4" in ts2, "text=" + ts2[:180])
+        tap_text(rt, TAL, "tal", 9)
+        rq, tq = texts("talabati")
+        log(tag + "-tal-top " + top())
+        allnodes(rq, "talabati")
+        log(tag + "-tal-lines " + shell("logcat -d -v time | grep -iE 'talabati' | tail -20").replace("\n", " ;; ")[:1800])
+        checks = [("T1", T1), ("T2", T2), ("T3", T3), ("S1", S1), ("S2", S2), ("S3", S3), ("REFRESH", REFRESH), ("LASTREAD", LASTREAD)]
+        for nm, pat in checks:
+            log(tag + "-tal-has-" + nm + " " + str(pat in tq))
+        okq = (T1 in tq) and (T2 in tq) and (T3 in tq) and (REFRESH in tq) and (LASTREAD in tq)
+        item(4, "requests screen with 3 rows", okq, "text=" + tq[:300])
+        log(tag + "-lastread-line " + repr([x for x in tq.split(u"|") if LASTREAD in x])[:200])
     except Exception as e:
-        log(tag + "-d-EXC " + repr(e)[:200])
+        log(tag + "-t4-EXC " + repr(e)[:200])
 
+    rr2 = None
+    tr2 = ""
+    try:
+        before = " ".join([x for x in tq.split(u"|") if LASTREAD in x])
+        tap_text(rq, REFRESH, "refresh", 9)
+        rr2, tr2 = texts("after-refresh")
+        log(tag + "-refresh-top " + top())
+        after = " ".join([x for x in tr2.split(u"|") if LASTREAD in x])
+        log(tag + "-refresh-before " + repr(before)[:160])
+        log(tag + "-refresh-after " + repr(after)[:160])
+        log(tag + "-tal-lines2 " + shell("logcat -d -v time | grep -iE 'talabati' | tail -16").replace("\n", " ;; ")[:1600])
+        item(5, "refresh works", (T1 in tr2 or T2 in tr2), "before=" + before[:80] + " after=" + after[:80])
+    except Exception as e:
+        log(tag + "-t5-EXC " + repr(e)[:200])
+
+    try:
+        tap_text(rr2 if rr2 is not None else rq, OPENCHAT, "openchat", 8)
+        ro, to = texts("after-openchat")
+        log(tag + "-openchat-top " + top())
+        log(tag + "-openchat-nochat " + str(NOCHAT in to))
+        t6top = top()
+        changed = "ToolsActivity" not in t6top
+        item(6, "open chat row", (changed or (NOCHAT in to)), "top=" + t6top[:110] + " changed=" + str(changed) + " msg=" + str(NOCHAT in to) + " text=" + to[:140])
+        shell("input keyevent 4")
+        time.sleep(3)
+    except Exception as e:
+        log(tag + "-t6-EXC " + repr(e)[:200])
+
+    try:
+        run(["push", "/tmp/apk/talabati-bad.json", D1])
+        run(["push", "/tmp/apk/talabati-bad.json", D2])
+        log(tag + "-bad-pushed " + shell("head -c 60 " + D1 + " 2>&1")[:120])
+        rbad, tbad = texts("bad-before", save_shot=False)
+        if REFRESH not in tbad:
+            shell("am start -W -n %s" % SETT)
+            time.sleep(7)
+            kill_compat("compat2")
+            rs3, ts3 = texts("sett2", save_shot=False)
+            tap_text(rs3, ROW, "row2", 9)
+            rbad, tbad = texts("tools2", save_shot=False)
+            tap_text(rbad, TAL, "tal2", 9)
+            rbad, tbad = texts("talabati2", save_shot=False)
+        tap_text(rbad, REFRESH, "refresh2", 9)
+        rb2, tb2 = texts("after-bad-refresh")
+        log(tag + "-bad-top " + top())
+        log(tag + "-bad-list-still " + str((T1 in tb2) or (T2 in tb2)))
+        log(tag + "-tal-lines3 " + shell("logcat -d -v time | grep -iE 'talabati' | tail -16").replace("\n", " ;; ")[:1600])
+        item(7, "bad json keeps old list", ((T1 in tb2) or (T2 in tb2)), "text=" + tb2[:260])
+    except Exception as e:
+        log(tag + "-t7-EXC " + repr(e)[:200])
+
+    try:
+        run(["push", "/tmp/apk/talabati.json", D1])
+        run(["push", "/tmp/apk/talabati.json", D2])
+        log(tag + "-restored " + shell("head -c 40 " + D1 + " 2>&1")[:100])
+    except Exception as e:
+        log(tag + "-restore-EXC " + repr(e)[:120])
+
+    log(tag + "-all-talabati-lines " + shell("logcat -d -v time | grep -iE 'talabati' | tail -40").replace("\n", " ;; ")[:2600])
+    log(tag + "-verify-final " + shell("logcat -d -v time | grep -icE 'VerifyError|Talabati'").strip())
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
     log(tag + "-done")
@@ -14343,7 +14361,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V1035M_ONLY = ROUND == "v1035m"
+    V61N_ONLY = ROUND == "v61n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14452,19 +14470,19 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V1035M_ONLY:
+if V61N_ONLY:
     PASS_LIMIT = 320
-    PASS_GREP = "uistop"
+    PASS_GREP = "uistop|settingsrow|tools:|talabati"
     SHOTS_AT = []
     NOTIF_SHOTS = []
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v1035m_phase("K3")
+        v61n_phase("T3")
     except SystemExit:
         raise
     except Exception as e:
-        log("V1035M-EXC " + repr(e)[:400])
+        log("V61N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
