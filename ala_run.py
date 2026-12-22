@@ -3614,6 +3614,228 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v43_phase(tag="Q"):
+    """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    AUTOROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    APPS = ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+            "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity",
+            "com.android.deskclock/.DeskClock", "com.android.documentsui/.files.FilesActivity"]
+    TGT = ["com.android.documentsui", "com.android.quicksearchbox", "com.android.contacts",
+           "com.android.camera2", "com.android.calendar", "com.android.gallery3d",
+           "org.chromium.webview_shell", "com.android.deskclock", "com.android.traceur"]
+    log(tag + "-start")
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def scr():
+        a = shell("dumpsys power | grep -E 'mWakefulness=' | head -1").strip()
+        b = shell("dumpsys display | grep -m1 -E 'mScreenState'").strip()
+        return (a + " " + b)[:150]
+
+    def wakeup(label):
+        shell("input keyevent 26")
+        time.sleep(2)
+        shell("input keyevent 82")
+        time.sleep(2)
+        log(tag + "-" + label + "-SCR-ON " + scr())
+
+    def sleep_screen(label):
+        for k in range(3):
+            st = scr()
+            if "Asleep" in st or "OFF" in st:
+                break
+            shell("input keyevent 26")
+            time.sleep(3)
+        log(tag + "-" + label + "-SCR-OFF " + scr())
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def open_tasks(t):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        return dump(tag + "-" + t)
+
+    def auto_status(label):
+        wakeup(label)
+        r = open_tasks("st-" + label)
+        rr, m = scroll_find(AUTOROW, "au-" + label)
+        t = alltext(rr)
+        i = t.find(u"\u0634\u063a\u0627\u0644")
+        j = t.find(u"\u0648\u0627\u0642\u0641")
+        k = i if i >= 0 else j
+        seg = t[max(0, k - 60):k + 220] if k >= 0 else t[-300:]
+        log(tag + "-" + label + "-STATUS " + seg[:400])
+        return seg
+
+    def poll(pat, done, secs, label):
+        t0 = time.time()
+        last = 0
+        hit = False
+        while time.time() - t0 < secs:
+            time.sleep(4)
+            el = time.time() - t0
+            out = shell("logcat -d -v time | grep -E '%s' | tail -400" % pat)
+            lines = out.splitlines()
+            for l in lines[last:]:
+                log(tag + "-" + label + "-LOG %5.1f %s" % (el, l[:190]))
+            last = len(lines)
+            log(tag + "-" + label + "-SCR %5.1f %s" % (el, scr()))
+            for d in done:
+                if d in out:
+                    hit = True
+                    break
+            if hit:
+                break
+        log(tag + "-" + label + "-FOUND %s at %.1fs" % (str(hit), time.time() - t0))
+        return hit
+
+    # A) v42 then v43, so the update path is proven
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-120:])
+    time.sleep(3)
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    log(tag + "-shizuku " + shell("pm list packages | grep -iE 'shizuku|rikka' | tr '\n' ' '").strip()[:100])
+    log(tag + "-A-DONE")
+
+    # B) accessibility on, the nine targets up, and the auto switch on
+    shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(5)
+    for comp in APPS:
+        shell("am start -W -n %s" % comp)
+        time.sleep(2)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(3)
+    for k in range(3):
+        shell("input keyevent 4")
+        time.sleep(1)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(3)
+    r1 = open_tasks("tasks1")
+    log(tag + "-rows-TEXT " + alltext(r1)[:700])
+    log(tag + "-has-auto " + str(bool(find(r1, AUTOROW))))
+    r2, au = scroll_find(AUTOROW, "auto")
+    if au:
+        tap(au[0][0], au[0][1], tag + "-auto-tap")
+        time.sleep(6)
+        log(tag + "-auto-on-TEXT " + alltext(dump(tag + "-auto-on"))[-500:])
+        shot(tag + "-auto-on")
+    auto_status("after-on")
+    log(tag + "-B-DONE")
+
+    # C) test 1: screen on, no shizuku -> must skip and never navigate
+    wakeup("c")
+    log(tag + "-C-scr-before " + scr())
+    logcat_clear = shell("logcat -c")
+    log(tag + "-C-reinstall " + run(["install", "-r", ALA]).strip()[-120:])
+    time.sleep(15)
+    lc = shell("logcat -d -v time | grep -iE 'autostop|uistop|MY_PACKAGE' | tail -40")
+    for l in lc.splitlines()[-30:]:
+        log(tag + "-C-LOG " + l[:190])
+    log(tag + "-C-LINES %d" % len(lc.splitlines()))
+    rc = dump(tag + "-C-screen")
+    log(tag + "-C-screen-TEXT " + alltext(rc)[:400])
+    shot(tag + "-C-after")
+    log(tag + "-C-scr-after " + scr())
+    auto_status("after-c")
+    log(tag + "-C-DONE")
+
+    # D) test 2: screen off -> the ui route must run and the screen must stay off
+    for comp in APPS:
+        shell("am start -W -n %s" % comp)
+        time.sleep(2)
+    b = psnap("d-b")
+    for t in TGT:
+        log(tag + "-D-TGT " + t + " running=" + str(t in b))
+    sleep_screen("d")
+    log(tag + "-D-scr-before " + scr())
+    shell("logcat -c")
+    log(tag + "-D-reinstall " + run(["install", "-r", ALA]).strip()[-120:])
+    poll("autostop|uistop|force stop via system", ["done, stopped", "abort"], 170, "D")
+    log(tag + "-D-scr-after " + scr())
+    a = psnap("d-a")
+    gone = [x for x in b if x not in set(a)]
+    log(tag + "-D-DIFF " + " ".join(gone)[:500])
+    log(tag + "-D-DIFF-COUNT %d" % len(gone))
+    log(tag + "-D-alive " + shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery|deskclock|documentsui|traceur|quicksearchbox|camera2' | sort -u | tr '\n' ' '").strip()[:300])
+    auto_status("after-d")
+    log(tag + "-D-DONE")
+
+    # E) test 3: turn the screen on in the middle of a pass -> must abort
+    for comp in APPS:
+        shell("am start -W -n %s" % comp)
+        time.sleep(2)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(3)
+    for k in range(3):
+        shell("input keyevent 4")
+        time.sleep(1)
+    shell("am start -W -n %s" % HOME)
+    time.sleep(3)
+    sleep_screen("e")
+    log(tag + "-E-scr-before " + scr())
+    shell("logcat -c")
+    log(tag + "-E-reinstall " + run(["install", "-r", ALA]).strip()[-120:])
+    started = False
+    t0 = time.time()
+    while time.time() - t0 < 40:
+        time.sleep(2)
+        if "uistop: start with" in shell("logcat -d -v time | grep -E 'uistop' | tail -40"):
+            started = True
+            break
+    log(tag + "-E-started %s at %.1fs" % (str(started), time.time() - t0))
+    wakeup("e")
+    log(tag + "-E-scr-mid " + scr())
+    poll("uistop|autostop", ["abort", "done, stopped"], 60, "E")
+    log(tag + "-E-scr-after " + scr())
+    auto_status("after-e")
+    log(tag + "-E-DONE")
+
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def v36b_phase(tag="M"):
     """v36b: grant SYSTEM_ALERT_WINDOW from the shell, then run the same UiStop again to see whether the overlay lets the app-info screens open."""
     PKG = "com.oneuiport.launcher"
@@ -9998,6 +10220,7 @@ if ROUND:
     V40_ONLY = ROUND == "v40"
     V41_ONLY = ROUND == "v41"
     V42_ONLY = ROUND == "v42"
+    V43_ONLY = ROUND == "v43"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10021,6 +10244,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V43_ONLY:
+    try:
+        v43_phase("Q")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V43-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V42_ONLY:
