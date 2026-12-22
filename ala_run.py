@@ -7013,6 +7013,27 @@ def v53m_phase(tag="N"):
             "com.android.gallery3d/.app.GalleryActivity", "com.android.deskclock/.DeskClock",
             "com.android.documentsui/.files.FilesActivity", "com.android.settings/.Settings"]
     log(tag + "-start")
+    log(tag + "-locale-before " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip())
+    shell("setprop persist.sys.locale ar-EG")
+    shell("setprop persist.sys.language ar")
+    shell("setprop persist.sys.country EG")
+    shell("settings put system system_locales ar-EG")
+    shell("settings put system system_locale ar-EG")
+    shell("stop")
+    time.sleep(4)
+    shell("start")
+    for _k in range(24):
+        time.sleep(5)
+        if shell("getprop sys.boot_completed").strip() == "1":
+            break
+    time.sleep(10)
+    log(tag + "-locale-after " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip() + " | " + shell("getprop | grep -i locale | head -4").replace("\n", " ; ")[:200])
+    log(tag + "-perapp-set " + shell("cmd locale set-app-locales com.android.settings --user 0 ar-EG").replace("\n", " ; ")[:150] + " | " + shell("cmd locale set-app-locales com.android.systemui --user 0 ar-EG").replace("\n", " ; ")[:150])
+    shell("am force-stop com.android.settings")
+    shell("pkill -f com.android.systemui")
+    time.sleep(12)
+    log(tag + "-perapp-get " + shell("cmd locale get-app-locales com.android.settings --user 0").replace("\n", " ; ")[:200])
+    log(tag + "-perapp-locales " + shell("cmd locale get-app-locales com.android.systemui --user 0").replace("\n", " ; ")[:200])
 
     def alltext(r):
         seen = []
@@ -7268,6 +7289,7 @@ def v53m_phase(tag="N"):
                     log(tag + "-i4b-after-TEXT " + alltext(dump(tag + "-i4b-after"))[:1000])
                     shot(tag + "-i4b-after")
                 log(tag + "-i4b-log " + shell("logcat -d -v time | grep -E 'checkpoint|resume|uistop: open' | tail -8").replace("\n", " ;; ")[:900])
+                log(tag + "-i4-appinfo-ids " + shell("logcat -d -v time | grep -iE 'appinfo ids|matched by id' | tail -8").replace("\n", " ;; ")[:1200])
                 item(4, "resume row", bool(m4), "node=" + str(m4) + " checkpoint_log=%d" % cnt("checkpoint kept"))
     except Exception as e:
         log(tag + "-i4-EXC " + repr(e)[:200])
@@ -14101,6 +14123,7 @@ if ROUND:
     V53N_ONLY = ROUND == "v53n"
     V54M_ONLY = ROUND == "v54m"
     V54L_ONLY = ROUND == "v54l"
+    V55M_ONLY = ROUND == "v55m"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -14205,6 +14228,22 @@ if V49R_ONLY:
         raise
     except Exception as e:
         log("V49R-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V55M_ONLY:
+    PASS_LIMIT = 300
+    PASS_GREP = "uistop"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v53m_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V55M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
