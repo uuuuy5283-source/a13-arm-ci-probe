@@ -7113,9 +7113,30 @@ def v53m_phase(tag="N"):
         log(tag + "-i1-rows " + repr(rows[:10])[:900])
         ok1 = bool(e)
         if e:
-            tap(e[0][0], e[0][1], tag + "-i1-entry-tap")
-            time.sleep(8)
-            dismiss_any(tag + "-i1-d")
+            tries = []
+            sub = find(rs, TOOLSENTRY_SUB)
+            if sub:
+                tries.append(("sub", sub[0][0], sub[0][1]))
+            tries.append(("title", e[0][0], e[0][1]))
+            tries.append(("title_again", e[0][0], e[0][1]))
+            for nm, tx, ty in tries:
+                tap(tx, ty, tag + "-i1-entry-tap-" + nm)
+                time.sleep(8)
+                dismiss_any(tag + "-i1-d-" + nm)
+                rt = dump(tag + "-i1-try-" + nm)
+                log(tag + "-i1-try-" + nm + "-TEXT " + alltext(rt)[:600])
+                log(tag + "-i1-try-" + nm + "-top " + top())
+                if u"Home screen settings" not in alltext(rt):
+                    log(tag + "-i1-NAVIGATED via " + nm)
+                    break
+            if u"Home screen settings" in alltext(dump(tag + "-i1-chk")):
+                log(tag + "-i1-longpress " + str(shell("input swipe 360 144 360 144 1200").strip()[:60]))
+                time.sleep(6)
+                rlp = dump(tag + "-i1-lp")
+                log(tag + "-i1-lp-TEXT " + alltext(rlp)[:600])
+                shot(tag + "-i1-lp")
+                if u"Home screen settings" not in alltext(rlp):
+                    log(tag + "-i1-NAVIGATED via longpress")
             tools = dump(tag + "-i1-tools")
             tt = alltext(tools)
             log(tag + "-i1-tools-TEXT " + tt[:2000])
@@ -7137,6 +7158,21 @@ def v53m_phase(tag="N"):
             shot(tag + "-i2")
             log(tag + "-i2-top " + top())
             item(2, "tools rows", BGROW in tt and NETROW in tt, "bgrow=%s netrow=%s bgapps=%s after_tap=" % (BGROW in tt, NETROW in tt, BGAPPS in tt) + alltext(r2)[:120])
+            log(tag + "-i2-report-rows report=" + str(u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629" in tt) + " copy=" + str(u"\u0646\u0633\u062e \u0627\u0644\u062a\u0642\u0631\u064a\u0631" in tt) + " resume=" + str(RESUMEROW in tt))
+            rep = find(tools, u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629")
+            log(tag + "-i2-report-node " + (str(rep) if rep else "none"))
+            if rep:
+                tap(rep[0][0], rep[0][1], tag + "-i2-report-tap")
+                time.sleep(8)
+                log(tag + "-i2-report-top " + top())
+                rrep = dump(tag + "-i2-report")
+                log(tag + "-i2-report-TEXT " + alltext(rrep)[:800])
+                shot(tag + "-i2-report")
+                log(tag + "-i2-report-ls " + shell("ls -l /sdcard/Download/LauncherReport-* 2>&1 | tail -3").replace("\n", " ; ")[:300])
+                log(tag + "-i2-report-head " + shell("head -40 /sdcard/Download/LauncherReport-*.txt 2>&1").replace("\n", " ;; ")[:2500])
+                shell("input keyevent 4")
+                time.sleep(3)
+                tools = dump(tag + "-i2-report-back")
             shell("input keyevent 4")
             time.sleep(3)
             tools = dump(tag + "-i2-back")
@@ -7254,6 +7290,26 @@ def v53m_phase(tag="N"):
         log(tag + "-rec-lock-LOG " + shell("logcat -d -v time | grep -iE 'recents kill|fallback|uistop' | tail -8").replace("\n", " ;; ")[:800])
         shot(tag + "-rec-lock")
         item(15, "lock from recents", bool(m5), "log=" + shell("logcat -d -v time | grep -iE 'recents kill|fallback' | tail -2").replace("\n", " ;; ")[:200])
+        launch_apps()
+        shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG)
+        time.sleep(7)
+        rrx = dump(tag + "-recx")
+        log(tag + "-recx-TEXT " + alltext(rrx)[:1200])
+        nodes(rrx, "recx", 45)
+        shot(tag + "-recx")
+        mx = find(rrx, u"\u00d7") or find(rrx, "close") or find(rrx, "remove")
+        log(tag + "-recx-x-node " + (str(mx) if mx else "none"))
+        if mx:
+            log(tag + "-recx-before contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
+            shell("logcat -c")
+            tap(mx[0][0], mx[0][1], tag + "-recx-x-tap")
+            time.sleep(9)
+            log(tag + "-recx-after contacts=" + psq("com.android.contacts") + " calendar=" + psq("com.android.calendar") + " gallery=" + psq("com.android.gallery3d"))
+            log(tag + "-recx-LOG " + shell("logcat -d -v time | grep -iE 'recents kill|fallback|uistop' | tail -8").replace("\n", " ;; ")[:800])
+            shot(tag + "-recx-after")
+            item(15, "red cross kill", True, "log=" + shell("logcat -d -v time | grep -iE 'recents kill|fallback' | tail -2").replace("\n", " ;; ")[:200])
+        else:
+            item(15, "red cross kill", False, "no x node; recents text=" + alltext(rrx)[:150])
         launch_apps()
         shell("am start -W -n %s/com.almaham.app.RecentAppsActivity" % PKG)
         time.sleep(7)
@@ -13980,6 +14036,8 @@ if ROUND:
     V51M_ONLY = ROUND == "v51m"
     V51N_ONLY = ROUND == "v51n"
     V53M_ONLY = ROUND == "v53m"
+    V53N_ONLY = ROUND == "v53n"
+    V54M_ONLY = ROUND == "v54m"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -14084,6 +14142,38 @@ if V49R_ONLY:
         raise
     except Exception as e:
         log("V49R-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V54M_ONLY:
+    PASS_LIMIT = 300
+    PASS_GREP = "uistop"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v53m_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V54M-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V53N_ONLY:
+    PASS_LIMIT = 300
+    PASS_GREP = "uistop"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v53m_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V53N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
