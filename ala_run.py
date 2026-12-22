@@ -3843,6 +3843,219 @@ def via29_phase(tag="S"):
     log(tag + "-done")
 
 
+def via31_phase(tag="Y"):
+    """v1031 of the catcher: a direct mp4 must produce an original card and a real file, the linker line must be gone, and the tabs must not regress."""
+    PKG = "com.browserlite2"
+    YT_TAB = u"\u064a\u0648\u062a\u064a\u0648\u0628"
+    DM_TAB = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    TT_TAB = u"\u062a\u064a\u0643 \u062a\u0648\u0643"
+    ANALYZE = u"\u062a\u062d\u0644\u064a\u0644"
+    DLBTN = u"\u062a\u062d\u0645\u064a\u0644"
+    ORIG = u"\u0627\u0644\u0623\u0635\u0644\u064a"
+    NONE_Q = u"\u0645\u0641\u064a\u0634 \u062c\u0648\u062f\u0627\u062a"
+    YT = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+    MP4 = "https://download.samplelib.com/mp4/sample-5s.mp4"
+    DL_DIR = "/sdcard/Download"
+    log(tag + "-start")
+
+    def ver(t):
+        log(tag + "-" + t + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+        log(tag + "-" + t + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -2" % PKG).replace("\n", " ; ")[:300])
+
+    def files(label):
+        out = shell("find %s -type f -newermt '-15 minutes' -printf '%%s %%p\\n' 2>/dev/null | sort -n | tail -8" % DL_DIR).strip()
+        log(tag + "-" + label + "-files " + out.replace("\n", " ; ")[:400])
+        return out
+
+    def launch(label):
+        act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+        log(tag + "-" + label + "-activity " + act[:120])
+        if act:
+            shell("am start -W -n %s" % act)
+        time.sleep(8)
+        dismiss_perm(tag + "-" + label + "-perm")
+        return act
+
+    def texts(label):
+        r = dump(tag + "-" + label)
+        t = top_text(r) or ""
+        log(tag + "-" + label + "-TEXT " + t[:700])
+        shot(tag + "-" + label)
+        return r, t
+
+    def find_has(r, pat):
+        for n, b, c in items(r):
+            if pat in (n.get("text") or "") and c:
+                return c
+        return None
+
+    def find_exact(r, pat):
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == pat and c:
+                return c
+        return None
+
+    def linker_count(label):
+        c = shell("logcat -d -v time | grep -c 'is 32-bit instead of 64-bit'").strip()
+        log(tag + "-" + label + "-LINKER32 " + (c if c else "0"))
+        if c and c != "0":
+            out = shell("logcat -d -v time | grep 'is 32-bit instead of 64-bit' | tail -6")
+            for l in out.splitlines():
+                log(tag + "-" + label + "-LINKER-LINE " + l[:190])
+        return c
+
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-150:])
+    time.sleep(3)
+    ver("old")
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-150:])
+    time.sleep(3)
+    ver("new")
+    log(tag + "-A-DONE")
+
+    shell("logcat -c")
+    act = launch("b")
+    r, t = texts("home")
+    log(tag + "-tabs-yt " + str(bool(find_has(r, YT_TAB))))
+    log(tag + "-tabs-snap " + str(bool(find_has(r, u"\u0633\u0646\u0627\u0628"))))
+    log(tag + "-tabs-via " + str(bool(find_has(r, "Via"))))
+    log(tag + "-tabs-dm " + str(bool(find_has(r, DM_TAB))))
+    log(tag + "-tabs-tt " + str(bool(find_has(r, TT_TAB))))
+    for nm, lab in (("Via", "tab-via"), (DM_TAB, "tab-dm"), (TT_TAB, "tab-tt")):
+        rr = dump(tag + "-" + lab + "-pre")
+        hit = find_exact(rr, nm) or find_has(rr, nm)
+        log(tag + "-" + lab + "-tab " + (str(hit) if hit else "none"))
+        if hit:
+            tap(hit[0], hit[1], tag + "-" + lab + "-tap")
+            time.sleep(6)
+            texts(lab)
+        c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
+        log(tag + "-" + lab + "-CRASH " + ("YES " + c.replace("\n", " ; ")[:200] if c.strip() else "no"))
+        if act:
+            shell("am start -W -n %s" % act)
+            time.sleep(5)
+    log(tag + "-B-DONE")
+
+    shell("am start -W -n %s" % act if act else "true")
+    time.sleep(6)
+    r = dump(tag + "-c-home")
+    h = find_exact(r, YT_TAB) or find_has(r, YT_TAB)
+    log(tag + "-c-yt-tab " + (str(h) if h else "none"))
+    if h:
+        tap(h[0], h[1], tag + "-c-yt-tab-tap")
+        time.sleep(10)
+    texts("c-screen")
+    rf = dump(tag + "-c-form")
+    et = find_class(rf, "EditText")
+    log(tag + "-c-field " + (str(et) if et else "none"))
+    got = ""
+    if et:
+        tap(et[0][0], et[0][1], tag + "-c-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(4):
+            shell("input keyevent 67")
+        shell("input text '%s'" % MP4)
+        time.sleep(2)
+        log(tag + "-c-typed-TEXT " + (top_text(dump(tag + "-c-typed")) or "")[:400])
+        shot(tag + "-c-typed")
+        g = find_exact(dump(tag + "-c-typed2"), ANALYZE) or find_has(dump(tag + "-c-typed3"), ANALYZE)
+        log(tag + "-c-analyze " + (str(g) if g else "none"))
+        if g:
+            tap(g[0], g[1], tag + "-c-analyze-tap")
+            card = None
+            for k in range(12):
+                time.sleep(5)
+                rk = dump(tag + "-c-a%d" % k)
+                tk = top_text(rk) or ""
+                log(tag + "-c-a%d-TEXT " % k + tk[:450])
+                if ORIG in tk:
+                    log(tag + "-c-CARD at %ds" % (k * 5))
+                    shot(tag + "-c-card")
+                    card = find_has(rk, ORIG) or find_has(rk, "mp4")
+                    break
+                if NONE_Q in tk:
+                    log(tag + "-c-NOQUAL at %ds" % (k * 5))
+                    shot(tag + "-c-noqual")
+                    break
+            log(tag + "-c-card-elem " + (str(card) if card else "none"))
+            if card:
+                tap(card[0], card[1], tag + "-c-card-tap")
+                time.sleep(4)
+                texts("c-after-card")
+                rd = dump(tag + "-c-dl")
+                dbtn = find_exact(rd, DLBTN) or find_has(rd, DLBTN)
+                log(tag + "-c-dlbtn " + (str(dbtn) if dbtn else "none"))
+                if dbtn:
+                    tap(dbtn[0], dbtn[1], tag + "-c-dl-tap")
+                for k in range(16):
+                    time.sleep(5)
+                    f = files("c-f%d" % k)
+                    rt = dump(tag + "-c-d%d" % k)
+                    log(tag + "-c-d%d-TEXT " % k + (top_text(rt) or "")[:350])
+                    if f:
+                        got = f.splitlines()[-1]
+                        shot(tag + "-c-progress%d" % k)
+                        break
+    log(tag + "-C-FILE " + (got if got else "nothing"))
+    log(tag + "-C-DONE")
+
+    shell("am start -W -n %s" % act if act else "true")
+    time.sleep(6)
+    r = dump(tag + "-d-home")
+    h = find_exact(r, YT_TAB) or find_has(r, YT_TAB)
+    if h:
+        tap(h[0], h[1], tag + "-d-yt-tab-tap")
+        time.sleep(9)
+    rf = dump(tag + "-d-form")
+    et = find_class(rf, "EditText")
+    log(tag + "-d-field " + (str(et) if et else "none"))
+    if et:
+        tap(et[0][0], et[0][1], tag + "-d-field-tap")
+        time.sleep(1)
+        shell("input keyevent 123")
+        for _ in range(4):
+            shell("input keyevent 67")
+        shell("input text '%s'" % YT)
+        time.sleep(2)
+        g = find_exact(dump(tag + "-d-typed"), ANALYZE) or find_has(dump(tag + "-d-typed2"), ANALYZE)
+        log(tag + "-d-analyze " + (str(g) if g else "none"))
+        if g:
+            tap(g[0], g[1], tag + "-d-analyze-tap")
+            for k in range(10):
+                time.sleep(6)
+                log(tag + "-d-a%d-TEXT " % k + (top_text(dump(tag + "-d-a%d" % k)) or "")[:400])
+                if k in (2, 6):
+                    shot(tag + "-d-a%d" % k)
+    log(tag + "-D-DONE")
+
+    linker_count("after")
+    log(tag + "-E-DONE")
+
+    shell("am start -W -n %s" % act if act else "true")
+    time.sleep(6)
+    r = dump(tag + "-f-home")
+    d = find_exact(r, DM_TAB) or find_has(r, DM_TAB)
+    log(tag + "-f-dm-tab " + (str(d) if d else "none"))
+    if d:
+        tap(d[0], d[1], tag + "-f-dm-tap")
+        time.sleep(6)
+        texts("f-dm")
+    files("final")
+    if got:
+        parts = got.split(" ", 1)
+        path = parts[1].strip() if len(parts) > 1 else got.strip()
+        log(tag + "-G-path " + path[:160])
+        log(tag + "-G-size " + shell("stat -c '%%s' '%s' 2>/dev/null" % path).strip()[:20])
+        head = shell("head -c 64 '%s' 2>/dev/null | od -An -tx1 | tr -d '\\n'" % path).strip()
+        log(tag + "-G-FTYP " + ("yes" if "66747970" in head.replace(" ", "") else "no"))
+        shot(tag + "-G-file")
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def v43_phase(tag="Q"):
     """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
     PKG = "com.oneuiport.launcher"
@@ -4176,6 +4389,9 @@ def v36b_phase(tag="M"):
                 ms = shots_at.pop(0)
                 shot(tag + "-" + label + "-mid%d" % ms)
                 log(tag + "-" + label + "-mid%d-TEXT " % ms + alltext(dump(tag + "-" + label + "-mid%d" % ms))[:260])
+            if NOTIF_DUMP:
+                nd = shell("dumpsys notification --noredact | grep -iE 'pkg=com.oneuiport|android.title|android.text|progress' | head -14")
+                log(tag + "-" + label + "-NDUMP %5.1f " % (time.time() - t0) + nd.replace("\n", " ;; ")[:600])
             if notif_done < len(NOTIF_SHOTS) and (time.time() - t0) >= NOTIF_SHOTS[notif_done]:
                 notif_done += 1
                 shell("cmd statusbar expand-notifications")
@@ -10380,6 +10596,7 @@ PASS_GREP = "uistop|force stop via system"
 SHOTS_AT = [3, 6, 12, 20, 30, 40, 50]
 POST_PASS = False
 NOTIF_SHOTS = []
+NOTIF_DUMP = False
 try:
     ROUND = open("round").read().strip()
 except Exception:
@@ -10481,6 +10698,8 @@ if ROUND:
     V1030_ONLY = ROUND == "v1030"
     V46_ONLY = ROUND == "v46"
     V47_ONLY = ROUND == "v47"
+    V1031_ONLY = ROUND == "v1031"
+    V47B_ONLY = ROUND == "v47b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10504,6 +10723,32 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V47B_ONLY:
+    UPDATE_FIRST = True
+    PASS_LIMIT = 120
+    PASS_GREP = "uistop|force stop|autostop"
+    SHOTS_AT = [10, 20]
+    NOTIF_SHOTS = [8, 20]
+    NOTIF_DUMP = True
+    try:
+        v36b_phase("Z")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V47B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1031_ONLY:
+    try:
+        via31_phase("Y")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1031-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V47_ONLY:
