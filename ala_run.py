@@ -4100,7 +4100,7 @@ def via32_phase(tag="E"):
     def dls(label):
         out = shell("ls -lR %s 2>&1 | head -40" % DL_DIR).strip()
         log(tag + "-" + label + "-ls " + out.replace("\n", " ; ")[:700])
-        st = shell("stat -c '%s %n' %s/test.mp4 %s/BrowserLite/test.mp4 2>&1" % (DL_DIR, DL_DIR)).strip()
+        st = shell("stat -c '%%s %%n' %s/test.mp4 %s/BrowserLite/test.mp4 2>&1" % (DL_DIR, DL_DIR)).strip()
         log(tag + "-" + label + "-stat " + st[:220])
         app = shell("ls -lR /data/data/com.browserlite2/files 2>&1 | head -10").strip()
         log(tag + "-" + label + "-appint " + app.replace("\n", " ; ")[:300])
