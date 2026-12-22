@@ -33,8 +33,82 @@ adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
 MODE round=v1034 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-Traceback (most recent call last):
-  File "/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py", line 14646, in <module>
-    if V49B_ONLY:
-       ^^^^^^^^^
-NameError: name 'V49B_ONLY' is not defined. Did you mean: 'V29B_ONLY'?
+G-start
+G-decrypt-old 
+G-old-install Performing Streamed Install
+Success
+G-old-ver     versionCode=1033 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 16:01:05 ;       firstInstallTime=2026-12-22 16:01:05 ; 
+G-old-sig signatures=PackageSignatures{c890da version:3, signatures:[721c4329], past signatures:[]} ; 
+G-new-install Performing Streamed Install
+Success
+G-new-ver     versionCode=1034 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 16:01:10 ;       firstInstallTime=2026-12-22 16:01:05 ; 
+G-new-sig signatures=PackageSignatures{c890da version:3, signatures:[721c4329], past signatures:[]} ; 
+G-pre-disk /sdcard/Download: ; total 0
+G-A-DONE
+G-b-activity com.browserlite2/com.browserlite.MainActivity
+G-b-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+G-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT G-home bytes=33032
+G-tabs-yt True
+G-tabs-dm True
+G-dm-before-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT G-dm-before bytes=33032
+G-dm-before-empty False
+G-dm-before-hasname False
+G-dm-before-hassize False
+G-dm-before-rows []
+G-s0-field ((360, 740), 'android.widget.EditText')
+G-s0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+TAP G-s-field-tap 360,740
+G-s-typed-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt
+SHOT G-s-typed bytes=71865
+G-s-btn none
+G-cp0-field ((360, 522), 'android.widget.EditText')
+G-cp0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt | 🔍  egyptair | 🔍  egypt | 🔍  egypt airlines | 🔍  egypt national football team | 🔍  egypt flag | 🔍  egyptair booking | 🔍  egyptair plus
+TAP G-cp-field-tap 360,522
+G-cp-typed-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | https://example.com/ala-test
+SHOT G-cp-typed bytes=74623
+G-cp-btn (94, 168)
+TAP G-cp-btn-tap 94,168
+G-cp-after-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | ala-test | فشل: الملف مش موجود على السيرفر (404) | إعادة | حذف
+SHOT G-cp-after bytes=71982
+G-cp-toast False
+G-cp-log 12-22 16:02:04.124 D/CoreBackPreview(  231): Window{222e8b8 u0 ClipboardOverlay}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e71d1f7, mPriority=0} ;; 12-22 16:02:04.142 E/ClipboardService(  231): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0 ;; 12-22 16:02:04.152 E/ClipboardService(  231): Denying clipboard access to com.browserlite2, application is not in focus nor is it a system service for user 0 ;; 12-22 16:02:11.022 D/CoreBackPreview(  231): Window{222e8b8 u0 ClipboardOverlay}: Setting back callback null ;; 12-22 16:02:11.047 W/InputManager-JNI(  231): Input channel object '222e8b8 ClipboardOverlay (client)' was disposed without first being removed with the
+G-cp-cmd No shell command implementation. ; 
+G-cp-EXC NameError("name 'item' is not defined")
+G-yt-tab (521, 168)
+TAP G-yt-tab-tap 521,168
+G-c-screen-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | ala-test | فشل: الملف مش موجود على السيرفر (404) | إعادة | حذف
+SHOT G-c-screen bytes=72327
+G-c-field ((488, 314), 'android.widget.EditText')
+TAP G-c-field-tap 488,314
+G-c-analyze none
+G-C-FILE nothing
+G-post-disk /sdcard/Download: ; total 0
+G-dm-tab (495, 88)
+TAP G-dm-tab-tap 495,88
+G-dm-after-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | ala-test | فشل: الملف مش موجود على السيرفر (404) | إعادة | حذف
+SHOT G-dm-after bytes=105462
+G-dm-after-empty False
+G-dm-after-hasname True
+G-dm-after-hassize False
+G-dm-after-rows [('https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp', '[272,273][704,356]'), ('ala-test', '[40,553][680,594]')]
+G-B-DONE
+G-restart-ps dead
+G-c-activity com.browserlite2/com.browserlite.MainActivity
+G-c-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+G-home3-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT G-home3 bytes=33335
+G-dm-tab2 (388, 168)
+TAP G-dm-tab2-tap 388,168
+G-dm-restart-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | ala-test | فشل: الملف مش موجود على السيرفر (404) | إعادة | حذف
+SHOT G-dm-restart bytes=72475
+G-dm-restart-empty False
+G-dm-restart-hasname False
+G-dm-restart-hassize False
+G-dm-restart-rows [('ala-test', '[40,553][680,594]')]
+G-C-DONE
+G-LINKER32 0
+G-end-CRASH NO
+G-done
+########## DONE ##########
