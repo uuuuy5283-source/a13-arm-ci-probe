@@ -1,146 +1,229 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8002: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8453: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8456: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8907: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8809: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9260: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9102: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9553: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9116: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9567: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9221: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9672: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9497: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9948: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9723: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10174: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9945: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10396: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10227: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10678: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:11920: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12371: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12069: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12520: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12955: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13406: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12959: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13410: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12960: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13411: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v56m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+MODE round=v57m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
 N-start
-N-decrypt-old 
-N-old-install Performing Streamed Install
-Success
-N-old-ver     versionCode=1000100107 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:11:40 ; 
+N-pkgs-before 
+N-nonbeta 
 N-install Performing Streamed Install
 Success
-N-new-ver     versionCode=1000100108 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:11:40 ; 
-N-new-sig signatures=PackageSignatures{70d2cb version:3, signatures:[41882e26], past signatures:[]}
+N-new-ver     versionCode=1000200001 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:23:48 ; 
+N-new-sig signatures=PackageSignatures{ba699e5 version:3, signatures:[41882e26], past signatures:[]}
 
-N-svc 3
-N-i1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP N-i1-s-d0-tap 582,747
-N-i1-s-d1-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة
-N-i1-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-N-i1-NODES [('أدوات المهام', '', True, '[32,76][688,122]'), ('التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلف', '', True, '[32,122][688,166]'), ('', 'Navigate up', True, '[0,194][112,306]'), ('Home screen settings', '', True, '[112,224][478,276]'), ('Darker', '', True, '[48,358][176,407]'), ('تعتيم الشاشة بعد تفعيل خدمته بنفسك', '', True, '[48,407][422,443]'), ('عارض PDF', '', True, '[48,499][226,548]'), ('فتح ملف PDF وحفظ نسخة منه داخل اللانشر', '', True, '[48,548][492,584]'), ('تفعيل الخدمات', '', True, '[48,640][265,689]'), ('يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو', '', True, '[48,689][531,725]'), ('', ', Header', True, '[0,753][720,785]'), ('المهام', '', True, '[48,813][145,862]'), ('التسجيل والبطارية وبيانات الخلفية وأزرار الإش', '', True, '[48,862][520,898]'), ('', ', Header', True, '[0,926][720,958]'), ('أداة الخلفية', '', True, '[48,986][223,1035]'), ('خلفية سوداء أو صورة من المعرض للرئيسية والقفل', '', True, '[48,1035][530,1071]'), ('', ', Header', True, '[0,1099][720,1131]'), ('Home screen grid', '', True, '[48,1159][353,1184]')]
-SHOT N-i1-settings bytes=83670
-N-i1-entry True sub True
-N-i1-entry-node ((360, 99), 'أدوات المهام')
-N-i1-rows [('أدوات المهام', '[32,76][688,122]'), ('التسجيل، إدارة التطبيقات، إيقا', '[32,122][688,166]'), ('Home screen settings', '[112,224][478,276]'), ('Darker', '[48,358][176,407]'), ('تعتيم الشاشة بعد تفعيل خدمته ب', '[48,407][422,443]'), ('عارض PDF', '[48,499][226,548]'), ('فتح ملف PDF وحفظ نسخة منه داخل', '[48,548][492,584]'), ('تفعيل الخدمات', '[48,640][265,689]'), ('يشغّل خدمات تسهيل الاستخدام عن', '[48,689][531,725]'), ('المهام', '[48,813][145,862]')]
-TAP N-i1-entry-tap-sub 360,144
-N-i1-d-sub-d0-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة
-N-i1-try-sub-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-N-i1-try-sub-top topResumedActivity=ActivityRecord{e20c2ef u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t9}
-TAP N-i1-entry-tap-title 360,99
-N-i1-d-title-d0-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة
-N-i1-try-title-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-N-i1-try-title-top topResumedActivity=ActivityRecord{e20c2ef u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t9}
-TAP N-i1-entry-tap-title_again 360,99
-N-i1-d-title_again-d0-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة
-N-i1-try-title_again-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-N-i1-try-title_again-top topResumedActivity=ActivityRecord{e20c2ef u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t9}
-N-i1-longpress 
-N-i1-lp-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-SHOT N-i1-lp bytes=83670
-N-i1-tools-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-N-i1tools-NODES [('أدوات المهام', '', True, '[32,76][688,122]'), ('التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلف', '', True, '[32,122][688,166]'), ('', 'Navigate up', True, '[0,194][112,306]'), ('Home screen settings', '', True, '[112,224][478,276]'), ('Darker', '', True, '[48,358][176,407]'), ('تعتيم الشاشة بعد تفعيل خدمته بنفسك', '', True, '[48,407][422,443]'), ('عارض PDF', '', True, '[48,499][226,548]'), ('فتح ملف PDF وحفظ نسخة منه داخل اللانشر', '', True, '[48,548][492,584]'), ('تفعيل الخدمات', '', True, '[48,640][265,689]'), ('يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو', '', True, '[48,689][531,725]'), ('', ', Header', True, '[0,753][720,785]'), ('المهام', '', True, '[48,813][145,862]'), ('التسجيل والبطارية وبيانات الخلفية وأزرار الإش', '', True, '[48,862][520,898]'), ('', ', Header', True, '[0,926][720,958]'), ('أداة الخلفية', '', True, '[48,986][223,1035]'), ('خلفية سوداء أو صورة من المعرض للرئيسية والقفل', '', True, '[48,1035][530,1071]'), ('', ', Header', True, '[0,1099][720,1131]'), ('Home screen grid', '', True, '[48,1159][353,1184]')]
-SHOT N-i1-tools bytes=83670
-N-i1-settingsrow 12-22 15:12:21.124 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.access$0(SettingsRow.java:178) ;; 12-22 15:12:21.124 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow$2.onClick(SettingsRow.java:87) ;; 12-22 15:12:35.195 W/OneUI   ( 2318): settingsrow: open failed ;; 12-22 15:12:35.195 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.openTools(SettingsRow.java:185) ;; 12-22 15:12:35.195 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.access$0(SettingsRow.java:178) ;; 12-22 15:12:35.195 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow$2.onClick(SettingsRow.java:87) ;; 12-22 15:12:49.269 W/OneUI   ( 2318): settingsrow: open failed ;; 12-22 15:12:49.269 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.openTools(SettingsRow.java:185) ;; 12-22 15:12:49.269 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.access$0(SettingsRow.java:178) ;; 12-22 15:12:49.269 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow$2.onClick(SettingsRow.java:87) ;; 12-22 15:13:06.602 W/OneUI   ( 2318): settingsrow: open failed ;; 12-22 15:13:06.602 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.openTools(SettingsRow.java:185) ;; 12-22 15:13:06.602 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow.access$0(SettingsRow.java:178) ;; 12-22 15:13:06.602 W/OneUI   ( 2318): 	at com.oneuiport.compat.SettingsRow$2.onClick(SettingsRow.java:87) ;; 
-N-ITEM1 tasks tools entry => PASS :: entry=((360, 99), 'أدوات المهام') | tools text=أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح م
-N-i2-bgrow True netrow False bgapps False
-N-i2-bgrow-node ((360, 144), 'التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية')
-TAP N-i2-bgrow-tap 360,144
-N-i2-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
-SHOT N-i2 bytes=83670
-N-i2-top topResumedActivity=ActivityRecord{e20c2ef u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t9}
-N-ITEM2 tools rows => FAIL :: bgrow=True netrow=False bgapps=False after_tap=أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل 
-N-i2-shotrow none
-N-i2-report-rows report=False copy=False resume=False
-N-i2-report-node none
-N-i2-back-TEXT Swipe up or down for all apps | مذاكرة | ⋮ | ◢
-N-i3-net-node none
-N-i3-TEXT مذاكرة | ⋮ | ◢
-N-i3-NODES [('', 'Page 1 of 1 Default page,', True, '[341,1014][378,1048]'), ('مذاكرة', 'اضغط لتعديل الملاحظة واسح', True, '[60,44][544,136]'), ('⋮', 'خيارات الملاحظة وتخصيص ال', True, '[544,44][624,136]'), ('◢', 'اسحب لتصغير المستطيل أو ت', True, '[624,44][680,136]')]
-SHOT N-i3 bytes=13943
-N-i3-bar-TEXT مذاكرة | ⋮ | ◢
-SHOT N-i3-bar bytes=13943
-N-i3-speed []
-N-ITEM3 net counter => FAIL :: switch=None speed=[] bar=مذاكرة | ⋮ | ◢
-N-svc 3
-N-i4-s-d0-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة
-N-i4-entry-node ((360, 99), 'أدوات المهام')
-TAP N-i4-entry-tap 360,99
-N-i4-tools-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | Home screen grid
+N-act-start Starting: Intent { cmp=com.oneuiport.launcher.beta/com.almaham.app.ToolsActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.oneuiport.launcher.beta/com.almaham.app.ToolsActivity } from null (pid=2320, uid=2000) not exported from uid 10077 ; 	at com.android.server.wm.ActivityTaskSupervisor.checkStartA
+N-act-top topResumedActivity=ActivityRecord{8b81558 u0 com.oneuiport.launcher.beta/com.oneuiport.compat.CrashReportActivity} t8}
+N-act-TEXT One UI تجريبي | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+SHOT N-act-tools bytes=161723
+N-act-resolve priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false ; com.oneuiport.launcher.beta/com.almaham.app.ToolsActivity ; 
+N-act-declared com.almaham.app.BootReceiver ; com.almaham.app.PackageWatch ; 
+N-ITEM2 am start ToolsActivity => FAIL :: top=topResumedActivity=ActivityRecord{8b81558 u0 com.oneuiport.launcher.beta/com.oneuiport.compat.CrashReportActivity} t8} text=One UI تجريبي | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the devel
+N-pkgs-after package:com.oneuiport.launcher.beta ; 
+N-ITEM1 install beta apk => PASS :: ver=versionCode=1000200001
+Failed to write while dumping service package: Broken pipe pkgs=package:com.oneuiport.launcher.beta ; 
+N-svc 0
+N-i1-s-d0-TEXT One UI تجريبي | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP N-i1-s-d0-tap 582,748
+N-i1-s-d1-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / An
+N-i1-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / Android 13
+Build: 14.0.05.32-recovery.plus.14
+
+java.lang.RuntimeException: Unable to instantiate application com.android.launcher3.infra.activity.app.LauncherApplication package com.oneuiport.launcher.beta: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1466)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+Caused by: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:230)
+	at android.content.res.Resources.getFraction(Resources.java:862)
+	at com.android.launcher3.framework.support.context.base.HomeFlexibleProfile.getActivityWidthFraction(HomeFlexibleProfile.java:851)
+	at com.android.launcher3.framework.support.context.base.HomeFlexibleProfile.setValuesHomeLayout(HomeFlexibleProfile.java:701)
+	at com.android.launcher3.framework.support.context.base.HomeFlexibleProfile.<init>(HomeFlexibl
+N-i1-NODES [('One UI Home Port 13 — تفاصيل الخطأ\n\nاضغط مطول', '', True, '[0,48][720,1184]')]
+SHOT N-i1-settings bytes=167419
+N-i1-entry False sub False
+N-i1-entry-node none
+N-i1-rows [('One UI Home Port 13 — تفاصيل ا', '[0,48][720,1184]')]
+N-i1-settingsrow 
+N-ITEM1 tasks tools entry => FAIL :: entry=None
+N-ITEM2 tools rows => FAIL :: tools screen not reached
+N-ITEM3 net counter => FAIL :: tools screen not reached
+N-svc 0
+N-i4-s-d0-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / An
+N-i4-entry-node none
+N-i4-tools-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / Android 13
+Build: 14.0.05.32-recovery.plus.14
+
+java.lang.RuntimeException: Unable to instantiate application com.android.launcher3.infra.activity.app.LauncherApplication package com.oneuiport.launcher.beta: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1466)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.Zygot
 N-i4-fs none
-N-rec-am Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.RecentAppsActivity } ; Status: ok ; LaunchState: WARM ; Activity: com.oneuiport.launcher/com.almaham.app.RecentAppsActivity ; TotalTime: 2
-N-rec-TEXT Settings | × | مسح الكل
-N-rec-NODES [('Settings', '', True, '[96,129][191,165]'), ('×', '', True, '[191,116][244,177]'), ('مسح الكل', '', True, '[271,1083][449,1156]')]
-SHOT N-rec bytes=134405
+N-rec-am Starting: Intent { cmp=com.oneuiport.launcher.beta/com.almaham.app.RecentAppsActivity } ; Status: ok ; LaunchState: COLD ; Activity: com.oneuiport.launcher.beta/com.oneuiport.compat.CrashReportActivit
+N-rec-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / Android 13
+Build: 14.0.05.32-recovery.plus.14
+
+java.lang.RuntimeException: Unable to instantiate application com.android.launcher3.infra.activity.app.LauncherApplication package com.oneuiport.launcher.beta: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1466)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+Caused by: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:230)
+	at android.content.res.Resources.getFraction(Resources.java:862)
+	at com.android.launcher3.framework.support.context.ba
+N-rec-NODES [('One UI Home Port 13 — تفاصيل الخطأ\n\nاضغط مطول', '', True, '[0,48][720,1184]')]
+SHOT N-rec bytes=167617
 N-rec-shizuku False
 N-rec-before contacts=True calendar=True gallery=True
 N-rec-lock-node none
 N-rec-after contacts=True calendar=True
 N-rec-lock-LOG 
-SHOT N-rec-lock bytes=134405
+SHOT N-rec-lock bytes=167617
 N-ITEM15 lock from recents => FAIL :: log=
-N-recx-TEXT Settings | × | مسح الكل
-N-recx-NODES [('Settings', '', True, '[96,129][191,165]'), ('×', '', True, '[191,116][244,177]'), ('مسح الكل', '', True, '[271,1083][449,1156]')]
-SHOT N-recx bytes=135916
-N-recx-x-node ((217, 146), '×')
-N-recx-before contacts=True calendar=True gallery=True
-TAP N-recx-x-tap 217,146
-N-recx-after contacts=True calendar=True gallery=True
-N-recx-LOG 12-22 15:16:34.457 W/OneUI   ( 2318): uistop: focus not appinfo pkg=com.android.documentsui class=android.widget.Button (10) app=com.android.settings ;; 12-22 15:16:34.659 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:16:34.862 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:16:35.066 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:16:35.270 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:16:35.474 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:16:35.477 W/OneUI   ( 2318): uistop: focus not appinfo pkg=com.android.documentsui class=android.widget.Button (15) app=com.android.settings ;; 12-22 15:
-SHOT N-recx-after bytes=49236
-N-ITEM15 red cross kill => PASS :: log=12-22 15:16:24.677 I/OneUI   ( 2318): recents: usage stats empty, shots fallback 5 ;; 12-22 15:16:26.617 I/OneUI   ( 2318): recents: usage stats empty, shots fallback 6 ;; 
-N-rec2-TEXT Files | × | مسح الكل
-N-rec-clear-node ((360, 1119), 'مسح الكل')
-TAP N-rec-clear-tap 360,1119
-N-rec-clear-after contacts=False calendar=True gallery=True
-N-rec-clear-LOG 12-22 15:17:08.006 I/OneUI   ( 2318): uistop: skip background-stop (no restrict row) com.android.contacts buttons=[FORCE STOP, DISABLE, OPEN] ;; 12-22 15:17:08.475 I/OneUI   ( 2318): recents: usage stats empty, shots fallback 1 ;; 12-22 15:17:08.477 I/OneUI   ( 2318): recents close: added for com.android.settings ;; 12-22 15:17:09.409 I/OneUI   ( 2318): uistop: per-app avg=5331ms ;; 12-22 15:17:09.409 I/OneUI   ( 2318): uistop: done, stopped 1 of 1 (skipped 0 no button/stopped, 5331ms) ;; 12-22 15:17:09.409 I/OneUI   ( 2318): uistop: background-stop pressed 0, skipped 1, background-data off 0 ;; 12-22 15:17:09.409 I/OneUI   ( 2318): uistop: overlay window down ;; 12-22 15:17:09.729 E/TaskPersister(  232): File error accessing recents directory (directory doesn't exist?). ;; 
-SHOT N-rec-clear bytes=51943
-N-ITEM16 clear all => PASS :: after=False
-N-rec3-NODES [('Settings', '', True, '[96,129][191,165]'), ('×', '', True, '[191,116][244,177]'), ('مسح الكل', '', True, '[271,1083][449,1156]')]
-N-rec-card ('[96,129][191,165]', 'Settings')
-N-rec-swipe-before contacts=False calendar=True
-SHOT N-rec-swipe-mid bytes=41346
-N-rec-swipe-after contacts=False calendar=True
-N-rec-swipe-LOG 12-22 15:17:54.117 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:17:54.322 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:17:54.526 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:17:54.730 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:17:54.936 I/OneUI   ( 2318): uistop: top=com.android.documentsui phase=confirm try=0 ;; 12-22 15:17:54.939 W/OneUI   ( 2318): uistop: focus not appinfo pkg=com.android.documentsui class=android.widget.Button (15) app=com.android.settings ;; 12-22 15:17:54.939 I/OneUI   ( 2318): uistop: back + reopen app-info com.android.settings ;; 12-22 15:17:55.550 E/TaskPersister(  232): File error accessing recen
-SHOT N-rec-swipe bytes=46796
-N-ITEM17 swipe away => PASS :: card=('[96,129][191,165]', 'Settings')
-N-shot-btn-node ((306, 762), 'لقطة\nشاشة')
-TAP N-shot-btn-tap 306,762
+N-recx-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / Android 13
+Build: 14.0.05.32-recovery.plus.14
+
+java.lang.RuntimeException: Unable to instantiate application com.android.launcher3.infra.activity.app.LauncherApplication package com.oneuiport.launcher.beta: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1466)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.Zygot
+N-recx-NODES [('One UI Home Port 13 — تفاصيل الخطأ\n\nاضغط مطول', '', True, '[0,48][720,1184]')]
+SHOT N-recx bytes=167479
+N-recx-x-node none
+N-ITEM15 red cross kill => FAIL :: no x node; recents text=One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل ت
+N-rec2-TEXT One UI Home Port 13 — تفاصيل الخطأ
+
+اضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.
+
+redroid13_arm64 / Android 13
+Build: 14.0.05.32-recovery.plus.14
+
+java.lang.RuntimeException: Unable to instantiate application com.android.launcher3.infra.activity.app.LauncherApplication package com.oneuiport.launcher.beta: android.content.res.Resources$NotFoundException: Resource ID #0x0
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1466)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.Zygot
+N-rec-clear-node none
+N-rec-clear-after contacts=True calendar=True gallery=True
+N-rec-clear-LOG 12-22 15:26:55.059 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:26:58.132 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:10.397 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:13.449 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:16.527 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:19.676 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:22.743 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:
+SHOT N-rec-clear bytes=167479
+N-ITEM16 clear all => FAIL :: after=True
+N-rec3-NODES [('One UI Home Port 13 — تفاصيل الخطأ\n\nاضغط مطول', '', True, '[0,48][720,1184]')]
+N-rec-card ('[0,48][720,1184]', 'One UI Home Port 13 — تفاصيل الخطأ\n\nاضغط مطولًا على النص لنسخه وأرسله في المحادثة، أو صوّر بداية الخطأ وسطر Caused by إن ظهر. التقرير محلي ولا يُرسل تلقائيًا.\n\nredroid13_arm64 / Android 13\nBuild: 14.0.05.32-recovery.plus.14\n\njava.lang.RuntimeException: Unable to instantiate application com.android.launcher3.infra.activity.app.LauncherApplication package com.oneuiport.launcher.beta: android.content.res.Resources$NotFoundException: Resource ID #0x0\n\tat android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1466)\n\tat android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1395)\n\tat android.app.ActivityThread.handleBindApplication(ActivityThread.java:6766)\n\tat android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)\n\tat android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)\n\tat android.os.Handler.dispatchMessage(Handler.java:106)\n\tat android.os.Looper.loopOnce(Looper.java:201)\n\tat android.os.Looper.loop(Looper.java:288)\n\tat android.app.ActivityThread.main(ActivityThread.java:7918)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)\nCaused by: android.content.res.Resources$NotFoundException: Resource ID #0x0\n\tat android.content.res.ResourcesImpl.getValue(ResourcesImpl.java:230)\n\tat android.content.res.Resources.getFraction(Resources.java:862)\n\tat com.android.launcher3.framework.support.context.base.HomeFlexibleProfile.getActivityWidthFraction(HomeFlexibleProfile.java:851)\n\tat com.android.launcher3.framework.support.context.base.HomeFlexibleProfile.setValuesHomeLayout(HomeFlexibleProfile.java:701)\n\tat com.android.launcher3.framework.support.context.base.HomeFlexibleProfile.<init>(HomeFlexibleProfile.java:124)\n\tat com.android.launcher3.infra.activity.app.DeviceProfileImp.updateHomeProfile(DeviceProfileImp.java:224)\n\tat com.android.launcher3.infra.activity.app.DeviceProfileImp.initGridInfo(DeviceProfileImp.java:290)\n\tat com.android.launcher3.infra.activity.app.DeviceProfileImp.init(DeviceProfileImp.java:164)\n\tat com.android.launcher3.infra.activity.app.DeviceProfileImp.<init>(DeviceProfileImp.java:108)\n\tat com.android.launcher3.infra.activity.app.LauncherAppStateImp.makeDeviceProfile(LauncherAppStateImp.java:439)\n\tat com.android.launcher3.infra.activity.app.LauncherAppStateImp.init(LauncherAppStateImp.java:134)\n\tat com.android.launcher3.infra.activity.app.LauncherApplication.attachBaseContext(LauncherApplication.java:52)\n\tat android.app.Application.attach(Application.java:346)\n\tat android.app.Instrumentation.newApplication(Instrumentation.java:1244)\n\tat android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1458)\n\t... 11 more')
+N-rec-swipe-before contacts=True calendar=True
+SHOT N-rec-swipe-mid bytes=167678
+N-rec-swipe-after contacts=True calendar=True
+N-rec-swipe-LOG 12-22 15:27:22.743 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:25.864 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:38.232 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:41.318 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:44.393 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:47.478 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:27:50.554 E/TaskPersister(  235): File error accessing recents directory (directory doesn't exist?). ;; 12-22 15:
+SHOT N-rec-swipe bytes=167678
+N-ITEM17 swipe away => PASS :: card=('[0,48][720,1184]', 'One UI Home Port 13 — تفاصيل الخطأ\n\nاضغط مطولًا على النص
+N-shot-btn-node none
 N-shot-files 1 -> 1
-SHOT N-shot-after bytes=17205
-N-ITEM6 screenshot button => FAIL :: files 1->1 node=True
-N-end-CRASH NO
+SHOT N-shot-after bytes=38215
+N-ITEM6 screenshot button => FAIL :: files 1->1 node=False
+N-n1-top topResumedActivity=ActivityRecord{639ed71 u0 com.oneuiport.launcher.beta/com.oneuiport.compat.CrashReportActivity} t29}
+UI DUMP FAIL N-n1
+N-n-EXC AttributeError("'NoneType' object has no attribute 'iter'")
+N-end-CRASH YES 12-22 15:28:34.286 E/AndroidRuntime( 4529): Process: com.oneuiport.launcher.beta, PID: 4529 ; 12-22 15:28:35.307 E/AndroidRuntime( 4555): FATAL EXCEPTION: main ; 12-22 15:28:35.307 E/AndroidRuntime( 4555): Process: com.oneuiport.launcher.beta, PID: 4555 ; 
 N-LINKER32 0
-N-ver     versionCode=1000100108 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:11:40 ; 
+N-ver     versionCode=1000200001 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 15:23:48 ; 
 N-done
 ########## DONE ##########
