@@ -3614,6 +3614,254 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v33_phase(tag="S"):
+    """v33: the honest no-Shizuku text, UiStop driven once with the accessibility service on, the auto switch that should refuse without Shizuku, and the regression checks."""
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    AUTOROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    SHZROW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", "OK", "Confirm", "Stop"]
+    SVCS = PKG + "/local.battery.batch.BatteryService:" + PKG + "/app.backgroundguard.GuardService:" + PKG + "/com.mlhg.services.OverlayAccessibilityService"
+    APPS = ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+            "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity",
+            "com.android.deskclock/.DeskClock", "com.android.documentsui/.files.FilesActivity"]
+    log(tag + "-start")
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+
+    def times():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    def alltext(r):
+        seen = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if t and t not in seen:
+                seen.append(t)
+        return " | ".join(seen)
+
+    def btn(r, cands, label):
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t and t in cands:
+                return (c, t)
+        return None
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def diff(b, a, label):
+        gone = [x for x in b if x not in set(a)]
+        log(tag + "-DIFF-" + label + " " + " ".join(gone)[:900])
+        log(tag + "-DIFF-COUNT-" + label + " %d" % len(gone))
+        return gone
+
+    def alive():
+        return shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery|deskclock|documentsui' | sort -u | tr '\n' ' '").strip()[:300]
+
+    def top():
+        return shell("dumpsys activity activities | grep -E 'topResumedActivity' | head -1").strip()[-130:]
+
+    def clean_home():
+        shell("am start -W -n %s" % HOME)
+        time.sleep(3)
+        for k in range(3):
+            shell("input keyevent 4")
+            time.sleep(1)
+
+    def open_tasks(t):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        return dump(tag + "-" + t)
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def status():
+        r, m = scroll_find(AUTOROW, "st")
+        t = alltext(r)
+        i = t.find(u"\u0634\u063a\u0627\u0644")
+        j = t.find(u"\u0648\u0627\u0642\u0641")
+        k = i if i >= 0 else j
+        seg = t[max(0, k - 40):k + 190] if k >= 0 else t[-260:]
+        log(tag + "-STATUS " + seg[:340])
+        return seg
+
+    def launch():
+        for comp in APPS:
+            shell("am start -W -n %s" % comp)
+            time.sleep(3)
+        clean_home()
+        time.sleep(2)
+
+    def drive(label, wait=200, midshots=(), watch_ui=False):
+        clean_home()
+        open_tasks("t-" + label)
+        r, f = scroll_find(FSROW, "fs-" + label)
+        if not f:
+            log(tag + "-" + label + "-NOROW")
+            return
+        tap(f[0][0], f[0][1], tag + "-" + label + "-tap")
+        time.sleep(4)
+        rf = dump(tag + "-" + label + "-dlg")
+        log(tag + "-" + label + "-dlg-TEXT " + alltext(rf)[:1200])
+        shot(tag + "-" + label + "-dlg")
+        c = btn(rf, CONFIRM, label + "-confirm")
+        log(tag + "-" + label + "-confirm " + (str(c) if c else "none"))
+        if not c:
+            return
+        shell("logcat -c")
+        b = psnap(label + "-b")
+        t0 = time.time()
+        tap(c[0][0], c[0][1], tag + "-" + label + "-confirm-tap")
+        for ms in midshots:
+            time.sleep(max(0, ms - (time.time() - t0)))
+            shot(tag + "-" + label + "-mid%d" % ms)
+            log(tag + "-" + label + "-mid%d-TEXT " % ms + alltext(dump(tag + "-" + label + "-mid%d" % ms))[:300])
+        lastn = 0
+        while time.time() - t0 < wait:
+            time.sleep(4)
+            lc = shell("logcat -d -v time | grep -E 'uistop|force stop via system|autostop' | tail -400")
+            lines = lc.splitlines()
+            for l in lines[lastn:]:
+                log(tag + "-" + label + "-ULOG %6.1f %s" % (time.time() - t0, l[:170]))
+            lastn = len(lines)
+            if "done, stopped" in lc or "uistop: done" in lc:
+                log(tag + "-" + label + "-DONELINE at %.0fs" % (time.time() - t0))
+                break
+            if not watch_ui:
+                break
+        el = time.time() - t0
+        log(tag + "-" + label + "-elapsed %.1f" % el)
+        log(tag + "-" + label + "-result-TEXT " + alltext(dump(tag + "-" + label + "-result"))[:1200])
+        shot(tag + "-" + label + "-result")
+        a = psnap(label + "-a")
+        diff(b, a, label)
+        log(tag + "-" + label + "-alive " + alive())
+        lc = shell("logcat -d -v time | grep -iE 'uistop|force stop via system|autostop|Exception' | tail -60")
+        for l in lc.splitlines():
+            log(tag + "-" + label + "-FLOG " + l[:190])
+        log(tag + "-" + label + "-FLOG-LINES %d" % len(lc.splitlines()))
+        clean_home()
+
+    # A) v32 then v33
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-120:])
+    time.sleep(2)
+    log(tag + "-old-ver " + times())
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-140:])
+    time.sleep(4)
+    log(tag + "-new-ver " + times())
+    log(tag + "-A-DONE")
+
+    # B) rows, accessibility off, the plain no-Shizuku stop and its literal text
+    shell("settings put secure enabled_accessibility_services ''")
+    shell("settings put secure accessibility_enabled 0")
+    time.sleep(3)
+    log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+    r1 = open_tasks("tasks1")
+    log(tag + "-rows-TEXT " + alltext(r1)[:900])
+    for pat, lab in ((FSROW, "has-fs"), (AUTOROW, "has-auto"), (SHZROW, "has-shz")):
+        log(tag + "-" + lab + " " + str(bool(find(r1, pat))))
+    log(tag + "-B-DONE")
+    launch()
+    drive("plain", wait=40, midshots=(5, 15), watch_ui=False)
+    log(tag + "-C-DONE")
+
+    # D) UiStop with the accessibility services on
+    shell("settings put secure enabled_accessibility_services '%s'" % SVCS)
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(6)
+    log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+    launch()
+    drive("ui", wait=220, midshots=(6, 20, 60), watch_ui=True)
+    log(tag + "-D-DONE")
+
+    # E) the auto switch without Shizuku
+    open_tasks("tasks3")
+    r3, au = scroll_find(AUTOROW, "auto")
+    if au:
+        tap(au[0][0], au[0][1], tag + "-auto-tap")
+        time.sleep(8)
+        log(tag + "-auto-on-TEXT " + alltext(dump(tag + "-auto-on"))[-420:])
+        shot(tag + "-auto-on")
+    s1 = status()
+    shell("logcat -c")
+    log(tag + "-reinstall " + run(["install", "-r", ALA]).strip()[-120:])
+    time.sleep(14)
+    lc = shell("logcat -d -v time | grep -iE 'autostop|boot receiver|MY_PACKAGE|shizuku' | tail -20")
+    for l in lc.splitlines()[-14:]:
+        log(tag + "-BOOTLOG " + l[:200])
+    log(tag + "-BOOTLOG-LINES %d" % len(lc.splitlines()))
+    open_tasks("tasks4")
+    s2 = status()
+    shell("logcat -c")
+    shell("input keyevent 26")
+    time.sleep(4)
+    shell("input keyevent 26")
+    time.sleep(10)
+    lc = shell("logcat -d -v time | grep -iE 'autostop|shizuku' | tail -10")
+    for l in lc.splitlines()[-8:]:
+        log(tag + "-LOCKLOG " + l[:200])
+    open_tasks("tasks5")
+    s3 = status()
+    log(tag + "-status-changed " + str(s1 != s3))
+    log(tag + "-E-DONE")
+
+    # F) regression: rows, the panel handle, the screenshot button, crash
+    clean_home()
+    log(tag + "-home-TEXT " + alltext(dump(tag + "-home"))[:260])
+    h = find(dump(tag + "-home2"), u"\u25e2")
+    if not h:
+        h = find(dump(tag + "-home3"), "\u25e2")
+    log(tag + "-handle " + str(h))
+    if h:
+        tap(h[0][0], h[0][1], tag + "-handle-tap")
+        time.sleep(4)
+        log(tag + "-panel-TEXT " + alltext(dump(tag + "-panel"))[:600])
+        shot(tag + "-panel")
+        sb = None
+        rp = dump(tag + "-panel2")
+        for n, bb, c in items(rp):
+            t = (n.get("text") or "")
+            if c and (u"\u0644\u0642\u0637" in t or u"\u0635\u0648\u0631\u0629" in t or "shot" in t.lower() or "Screenshot" in t):
+                sb = (c, t)
+                break
+        log(tag + "-shot-btn " + (str(sb) if sb else "none"))
+        if sb:
+            tap(sb[0][0], sb[0][1], tag + "-shot-tap")
+            time.sleep(6)
+            log(tag + "-after-shot-TEXT " + alltext(dump(tag + "-after-shot"))[:400])
+            shot(tag + "-after-shot")
+    crashlog(tag + "-end")
+    log(tag + "-F-DONE")
+    log(tag + "-done")
+
+
 def v32b_phase(tag="T"):
     """v32b: control test. Does this emulator kill background processes at all? am kill-all and am kill from the shell, then the app's own stop in the same session, with the process bucket states."""
     PKG = "com.oneuiport.launcher"
@@ -8502,6 +8750,7 @@ if ROUND:
     V31B_ONLY = ROUND == "v31b"
     V32_ONLY = ROUND == "v32"
     V32B_ONLY = ROUND == "v32b"
+    V33_ONLY = ROUND == "v33"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -8525,6 +8774,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V33_ONLY:
+    try:
+        v33_phase("S")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V33-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V32B_ONLY:
