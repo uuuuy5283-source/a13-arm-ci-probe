@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1203       12907          44        2115       14737
+Mem:           15941        1124       13027          43        2074       14817
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -14,33 +14,9 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-560d8cb94c941e1586a65d98fcb6003337268bf09a4805bd9a19c870c16aa091
+fe919acabff61c1129eb0fb9433c4304b6134e6d9b3113a46f94433ec0f88896
 --- attempt1 run_rc=0
-    status: Exited (129) 12 seconds ago
-exit=129 oom=false err=
-    container did not stay up on attempt1
-303aad6db3fc167c8a9ce9e9f2622dfbf433a0770d28622ece52d12f1248c2a7
---- attempt2 run_rc=0
-    status: Exited (129) 12 seconds ago
-exit=129 oom=false err=
-    container did not stay up on attempt2
-623310ddadacaa95b880201fa9f0cb86bbdea5c6d80109cdb536d19f8ab9f200
---- attempt3 run_rc=0
-    status: Exited (129) 11 seconds ago
-exit=129 oom=false err=
-    container did not stay up on attempt3
-first image failed, trying 13.0.0-latest
-13.0.0-latest: Pulling from redroid/redroid
-Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
-Status: Downloaded newer image for redroid/redroid:13.0.0-latest
-docker.io/redroid/redroid:13.0.0-latest
-pull2_rc=0
-8068f592edf4263e9281b1aa38963ecb66383e13b50e336b1e474e99e7376a94
---- attempt4 run_rc=0
-    status: Exited (129) 11 seconds ago
-    container did not stay up on attempt4
-8c33e2fc2b51fcf23f69b2de07b612aaa7262272feee44c83d75cdfc9c67692a
---- attempt5 run_rc=0
-    status: Exited (129) 11 seconds ago
-    container did not stay up on attempt5
-BOOT-FAILED: redroid did not boot after 5 container starts
+    status: Up 15 seconds
+exit=0 oom=false err=
+  attempt1 try1 boot='1'
+BOOT-OK A13guest
