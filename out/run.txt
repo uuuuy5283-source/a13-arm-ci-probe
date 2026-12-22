@@ -1,152 +1,170 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8316: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8209: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8770: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8663: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9123: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9016: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9416: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9309: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9430: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9323: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9535: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9428: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9811: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9704: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10037: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9930: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10259: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10152: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10541: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10434: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12234: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12127: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12383: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12276: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13269: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13162: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13273: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13166: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13274: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13167: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v64m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T6-start
-T6-decrypt-old 
-T6-old-install Performing Streamed Install
-Success
-T6-old-ver     versionCode=1000100115 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 20:44:59 ; 
-T6-new-install Performing Streamed Install
-Success
-T6-new-ver     versionCode=1000100116 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 20:44:59 ; 
-T6-new-sig signatures=PackageSignatures{641c602 version:3, signatures:[41882e26], 
-
-T6-ITEM1 update to 1000100116 => PASS :: ver=versionCode=1000100116
-Failed to write while dumping service package: Broken pipe
-T6-push1 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 3.5 MB/s (332 bytes in 0.000s)
-T6-push2 /tmp/apk/talabati.json: 1 file pushed, 0 skipped. 3.9 MB/s (332 bytes in 0.000s)
-T6-ls1 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 20:45 /sdcard/Download/talabati.json ; 
-T6-ls2 -rw-rw---- 1 u0_a73 media_rw 332 2026-12-22 20:45 /sdcard/Download/Instinct/talabati.json ; 
-T6-verify-scan 12-22 20:45:06.913 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:45:06.913 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:06.913 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:06.914 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:45:06.914 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:06.914 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/talabati.json ;; 12-22 20:45:07.091 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:45:07.092 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:45:07.092 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12
-T6-verify-count 2
-T6-a11y-svc 3
-TAP T6-a-compat-tap 582,747
-T6-a-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T6-a-row-node none
-T6-a-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T6-a-tools-top topResumedActivity=ActivityRecord{c6c111b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T6-a-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T6-a-tal-tap 360,185
-T6-a-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
-SHOT T6-a-talabati bytes=27335
-T6-a-tal-top topResumedActivity=ActivityRecord{c6c111b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T6-a-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:45:35', '', 'false', '[32,272][688,310]')]
-T6-pick-visible True text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
-T6-ITEM2 pick button on the talabati screen => PASS :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
-T6-pick-node ('اختار ملف TALABATI.JSON', '', '[32,176][688,272]', 'hops=0')
-TAP T6-pick-tap 360,224
-T6-picker-top topResumedActivity=ActivityRecord{36fa97a u0 com.android.documentsui/.picker.PickActivity} t8}
-T6-picker-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items
-SHOT T6-picker bytes=33868
-T6-picker-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]')]
-T6-ITEM3 picker opened => PASS :: top=topResumedActivity=ActivityRecord{36fa97a u0 com.android.documentsui/.picker.PickActivity} t8}
-T6-roots-node ('', 'Show roots', '[0,48][112,144]', 'hops=0')
-TAP T6-roots-tap 56,96
-T6-picker-roots-TEXT Images | Audio | Videos | Documents | Recent files | Grid view | Show roots | Recent | Search | More options | No items | Open from | Recent | Documents | Downloads | redroid13_arm64
-T6-picker-roots-NODES [('Images', '', 'true', '[48,144][244,240]'), ('Audio', '', 'true', '[260,144][438,240]'), ('Videos', '', 'true', '[454,144][644,240]'), ('Documents', '', 'true', '[660,144][720,240]'), ('Recent files', '', 'false', '[48,240][576,360]'), ('', 'Grid view', 'true', '[576,252][672,348]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Recent', '', 'false', '[144,69][267,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('No items', '', 'false', '[0,960][720,1003]'), ('Open from', '', 'false', '[32,63][260,128]'), ('', '', 'true', '[0,160][560,272]'), ('Recent', '', 'false', '[128,197][544,235]'), ('', '', 'true', '[0,272][560,384]'), ('Documents', '', 'false', '[128,309][544,347]'), ('', '', 'true', '[0,384][560,496]'), ('Downloads', '', 'false', '[128,421][544,459]'), ('', '', 'true', '[0,546][560,658]'), ('redroid13_arm64', '', 'false', '[128,583][544,621]')]
-T6-dl-node ('Downloads', '', '[128,421][544,459]', 'hops=2')
-TAP T6-dl-tap 280,440
-T6-picker-dl-TEXT Downloads | Images | Audio | Videos | Documents | Files in Downloads | List view | Show roots | Downloads | Search | More options | Instinct | Preview the file talabati.json | talabati.json | 332 B | 8:45 PM
-SHOT T6-picker-dl bytes=48195
-T6-picker-dl-NODES [('Downloads', '', 'false', '[0,144][219,240]'), ('Images', '', 'true', '[48,240][244,336]'), ('Audio', '', 'true', '[260,240][438,336]'), ('Videos', '', 'true', '[454,240][644,336]'), ('Documents', '', 'true', '[660,240][720,336]'), ('Files in Downloads', '', 'false', '[48,336][576,456]'), ('', 'List view', 'true', '[576,348][672,444]'), ('', 'Show roots', 'true', '[0,48][112,144]'), ('Downloads', '', 'false', '[144,69][344,123]'), ('', 'Search', 'true', '[528,48][624,144]'), ('', 'More options', 'true', '[624,48][720,144]'), ('', '', 'true', '[48,464][352,560]'), ('Instinct', '', 'false', '[142,493][234,531]'), ('', '', 'true', '[48,576][352,983]'), ('', 'Preview the file', 'true', '[256,576][352,672]'), ('talabati.json', '', 'false', '[148,896][300,934]'), ('332 B', '', 'false', '[148,934][208,967]'), ('8:45 PM', '', 'false', '[216,934][304,967]')]
-T6-picker-dl-has-file True
-T6-file-node ('talabati.json', '[148,896][300,934]', 'hops=5')
-TAP T6-file-tap 200,779
-T6-after-pick-top topResumedActivity=ActivityRecord{c6c111b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
-T6-after-pick-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
-SHOT T6-after-pick bytes=27386
-T6-after-pick-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:45:35', '', 'false', '[32,272][688,310]')]
-T6-rows-has [('T1', False), ('T2', False), ('T3', False), ('S1', False), ('S2', False), ('S3', False), ('REFRESH', True), ('LASTREAD', True)]
-T6-ITEM5 three rows after picking => FAIL :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:45:35
-T6-loaded-line 12-22 20:45:17.231 I/OneUI   ( 2171): talabati: row added ;; 12-22 20:45:35.120 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 12-22 20:46:18.364 D/PickerActionHandler( 1254): onFinished() [content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftalabati.json] ;; 
-T6-talabati-all 12-22 20:45:17.231 I/OneUI   ( 2171): talabati: row added ;; 12-22 20:45:35.120 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 
-T6-refresh-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T6-refresh-tap 360,128
-T6-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:46:32
-SHOT T6-after-refresh bytes=27427
-T6-refresh-before ' آخر قراءة: 20:45:35'
-T6-refresh-after ' آخر قراءة: 20:46:32'
-T6-refresh-rows False
-T6-ITEM7 refresh keeps rows => FAIL :: after=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:46:32
-T6-p-sett-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T6-p-row-node none
-T6-p-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T6-p-tools-top topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T6-p-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T6-p-tal-tap 360,185
-T6-p-talabati-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:02
-SHOT T6-p-talabati bytes=26582
-T6-p-tal-top topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T6-p-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]'), ('آخر قراءة: 20:47:02', '', 'false', '[32,272][688,310]')]
-T6-persist-rows-before-refresh False
-T6-refresh-p-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T6-refresh-p-tap 360,128
-T6-persist-after-refresh-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
-SHOT T6-persist-after-refresh bytes=26855
-T6-ITEM8 rows survive a restart without picking again => FAIL :: text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
-T6-openchat-node none
-T6-after-openchat-TEXT تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
-SHOT T6-after-openchat bytes=26855
-T6-openchat-top topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T6-openchat-nochat False
-T6-ITEM9 open chat row => FAIL :: top=topResumedActivity=ActivityRecord{1cacc1a u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9} changed=False msg=False text=تحديث | اختار ملف TALABATI.JSON | آخر قراءة: 20:47:15
-T6-bad-pushed this is not json at all
-نص عادي
-T6-bad-before-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T6-b-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-T6-b-row-node ('أدوات المهام', '', '[32,76][688,122]', 'hops=0')
-TAP T6-b-row-tap 360,99
-T6-b-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
-T6-b-tools-top topResumedActivity=ActivityRecord{6de9ce5 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T6-b-tal-node ('طلباتي', '', '[96,144][624,190]', 'hops=1')
-TAP T6-b-tal-tap 360,185
-T6-b-talabati-TEXT تحديث | اختار ملف TALABATI.JSON
-SHOT T6-b-talabati bytes=23344
-T6-b-tal-top topResumedActivity=ActivityRecord{6de9ce5 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T6-b-talabati-NODES [('تحديث', '', 'true', '[32,80][688,176]'), ('اختار ملف TALABATI.JSON', '', 'true', '[32,176][688,272]')]
-T6-refresh-bad-node ('تحديث', '', '[32,80][688,176]', 'hops=0')
-TAP T6-refresh-bad-tap 360,128
-T6-after-bad-refresh-TEXT تحديث | اختار ملف TALABATI.JSON
-SHOT T6-after-bad-refresh bytes=23341
-T6-bad-top topResumedActivity=ActivityRecord{6de9ce5 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t9}
-T6-bad-rows-still False
-T6-bad-lines 12-22 20:47:33.002 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/Download/Instinct/talabati.json to set project id.: Operation not supported on transport endpoint ;; 12-22 20:47:33.002 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:47:33.002 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/Instinct/talabati.json ;; 12-22 20:47:46.151 I/OneUI   ( 2924): talabati: row added ;; 12-22 20:47:59.232 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:59.235 W/OneUI   ( 2924): talabati: parse failed ;; 12-22 20:47:59.235 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 20:47:59.235 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.open(Unknown Source:91) ;; 12-22 20:47:59.235 W/OneUI   ( 2924): 	at com.almaham.app.Talabati$Open.onClick(Unknown Source:2) ;; 12-22 20:48:12.444 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:48:12.446 W/OneUI   ( 2924): talabati: parse failed ;; 12-22 20:48:12.446 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.render(Unknown Source:21) ;; 12-22 20:48:12.446 W/OneUI   ( 2924): 	at com.almaham.app.Talabati.open(Unknown Source:91) ;; 12-22 20:4
-T6-ITEM10 bad json keeps the old rows => FAIL :: text=تحديث | اختار ملف TALABATI.JSON
-T6-restored {"updated":"2026-12-22T20:00:00","items"
-T6-verify-final 0
-T6-talabati-final 12-22 20:45:17.231 I/OneUI   ( 2171): talabati: row added ;; 12-22 20:45:35.120 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:45:35.125 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 12-22 20:46:32.709 W/OneUI   ( 2171): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:46:32.710 I/OneUI   ( 2171): talabati: loaded 3 items from null ;; 12-22 20:46:32.710 I/OneUI   ( 2171): talabati: render 0 rows, attached=false ;; 12-22 20:46:50.565 I/OneUI   ( 2924): talabati: row added ;; 12-22 20:47:02.449 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:02.451 I/OneUI   ( 2924): talabati: loaded 3 items from null ;; 12-22 20:47:02.451 I/OneUI   ( 2924): talabati: render 0 rows, attached=false ;; 12-22 20:47:15.851 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:15.852 I/OneUI   ( 2924): talabati: loaded 3 items from null ;; 12-22 20:47:15.852 I/OneUI   ( 2924): talabati: render 0 rows, attached=false ;; 12-22 20:47:46.151 I/OneUI   ( 2924): talabati: row added ;; 12-22 20:47:59.232 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:47:59.235 W/OneUI   ( 2924): talabati: parse failed ;; 12-22 20:48:12.444 W/OneUI   ( 2924): talabati: read failed uri=null err=java.lang.NullPointerException: uriString ;; 12-22 20:48:12.446 W/OneUI   ( 2924): talabati: parse failed ;; 
-T6-end-CRASH NO
-T6-done
+MODE round=v1036m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+K5-start
+K5-decrypt-old 
+K5-old-install [INSTALL_FAILED_NO_MATCHING_ABIS: INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113]
+Performing Streamed Install
+K5-old-ver 
+K5-new-install [INSTALL_FAILED_NO_MATCHING_ABIS: INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113]
+Performing Streamed Install
+K5-new-ver 
+K5-new-sig 
+K5-ITEM1 update to 1036 => FAIL :: ver=
+K5-home-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+K5-yt-tab-node none(exact)
+K5-yt-TEXT Search | Gallery | Home | Contacts | WebView Browser Tester | Camera
+K5-yt-NODES [('', 'Search', 'false', '[16,70][704,305]'), ('', '', 'true', '[35,139][131,235]'), ('', '', 'true', '[131,144][676,231]'), ('Gallery', 'Gallery', 'true', '[188,775][360,1010]'), ('', 'Home', 'false', '[0,48][720,1184]'), ('Contacts', 'Contacts', 'true', '[16,1060][188,1182]'), ('WebView Browser Tester', 'WebView Browse', 'true', '[360,1060][532,1182]'), ('Camera', 'Camera', 'true', '[532,1060][704,1182]')]
+K5-s-clr-no-field
+K5-s-typed-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-typed-text t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-btn-node none(exact)
+K5-s-r0-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r0-NODES [('t', '', 'true', '[0,61][625,148]'), ('', '', 'true', '[625,61][712,148]'), ('', '', 'true', '[0,159][720,271]'), ('target', '', 'false', '[96,193][624,236]'), ('', '', 'true', '[624,159][720,271]'), ('', '', 'true', '[0,272][720,384]'), ('trump accounts', '', 'false', '[96,306][624,349]'), ('', '', 'true', '[624,272][720,384]'), ('', '', 'true', '[0,385][720,497]'), ('tommy devito', '', 'false', '[96,419][624,462]'), ('', '', 'true', '[624,385][720,497]'), ('', '', 'true', '[0,498][720,610]'), ('translate', '', 'false', '[96,532][624,575]'), ('', '', 'true', '[624,498][720,610]'), ('', '', 'true', '[0,611][720,658]'), ('taco bell', '', 'false', '[96,645][624,658]'), ('', '', 'true', '[624,611][720,658]')]
+K5-s-wait0 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r1-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait1 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r2-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait2 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r3-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait3 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r4-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait4 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r5-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait5 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r6-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait6 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r7-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait7 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r8-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait8 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r9-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait9 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r10-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait10 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-r11-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-wait11 top=ivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} text=t | target | trump accounts | tommy devito | translate | taco bell
+K5-s-top topResumedActivity=ActivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8}
+K5-s-inapp False
+K5-ITEM2 search results inside the app => FAIL :: top=topResumedActivity=ActivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8} cards=False
+K5-dl-node none(exact)
+K5-dl-after-TEXT t | target | trump accounts | tommy devito | translate | taco bell
+SHOT K5-dl-after bytes=73834
+K5-dl-after-NODES [('t', '', 'true', '[0,61][625,148]'), ('', '', 'true', '[625,61][712,148]'), ('', '', 'true', '[0,159][720,271]'), ('target', '', 'false', '[96,193][624,236]'), ('', '', 'true', '[624,159][720,271]'), ('', '', 'true', '[0,272][720,384]'), ('trump accounts', '', 'false', '[96,306][624,349]'), ('', '', 'true', '[624,272][720,384]'), ('', '', 'true', '[0,385][720,497]'), ('tommy devito', '', 'false', '[96,419][624,462]'), ('', '', 'true', '[624,385][720,497]'), ('', '', 'true', '[0,498][720,610]'), ('translate', '', 'false', '[96,532][624,575]'), ('', '', 'true', '[624,498][720,610]'), ('', '', 'true', '[0,611][720,658]'), ('taco bell', '', 'false', '[96,645][624,658]'), ('', '', 'true', '[624,611][720,658]')]
+K5-dl-top topResumedActivity=ActivityRecord{35d9890 u0 com.android.quicksearchbox/.SearchActivity} t8}
+K5-dl-text t | target | trump accounts | tommy devito | translate | taco bell
+K5-dl-files 0 -> 0
+K5-dl-log 
+K5-ITEM3 download from a search result => FAIL :: text=t | target | trump accounts | tommy devito | translate | taco bell files 0->0
+K5-an-home-TEXT t | target | trump accounts | tommy devito | translate | taco bell | texas roadhouse | taylor swift | tj maxx | tractor supply
+K5-an-yt-tab-node none(exact)
+K5-an-yt-TEXT t | target | trump accounts | tommy devito | translate | taco bell | texas roadhouse | taylor swift | tj maxx | tractor supply
+K5-an-clr-field ('t', '[0,61][625,148]')
+TAP K5-an-clr-tap 312,104
+K5-an-typed-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-typed https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wg
+K5-an-btn-node none(exact)
+K5-an-w0-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w0-NODES [('https://www.youtube.com/watch?v=dQw4w9Wg', '', 'true', '[0,61][625,148]'), ('', '', 'true', '[625,61][712,148]'), ('', '', 'true', '[0,159][720,271]'), ('https://www.youtube.com/watch?v=dqw4w9wg', '', 'false', '[96,174][624,255]'), ('', '', 'true', '[624,159][720,271]'), ('', '', 'true', '[0,272][720,384]'), ('https //www.youtube.com/watch v=dqw4w9wg', '', 'false', '[96,287][624,368]'), ('', '', 'true', '[624,272][720,384]'), ('', '', 'true', '[0,385][720,497]'), ('https www youtube com watch v dqw4w9wgxc', '', 'false', '[96,400][624,481]'), ('', '', 'true', '[624,385][720,497]'), ('', '', 'true', '[0,498][720,610]'), ('https www youtube com watch v dqw4w9wgxc', '', 'false', '[96,513][624,594]'), ('', '', 'true', '[624,498][720,610]'), ('', '', 'true', '[0,611][720,658]'), ('https www youtube com watch v dqw4w9wgxc', '', 'false', '[96,626][624,658]'), ('', '', 'true', '[624,611][720,658]')]
+K5-an-w0 t=3s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w1-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w1 t=7s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w2-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w2 t=11s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w3-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w3 t=15s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w4-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w4 t=19s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w5-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w5 t=23s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w6-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w6 t=27s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w7-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w7 t=31s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w8-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w8 t=35s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w9-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w9 t=39s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w10-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w10 t=43s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w11-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w11 t=47s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w12-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w12 t=51s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w13-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w13 t=55s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w14-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w14 t=59s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w15-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w15 t=63s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w16-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w16 t=67s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w17-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w17 t=71s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w18-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w18 t=75s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w19-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w19 t=79s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w20-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w20 t=83s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w21-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w21 t=87s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w22-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w22 t=91s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w23-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w23 t=95s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w24-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w24 t=99s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w25-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w25 t=103s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w26-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w26 t=107s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w27-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w27 t=111s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w28-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w28 t=115s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-w29-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-an-w29 t=119s text=https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https w
+K5-an-elapsed -1
+K5-an-msg-text 
+K5-an-ytdlp 
+K5-ITEM4 analyze gives an arabic message within 45s => FAIL :: elapsed=-1 text=
+K5-retry-check-TEXT https://www.youtube.com/watch?v=dQw4w9WgXcQ | https://www.youtube.com/watch?v=dqw4w9wgxcq | https //www.youtube.com/watch v=dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq | https www youtube com watch v dqw4w9wgxcq lyrics | https www youtube com watch v dqw4w9wgxcq link
+K5-retry-absent
+K5-ITEM5 retry button => FAIL :: no retry node on screen
+K5-vidora-full 
+K5-end-CRASH NO
+K5-done
 ########## DONE ##########
