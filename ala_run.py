@@ -3733,12 +3733,20 @@ def v36b_phase(tag="M"):
         log(tag + "-DIFF-COUNT-" + label + " %d" % len(gone))
         log(tag + "-" + label + "-alive " + alive())
 
-    # A) install v36 fresh, then grant the overlay permission from the shell
-    shell("pm uninstall %s" % PKG)
-    time.sleep(3)
+    # A) install the previous build, then the new one over it, then grant the overlay permission
+    if UPDATE_FIRST:
+        log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+        shell("pm uninstall %s" % PKG)
+        time.sleep(3)
+        log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-120:])
+        time.sleep(3)
+        log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+    else:
+        shell("pm uninstall %s" % PKG)
+        time.sleep(3)
     log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-120:])
     time.sleep(3)
-    log(tag + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=' | head -1" % PKG).strip()[:80])
+    log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
     log(tag + "-appops-before " + shell("appops get %s SYSTEM_ALERT_WINDOW" % PKG).strip()[:120])
     log(tag + "-appops-set " + shell("appops set %s SYSTEM_ALERT_WINDOW allow" % PKG).strip()[:120])
     log(tag + "-appops-after " + shell("appops get %s SYSTEM_ALERT_WINDOW" % PKG).strip()[:120])
@@ -9886,6 +9894,7 @@ if boot != "1":
     raise SystemExit(0)
 log(shell("getprop ro.build.version.release").strip() + " sdk=" + shell("getprop ro.build.version.sdk").strip())
 ROUND = ""
+UPDATE_FIRST = False
 try:
     ROUND = open("round").read().strip()
 except Exception:
@@ -9975,6 +9984,7 @@ if ROUND:
     V36B_ONLY = ROUND == "v36b"
     V36C_ONLY = ROUND == "v36c"
     V37_ONLY = ROUND == "v37"
+    V38_ONLY = ROUND == "v38"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -9998,6 +10008,17 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V38_ONLY:
+    UPDATE_FIRST = True
+    try:
+        v36b_phase("L")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V38-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V37_ONLY:
