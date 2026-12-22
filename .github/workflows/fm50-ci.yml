@@ -63,7 +63,7 @@ jobs:
           for attempt in 1 2 3; do
             sudo docker rm -f redroid >/dev/null 2>&1
             sleep 3
-            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img" androidboot.redroid_gpu_mode=guest
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 2048m --memory-swap 2048m "$img" androidboot.redroid_gpu_mode=guest
             echo "--- attempt$attempt run_rc=$?"
             sleep 15
             st=$(sudo docker ps -a --filter name=redroid --format '{{.Status}}')
@@ -116,9 +116,9 @@ jobs:
           esac
           sudo docker rm -f redroid >/dev/null 2>&1
           if [ -n "$extra" ]; then
-            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img" "$extra"
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 2048m --memory-swap 2048m "$img" "$extra"
           else
-            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data "$img"
+            sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 2048m --memory-swap 2048m "$img"
           fi
           echo "docker_rc=$?"
           sleep 20
