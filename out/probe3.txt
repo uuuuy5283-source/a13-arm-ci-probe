@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1129       12966          44        2132       14812
+Mem:           15941        1149       12895          46        2184       14791
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -18,9 +18,88 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-c18a43f6c4e4c3cb04781bde01480cd33a54f1b40672d6b5ab12e8e90716e667
+d4ab2f7038b41b3f4ec12a8ca6e284456024ee90ec016bfaad1c1766e952db3c
+run_rc=0
+status: Exited (129) 17 seconds ago
+exit=129 oom=false
+container did not stay up on redroid/redroid:13.0.0-240527
+[   86.978106] DEBUG:       #11 pc 0000000000006364  /system/bin/vdc (main+784) (BuildId: ad2d019cb7c2f08480456ba240f1394a)
+[   86.978381] DEBUG:       #12 pc 000000000004a1f4  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+96) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[   86.993672] init: powerctl_shutdown_time_ms:2237:0
+[   86.994096] init: Reboot ending, jumping to kernel
+[   87.377760] docker0: port 1(veth9e0367f) entered disabled state
+[   87.377841] veth1f0adca: renamed from eth0
+[   87.417660] docker0: port 1(veth9e0367f) entered disabled state
+[   87.421551] veth9e0367f (unregistering): left allmulticast mode
+[   87.421555] veth9e0367f (unregistering): left promiscuous mode
+[   87.421559] docker0: port 1(veth9e0367f) entered disabled state
+===== redroid/redroid:14.0.0-latest
+14.0.0-latest: Pulling from redroid/redroid
+9c8dcfd35064: Pulling fs layer
+9c8dcfd35064: Verifying Checksum
+9c8dcfd35064: Download complete
+9c8dcfd35064: Pull complete
+Digest: sha256:a3e654caad74faed03cd5ead057a989e06f507778cda678e5d3b9772e0092f1c
+Status: Downloaded newer image for redroid/redroid:14.0.0-latest
+docker.io/redroid/redroid:14.0.0-latest
+pull_rc=0
+2bf2cec5e551acd84da0c4fd02a5a57df97352256320c9b96ecb8ff41616535b
 run_rc=0
 status: Up 20 seconds
 exit=0 oom=false
-  redroid/redroid:13.0.0-240527 try1 boot='1'
-BOOT-OK redroid/redroid:13.0.0-240527
+  redroid/redroid:14.0.0-latest try1 boot=''
+  redroid/redroid:14.0.0-latest try2 boot=''
+  redroid/redroid:14.0.0-latest try3 boot=''
+  redroid/redroid:14.0.0-latest try4 boot=''
+  redroid/redroid:14.0.0-latest try5 boot=''
+  redroid/redroid:14.0.0-latest try6 boot=''
+  redroid/redroid:14.0.0-latest try7 boot=''
+  redroid/redroid:14.0.0-latest try8 boot=''
+  redroid/redroid:14.0.0-latest try9 boot=''
+  redroid/redroid:14.0.0-latest try10 boot=''
+  redroid/redroid:14.0.0-latest try11 boot=''
+  redroid/redroid:14.0.0-latest try12 boot=''
+  redroid/redroid:14.0.0-latest try13 boot=''
+  redroid/redroid:14.0.0-latest try14 boot=''
+  redroid/redroid:14.0.0-latest try15 boot=''
+  redroid/redroid:14.0.0-latest try16 boot=''
+  redroid/redroid:14.0.0-latest try17 boot=''
+  redroid/redroid:14.0.0-latest try18 boot=''
+no boot on redroid/redroid:14.0.0-latest
+===== redroid/redroid:12.0.0-latest
+12.0.0-latest: Pulling from redroid/redroid
+fe7545716e43: Pulling fs layer
+fe7545716e43: Download complete
+fe7545716e43: Pull complete
+Digest: sha256:52332b2d74f337982d5ac281a8020ec297fb1ea05cbdcdaaa9c19a2065ae1adc
+Status: Downloaded newer image for redroid/redroid:12.0.0-latest
+docker.io/redroid/redroid:12.0.0-latest
+pull_rc=0
+d253af5b1f8ed542101e417c99e5622f17c5dfbb1f95e86af4dbc308f6a7129c
+run_rc=0
+status: Up 20 seconds
+exit=0 oom=false
+  redroid/redroid:12.0.0-latest try1 boot=''
+  redroid/redroid:12.0.0-latest try2 boot=''
+  redroid/redroid:12.0.0-latest try3 boot=''
+  redroid/redroid:12.0.0-latest try4 boot=''
+  redroid/redroid:12.0.0-latest try5 boot=''
+  redroid/redroid:12.0.0-latest try6 boot=''
+  redroid/redroid:12.0.0-latest try7 boot=''
+  redroid/redroid:12.0.0-latest try8 boot=''
+  redroid/redroid:12.0.0-latest try9 boot=''
+  redroid/redroid:12.0.0-latest try10 boot=''
+  redroid/redroid:12.0.0-latest try11 boot=''
+  redroid/redroid:12.0.0-latest try12 boot=''
+  redroid/redroid:12.0.0-latest try13 boot=''
+  redroid/redroid:12.0.0-latest try14 boot=''
+  redroid/redroid:12.0.0-latest try15 boot=''
+  redroid/redroid:12.0.0-latest try16 boot=''
+  redroid/redroid:12.0.0-latest try17 boot=''
+  redroid/redroid:12.0.0-latest try18 boot=''
+no boot on redroid/redroid:12.0.0-latest
+BOOT-FAILED: no redroid image booted
+REPOSITORY        TAG             IMAGE ID       CREATED       SIZE
+redroid/redroid   14.0.0-latest   7eb65a01b9ef   2 years ago   1.87GB
+redroid/redroid   13.0.0-240527   08f666061275   2 years ago   1.69GB
+redroid/redroid   12.0.0-latest   8f35359fe357   2 years ago   1.63GB
