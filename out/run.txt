@@ -1,107 +1,129 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5471: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5844: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5925: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6298: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6278: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6651: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6571: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6944: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6585: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6958: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6690: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7063: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6966: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7339: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7192: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7565: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7414: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7787: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7696: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8069: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9389: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9762: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9538: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9911: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10424: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10797: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10428: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10801: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10429: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10802: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v1032b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-F-start
-F-decrypt-old 
-F-old-install Performing Streamed Install
+MODE round=v49 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+V-start
+V-decrypt-old 
+V-old-install Performing Streamed Install
 Success
-F-old-ver     versionCode=1031 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 12:51:26 ;       firstInstallTime=2026-12-22 12:51:26 ; 
-F-old-sig signatures=PackageSignatures{1b952c2 version:3, signatures:[721c4329], past signatures:[]} ; 
-F-new-install Performing Streamed Install
+V-old-ver     versionCode=1000100100 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:00:48 ; 
+V-old-sig signatures=PackageSignatures{d0fa338 version:3, signatures:[41882e26], past signatures:[]}
+
+V-install Performing Streamed Install
 Success
-F-new-ver     versionCode=1032 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 12:51:32 ;       firstInstallTime=2026-12-22 12:51:26 ; 
-F-new-sig signatures=PackageSignatures{1b952c2 version:3, signatures:[721c4329], past signatures:[]} ; 
-F-A-DONE
-F-b-activity com.browserlite2/com.browserlite.MainActivity
-F-b-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-F-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT F-home bytes=33264
-F-tabs-yt True
-F-tabs-snap False
-F-tabs-dm True
-F-tabs-tt True
-F-tab-dm-tab (388, 168)
-TAP F-tab-dm-tap 388,168
-F-tab-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
-الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT F-tab-dm bytes=75464
-F-tab-dm-CRASH no
-F-tab-tt-tab (255, 168)
-TAP F-tab-tt-tap 255,168
-F-tab-tt-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT F-tab-tt bytes=33744
-F-tab-tt-CRASH no
-F-B-DONE
-F-c-yt-tab (521, 168)
-TAP F-c-yt-tab-tap 521,168
-F-c-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل
-SHOT F-c-screen bytes=23352
-F-c-field ((264, 186), 'android.widget.EditText')
-TAP F-c-field-tap 264,186
-F-c-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل
-F-c-analyze (608, 186)
-TAP F-c-analyze-tap 608,186
-F-c-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | لينك مباشر — دوس على الكارت عشان ينزّل فورًا | الأصلي · mp4 · 21KB
-⬇ دوس عشان ينزّل
-F-c-CARD at 0s
-F-c-card-node ('[24,298][696,428]', True, 'الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل')
-F-c-mp4-node ('[24,151][504,221]', True, 'https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp')
-F-c-mp4-node ('[24,298][696,428]', True, 'الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل')
-SHOT F-c-card bytes=79705
-F-c-card-node ('[24,298][696,428]', True, 'الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل')
-TAP F-c-card-tap 360,363
-F-c-single-tap (360, 363)
-F-c-d0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
-⬇ دوس عشان ينزّل
-F-c-d0-ls /sdcard/Download: ; total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 12:53 BrowserLite ;  ; /sdcard/Download/BrowserLite: ; total 24 ; -rwxrwx--- 1 u0_a73 media_rw 22136 2026-12-22 12:53 test.mp4
-F-c-d0-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-22136 /sdcard/Download/BrowserLite/test.mp4
-F-c-d0-appint ls: /data/data/com.browserlite2/files: Permission denied
-F-c-d0-media Row: 0 _display_name=BrowserLite, _size=NULL ; Row: 1 _display_name=test.mp4, _size=22136
-SHOT F-c-saved bytes=79281
-F-C-FILE 22136 /sdcard/Download/BrowserLite/test.mp4
-F-final-ls /sdcard/Download: ; total 4 ; drwxrws--- 2 u0_a73 media_rw 4096 2026-12-22 12:53 BrowserLite ;  ; /sdcard/Download/BrowserLite: ; total 24 ; -rwxrwx--- 1 u0_a73 media_rw 22136 2026-12-22 12:53 test.mp4
-F-final-stat stat: '/sdcard/Download/test.mp4': No such file or directory
-22136 /sdcard/Download/BrowserLite/test.mp4
-F-final-appint ls: /data/data/com.browserlite2/files: Permission denied
-F-final-media Row: 0 _display_name=BrowserLite, _size=NULL ; Row: 1 _display_name=test.mp4, _size=22136
-F-G-scan 
-F-G-dm 
-F-C-DONE
-F-LINKER32 0
-F-end-LOGBYTES full=187124 crash=0
-F-end-CRASH NO
-F-done
+V-new-ver     versionCode=1000100101 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 13:00:48 ; 
+V-new-sig signatures=PackageSignatures{d0fa338 version:3, signatures:[41882e26], past signatures:[]}
+
+V-A-DONE
+V-pre1-svc 3
+V-p1-sett-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP V-p1-sett-d0-tap 582,747
+V-p1-sett-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP V-p1-taskrow 96,691
+V-p1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+V-fs-p1-FOUND ((360, 1075), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP V-p1-tap 360,1075
+V-p1-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+النظام هو اللي بيقرر ينفّذ.
+
+مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+V-p1-confirm ((582, 823), 'أوقف')
+V-ps-b 86
+TAP V-p1-confirm-tap 582,823
+V-p1-ULOG   5.1 12-22 13:02:23.310 I/OneUI   ( 2288): uistop: start with 9 ;; 12-22 13:02:23.314 I/OneUI   ( 2288): uistop: overlay up type=2003 target=22 ;; 12-22 13:02:23.997 I/OneUI   ( 2288): uistop: back ok top=com.oneuiport.launcher (backs=0) ;; 12-22 13:02:24.002 I/OneUI   ( 2288): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:02:24.278 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:24.440 I/OneUI   ( 2288): uistop: settled top=com.android.settings label=Calendar after 0ms ;; 12-22 13:02:24.444 I/OneUI   ( 2288): uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN] ;; 12-22 13:02:24.646 I/OneUI   ( 2288): uistop: top=com.android.settings phase=stop try=0 ;; 12-22 13:02:24.656 I/OneUI   ( 2288): uistop: pressed force stop on com.android.calendar after 659ms ;; 12-22 13:02:24.909 I/OneUI   ( 2288): uistop: top=com.android.settings phase=co
+V-p1-shade-open at 10.2s conf=3
+V-p1-shade-top topResumedActivity=ActivityRecord{5758f39 u0 com.android.settings/.applications.InstalledAppDetails} t19}
+SHOT V-p1-shade bytes=59343
+V-p1-shade-TEXT Clock | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions granted | Storage & cache | 258 kB used in internal storage
+V-p1-shade-GUARD 12-22 13:02:35.751 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (5) app=com.android.contacts ;; 12-22 13:02:36.777 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (10) app=com.android.contacts ;; 12-22 13:02:37.803 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (15) app=com.android.contacts ;; 12-22 13:02:37.803 I/OneUI   ( 2288): uistop: back + reopen app-info com.android.contacts ;; 12-22 13:02:38.636 W/FrameTracker(  545): Missing HWUI jank callback for vsyncId: 14085, CUJ=J<SHADE_EXPAND_COLLAPSE::Collapse> ;; 12-22 13:02:38.636 W/FrameTracker(  545): Missing HWUI jank callback for vsyncId: 14105, CUJ=J<SHADE_EXPAND_COLLAPSE::Collapse> ;; 12-22 13:02:41.836 W/OneUI   ( 2288): uistop: focus not appinfo pkg=? class=android.view.ViewGroup (1) app=com.android.deskclock ;; 12-22 13:02:42.638 W/OneUI   ( 2288): uistop: focus not appinfo pkg=? class=android.view.ViewGroup (5) app=com.android.deskclock ;; 12-22 13:02:42.729 I/AccessibilityNodeInfoDumper( 3171): Skipping invisible child: android.view.accessibility.AccessibilityNodeIn
+V-p1-ULOG  10.2 12-22 13:02:36.777 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (10) app=com.android.contacts ;; 12-22 13:02:36.979 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.184 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.389 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.594 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.799 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:37.803 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (15) app=com.android.contacts ;; 12-22 13:02:37.803 I/OneUI   ( 2288): uistop: back + reopen app-info com.android.contacts ;; 12-22 13:02:38.706 I/OneUI   ( 2288
+SHOT V-p1-notif bytes=92809
+V-p1-notif-TEXT Internet | Off | Bluetooth | Do Not Disturb | Alarm | One UI Home Port 13 | • | 1 minute ago | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
+التسجيل | إيقاف
+التشغيل | الصوت | لقطة
+شاشة | الأخيرة | تسهيل
+الاستخدام | Silent | الإيقاف الجبري للتطبيقات | اتقفل ٥ من ٩ — جاري: Gallery | 1:02 | Tue, Dec 22
+V-p1-ULOG  30.7 12-22 13:02:46.376 I/OneUI   ( 2288): uistop: confirmed com.android.gallery3d (5) ;; 12-22 13:02:46.642 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:47.313 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (1) app=com.android.gallery3d ;; 12-22 13:02:47.571 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:47.973 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:48.179 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:48.384 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:48.388 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (5) app=com.android.gallery3d ;; 12-22 13:02:48.589 I/OneUI   ( 2288): uisto
+V-p1-ULOG  35.9 12-22 13:02:49.808 I/OneUI   ( 2288): uistop: top=? phase=confirm try=0 ;; 12-22 13:02:50.009 I/OneUI   ( 2288): uistop: top=? phase=confirm try=0 ;; 12-22 13:02:50.033 I/OneUI   ( 2288): uistop: service attached ;; 12-22 13:02:50.210 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:50.416 I/OneUI   ( 2288): uistop: top=com.android.systemui phase=confirm try=0 ;; 12-22 13:02:50.419 W/OneUI   ( 2288): uistop: focus not appinfo pkg=com.android.systemui class=android.view.ViewGroup (15) app=com.android.gallery3d ;; 12-22 13:02:50.420 I/OneUI   ( 2288): uistop: back + reopen app-info com.android.gallery3d ;; 12-22 13:02:51.323 I/OneUI   ( 2288): uistop: open com.android.gallery3d label=Gallery (5/9) ;; 12-22 13:02:51.524 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:51.528 I/OneUI   ( 2288): uistop: settled top=co
+V-p1-ULOG  45.1 12-22 13:02:57.177 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:57.318 I/OneUI   ( 2288): uistop: settled top=com.android.settings label=Search after 0ms ;; 12-22 13:02:57.318 I/OneUI   ( 2288): uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN] ;; 12-22 13:02:57.518 I/OneUI   ( 2288): uistop: top=com.android.settings phase=stop try=0 ;; 12-22 13:02:57.527 I/OneUI   ( 2288): uistop: pressed force stop on com.android.quicksearchbox after 583ms ;; 12-22 13:02:57.774 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:57.909 I/OneUI   ( 2288): uistop: confirm dialog: ok ;; 12-22 13:02:57.909 I/OneUI   ( 2288): uistop: confirmed com.android.quicksearchbox (7) ;; 12-22 13:02:58.173 I/OneUI   ( 2288): uistop: top=com.android.settings phase=confirm try=0 ;; 12-22 13:02:59.321 I/OneUI   ( 2288): uistop: top=com.android
+V-p1-SUMMARY at 45s
+V-p1-elapsed 45.2 conf=9
+V-ps-a 78
+V-DIFF com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.oneuiport.launcher
+V-DIFF-COUNT 8
+V-summary 12-22 13:03:04.373 I/OneUI   ( 2288): uistop: summary saved (stopped 9, skipped 2, total 9) ;; 
+V-launcher-alive False
+V-post-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP V-post-taskrow 96,691
+V-post-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+V-post-FOUND ((360, 1026), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+V-POST-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | تلقائي: بيفتح كل تطبيق ويقفله (بيقفل الخلفية مع كل ريستارت وقفل الشاشة — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.
+آخر مرة: ١:٠٣ م — اتقفل ٩ / اتخطى ٢ (مفيش زرار أو مقفول) / الإجمالي ٩
+اتخطى: Contacts (مقفول)، Gallery (مقفول)
+V-POST-last ((360, 1181), 'واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس.\nآخر مرة: ١:٠٣ م — اتقفل ٩ / اتخطى ٢ (مفيش زرار أو مقفول) / الإجمالي ٩\nاتخطى: Contacts (مقفول)، Gallery (مقفول)')
+SHOT V-post bytes=97682
+V-B-DONE
+V-pre2-svc 3
+V-p2-sett-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP V-p2-taskrow 96,691
+V-p2-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+V-fs-p2-FOUND ((360, 1142), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP V-p2-tap 360,1142
+V-p2-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+النظام هو اللي بيقرر ينفّذ.
+
+مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+V-p2-confirm ((582, 823), 'أوقف')
+TAP V-p2-confirm-tap 582,823
+V-p2-cut at 151.0s conf=1
+V-p2-first 12-22 13:04:59.634 I/OneUI   ( 3450): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:05:03.795 I/OneUI   ( 3450): uistop: open com.android.calendar label=Calendar (1/9) ;; 12-22 13:05:05.128 I/OneUI   ( 3450): uistop: open com.android.camera2 label=Camera (2/9) ;; 12-22 13:05:06.463 I/OneUI   ( 3450): uistop: open com.android.contacts label=Contacts (3/9) ;; 12-22 13:05:07.792 I/OneUI   ( 3450): uistop: open com.android.deskclock label=Clock (4/9) ;; 
+V-p2-ps dead
+V-post2-svc 3
+V-p2-top topResumedActivity=ActivityRecord{7c673d7 u0 com.oneuiport.launcher/.activities.LauncherActivity} t36}
+V-p2-d-d0-TEXT Page 1 of 1 Default page, Home screen settings | مذاكرة | ⋮ | ◢
+V-p2-TEXT مذاكرة | ⋮ | ◢
+SHOT V-p2 bytes=13828
+V-p2-btn none
+V-p2-log 12-22 13:05:05.128 I/OneUI   ( 3450): uistop: open com.android.camera2 label=Camera (2/9) ;; 12-22 13:05:06.463 I/OneUI   ( 3450): uistop: open com.android.contacts label=Contacts (3/9) ;; 12-22 13:05:07.792 I/OneUI   ( 3450): uistop: open com.android.deskclock label=Clock (4/9) ;; 12-22 13:05:09.128 I/OneUI   ( 3450): uistop: open com.android.gallery3d label=Gallery (5/9) ;; 12-22 13:05:10.594 I/OneUI   ( 3450): uistop: open com.android.documentsui label=Files (6/9) ;; 12-22 13:05:12.109 I/OneUI   ( 3450): uistop: open com.android.quicksearchbox label=Search (7/9) ;; 12-22 13:05:13.593 I/OneUI   ( 3450): uistop: open org.chromium.webview_shell label=WebView Shell (8/9) ;; 12-22 13:05:14.406 I/OneUI   ( 3450): uistop: summary saved (stopped 1, skipped 8, total 9) ;; 12-22 13:05:15.113 I/OneUI   ( 3450): uistop: open com.oneuiport.launcher label=One UI Home Port 13 (9/9) ;; 12-22 13:05:16.042 I/OneUI   ( 3450): uistop: confirmed com.oneuiport.launcher (1) ;; 
+V-p2-counts 1
+V-p2-alive com.android.providers.calendar
+V-C-DONE
+V-end-CRASH NO
+V-LINKER32 0
+V-done
 ########## DONE ##########
