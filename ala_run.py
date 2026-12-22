@@ -7013,27 +7013,6 @@ def v53m_phase(tag="N"):
             "com.android.gallery3d/.app.GalleryActivity", "com.android.deskclock/.DeskClock",
             "com.android.documentsui/.files.FilesActivity", "com.android.settings/.Settings"]
     log(tag + "-start")
-    log(tag + "-locale-before " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip())
-    shell("setprop persist.sys.locale ar-EG")
-    shell("setprop persist.sys.language ar")
-    shell("setprop persist.sys.country EG")
-    shell("settings put system system_locales ar-EG")
-    shell("settings put system system_locale ar-EG")
-    shell("stop")
-    time.sleep(4)
-    shell("start")
-    for _k in range(24):
-        time.sleep(5)
-        if shell("getprop sys.boot_completed").strip() == "1":
-            break
-    time.sleep(10)
-    log(tag + "-locale-after " + shell("getprop persist.sys.locale").strip() + " | " + shell("settings get system system_locales").strip() + " | " + shell("getprop | grep -i locale | head -4").replace("\n", " ; ")[:200])
-    log(tag + "-perapp-set " + shell("cmd locale set-app-locales com.android.settings --user 0 ar-EG").replace("\n", " ; ")[:150] + " | " + shell("cmd locale set-app-locales com.android.systemui --user 0 ar-EG").replace("\n", " ; ")[:150])
-    shell("am force-stop com.android.settings")
-    shell("pkill -f com.android.systemui")
-    time.sleep(12)
-    log(tag + "-perapp-get " + shell("cmd locale get-app-locales com.android.settings --user 0").replace("\n", " ; ")[:200])
-    log(tag + "-perapp-locales " + shell("cmd locale get-app-locales com.android.systemui --user 0").replace("\n", " ; ")[:200])
 
     def alltext(r):
         seen = []
