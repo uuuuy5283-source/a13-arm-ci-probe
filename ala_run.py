@@ -7164,6 +7164,7 @@ def v53m_phase(tag="N"):
             nodes(tools, "i1tools", 50)
             shot(tag + "-i1-tools")
             ok1 = ok1 and (TOOLSHDR in tt or BGROW in tt)
+        log(tag + "-i1-settingsrow " + shell("logcat -d -v time | grep -i 'settingsrow' | tail -14").replace("\n", " ;; ")[:1800])
         item(1, "tasks tools entry", ok1, "entry=" + str(e) + " | tools text=" + alltext(tools)[:150] if tools is not None else "entry=" + str(e))
     except Exception as e:
         log(tag + "-i1-EXC " + repr(e)[:200])
@@ -7179,6 +7180,21 @@ def v53m_phase(tag="N"):
             shot(tag + "-i2")
             log(tag + "-i2-top " + top())
             item(2, "tools rows", BGROW in tt and NETROW in tt, "bgrow=%s netrow=%s bgapps=%s after_tap=" % (BGROW in tt, NETROW in tt, BGAPPS in tt) + alltext(r2)[:120])
+            shotrow = find(tools, u"\u0644\u0642\u0637\u0629 \u0634\u0627\u0634\u0629")
+            log(tag + "-i2-shotrow " + (str(shotrow) if shotrow else "none"))
+            if shotrow:
+                b4 = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
+                tap(shotrow[0][0], shotrow[0][1], tag + "-i2-shotrow-tap")
+                time.sleep(8)
+                a4 = shell("ls /sdcard/Pictures/Screenshots 2>&1 | wc -l").strip()
+                log(tag + "-i2-shotrow-files %s -> %s" % (b4, a4))
+                log(tag + "-i2-shotrow-ls " + shell("ls -l /sdcard/Pictures/Screenshots 2>&1 | tail -4").replace("\n", " ; ")[:300])
+                log(tag + "-i2-shotrow-LOG " + shell("logcat -d -v time | grep -iE 'shot: attempt|shot: saved|shot: fail' | tail -6").replace("\n", " ;; ")[:600])
+                shot(tag + "-i2-shotrow")
+                item(6, "tools screenshot row", b4 != a4, "files %s->%s" % (b4, a4))
+                shell("input keyevent 4")
+                time.sleep(3)
+                tools = dump(tag + "-i2-shotrow-back")
             log(tag + "-i2-report-rows report=" + str(u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629" in tt) + " copy=" + str(u"\u0646\u0633\u062e \u0627\u0644\u062a\u0642\u0631\u064a\u0631" in tt) + " resume=" + str(RESUMEROW in tt))
             rep = find(tools, u"\u062a\u0642\u0631\u064a\u0631 \u0645\u0634\u0643\u0644\u0629")
             log(tag + "-i2-report-node " + (str(rep) if rep else "none"))
@@ -14124,6 +14140,7 @@ if ROUND:
     V54M_ONLY = ROUND == "v54m"
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
+    V56M_ONLY = ROUND == "v56m"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -14228,6 +14245,22 @@ if V49R_ONLY:
         raise
     except Exception as e:
         log("V49R-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V56M_ONLY:
+    PASS_LIMIT = 300
+    PASS_GREP = "uistop|settingsrow|shot:"
+    SHOTS_AT = []
+    NOTIF_SHOTS = []
+    NOTIF_DUMP = False
+    POST_PASS = False
+    try:
+        v53m_phase("N")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V56M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
