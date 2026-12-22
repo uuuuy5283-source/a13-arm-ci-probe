@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v1037n_phase(tag="K7"):
-    """v1037n: catcher v1037 - search typed in the right field, download from a card, analyze with a long window."""
+def v1038m_phase(tag="K8"):
+    """v1038m: catcher v1037 - search typed in the right field, download from a card, analyze with a long window."""
     import re as _re
     PKG = "com.browserlite2"
     YT = u"\u064a\u0648\u062a\u064a\u0648\u0628"
@@ -7506,7 +7506,7 @@ def v1037n_phase(tag="K7"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1037", "versionCode=1037" in vnew, "ver=" + vnew)
+    item(1, "update to 1038", "versionCode=1038" in vnew, "ver=" + vnew)
     shell("logcat -c")
     launch()
     r0, t0 = texts("home", save_shot=False)
@@ -14346,7 +14346,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V1037N_ONLY = ROUND == "v1037n"
+    V1038M_ONLY = ROUND == "v1038m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14455,7 +14455,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V1037N_ONLY:
+if V1038M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop"
     SHOTS_AT = []
@@ -14463,11 +14463,11 @@ if V1037N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v1037n_phase("K7")
+        v1038m_phase("K8")
     except SystemExit:
         raise
     except Exception as e:
-        log("V1037N-EXC " + repr(e)[:400])
+        log("V1038M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
