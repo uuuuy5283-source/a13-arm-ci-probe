@@ -3614,6 +3614,235 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def via29_phase(tag="S"):
+    """v1029 of the catcher app: update proof, the four tabs, the youtube tab, analyze, and a real file on disk."""
+    PKG = "com.browserlite2"
+    YT_TAB = u"\u064a\u0648\u062a\u064a\u0648\u0628"
+    DM_TAB = u"\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+    TT_TAB = u"\u062a\u064a\u0643 \u062a\u0648\u0643"
+    ANALYZE = u"\u062a\u062d\u0644\u064a\u0644"
+    DLBTN = u"\u062a\u062d\u0645\u064a\u0644"
+    YT = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+    MP4 = "https://download.samplelib.com/mp4/sample-5s.mp4"
+    DL_DIR = "/sdcard/Download"
+    log(tag + "-start")
+
+    def ver(t):
+        log(tag + "-" + t + "-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300])
+        log(tag + "-" + t + "-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -2" % PKG).replace("\n", " ; ")[:300])
+
+    def files(label):
+        out = shell("find %s -type f -newermt '-10 minutes' -printf '%%s %%p\\n' 2>/dev/null | sort -n | tail -8" % DL_DIR).strip()
+        log(tag + "-" + label + "-files " + out.replace("\n", " ; ")[:400])
+        return out
+
+    def applog(label, pat, n=40):
+        out = shell("logcat -d -v time | grep -iE '%s' | tail -%d" % (pat, n))
+        for l in out.splitlines()[-n:]:
+            log(tag + "-" + label + "-APP " + l[:200])
+        log(tag + "-" + label + "-APPLINES %d" % len(out.splitlines()))
+
+    def launch(label):
+        act = shell("cmd package resolve-activity --brief %s | tail -1" % PKG).strip()
+        log(tag + "-" + label + "-activity " + act[:120])
+        if act:
+            log(tag + "-" + label + "-start " + shell("am start -W -n %s" % act).strip().replace("\n", " ; ")[:200])
+        time.sleep(8)
+        dismiss_perm(tag + "-" + label + "-perm")
+        return act
+
+    def texts(label):
+        r = dump(tag + "-" + label)
+        t = top_text(r) or ""
+        log(tag + "-" + label + "-TEXT " + t[:700])
+        shot(tag + "-" + label)
+        return r, t
+
+    def find_exact(r, pat):
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == pat and c:
+                return c
+        return None
+
+    def find_has(r, pat):
+        for n, b, c in items(r):
+            if pat in (n.get("text") or "") and c:
+                return c
+        return None
+
+    def tab(name, label):
+        r = dump(tag + "-" + label + "-pre")
+        hit = find_exact(r, name) or find_has(r, name)
+        log(tag + "-" + label + "-tab " + (str(hit) if hit else "none"))
+        if not hit:
+            return None, ""
+        tap(hit[0], hit[1], tag + "-" + label + "-tab-tap")
+        time.sleep(6)
+        return texts(label)
+
+    def crash_at(label):
+        c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -4" % PKG)
+        log(tag + "-" + label + "-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "no"))
+
+    # A) v1027 then v1029 - the update proof
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-150:])
+    time.sleep(3)
+    ver("old")
+    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-150:])
+    time.sleep(3)
+    ver("new")
+    log(tag + "-A-DONE")
+
+    # B) network
+    log(tag + "-net-github " + shell("ping -c 1 -W 4 github.com 2>&1 | head -3").replace("\n", " ; ")[:200])
+    log(tag + "-net-yt " + shell("ping -c 1 -W 4 www.youtube.com 2>&1 | head -3").replace("\n", " ; ")[:200])
+    log(tag + "-B-DONE")
+
+    # C) launch and the four tabs
+    shell("logcat -c")
+    act = launch("c")
+    r, t = texts("home")
+    log(tag + "-tabs-via " + str(bool(find_exact(r, "Via") or find_has(r, "Via"))))
+    log(tag + "-tabs-yt " + str(bool(find_has(r, YT_TAB))))
+    log(tag + "-tabs-dm " + str(bool(find_has(r, DM_TAB))))
+    log(tag + "-tabs-tt " + str(bool(find_has(r, TT_TAB))))
+    for nm, lab in (("Via", "tab-via"), (DM_TAB, "tab-dm"), (TT_TAB, "tab-tt")):
+        tab(nm, lab)
+        crash_at(lab)
+        if act:
+            shell("am start -W -n %s" % act)
+            time.sleep(5)
+    log(tag + "-C-DONE")
+
+    # D) the youtube tab: open, paste, analyze
+    r, t = texts("yt-open")
+    ytr = dump(tag + "-yt-pre")
+    hit = find_exact(ytr, YT_TAB) or find_has(ytr, YT_TAB)
+    log(tag + "-yt-tab " + (str(hit) if hit else "none"))
+    if hit:
+        tap(hit[0], hit[1], tag + "-yt-tab-tap")
+        time.sleep(12)
+        texts("yt-screen")
+        applog("yt-screen", "yt-dlp|ytdlp|python|quickjs|download|youtube")
+        r2 = dump(tag + "-yt-form")
+        et = find_class(r2, "EditText")
+        log(tag + "-yt-field " + (str(et) if et else "none"))
+        if et:
+            tap(et[0][0], et[0][1], tag + "-yt-field-tap")
+            time.sleep(1)
+            shell("input text '%s'" % YT)
+            time.sleep(2)
+            r3 = dump(tag + "-yt-typed")
+            log(tag + "-yt-typed-TEXT " + (top_text(r3) or "")[:400])
+            shot(tag + "-yt-typed")
+            go = find_exact(r3, ANALYZE) or find_has(r3, ANALYZE)
+            log(tag + "-yt-analyze " + (str(go) if go else "none"))
+            if go:
+                tap(go[0], go[1], tag + "-yt-analyze-tap")
+                for k in range(20):
+                    time.sleep(6)
+                    rk = dump(tag + "-yt-a%d" % k)
+                    tk = top_text(rk) or ""
+                    log(tag + "-yt-a%d-TEXT " % k + tk[:500])
+                    if k in (2, 5, 10, 15):
+                        shot(tag + "-yt-a%d" % k)
+                        applog("yt-a%d" % k, "yt-dlp|ytdlp|python|quickjs|403|ERROR|Traceback|mux", 20)
+                    if any(x in tk for x in ("1080", "720", "480", "360", "240", "kbps", "webm", "m4a")):
+                        log(tag + "-yt-QUALITIES at %ds" % (k * 6))
+                        shot(tag + "-yt-qualities")
+                        break
+    log(tag + "-D-DONE")
+
+    # E) pick a quality, download, verify the file
+    got = ""
+    rq = dump(tag + "-yt-q")
+    q = None
+    for n, b, c in items(rq):
+        t2 = (n.get("text") or "").strip()
+        if c and any(x in t2 for x in ("1080", "720", "480", "360", "240")):
+            q = (c, t2)
+            break
+    log(tag + "-pick " + (str(q) if q else "none"))
+    if q:
+        tap(q[0][0], q[0][1], tag + "-pick-tap")
+        time.sleep(4)
+        texts("after-pick")
+        rd = dump(tag + "-dl")
+        dbtn = find_exact(rd, DLBTN) or find_has(rd, DLBTN)
+        log(tag + "-dlbtn " + (str(dbtn) if dbtn else "none"))
+        if dbtn:
+            tap(dbtn[0], dbtn[1], tag + "-dl-tap")
+            for k in range(20):
+                time.sleep(6)
+                f = files("yt-f%d" % k)
+                rt = dump(tag + "-yt-d%d" % k)
+                log(tag + "-yt-d%d-TEXT " % k + (top_text(rt) or "")[:400])
+                if f:
+                    got = f.splitlines()[-1]
+                    break
+    log(tag + "-YT-FILE " + (got if got else "nothing"))
+    if not got:
+        applog("yt-fail", "yt-dlp|ytdlp|python|quickjs|403|ERROR|Traceback|mux|browserlite", 40)
+        shot(tag + "-yt-fail")
+    log(tag + "-E-DONE")
+
+    # F) the fallback: a plain mp4 through the same box
+    if not got:
+        log(tag + "-fallback-start")
+        shell("am start -W -n %s" % act if act else "true")
+        time.sleep(6)
+        r = dump(tag + "-fb-home")
+        h = find_exact(r, YT_TAB) or find_has(r, YT_TAB)
+        if h:
+            tap(h[0], h[1], tag + "-fb-yt-tab")
+            time.sleep(8)
+        rf = dump(tag + "-fb-form")
+        et = find_class(rf, "EditText")
+        log(tag + "-fb-field " + (str(et) if et else "none"))
+        if et:
+            tap(et[0][0], et[0][1], tag + "-fb-field-tap")
+            time.sleep(1)
+            shell("input keyevent 123")
+            for _ in range(6):
+                shell("input keyevent 67")
+            shell("input text '%s'" % MP4)
+            time.sleep(2)
+            log(tag + "-fb-typed-TEXT " + (top_text(dump(tag + "-fb-typed")) or "")[:400])
+            shot(tag + "-fb-typed")
+            g2 = find_exact(dump(tag + "-fb-typed2"), ANALYZE) or find_has(dump(tag + "-fb-typed3"), ANALYZE)
+            log(tag + "-fb-analyze " + (str(g2) if g2 else "none"))
+            if g2:
+                tap(g2[0], g2[1], tag + "-fb-analyze-tap")
+                for k in range(15):
+                    time.sleep(6)
+                    log(tag + "-fb-a%d-TEXT " % k + (top_text(dump(tag + "-fb-a%d" % k)) or "")[:400])
+                    f = files("fb-f%d" % k)
+                    if f:
+                        got = f.splitlines()[-1]
+                        break
+        log(tag + "-FB-FILE " + (got if got else "nothing"))
+        applog("fb-fail", "browserlite|yt-dlp|mux|MediaMuxer|ERROR|Traceback", 30)
+        log(tag + "-F-DONE")
+
+    # G) verify the file
+    if got:
+        parts = got.split(" ", 1)
+        path = parts[1].strip() if len(parts) > 1 else got.strip()
+        log(tag + "-G-path " + path[:160])
+        log(tag + "-G-size " + shell("stat -c '%%s' '%s' 2>/dev/null" % path).strip()[:20])
+        head = shell("head -c 64 '%s' 2>/dev/null | od -An -tx1 | tr -d '\\n'" % path).strip()
+        log(tag + "-G-head " + head[:200])
+        log(tag + "-G-FTYP " + ("yes" if "66747970" in head.replace(" ", "") else "no"))
+        log(tag + "-G-tracks " + shell("dd if='%s' bs=1 count=3000000 2>/dev/null | strings | grep -oE 'avc1|mp4a|hev1' | sort -u | tr '\\n' ' '" % path).strip()[:100])
+        shot(tag + "-G-file")
+    shot(tag + "-final")
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def v43_phase(tag="Q"):
     """v43: the auto stop with no shizuku - screen on must skip, screen off must run the ui route, and a mid-pass screen-on must abort."""
     PKG = "com.oneuiport.launcher"
@@ -10221,6 +10450,7 @@ if ROUND:
     V41_ONLY = ROUND == "v41"
     V42_ONLY = ROUND == "v42"
     V43_ONLY = ROUND == "v43"
+    V1029_ONLY = ROUND == "v1029"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10244,6 +10474,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1029_ONLY:
+    try:
+        via29_phase("S")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1029-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V43_ONLY:
