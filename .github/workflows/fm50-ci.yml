@@ -65,11 +65,11 @@ jobs:
           for i in $ids; do sudo docker rmi -f "$i" 2>&1 | tail -2; done
           sudo docker system prune -af 2>&1 | tail -2
           ok=0
-          combos1="redroid/redroid:13.0.0-240527|guest redroid/redroid:12.0.0-240527|guest redroid/redroid:11.0.0-240527|guest redroid/redroid:13.0.0-240527|plain"
+          combos1="redroid/redroid:13.0.0-240527|guest redroid/redroid:12.0.0-240527|guest"
           combos2="redroid/redroid:13.0.0-240527|guest redroid/redroid:12.0.0-240527|guest"
           for pass in 1 2; do
             if [ "$ok" = "1" ]; then break; fi
-            if [ "$pass" = "1" ]; then combos="$combos1"; tries=10; else combos="$combos2"; tries=10; fi
+            if [ "$pass" = "1" ]; then combos="$combos1"; tries=20; else combos="$combos2"; tries=20; fi
             echo "########## PASS $pass tries=$tries"
             for combo in $combos; do
               img="${combo%%|*}"
@@ -85,7 +85,7 @@ jobs:
               else
                 extra="androidboot.redroid_width=720"
               fi
-              sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 3072m --memory-swap 4096m --security-opt seccomp=unconfined "$img" $extra
+              sudo docker run -d --privileged --name redroid -p 5555:5555 -v /home/runner/redroid-data:/data -m 4096m --memory-swap 6144m --security-opt seccomp=unconfined "$img" $extra
               echo "run_rc=$?"
               sleep 12
               st=$(sudo docker ps -a --filter name=redroid --format '{{.Status}}')
@@ -104,6 +104,7 @@ jobs:
                 adb connect localhost:5555 >/dev/null 2>&1
                 st2=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
                 echo "  $img try$k boot='$st2'"
+                if [ $((k % 5)) -eq 0 ]; then adb devices 2>&1 | tail -3; fi
                 if [ "$st2" = "1" ]; then
                   abis=$(adb -s localhost:5555 shell getprop ro.product.cpu.abilist 2>/dev/null | tr -d '\r')
                   echo "  abilist=$abis"
@@ -112,7 +113,7 @@ jobs:
                     *) echo "ABI-MISMATCH $img abilist=$abis"; break ;;
                   esac
                 fi
-                sleep 6
+                sleep 8
               done
               if [ "$ok" = "1" ]; then
                 chosen="$img"
