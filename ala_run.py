@@ -7394,7 +7394,7 @@ def v53m_phase(tag="N"):
 def v57m_phase(tag="N"):
     """v53m: the new tasks tools entry, the tools rows, the net counter switch, the resume row, then the recents items."""
     import re as _re
-    PKG = "com.oneuiport.launcher.beta"
+    PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
     HOME = PKG + "/com.oneuiport.launcher.activities.LauncherActivity"
     TOOLSENTRY = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
@@ -7486,12 +7486,14 @@ def v57m_phase(tag="N"):
             shell("am start -W -n %s" % comp)
             time.sleep(3)
 
-    # v57 beta is a different package name, so this is a fresh install (no update path)
-    log(tag + "-pkgs-before " + shell("pm list packages | grep oneuiport").replace("\n", " ; ")[:300])
-    log(tag + "-nonbeta " + shell("dumpsys package com.oneuiport.launcher | grep -E 'versionCode=|firstInstallTime' | head -2").replace("\n", " ; ")[:160])
+    # install old then new
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:80])
     shell("pm uninstall %s" % PKG)
     time.sleep(3)
-    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-200:])
+    log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-100:])
+    time.sleep(3)
+    log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
+    log(tag + "-install " + run(["install", "-r", "-g", ALA]).strip()[-100:])
     time.sleep(3)
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -3" % PKG).replace("\n", " ; ")[:200])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,90}' | head -1" % PKG)[:160])
@@ -7504,12 +7506,9 @@ def v57m_phase(tag="N"):
     shot(tag + "-act-tools")
     log(tag + "-act-resolve " + shell("cmd package resolve-activity --brief %s/com.almaham.app.ToolsActivity" % PKG).replace("\n", " ; ")[:300])
     log(tag + "-act-declared " + shell("dumpsys package %s | grep -oE 'com.almaham.app.[A-Za-z]+' | sort -u" % PKG).replace("\n", " ; ")[:600])
-    item(2, "am start ToolsActivity", TOOLSHDR in alltext(ra0), "top=" + top()[:140] + " text=" + alltext(ra0)[:140])
+    item(0, "am start ToolsActivity", TOOLSHDR in alltext(ra0), "top=" + top()[:140] + " text=" + alltext(ra0)[:140])
     shell("input keyevent 4")
     time.sleep(3)
-    log(tag + "-pkgs-after " + shell("pm list packages | grep oneuiport").replace("\n", " ; ")[:300])
-    ver57 = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "install beta apk", "1000200001" in ver57, "ver=" + ver57 + " pkgs=" + shell("pm list packages | grep oneuiport").replace("\n", " ; ")[:150])
     prep()
     shell("logcat -c")
 
