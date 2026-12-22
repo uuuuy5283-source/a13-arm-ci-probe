@@ -3614,6 +3614,183 @@ def v24m_phase(tag="M"):
     log(tag + "-done")
 
 
+def v29d_phase(tag="X"):
+    """v29d: confirm the force-stop with the real button «أوقف» and diff ps, then the auto switch left ON through screen-off and a reinstall."""
+    import hashlib as _hl
+    PKG = "com.oneuiport.launcher"
+    SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
+    OLD = "/tmp/apk/old.apk"
+    SHZPKG = "moe.shizuku.privileged.api"
+    SHZROW = u"\u0634\u064a\u0632\u0648\u0643\u0648"
+    FSROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062c\u0628\u0631\u064a"
+    AUTOROW = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    TASKROW = u"\u0627\u0644\u0645\u0647\u0627\u0645"
+    ONMARK = u"\u0634\u063a\u0627\u0644. \u0622\u062e\u0631 \u0645\u0631\u0629"
+    CONFIRM = [u"\u0623\u0648\u0642\u0641", u"\u0623\u0643\u0645\u0644", u"\u062a\u0623\u0643\u064a\u062f", u"\u0645\u0648\u0627\u0641\u0642", u"OK", "Confirm", "Stop"]
+    log(tag + "-start")
+    log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
+    log(tag + "-new-md5 " + local("md5sum " + ALA + " 2>&1").strip()[:90])
+
+    def sig():
+        line = shell("dumpsys package %s | grep -m1 'signatures=' " % PKG)
+        i = line.find('[')
+        j = line.find(']', i)
+        try:
+            return _hl.sha256(bytes.fromhex(line[i + 1:j].strip())).hexdigest()
+        except Exception:
+            return "none"
+
+    def times():
+        return shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime|lastUpdateTime' | head -4" % PKG).replace("\n", " ; ")[:300]
+
+    def btn(r, cands, label):
+        hits = []
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t:
+                hits.append(t)
+                for cd in cands:
+                    if cd and t.strip() == cd:
+                        return (c, t)
+        for n, b, c in items(r):
+            t = (n.get("text") or "").strip()
+            if c and t:
+                for cd in cands:
+                    if cd and cd in t and len(t) < 30:
+                        return (c, t)
+        log(tag + "-" + label + "-CLICKABLE " + " | ".join(hits)[:400])
+        return None
+
+    def psnap(name):
+        out = shell("ps -A -o NAME")
+        names = sorted(set(x.strip() for x in out.splitlines() if x.strip() and x.strip() != "NAME"))
+        open("/tmp/ps-%s.txt" % name, "w").write("\n".join(names) + "\n")
+        log(tag + "-ps-%s %d" % (name, len(names)))
+        return names
+
+    def pdiff(b, a, label):
+        gone = [x for x in b if x not in set(a)]
+        log(tag + "-DIFF-" + label + " " + " ".join(gone)[:800])
+        log(tag + "-DIFF-COUNT-" + label + " %d" % len(gone))
+
+    def open_tasks(t, shot_it=True):
+        shell("am start -W -n %s" % SETT)
+        time.sleep(6)
+        dismiss_any(tag + "-" + t + "-s")
+        rs = dump(tag + "-" + t + "-sett")
+        row = find(rs, TASKROW)
+        if row:
+            tap(row[0][0], row[0][1], tag + "-" + t + "-taskrow-tap")
+            time.sleep(7)
+            dismiss_any(tag + "-" + t + "-t")
+        r = dump(tag + "-" + t)
+        if shot_it:
+            shot(tag + "-" + t)
+        return r
+
+    def scroll_find(pat, label, tries=8):
+        r = None
+        for k in range(tries):
+            r = dump(tag + "-" + label + "-s%d" % k)
+            m = find(r, pat)
+            if m:
+                log(tag + "-" + label + "-FOUND " + str(m))
+                return r, m
+            shell("input swipe 360 1000 360 480 300")
+            time.sleep(2)
+        log(tag + "-" + label + "-FOUND none")
+        return r, None
+
+    def status_line():
+        r, m = scroll_find(AUTOROW, "st")
+        t = top_text(r) or ""
+        i = t.find(u"\u0622\u062e\u0631 \u0645\u0631\u0629")
+        seg = t[max(0, i - 40):i + 90] if i >= 0 else t[-160:]
+        log(tag + "-STATUS " + seg[:200])
+        return seg
+
+    # A) update over v25
+    shell("pm uninstall %s" % SHZPKG)
+    shell("pm uninstall %s" % PKG)
+    time.sleep(3)
+    log(tag + "-old-install " + run(["install", "-r", "-g", OLD]).strip()[-140:])
+    time.sleep(2)
+    log(tag + "-old-ver " + times())
+    log(tag + "-upd-install " + run(["install", "-r", ALA]).strip()[-160:])
+    time.sleep(4)
+    log(tag + "-count " + shell("pm list packages | grep -ci oneuiport").strip()[:5])
+    log(tag + "-new-ver " + times())
+    log(tag + "-new-sig " + sig())
+    log(tag + "-A-DONE")
+
+    # C) the force-stop for real, with «أوقف»
+    for comp in ["com.android.settings/.Settings", "com.android.contacts/.activities.PeopleActivity",
+                 "com.android.calendar/.AllInOneActivity", "com.android.gallery3d/.app.GalleryActivity"]:
+        shell("am start -W -n %s" % comp)
+        time.sleep(4)
+    log(tag + "-live-before " + shell("ps -A -o NAME | grep -E 'settings|contacts|calendar|gallery' | sort -u | tr '\n' ' '").strip()[:300])
+    before = psnap("before")
+    open_tasks("tasks")
+    r2, f2 = scroll_find(FSROW, "fs")
+    if f2:
+        tap(f2[0][0], f2[0][1], tag + "-fs-tap")
+        time.sleep(4)
+        rf = dump(tag + "-fs-dlg")
+        log(tag + "-fs-dlg-TEXT " + (top_text(rf) or "")[:900])
+        shot(tag + "-fs-dlg")
+        cf = btn(rf, CONFIRM, "fs-confirm")
+        log(tag + "-fs-confirm-btn " + (str(cf) if cf else "none"))
+        if cf:
+            tap(cf[0][0], cf[0][1], tag + "-fs-confirm-tap")
+            time.sleep(10)
+            rr = dump(tag + "-fs-result")
+            log(tag + "-fs-result-TEXT " + (top_text(rr) or "")[:900])
+            shot(tag + "-fs-result")
+            shell("input keyevent 4")
+            time.sleep(2)
+    after = psnap("after")
+    pdiff(before, after, "button")
+    log(tag + "-alive-protected " + shell("ps -A -o NAME | grep -iE 'systemui|dialer|phone|settings|oneuiport|almaham' | sort -u | tr '\n' ' '").strip()[:400])
+    log(tag + "-C-DONE")
+
+    # F) the auto switch ON, left on
+    open_tasks("tasks2")
+    r3, au = scroll_find(AUTOROW, "auto")
+    if au:
+        tap(au[0][0], au[0][1], tag + "-auto-tap")
+        time.sleep(8)
+        r4 = dump(tag + "-tasks3")
+        t4 = top_text(r4) or ""
+        log(tag + "-auto-on-TEXT " + t4[-260:])
+        shot(tag + "-auto-on")
+        log(tag + "-AUTO-ON " + str(ONMARK in t4))
+    status_line()
+    log(tag + "-F-DONE")
+
+    # G) screen off then on, then read the status again
+    shell("input keyevent 26")
+    time.sleep(6)
+    log(tag + "-screen-off " + shell("dumpsys power | grep -m1 'mWakefulness='").strip()[:60])
+    shell("input keyevent 26")
+    time.sleep(4)
+    shell("input keyevent 82")
+    time.sleep(4)
+    log(tag + "-screen-on " + shell("dumpsys power | grep -m1 'mWakefulness='").strip()[:60])
+    open_tasks("tasks4")
+    status_line()
+    log(tag + "-G-DONE")
+
+    # H) the boot hook through a reinstall, switch still on
+    log(tag + "-reinstall " + run(["install", "-r", ALA]).strip()[-140:])
+    time.sleep(12)
+    log(tag + "-bootlog " + shell("logcat -d -v time | grep -iE 'AlMaham|AutoStop|MY_PACKAGE_REPLACED|onBoot|boot receiver' | tail -12").replace("\n", " ; ")[:900])
+    open_tasks("tasks5")
+    status_line()
+    log(tag + "-H-DONE")
+    crashlog(tag + "-end")
+    log(tag + "-done")
+
+
 def v29c_phase(tag="W"):
     """v29c: al-Maham scrolled to find the three rows, the no-Shizuku force-stop with a host-side ps diff, the auto switch, screen-off, and the reinstall boot hook."""
     import hashlib as _hl
@@ -7000,6 +7177,7 @@ if ROUND:
     V29_ONLY = ROUND == "v29"
     V29B_ONLY = ROUND == "v29b"
     V29C_ONLY = ROUND == "v29c"
+    V29D_ONLY = ROUND == "v29d"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -7023,6 +7201,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V29D_ONLY:
+    try:
+        v29d_phase("X")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V29D-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V29C_ONLY:
