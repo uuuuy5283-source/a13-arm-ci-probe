@@ -9974,6 +9974,7 @@ if ROUND:
     V36_ONLY = ROUND == "v36"
     V36B_ONLY = ROUND == "v36b"
     V36C_ONLY = ROUND == "v36c"
+    V37_ONLY = ROUND == "v37"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -9997,6 +9998,16 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V37_ONLY:
+    try:
+        v36b_phase("L")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V37-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V36C_ONLY:
