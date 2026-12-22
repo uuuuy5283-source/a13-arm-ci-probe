@@ -1,88 +1,177 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4617: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4623: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5071: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5077: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5424: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5430: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5717: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5723: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5731: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5737: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5836: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5842: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6112: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6118: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6338: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6344: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6560: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6566: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6842: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6848: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8535: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8541: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8684: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8690: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9570: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9576: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9574: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9580: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9575: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9581: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v1031b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-V-start
-V-decrypt-old 
-V-old-install Performing Streamed Install
+MODE round=v1031c cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+C-start
+C-decrypt-old 
+C-old-install Performing Streamed Install
 Success
-V-old-ver     versionCode=1030 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:08:04 ;       firstInstallTime=2026-12-22 11:08:04 ; 
-V-old-sig signatures=PackageSignatures{1be7fbe version:3, signatures:[721c4329], past signatures:[]} ; 
-V-new-install Performing Streamed Install
+C-old-ver     versionCode=1030 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:18:54 ;       firstInstallTime=2026-12-22 11:18:54 ; 
+C-old-sig signatures=PackageSignatures{839489 version:3, signatures:[721c4329], past signatures:[]} ; 
+C-new-install Performing Streamed Install
 Success
-V-new-ver     versionCode=1031 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:08:08 ;       firstInstallTime=2026-12-22 11:08:04 ; 
-V-new-sig signatures=PackageSignatures{1be7fbe version:3, signatures:[721c4329], past signatures:[]} ; 
-V-A-DONE
-V-b-activity com.browserlite2/com.browserlite.MainActivity
-V-b-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-V-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT V-home bytes=33434
-V-tabs-yt True
-V-tabs-snap False
-V-tabs-via True
-V-tabs-dm True
-V-tabs-tt True
-V-tab-via-tab (654, 168)
-TAP V-tab-via-tap 654,168
-V-tab-via-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT V-tab-via bytes=33434
-V-tab-via-CRASH no
-V-tab-dm-tab (388, 168)
-TAP V-tab-dm-tap 388,168
-V-tab-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+C-new-ver     versionCode=1031 minSdk=26 targetSdk=33 ;     lastUpdateTime=2026-12-22 11:18:59 ;       firstInstallTime=2026-12-22 11:18:54 ; 
+C-new-sig signatures=PackageSignatures{839489 version:3, signatures:[721c4329], past signatures:[]} ; 
+C-A-DONE
+C-net-raw PING raw.githubusercontent.com (185.199.109.133) 56(84) bytes of data. ;  ; 
+C-net-samplelib PING download.samplelib.com (188.227.59.182) 56(84) bytes of data. ;  ; 
+C-b-activity com.browserlite2/com.browserlite.MainActivity
+C-b-perm-perm0-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+C-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT C-home bytes=32880
+C-tabs-yt True
+C-tabs-snap False
+C-tabs-via True
+C-tabs-dm True
+C-tabs-tt True
+C-tab-via-tab (654, 168)
+TAP C-tab-via-tap 654,168
+C-tab-via-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT C-tab-via bytes=32880
+C-tab-via-CRASH no
+C-tab-dm-tab (388, 168)
+TAP C-tab-dm-tap 388,168
+C-tab-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
 الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
-SHOT V-tab-dm bytes=75596
-V-tab-dm-CRASH no
-V-tab-tt-tab (255, 168)
-TAP V-tab-tt-tap 255,168
-V-tab-tt-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
-SHOT V-tab-tt bytes=33904
-V-tab-tt-CRASH no
-V-B-DONE
-V-c-yt-tab (521, 168)
-TAP V-c-yt-tab-tap 521,168
-V-c-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل
-SHOT V-c-screen bytes=23500
-V-c-field ((264, 186), 'android.widget.EditText')
-TAP V-c-field-tap 264,186
-V-c-typed-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل
-SHOT V-c-typed bytes=60984
-V-c-analyze (608, 186)
-TAP V-c-analyze-tap 608,186
-V-c-a0-TEXT فيدورا · تحميل | https://download.samplelib.com/mp4/sample-5s.mp4 | تحليل | لينك مباشر — دوس على «الأصلي» عشان ينزل | الأصلي · mp4 · 2MB
-V-c-CARD at 0s
-SHOT V-c-card bytes=73211
-V-c-card-node ('[24,151][504,221]', True, 'https://download.samplelib.com/mp4/sample-5s.mp4')
-V1031B-EXC TypeError("unsupported operand type(s) for //: 'str' and 'int'")
+SHOT C-tab-dm bytes=75010
+C-tab-dm-CRASH no
+C-tab-tt-tab (255, 168)
+TAP C-tab-tt-tap 255,168
+C-tab-tt-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT C-tab-tt bytes=33901
+C-tab-tt-CRASH no
+C-B-DONE
+C-c-yt-tab (521, 168)
+TAP C-c-yt-tab-tap 521,168
+C-c-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل
+SHOT C-c-screen bytes=23387
+C-c-field ((264, 186), 'android.widget.EditText')
+TAP C-c-field-tap 264,186
+C-c-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل
+SHOT C-c-typed bytes=61490
+C-c-analyze (608, 186)
+TAP C-c-analyze-tap 608,186
+C-c-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | لينك مباشر — دوس على «الأصلي» عشان ينزل | الأصلي · mp4 · 0MB
+C-c-CARD at 0s
+SHOT C-c-card bytes=74177
+C-c-card-node ('[24,151][504,221]', True, 'https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/ma')
+C-c-card-node ('[24,234][696,298]', True, 'لينك مباشر — دوس على «الأصلي» عشان ينزل')
+C-c-card-node ('[24,298][696,387]', True, 'الأصلي · mp4 · 0MB')
+C-c-card-elem (360, 266)
+TAP C-c-card-tap 360,266
+C-c-after-card-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | لينك مباشر — دوس على «الأصلي» عشان ينزل | الأصلي · mp4 · 0MB
+SHOT C-c-after-card bytes=74161
+C-c-tap1-WIDE 
+C-c-tap1-files 
+TAP C-c-card-tap2 360,306
+C-c-tap2-files 
+C-c-tap2-WIDE 
+TAP C-c-card-tap2 360,346
+C-c-tap2-files 
+C-c-tap2-WIDE 
+TAP C-c-card-tap2 360,386
+C-c-tap2-files 
+C-c-tap2-WIDE 
+TAP C-c-card-tap2 360,226
+C-c-tap2-files 
+C-c-tap2-WIDE 
+TAP C-c-card-tap2 360,186
+C-c-tap2-files 
+C-c-tap2-WIDE 
+C-c-dlbtn (360, 105)
+TAP C-c-dl-tap 360,105
+C-c-f0-files 
+C-c-d0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f1-files 
+C-c-d1-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f2-files 
+C-c-d2-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f3-files 
+C-c-d3-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f4-files 
+C-c-d4-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f5-files 
+C-c-d5-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f6-files 
+C-c-d6-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f7-files 
+C-c-d7-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f8-files 
+C-c-d8-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f9-files 
+C-c-d9-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f10-files 
+C-c-d10-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f11-files 
+C-c-d11-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f12-files 
+C-c-d12-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f13-files 
+C-c-d13-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f14-files 
+C-c-d14-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-c-f15-files 
+C-c-d15-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 0MB
+C-C-FILE nothing
+C-C-DONE
+TAP C-d-yt-tab-tap 521,168
+C-d-field ((264, 186), 'android.widget.EditText')
+TAP C-d-field-tap 264,186
+C-d-analyze (608, 186)
+TAP C-d-analyze-tap 608,186
+C-d-a0-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a1-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a2-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+SHOT C-d-a2 bytes=95356
+C-d-a3-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a4-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a5-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a6-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+SHOT C-d-a6 bytes=95571
+C-d-a7-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a8-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-d-a9-TEXT فيدورا · تحميل | https://www.youtube.com/watch?v=aqz-KE-bpKQ | تحليل | فشل التحليل: ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i
+C-D-DONE
+C-after-LINKER32 0
+C-E-DONE
+C-f-dm-tab (388, 168)
+TAP C-f-dm-tap 388,168
+C-f-dm-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT C-f-dm bytes=75832
+C-final-files 
+C-end-LOGBYTES full=435342 crash=0
+C-end-CRASH NO
+C-done
 ########## DONE ##########
