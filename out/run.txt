@@ -1,79 +1,136 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8202: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8241: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8656: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8695: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9009: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9048: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9302: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9341: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9316: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9355: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9421: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9460: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9697: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9736: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9923: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9962: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10145: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10184: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10427: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:10466: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12120: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12159: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12269: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12308: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13155: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13194: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13159: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13198: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13160: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13199: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v57q cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-Q-start
-Q-install Performing Streamed Install
+MODE round=v1034d cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+J-start
+J-install Performing Streamed Install
 Success
-Q-ver     versionCode=1000100109 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-22 17:33:06 ; 
-Q-svc-off grep: 
-Q-t1-compat-ok (582, 747)
-TAP Q-t1-compat-tap 582,747
-Q-t1-sett-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-Q-t1-no-row text=One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-Q-ITEM1 tools screen opens (service off) => FAIL :: net=False report=False shot=False text=One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | المهام — الاختصارات الدائمة | المهام — الملخص والتنبيهات
-Q-ITEM2 problem report => FAIL :: report row not on screen
-Q-t3-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-Q-t3-row-node ('أدوات المهام', '[32,76][688,122]')
-TAP Q-t3-row-tap 360,99
-Q-t3-tools-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
-SHOT Q-t3-tools bytes=68594
-Q-t3-top topResumedActivity=ActivityRecord{7ce96ff u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-Q-ITEM3 net counter => FAIL :: net row not on screen
-Q-p1-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-Q-p1-node none
-Q-p1-top topResumedActivity=ActivityRecord{fd9cd94 u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t8}
-Q-p1-after-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-SHOT Q-p1-after bytes=83670
-Q-ITEM4 pdf viewer => FAIL :: top=topResumedActivity=ActivityRecord{fd9cd94 u0 com.oneuiport.launcher/.activities.SettingsLauncherActivity} t8}
-Q-w1-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-Q-w1-tasks-node ('أدوات المهام', '[32,76][688,122]')
-TAP Q-w1-tasks-tap 360,99
-Q-w1-tasks-screen-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
-Q-w1-top topResumedActivity=ActivityRecord{fc3d57c u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-Q-w1-after-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
-SHOT Q-w1-after bytes=68855
-Q-ITEM5 recordings screen => FAIL :: top=topResumedActivity=ActivityRecord{fc3d57c u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8} text=One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per
-Q-svc-on grep: 
-Q-t6-sett-TEXT أدوات المهام | التسجيل، إدارة التطبيقات، إيقاف تطبيقات الخلفية | Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام عن طريق شيزوكو | , Header | المهام | التسجيل والبطارية وبيانات الخلفية وأزرار الإشعار | , Header | أداة الخلفية | خلفية سوداء أو صورة من المعرض للرئيسية والقفل | , Header | Home screen grid
-Q-t6-row-node ('أدوات المهام', '[32,76][688,122]')
-TAP Q-t6-row-tap 360,99
-Q-t6-tools-TEXT One UI Home Port 13 | Navigate up | One UI Home Port 13 | All One UI Home Port 13 notifications | Other | المهام — الاختصارات الدائمة | About 1 notification per week | المهام — الاختصارات الدائمة
-SHOT Q-t6-tools bytes=68604
-Q-t6-top topResumedActivity=ActivityRecord{1002c81 u0 com.android.settings/.Settings$AppNotificationSettingsActivity} t8}
-Q-ITEM6 screenshot row in tools => FAIL :: shot row not on screen
-Q-end-CRASH NO
-Q-LINKER32 0
-Q-done
+J-ver     versionCode=1034 minSdk=26 targetSdk=33 ;       firstInstallTime=2026-12-22 17:39:46 ; 
+J-home-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+SHOT J-home bytes=33361
+J-home-NODES [('الصفحة الرئيسية', '', '[463,48][640,128]'), ('Via', '', '[588,128][720,208]'), ('يوتيوب', '', '[455,128][588,208]'), ('مدير التحميل', '', '[322,128][455,208]'), ('تيك توك', '', '[189,128][322,208]'), ('🔗 نسخ الرابط', '', '[8,140][181,196]')]
+J-yt-tab-node ('يوتيوب', '[455,128][588,208]')
+TAP J-yt-tab-tap 521,168
+J-yt-screen-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+J-yt-screen-NODES [('الصق لينك الفيديو', '', '[24,151][316,221]'), ('تحليل', '', '[332,138][508,234]'), ('نسخ', '', '[520,138][696,234]'), ('بحث في يوتيوب', '', '[24,263][504,333]'), ('بحث', '', '[520,250][696,346]')]
+J-s-field-field ('بحث في يوتيوب', '[24,263][504,333]')
+TAP J-s-field-tap 264,298
+J-s-typed-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | egypt | بحث
+SHOT J-s-typed bytes=66636
+J-s-go-node ('بحث', '[520,250][696,346]')
+TAP J-s-go-tap 608,298
+J-s-r0-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+J-s-r0-top topResumedActivity=ActivityRecord{43e73e0 u0 com.browserlite2/com.browserlite.MainActivity} t8}
+J-s-r1-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt - YouTube | YouTube Home | egypt | Search filters | Search with your voice | More options | Home | Home | Shorts | Shorts | You | You | Go to channel FRANCE 24 English | Go to channel FRANCE 24 English | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | Action menu | Go to channel Ancient Egypt Relics | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes 4K | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes | 4K | Action menu | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | More actions | Go to channel MR_DATA | MR_DATA | MR_DATA | MR_DATA | Went on a girls trip to Egypt😶 #travel #e
+J-s-r1-top topResumedActivity=ActivityRecord{43e73e0 u0 com.browserlite2/com.browserlite.MainActivity} t8}
+J-s-final-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt - YouTube | YouTube Home | egypt | Search filters | Search with your voice | More options | Home | Home | Shorts | Shorts | You | You | Go to channel FRANCE 24 English | Go to channel FRANCE 24 English | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | Action menu | Go to channel Ancient Egypt Relics | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes 4K | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes | 4K | Action menu | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | More actions | Go to channel MR_DATA | MR_DATA | MR_DATA | MR_DATA | Went on a girls trip to Egypt😶 #travel #e
+SHOT J-s-final bytes=494415
+J-ITEM1 youtube search inside app => PASS :: top=topResumedActivity=ActivityRecord{43e73e0 u0 com.browserlite2/com.browserlite.MainActivity} t8} text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt - YouTube | YouTube Home | egypt | Search filters | Search with your voice | More options | Home | Home | Shorts | Shorts | You | You | Go to channel FRANCE 24
+J-cp-yt-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt - YouTube | YouTube Home | egypt | Search filters | Search with your voice | More options | Home | Home | Shorts | Shorts | You | You | Go to channel FRANCE 24 English | Go to channel FRANCE 24 English | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | Action menu | Go to channel Ancient Egypt Relics | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes 4K | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes | 4K | Action menu | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | More actions | Go to channel MR_DATA | MR_DATA | MR_DATA | MR_DATA | Went on a girls trip to Egypt😶 #travel #e
+J-cp-field-no-field
+J-cp-typed-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt - YouTube | YouTube Home | egypt | Search filters | Search with your voice | More options | Home | Home | Shorts | Shorts | You | You | Go to channel FRANCE 24 English | Go to channel FRANCE 24 English | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | Action menu | Go to channel Ancient Egypt Relics | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes 4K | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes | 4K | Action menu | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | More actions | Go to channel MR_DATA | MR_DATA | MR_DATA | MR_DATA | Went on a girls trip to Egypt😶 #travel #e
+SHOT J-cp-typed bytes=494415
+J-cp-btn-node none(exact)
+J-cp-after-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | egypt - YouTube | YouTube Home | egypt | Search filters | Search with your voice | More options | Home | Home | Shorts | Shorts | You | You | Go to channel FRANCE 24 English | Go to channel FRANCE 24 English | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | New archeological discovery in Egypt • FRANCE 24 English by FRANCE 24 English 98,194 views 8 hours ago 1 minute, 30 seconds | Action menu | Go to channel Ancient Egypt Relics | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes 4K | 2026 | Egypt Just Opened A Sealed Chamber At Saqqara Linked To Ramesses II's Famous Son by Ancient Egypt Relics 9,814 views 1 day ago 24 minutes | 4K | Action menu | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | What if you spent one week in ancient Egypt?, 1.3 million views, MR_DATA, 10 months ago - play Short | More actions | Go to channel MR_DATA | MR_DATA | MR_DATA | MR_DATA | Went on a girls trip to Egypt😶 #travel #e
+SHOT J-cp-after bytes=494415
+J-cp-toast False
+J-cp-log 
+J-cp-home-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+J-cp-dm-tab-node ('مدير التحميل', '[322,48][455,128]')
+TAP J-cp-dm-tab-tap 388,88
+J-cp-dm-screen-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+J-cp-dm-screen-NODES [('Via', '', '[630,48][720,128]'), ('يوتيوب', '', '[540,48][630,128]'), ('مدير التحميل', '', '[450,48][540,128]'), ('تيك توك', '', '[359,48][450,128]'), ('🔗 نسخ الرابط', '', '[178,60][351,116]'), ('📥 التنزيلات', '', '[8,60][162,116]'), ('🌐', '', '[94,146][197,237]'), ('⋮', '', '[32,140][94,243]'), ('الصق رابط التحميل هنا', '', '[272,273][704,356]'), ('لصق', '', '[152,271][272,359]'), ('تحميل', '', '[24,271][144,359]'), ('الكل', '', '[603,375][702,437]'), ('جاري', '', '[483,375][591,437]'), ('فيديو', '', '[357,375][471,437]'), ('صوت', '', '[232,375][345,437]'), ('صور', '', '[119,375][220,437]'), ('مستندات', '', '[0,375][107,437]'), ('بحث في التنزيلات', '', '[20,445][700,525]')]
+J-cp-paste-node ('لصق', '[152,271][272,359]')
+TAP J-cp-paste-tap 212,315
+J-cp-pasted-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | مفيش تنزيلات هنا
+الصق رابط وادوس تحميل، أو افتح المتصفح 🌐
+SHOT J-cp-pasted bytes=75788
+J-cp-pasted-value 'الصق رابط التحميل هنا'
+J-ITEM2 copy link => FAIL :: toast=False pasted=الصق رابط التحميل هنا
+J-d-home-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+J-d-yt-tab-node ('يوتيوب', '[455,48][588,128]')
+TAP J-d-yt-tab-tap 521,88
+J-d-yt-TEXT فيدورا · تحميل | الصق لينك الفيديو | تحليل | نسخ | بحث في يوتيوب | بحث
+J-d-field-field ('الصق لينك الفيديو', '[24,151][316,221]')
+TAP J-d-field-tap 170,186
+J-d-typed-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث
+SHOT J-d-typed bytes=67472
+J-d-analyze-node ('تحليل', '[332,138][508,234]')
+TAP J-d-analyze-tap 420,186
+J-d-a0-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | لينك مباشر — دوس على الكارت عشان ينزّل فورًا | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+J-d-a0-top topResumedActivity=ActivityRecord{a43fb0f u0 com.browserlite2/com.browserlite.ytdl.YtActivity} t8}
+J-d-card at 0s
+SHOT J-d-card bytes=85362
+J-d-card-node ('الأصلي · mp4 · 21KB\n⬇ دوس عشان ينزّل', '[24,410][696,540]')
+TAP J-d-card-tap 360,475
+J-d-0-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-1-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-2-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-3-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-4-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-5-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-6-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-7-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-8-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-9-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-10-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-11-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-12-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-13-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-14-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-d-15-stat %s ; stat: '/sdcard/Download/test.mp4': No such file or directory
+J-D-FILE nothing
+SHOT J-d-done bytes=84952
+J-dm-home-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+J-dm-tab-node none(exact)
+J-dm-after-TEXT فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+SHOT J-dm-after bytes=50796
+J-dm-after-name True completed False text=فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: test.mp4 | الأصلي · mp4 · 21KB
+⬇ دوس عشان ينزّل
+J-ITEM3 download via analyze => FAIL :: card=True file= text=فيدورا · تحميل | https://raw.githubusercontent.com/uuuuy5283-source/a13-arm-ci-probe/main/test.mp4 | تحليل | نسخ | بحث في يوتيوب | بحث | تم الحفظ في التنزيلات: 
+J-dm-home2-TEXT الصفحة الرئيسية | Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط
+J-dm-tab2-node ('مدير التحميل', '[322,128][455,208]')
+TAP J-dm-tab2-tap 388,168
+J-dm-restart-TEXT Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | test.mp4 | تم  •  22 KB | فتح | حذف
+SHOT J-dm-restart bytes=68205
+J-dm-restart-name True text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | test.mp4 | تم  •  22 KB | فتح | حذف
+J-ITEM4 download row survives restart => PASS :: text=Via | يوتيوب | مدير التحميل | تيك توك | 🔗 نسخ الرابط | 📥 التنزيلات | مدير التحميل | 🌐 | ⋮ | الصق رابط التحميل هنا | لصق | تحميل | الكل | جاري | فيديو | صوت | صور | مستندات | بحث في التنزيلات | test.mp
+J-end-CRASH NO
+J-LINKER32 0
+J-done
 ########## DONE ##########
