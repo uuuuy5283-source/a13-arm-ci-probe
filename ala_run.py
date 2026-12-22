@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v1037m_phase(tag="K7"):
-    """v1037m: catcher v1037 - search typed in the right field, download from a card, analyze with a long window."""
+def v1037n_phase(tag="K7"):
+    """v1037n: catcher v1037 - search typed in the right field, download from a card, analyze with a long window."""
     import re as _re
     PKG = "com.browserlite2"
     YT = u"\u064a\u0648\u062a\u064a\u0648\u0628"
@@ -7403,6 +7403,9 @@ def v1037m_phase(tag="K7"):
     DOWNLOAD = u"\u062a\u062d\u0645\u064a\u0644"
     PROGRESS = u"\u0628\u062c\u064a\u0628 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a"
     QUALITY = u"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u062c\u0648\u062f\u0629"
+    CARDSHDR = u"\u0646\u062a\u0627\u064a\u062c \u0627\u0644\u0628\u062d\u062b"
+    SEARCHERR = u"\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u0628\u062d\u062b"
+    RETRY = u"\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629"
     QUERY = "egypt"
     LINK = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     log(tag + "-start")
@@ -7520,20 +7523,38 @@ def v1037m_phase(tag="K7"):
         shell("logcat -c")
         tap_exact(rs0, SEARCHBTN, "s-btn", 5)
         cards = False
-        for k in range(18):
+        err = ""
+        k = -1
+        tk = ""
+        tries = 0
+        for k in range(20):
             time.sleep(5)
             rk, tk = texts("s-r%d" % k, save_shot=False)
             if k == 0:
                 allnodes(rk, "s-r0")
-            log(tag + "-s-wait%d t=%ds top=%s text=%s" % (k, (k + 1) * 5, top()[-60:], tk[:260]))
-            if DOWNLOAD in tk and (u"\u062f\u0642" in tk or ":" in tk):
+            log(tag + "-s-wait%d t=%ds top=%s text=%s" % (k, (k + 1) * 5, top()[-60:], tk[:300]))
+            if SEARCHERR in tk:
+                err = tk
+                log(tag + "-s-err%d at %ds text=%s" % (tries, (k + 1) * 5, tk[:300]))
+                shot(tag + "-s-err%d" % tries)
+                if tries >= 2:
+                    break
+                tries += 1
+                rk2, tk2 = texts("s-retry%d" % tries, save_shot=False)
+                if tap_exact(rk2, u"\u21bb " + RETRY, "s-retry", 3) is None:
+                    tap_exact(rk2, RETRY, "s-retry2", 3)
+                shell("logcat -c")
+                continue
+            if (CARDSHDR in tk) and (DOWNLOAD in tk):
                 cards = True
                 log(tag + "-s-cards at %ds" % ((k + 1) * 5))
                 shot(tag + "-s-cards")
                 break
+        log(tag + "-s-log " + shell("logcat -d -v time | grep -iE 'Vidora|yt-dlp|ytdlp|version' | tail -20").replace("\n", " ;; ")[:2000])
         ttop = top()
         inapp = (PKG in ttop) or ("browserlite" in ttop)
-        item(2, "search results inside the app", cards and inapp, "top=" + ttop[:120] + " cards=" + str(cards) + " text=" + tk[:160])
+        item(2, "search results inside the app", cards and inapp and (SEARCHERR not in tk), "top=" + ttop[:120] + " cards=" + str(cards) + " err=" + str(bool(err)) + " text=" + tk[:200])
+
     except Exception as e:
         log(tag + "-s-EXC " + repr(e)[:200])
         rk, tk = None, ""
@@ -7550,7 +7571,7 @@ def v1037m_phase(tag="K7"):
         after = shell("ls /sdcard/Download/BrowserLite 2>/dev/null | wc -l").strip()
         log(tag + "-dl-files %s -> %s" % (before, after))
         log(tag + "-dl-log " + shell("logcat -d -v time | grep -iE 'Vidora|saved:|Download' | tail -14").replace("\n", " ;; ")[:1400])
-        item(3, "download from a search result", (QUALITY in tq) or (before != after) or (DM in tq), "files " + before + "->" + after + " text=" + tq[:160])
+        item(3, "download from a search result", (QUALITY in tq) or (before != after) or ((DM in tq) and SEARCHERR not in tq), "files " + before + "->" + after + " text=" + tq[:160])
     except Exception as e:
         log(tag + "-dl-EXC " + repr(e)[:200])
 
@@ -14325,7 +14346,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V1037M_ONLY = ROUND == "v1037m"
+    V1037N_ONLY = ROUND == "v1037n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14434,7 +14455,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V1037M_ONLY:
+if V1037N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop"
     SHOTS_AT = []
@@ -14442,11 +14463,11 @@ if V1037M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v1037m_phase("K7")
+        v1037n_phase("K7")
     except SystemExit:
         raise
     except Exception as e:
-        log("V1037M-EXC " + repr(e)[:400])
+        log("V1037N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
