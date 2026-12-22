@@ -1,98 +1,210 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4368: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4380: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4822: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4834: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5175: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5187: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5468: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5480: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5482: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5494: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5587: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5599: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5863: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5875: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6089: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6101: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6311: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6323: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6593: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6605: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8286: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8298: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8435: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:8447: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9321: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9333: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9325: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9337: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9326: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:9338: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v45 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T-start
-T-decrypt-old 
-T-old-install Performing Streamed Install
+MODE round=v46 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+W-start
+W-decrypt-old 
+W-old-install Performing Streamed Install
 Success
-T-old-ver     versionCode=1000100095 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 09:29:19 ;       firstInstallTime=2026-12-22 09:29:19 ; 
-T-install Performing Streamed Install
+W-old-ver     versionCode=1000100095 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 09:40:10 ;       firstInstallTime=2026-12-22 09:40:10 ; 
+W-install Performing Streamed Install
 Success
-T-new-ver     versionCode=1000100097 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 09:29:23 ;       firstInstallTime=2026-12-22 09:29:19 ; 
-T-appops-before SYSTEM_ALERT_WINDOW: default; rejectTime=+2s934ms ago
-T-appops-set 
-T-appops-after SYSTEM_ALERT_WINDOW: allow; rejectTime=+2s995ms ago
-T-A-DONE
-T-t-ov-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP T-t-ov-s-d0-tap 582,747
-T-t-ov-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP T-t-ov-taskrow 96,691
-T-t-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-T-fs-ov-FOUND ((360, 955), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
-TAP T-ov-tap 360,955
-T-ov-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
+W-new-ver     versionCode=1000100098 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 09:40:16 ;       firstInstallTime=2026-12-22 09:40:10 ; 
+W-appops-before SYSTEM_ALERT_WINDOW: default; rejectTime=+2s915ms ago
+W-appops-set 
+W-appops-after SYSTEM_ALERT_WINDOW: allow; rejectTime=+2s969ms ago
+W-A-DONE
+W-t-ov-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP W-t-ov-s-d0-tap 582,747
+W-t-ov-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP W-t-ov-taskrow 96,691
+W-t-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-fs-ov-FOUND ((360, 847), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP W-ov-tap 360,847
+W-ov-dlg-TEXT الإيقاف الجبري للتطبيقات | هيتبعت طلب إيقاف للتطبيقات اللي شغالة في الخلفية.
 النظام هو اللي بيقرر ينفّذ.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-T-ov-confirm ((582, 823), 'أوقف')
-T-ov-TGT com.android.documentsui running=True
-T-ov-TGT com.android.quicksearchbox running=True
-T-ov-TGT com.android.contacts running=True
-T-ov-TGT com.android.camera2 running=True
-T-ov-TGT com.android.calendar running=True
-T-ov-TGT com.android.gallery3d running=True
-T-ov-TGT org.chromium.webview_shell running=False
-T-ov-TGT com.android.deskclock running=True
-T-ov-TGT com.android.traceur running=True
-T-ps-ov-b 86
-TAP T-ov-confirm-tap 582,823
-T-ov-ULOG   5.0 12-22 09:30:57.093 I/OneUI   ( 2197): force stop: targets recent=0 rest=10 kept=8
-T-ov-ULOG   5.0 12-22 09:30:57.094 I/OneUI   ( 2197): uistop: start with 8
-T-ov-ULOG   5.0 12-22 09:30:57.095 I/OneUI   ( 2197): force stop via system: ok=8 fail=0 perm=true ui=true
-T-ov-ULOG   5.0 12-22 09:30:57.100 I/OneUI   ( 2197): uistop: overlay up type=2003 target=22
-T-ov-ULOG   5.0 12-22 09:30:57.428 W/OneUI   ( 2197): uistop: abort (screen on)
-T-ov-ULOG   5.0 12-22 09:30:57.428 I/OneUI   ( 2197): uistop: per-app avg=334ms
-T-ov-ULOG   5.0 12-22 09:30:57.428 I/OneUI   ( 2197): uistop: done, stopped 0 of 8 (skipped 0 already stopped, 334ms)
-T-ov-ULOG   5.0 12-22 09:30:57.545 I/OneUI   ( 2197): uistop: overlay window down
-T-ov-DONELINE at 5s
-T-ov-elapsed 5.0
-SHOT T-ov-final bytes=126118
-T-ov-final-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
-
-بعتّ الطلب لـ ٨ تطبيق.
-
-وبعدين هيقفلهم واحد واحد من شاشة معلومات كل تطبيق (٨ تطبيق)، والشاشة هتتنقل بينهم لحد ما يخلص.
-
-T-ps-ov-a 86
-T-DIFF-ov 
-T-DIFF-COUNT-ov 0
-T-ov-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-T-B-DONE
-T-end-LOGBYTES full=18871 crash=0
-T-end-CRASH NO
-T-done
+W-ov-confirm ((582, 823), 'أوقف')
+W-ov-TGT com.android.documentsui running=True
+W-ov-TGT com.android.quicksearchbox running=True
+W-ov-TGT com.android.contacts running=True
+W-ov-TGT com.android.camera2 running=True
+W-ov-TGT com.android.calendar running=True
+W-ov-TGT com.android.gallery3d running=True
+W-ov-TGT org.chromium.webview_shell running=False
+W-ov-TGT com.android.deskclock running=True
+W-ov-TGT com.android.traceur running=True
+W-ps-ov-b 86
+TAP W-ov-confirm-tap 582,823
+W-ov-ULOG   5.1 12-22 09:41:51.480 I/OneUI   ( 2251): force stop: targets recent=0 rest=10 kept=9
+W-ov-ULOG   5.1 12-22 09:41:51.482 I/OneUI   ( 2251): uistop: start with 9
+W-ov-ULOG   5.1 12-22 09:41:51.484 I/OneUI   ( 2251): force stop via system: ok=9 fail=0 perm=true ui=true
+W-ov-ULOG   5.1 12-22 09:41:51.487 I/OneUI   ( 2251): uistop: overlay up type=2003 target=22
+W-ov-ULOG   5.1 12-22 09:41:52.162 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=0)
+W-ov-ULOG   5.1 12-22 09:41:52.167 I/OneUI   ( 2251): uistop: open com.android.calendar label=Calendar (1/9)
+W-ov-ULOG   5.1 12-22 09:41:52.529 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG   5.1 12-22 09:41:52.613 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Calendar after 0ms
+W-ov-ULOG   5.1 12-22 09:41:52.815 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG   5.1 12-22 09:41:52.824 I/OneUI   ( 2251): uistop: pressed force stop on com.android.calendar after 662ms
+W-ov-ULOG   5.1 12-22 09:41:53.080 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG   5.1 12-22 09:41:53.283 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG   5.1 12-22 09:41:53.283 I/OneUI   ( 2251): uistop: confirmed com.android.calendar (1)
+W-ov-ULOG   5.1 12-22 09:41:54.144 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG   5.1 12-22 09:41:54.548 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG   5.1 12-22 09:41:54.551 I/OneUI   ( 2251): uistop: open com.android.camera2 label=Camera (2/9)
+W-ov-ULOG   5.1 12-22 09:41:54.879 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG   5.1 12-22 09:41:54.889 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Camera after 0ms
+W-ov-ULOG   5.1 12-22 09:41:55.144 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG   5.1 12-22 09:41:55.156 I/OneUI   ( 2251): uistop: pressed force stop on com.android.camera2 after 608ms
+W-ov-ULOG   5.1 12-22 09:41:55.414 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG   5.1 12-22 09:41:55.551 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG   5.1 12-22 09:41:55.551 I/OneUI   ( 2251): uistop: confirmed com.android.camera2 (2)
+W-ov-ULOG   8.1 12-22 09:41:56.478 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG   8.1 12-22 09:41:56.879 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG   8.1 12-22 09:41:56.882 I/OneUI   ( 2251): uistop: open com.android.contacts label=Contacts (3/9)
+W-ov-ULOG   8.1 12-22 09:41:57.211 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG   8.1 12-22 09:41:57.292 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Contacts after 0ms
+W-ov-ULOG   8.1 12-22 09:41:57.492 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG   8.1 12-22 09:41:57.499 I/OneUI   ( 2251): uistop: pressed force stop on com.android.contacts after 620ms
+W-ov-ULOG   8.1 12-22 09:41:57.748 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG   8.1 12-22 09:41:57.883 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG   8.1 12-22 09:41:57.883 I/OneUI   ( 2251): uistop: confirmed com.android.contacts (3)
+W-ov-ULOG   8.1 12-22 09:41:58.876 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG   8.1 12-22 09:41:59.279 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG   8.1 12-22 09:41:59.288 I/OneUI   ( 2251): uistop: open com.android.deskclock label=Clock (4/9)
+SHOT W-ov-mid10 bytes=65489
+W-ov-mid10-TEXT Gallery | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Files, Music and audio, and Photos and videos | Storage & cache | 131 kB used in internal storage
+W-ov-ULOG  13.3 12-22 09:41:59.552 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  13.3 12-22 09:41:59.566 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Clock after 0ms
+W-ov-ULOG  13.3 12-22 09:41:59.767 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG  13.3 12-22 09:41:59.773 I/OneUI   ( 2251): uistop: pressed force stop on com.android.deskclock after 494ms
+W-ov-ULOG  13.3 12-22 09:42:00.013 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  13.3 12-22 09:42:00.149 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG  13.3 12-22 09:42:00.149 I/OneUI   ( 2251): uistop: confirmed com.android.deskclock (4)
+W-ov-ULOG  13.3 12-22 09:42:01.076 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG  13.3 12-22 09:42:01.483 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG  13.3 12-22 09:42:01.486 I/OneUI   ( 2251): uistop: open com.android.gallery3d label=Gallery (5/9)
+W-ov-ULOG  13.3 12-22 09:42:01.753 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  13.3 12-22 09:42:01.763 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Gallery after 0ms
+W-ov-ULOG  13.3 12-22 09:42:01.964 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG  13.3 12-22 09:42:01.970 I/OneUI   ( 2251): uistop: pressed force stop on com.android.gallery3d after 487ms
+W-ov-ULOG  13.3 12-22 09:42:02.214 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  13.3 12-22 09:42:02.350 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG  13.3 12-22 09:42:02.350 I/OneUI   ( 2251): uistop: confirmed com.android.gallery3d (5)
+W-ov-ULOG  13.3 12-22 09:42:03.204 I/OneUI   ( 2251): uistop: back 1 top=?
+W-ov-ULOG  13.3 12-22 09:42:03.556 I/OneUI   ( 2251): uistop: back 2 top=?
+W-ov-ULOG  13.3 12-22 09:42:03.771 I/OneUI   ( 2251): uistop: service attached
+W-ov-ULOG  13.3 12-22 09:42:03.908 I/OneUI   ( 2251): uistop: back 3 top=com.android.settings
+W-ov-ULOG  13.3 12-22 09:42:04.259 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=3)
+W-ov-ULOG  13.3 12-22 09:42:04.263 I/OneUI   ( 2251): uistop: open com.android.documentsui label=Files (6/9)
+W-ov-ULOG  13.3 12-22 09:42:04.551 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  13.3 12-22 09:42:04.628 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Files after 0ms
+W-ov-ULOG  16.4 12-22 09:42:04.829 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG  16.4 12-22 09:42:04.835 I/OneUI   ( 2251): uistop: pressed force stop on com.android.documentsui after 576ms
+W-ov-ULOG  16.4 12-22 09:42:05.081 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  16.4 12-22 09:42:05.213 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG  16.4 12-22 09:42:05.213 I/OneUI   ( 2251): uistop: confirmed com.android.documentsui (6)
+W-ov-ULOG  16.4 12-22 09:42:06.210 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG  16.4 12-22 09:42:06.616 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG  16.4 12-22 09:42:06.620 I/OneUI   ( 2251): uistop: open com.android.quicksearchbox label=Search (7/9)
+W-ov-ULOG  16.4 12-22 09:42:06.943 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  16.4 12-22 09:42:07.024 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=Search after 0ms
+W-ov-ULOG  16.4 12-22 09:42:07.226 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG  16.4 12-22 09:42:07.232 I/OneUI   ( 2251): uistop: pressed force stop on com.android.quicksearchbox after 616ms
+W-ov-ULOG  16.4 12-22 09:42:07.480 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  16.4 12-22 09:42:07.613 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG  16.4 12-22 09:42:07.613 I/OneUI   ( 2251): uistop: confirmed com.android.quicksearchbox (7)
+W-ov-ULOG  19.4 12-22 09:42:07.879 I/OneUI   ( 2251): recents guard: alive pkg=com.android.settings type=32 err=false text=Force stop? If you force stop an app, it may misbehave. CANCEL OK
+W-ov-ULOG  19.4 12-22 09:42:08.543 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG  19.4 12-22 09:42:08.950 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG  19.4 12-22 09:42:08.954 I/OneUI   ( 2251): uistop: open org.chromium.webview_shell label=WebView Shell (8/9)
+W-ov-ULOG  19.4 12-22 09:42:09.284 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  19.4 12-22 09:42:09.361 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=WebView Shell after 0ms
+W-ov-ULOG  19.4 12-22 09:42:09.562 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG  19.4 12-22 09:42:09.568 I/OneUI   ( 2251): uistop: pressed force stop on org.chromium.webview_shell after 618ms
+W-ov-ULOG  19.4 12-22 09:42:09.814 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  19.4 12-22 09:42:09.950 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG  19.4 12-22 09:42:09.950 I/OneUI   ( 2251): uistop: confirmed org.chromium.webview_shell (8)
+W-ov-ULOG  19.4 12-22 09:42:10.450 I/OneUI   ( 2251): uistop: saving result before self-stop
+W-ov-ULOG  19.4 12-22 09:42:10.450 I/OneUI   ( 2251): uistop: last_result اتقفل ٩ / اتخطى ٠ (مفيش زرار أو مقفول) / الإجمالي ٩
+SHOT W-ov-mid20 bytes=66089
+W-ov-mid20-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+W-ov-ULOG  24.7 12-22 09:42:10.943 I/OneUI   ( 2251): uistop: back 1 top=com.android.settings
+W-ov-ULOG  24.7 12-22 09:42:11.294 I/OneUI   ( 2251): uistop: back ok top=com.oneuiport.launcher (backs=1)
+W-ov-ULOG  24.7 12-22 09:42:11.298 I/OneUI   ( 2251): uistop: open com.oneuiport.launcher label=One UI Home Port 13 (9/9)
+W-ov-ULOG  24.7 12-22 09:42:11.549 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  24.7 12-22 09:42:11.565 I/OneUI   ( 2251): uistop: settled top=com.android.settings label=One UI Home Port 13 after 0ms
+W-ov-ULOG  24.7 12-22 09:42:11.766 I/OneUI   ( 2251): uistop: top=com.android.settings phase=stop try=0
+W-ov-ULOG  24.7 12-22 09:42:11.772 I/OneUI   ( 2251): uistop: pressed force stop on com.oneuiport.launcher after 478ms
+W-ov-ULOG  24.7 12-22 09:42:12.014 I/OneUI   ( 2251): uistop: top=com.android.settings phase=confirm try=0
+W-ov-ULOG  24.7 12-22 09:42:12.148 I/OneUI   ( 2251): uistop: confirm dialog: ok
+W-ov-ULOG  24.7 12-22 09:42:12.149 I/OneUI   ( 2251): uistop: confirmed com.oneuiport.launcher (9)
+SHOT W-ov-mid40 bytes=66070
+W-ov-mid40-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+SHOT W-ov-mid60 bytes=66070
+W-ov-mid60-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+SHOT W-ov-mid90 bytes=66207
+W-ov-mid90-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+SHOT W-ov-mid120 bytes=66207
+W-ov-mid120-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+SHOT W-ov-mid180 bytes=65585
+W-ov-mid180-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+SHOT W-ov-mid240 bytes=66106
+W-ov-mid240-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+SHOT W-ov-mid300 bytes=66202
+W-ov-mid300-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+W-ov-elapsed 421.3
+SHOT W-ov-final bytes=66290
+W-ov-final-TEXT One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 3 notifications per week | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.46 MB used in internal storage
+W-ps-ov-a 78
+W-DIFF-ov com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.quicksearchbox com.oneuiport.launcher
+W-DIFF-COUNT-ov 8
+W-ov-alive com.android.providers.calendar com.android.settings
+W-ov-PKGS all=103 third=1
+W-ov-launcher-alive False
+W-post-ov-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP W-post-ov-taskrow 96,691
+W-post-ov-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-post-ov-FOUND ((360, 861), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+W-ov-POST-TEXT منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للخلفية (بيوفر بطارية — الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته هيقفل الخلفية مع كل ريستارت، وقفل الشاشة، وكل ربع ساعة — بشيزوكو بس. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل. | إشعار جاهزية التطبيق بعد تشغيل الهاتف
+SHOT W-ov-post bytes=127488
+W-B-DONE
+W-end-LOGBYTES full=839463 crash=1764
+W-end-IGNORED foreign crash (not ours)
+W-end-CRASH NO
+W-done
 ########## DONE ##########
