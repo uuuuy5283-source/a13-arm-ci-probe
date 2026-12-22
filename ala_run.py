@@ -3974,7 +3974,13 @@ def via31_phase(tag="Y"):
                 if ORIG in tk:
                     log(tag + "-c-CARD at %ds" % (k * 5))
                     shot(tag + "-c-card")
-                    card = find_has(rk, ORIG) or find_has(rk, "mp4")
+                    card = None
+                    for n, b, c in items(rk):
+                        t2 = (n.get("text") or "")
+                        if ORIG in t2 or "mp4" in t2.lower():
+                            log(tag + "-c-card-node " + repr((b, bool(c), t2[:60])))
+                            if card is None:
+                                card = ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
                     break
                 if NONE_Q in tk:
                     log(tag + "-c-NOQUAL at %ds" % (k * 5))
@@ -3985,6 +3991,12 @@ def via31_phase(tag="Y"):
                 tap(card[0], card[1], tag + "-c-card-tap")
                 time.sleep(4)
                 texts("c-after-card")
+                if not files("c-tap1"):
+                    for dy in (60, 120, -60):
+                        tap(card[0], card[1] + dy, tag + "-c-card-tap2")
+                        time.sleep(4)
+                        if files("c-tap2"):
+                            break
                 rd = dump(tag + "-c-dl")
                 dbtn = find_exact(rd, DLBTN) or find_has(rd, DLBTN)
                 log(tag + "-c-dlbtn " + (str(dbtn) if dbtn else "none"))
@@ -4389,6 +4401,9 @@ def v36b_phase(tag="M"):
                 ms = shots_at.pop(0)
                 shot(tag + "-" + label + "-mid%d" % ms)
                 log(tag + "-" + label + "-mid%d-TEXT " % ms + alltext(dump(tag + "-" + label + "-mid%d" % ms))[:260])
+            if NOTIF_DUMP:
+                nd = shell("dumpsys notification --noredact | grep -iE 'pkg=com.oneuiport|android.title|android.text|progress' | head -14")
+                log(tag + "-" + label + "-NDUMP %5.1f " % (time.time() - t0) + nd.replace("\n", " ;; ")[:600])
             if notif_done < len(NOTIF_SHOTS) and (time.time() - t0) >= NOTIF_SHOTS[notif_done]:
                 notif_done += 1
                 shell("cmd statusbar expand-notifications")
@@ -10593,6 +10608,7 @@ PASS_GREP = "uistop|force stop via system"
 SHOTS_AT = [3, 6, 12, 20, 30, 40, 50]
 POST_PASS = False
 NOTIF_SHOTS = []
+NOTIF_DUMP = False
 try:
     ROUND = open("round").read().strip()
 except Exception:
@@ -10695,6 +10711,8 @@ if ROUND:
     V46_ONLY = ROUND == "v46"
     V47_ONLY = ROUND == "v47"
     V1031_ONLY = ROUND == "v1031"
+    V47B_ONLY = ROUND == "v47b"
+    V1031B_ONLY = ROUND == "v1031b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
 log("MODE round=%s cue_on=%s cue_only=%s devbox_only=%s stress=%s splits=%s media=%s" % (ROUND, CUE_ON, CUE_ONLY, DEVBOX_ONLY, STRESS_ONLY, SPLITS_ONLY, MEDIA_ONLY))
@@ -10718,6 +10736,32 @@ if LINK_ONLY:
         log("LINK-EXC " + repr(e)[:400])
     lc = shell("logcat -d -v time")
     save("ala-logcat-full.txt", lc)
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V1031B_ONLY:
+    try:
+        via31_phase("V")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V1031B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
+    log("########## DONE ##########")
+    raise SystemExit(0)
+if V47B_ONLY:
+    UPDATE_FIRST = True
+    PASS_LIMIT = 120
+    PASS_GREP = "uistop|force stop|autostop"
+    SHOTS_AT = [10, 20]
+    NOTIF_SHOTS = [8, 20]
+    NOTIF_DUMP = True
+    try:
+        v36b_phase("Z")
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("V47B-EXC " + repr(e)[:400])
+    save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
 if V1031_ONLY:
