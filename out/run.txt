@@ -1,80 +1,261 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3656: SyntaxWarning: invalid escape sequence '\{'
-  out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3932: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3785: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4158: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3799: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:3904: SyntaxWarning: invalid escape sequence '\{'
+  out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4180: SyntaxWarning: invalid escape sequence '\['
+  log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4406: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4380: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4628: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4662: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4910: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6355: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6603: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6504: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:6752: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7390: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7638: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7394: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7642: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7395: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:7643: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v32b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-T-start
-T-install Performing Streamed Install
+MODE round=v33 cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+S-start
+S-decrypt-old 
+S-old-install Performing Streamed Install
 Success
-T-ver versionCode=1000100084 minSdk=22 targetSdk=22
-T-ps-b0 86
-T-before-killall com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-T-BUCKET-LINES 0
-T-killall 
-T-ps-a0 62
-T-DIFF-killall android.process.acore android.process.media com.android.calendar com.android.camera2 com.android.contacts com.android.deskclock com.android.dynsystem com.android.dynsystem:dynsystem com.android.externalstorage com.android.gallery3d com.android.keychain com.android.localtransport com.android.managedprovisioning com.android.onetimeinitializer com.android.packageinstaller com.android.permissioncontroller com.android.printspooler com.android.providers.calendar com.android.provision com.android.quicksearchbox com.android.settings com.android.shell com.android.statementservice com.android.traceur
-T-DIFF-COUNT-killall 24
-T-after-killall com.android.documentsui
-T-A-DONE
-T-ps-b1 72
-T-before-amkill com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-T-amkill-com.android.settings 
-T-amkill-com.android.contacts 
-T-amkill-com.android.calendar 
-T-amkill-com.android.gallery3d 
-T-amkill-com.android.deskclock 
-T-amkill-com.android.documentsui 
-T-ps-a1 66
-T-DIFF-amkill com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.settings
-T-DIFF-COUNT-amkill 6
-T-after-amkill com.android.providers.calendar
-T-B-DONE
-T-ps-b2 72
-T-before-app com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-T-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP T-s-d0-tap 582,747
-T-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-TAP T-taskrow 96,691
-T-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-TAP T-app-tap 360,1004
-T-app-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
+S-old-ver     versionCode=1000100084 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 03:01:50 ;       firstInstallTime=2026-12-22 03:01:50 ; 
+S-upd-install Performing Streamed Install
+Success
+S-new-ver     versionCode=1000100085 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 03:01:54 ;       firstInstallTime=2026-12-22 03:01:50 ; 
+S-A-DONE
+S-a11y-off 0
+S-tasks1-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP S-tasks1-s-d0-tap 582,747
+S-tasks1-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP S-tasks1-taskrow 96,691
+S-tasks1-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-rows-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-has-fs False
+S-has-auto False
+S-has-shz False
+S-B-DONE
+S-t-plain-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP S-t-plain-taskrow 96,691
+S-t-plain-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-fs-plain-FOUND ((360, 941), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP S-plain-tap 360,941
+S-plain-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
 
 مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
 
 تحب أكمل؟ | إلغاء | أوقف
-T-app-confirm ((582, 823), 'أوقف')
-TAP T-app-confirm-tap 582,823
-T-app-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو: بعتّ طلب إيقاف لـ ٩ تطبيق.
-صلاحية الإيقاف: ممنوحة
-النظام هو اللي بينفّذ، ومش بيرجّع ليَّ مين مات فعلًا. | تمام
-SHOT T-app-result bytes=113303
-T-app-LOG 12-22 02:52:36.535 I/OneUI   ( 2110): force stop via system: ok=9 fail=0 perm=true ui=true || 
-T-ps-a2 72
-T-DIFF-app 
-T-DIFF-COUNT-app 0
-T-after-app com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
-T-C-DONE
-T-end-LOGBYTES full=49449 crash=0
-T-end-CRASH NO
-T-done
+SHOT S-plain-dlg bytes=128898
+S-plain-confirm ((582, 823), 'أوقف')
+S-ps-plain-b 86
+TAP S-plain-confirm-tap 582,823
+SHOT S-plain-mid5 bytes=125972
+S-plain-mid5-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
+
+بعتّ الطلب لـ ٩ تطبيق. | تمام
+SHOT S-plain-mid15 bytes=126264
+S-plain-mid15-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
+
+بعتّ الطلب لـ ٩ تطبيق. | تمام
+S-plain-ULOG   21.2 12-22 03:03:54.403 I/OneUI   ( 2169): force stop via system: ok=9 fail=0 perm=true ui=true
+S-plain-elapsed 21.2
+S-plain-result-TEXT الإيقاف الجبري للتطبيقات | من غير شيزوكو الإيقاف الحقيقي مش مضمون على أندرويد ١٣: النظام بيستلم الطلب ويقرر لوحده، ومش بيرجّع لي مين اتقفل.
+
+بعتّ الطلب لـ ٩ تطبيق. | تمام
+SHOT S-plain-result bytes=126264
+S-ps-plain-a 86
+S-DIFF-plain 
+S-DIFF-COUNT-plain 0
+S-plain-alive com.android.calendar com.android.contacts com.android.deskclock com.android.documentsui com.android.gallery3d com.android.providers.calendar com.android.settings
+S-plain-FLOG 12-22 03:03:54.403 I/OneUI   ( 2169): force stop via system: ok=9 fail=0 perm=true ui=true
+S-plain-FLOG 12-22 03:04:00.559 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-plain-FLOG 12-22 03:04:00.559 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-plain-FLOG 12-22 03:04:10.567 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-plain-FLOG 12-22 03:04:10.567 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-plain-FLOG 12-22 03:04:16.603 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-plain-FLOG 12-22 03:04:16.603 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-plain-FLOG-LINES 7
+S-C-DONE
+S-a11y-on 3
+S-t-ui-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP S-t-ui-taskrow 96,691
+S-t-ui-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-fs-ui-FOUND ((360, 863), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP S-ui-tap 360,863
+S-ui-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل كل التطبيقات اللي شغالة في الخلفية مرة واحدة، تطبيقات النظام كمان، عشان البطارية ترتاح.
+
+مش هيقفل: شريط الحالة، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+SHOT S-ui-dlg bytes=134991
+S-ui-confirm ((582, 823), 'أوقف')
+S-ps-ui-b 86
+TAP S-ui-confirm-tap 582,823
+SHOT S-ui-mid6 bytes=60287
+S-ui-mid6-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
+SHOT S-ui-mid20 bytes=60417
+S-ui-mid20-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
+SHOT S-ui-mid60 bytes=60338
+S-ui-mid60-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
+S-ui-ULOG   66.2 12-22 03:05:49.538 I/OneUI   ( 2169): uistop: start with 9
+S-ui-ULOG   66.2 12-22 03:05:49.539 I/OneUI   ( 2169): force stop via system: ok=9 fail=0 perm=true ui=true
+S-ui-ULOG   66.2 12-22 03:05:49.852 I/OneUI   ( 2169): uistop: open com.android.documentsui (1/9)
+S-ui-ULOG   66.2 12-22 03:05:50.457 I/OneUI   ( 2169): uistop: pressed force stop on com.android.documentsui
+S-ui-ULOG   66.2 12-22 03:05:51.160 I/OneUI   ( 2169): uistop: confirmed com.android.documentsui (1)
+S-ui-ULOG   66.2 12-22 03:05:51.317 I/OneUI   ( 2169): uistop: pressed force stop on com.android.quicksearchbox
+S-ui-ULOG   66.2 12-22 03:05:51.662 I/OneUI   ( 2169): uistop: open com.android.quicksearchbox (2/9)
+S-ui-ULOG   66.2 12-22 03:05:51.983 I/OneUI   ( 2169): uistop: pressed force stop on com.android.quicksearchbox
+S-ui-ULOG   66.2 12-22 03:05:54.913 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.quicksearchbox
+S-ui-ULOG   66.2 12-22 03:05:55.416 I/OneUI   ( 2169): uistop: open com.android.contacts (3/9)
+S-ui-ULOG   66.2 12-22 03:05:55.552 I/OneUI   ( 2169): uistop: pressed force stop on com.android.contacts
+S-ui-ULOG   66.2 12-22 03:05:56.745 I/OneUI   ( 2169): uistop: service attached
+S-ui-ULOG   66.2 12-22 03:05:58.361 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.contacts
+S-ui-ULOG   66.2 12-22 03:05:58.864 I/OneUI   ( 2169): uistop: open com.android.camera2 (4/9)
+S-ui-ULOG   66.2 12-22 03:05:59.018 I/OneUI   ( 2169): uistop: pressed force stop on com.android.camera2
+S-ui-ULOG   66.2 12-22 03:06:01.866 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.camera2
+S-ui-ULOG   66.2 12-22 03:06:02.369 I/OneUI   ( 2169): uistop: open com.android.calendar (5/9)
+S-ui-ULOG   66.2 12-22 03:06:02.500 I/OneUI   ( 2169): uistop: pressed force stop on com.android.calendar
+S-ui-ULOG   66.2 12-22 03:06:05.329 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.calendar
+S-ui-ULOG   66.2 12-22 03:06:05.836 I/OneUI   ( 2169): uistop: open com.android.gallery3d (6/9)
+S-ui-ULOG   66.2 12-22 03:06:05.964 I/OneUI   ( 2169): uistop: pressed force stop on com.android.gallery3d
+S-ui-ULOG   66.2 12-22 03:06:08.810 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.gallery3d
+S-ui-ULOG   66.2 12-22 03:06:09.313 I/OneUI   ( 2169): uistop: open org.chromium.webview_shell (7/9)
+S-ui-ULOG   66.2 12-22 03:06:09.489 I/OneUI   ( 2169): uistop: pressed force stop on org.chromium.webview_shell
+S-ui-ULOG   66.2 12-22 03:06:10.743 I/OneUI   ( 2169): uistop: service attached
+S-ui-ULOG   66.2 12-22 03:06:12.291 W/OneUI   ( 2169): uistop: no confirm dialog for org.chromium.webview_shell
+S-ui-ULOG   66.2 12-22 03:06:12.795 I/OneUI   ( 2169): uistop: open com.android.deskclock (8/9)
+S-ui-ULOG   66.2 12-22 03:06:12.950 I/OneUI   ( 2169): uistop: pressed force stop on com.android.deskclock
+S-ui-ULOG   66.2 12-22 03:06:15.783 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.deskclock
+S-ui-ULOG   66.2 12-22 03:06:16.285 I/OneUI   ( 2169): uistop: open com.android.traceur (9/9)
+S-ui-ULOG   66.2 12-22 03:06:16.417 I/OneUI   ( 2169): uistop: pressed force stop on com.android.traceur
+S-ui-ULOG   66.2 12-22 03:06:19.264 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.traceur
+S-ui-ULOG   66.2 12-22 03:06:19.764 I/OneUI   ( 2169): uistop: done, stopped 1 of 9
+S-ui-ULOG   66.2 12-22 03:06:50.729 I/OneUI   ( 2169): uistop: service attached
+S-ui-DONELINE at 66s
+S-ui-elapsed 66.2
+S-ui-result-TEXT Files | OPEN | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Storage & cache | 229 kB used in internal storage
+SHOT S-ui-result bytes=60338
+S-ps-ui-a 85
+S-DIFF-ui com.android.documentsui
+S-DIFF-COUNT-ui 1
+S-ui-alive com.android.calendar com.android.contacts com.android.deskclock com.android.gallery3d com.android.providers.calendar com.android.settings
+S-ui-FLOG 12-22 03:05:55.423 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:05:55.444 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:05:55.552 I/OneUI   ( 2169): uistop: pressed force stop on com.android.contacts
+S-ui-FLOG 12-22 03:05:56.735 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:05:56.736 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:05:56.745 I/OneUI   ( 2169): uistop: service attached
+S-ui-FLOG 12-22 03:05:58.361 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.contacts
+S-ui-FLOG 12-22 03:05:58.864 I/OneUI   ( 2169): uistop: open com.android.camera2 (4/9)
+S-ui-FLOG 12-22 03:05:58.870 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
+S-ui-FLOG 12-22 03:05:58.870 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
+S-ui-FLOG 12-22 03:05:58.870 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:05:58.910 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:05:59.018 I/OneUI   ( 2169): uistop: pressed force stop on com.android.camera2
+S-ui-FLOG 12-22 03:06:01.866 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.camera2
+S-ui-FLOG 12-22 03:06:02.369 I/OneUI   ( 2169): uistop: open com.android.calendar (5/9)
+S-ui-FLOG 12-22 03:06:02.375 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
+S-ui-FLOG 12-22 03:06:02.375 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
+S-ui-FLOG 12-22 03:06:02.375 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:06:02.393 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:06:02.500 I/OneUI   ( 2169): uistop: pressed force stop on com.android.calendar
+S-ui-FLOG 12-22 03:06:05.329 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.calendar
+S-ui-FLOG 12-22 03:06:05.836 I/OneUI   ( 2169): uistop: open com.android.gallery3d (6/9)
+S-ui-FLOG 12-22 03:06:05.841 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
+S-ui-FLOG 12-22 03:06:05.841 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
+S-ui-FLOG 12-22 03:06:05.841 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:06:05.857 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:06:05.964 I/OneUI   ( 2169): uistop: pressed force stop on com.android.gallery3d
+S-ui-FLOG 12-22 03:06:08.810 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.gallery3d
+S-ui-FLOG 12-22 03:06:09.313 I/OneUI   ( 2169): uistop: open org.chromium.webview_shell (7/9)
+S-ui-FLOG 12-22 03:06:09.318 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
+S-ui-FLOG 12-22 03:06:09.318 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
+S-ui-FLOG 12-22 03:06:09.318 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:06:09.377 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:06:09.489 I/OneUI   ( 2169): uistop: pressed force stop on org.chromium.webview_shell
+S-ui-FLOG 12-22 03:06:10.733 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:06:10.734 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:06:10.743 I/OneUI   ( 2169): uistop: service attached
+S-ui-FLOG 12-22 03:06:12.291 W/OneUI   ( 2169): uistop: no confirm dialog for org.chromium.webview_shell
+S-ui-FLOG 12-22 03:06:12.795 I/OneUI   ( 2169): uistop: open com.android.deskclock (8/9)
+S-ui-FLOG 12-22 03:06:12.800 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
+S-ui-FLOG 12-22 03:06:12.800 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
+S-ui-FLOG 12-22 03:06:12.800 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:06:12.844 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:06:12.950 I/OneUI   ( 2169): uistop: pressed force stop on com.android.deskclock
+S-ui-FLOG 12-22 03:06:15.783 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.deskclock
+S-ui-FLOG 12-22 03:06:16.285 I/OneUI   ( 2169): uistop: open com.android.traceur (9/9)
+S-ui-FLOG 12-22 03:06:16.291 E/NetworkStats(  237): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not suppo
+S-ui-FLOG 12-22 03:06:16.291 E/NetworkStats(  237): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code
+S-ui-FLOG 12-22 03:06:16.291 E/NetworkStats(  237): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+S-ui-FLOG 12-22 03:06:16.310 E/AppOps  (  237): java.lang.SecurityException: Specified package "com.android.documentsui" under uid -1 but it is not
+S-ui-FLOG 12-22 03:06:16.417 I/OneUI   ( 2169): uistop: pressed force stop on com.android.traceur
+S-ui-FLOG 12-22 03:06:19.264 W/OneUI   ( 2169): uistop: no confirm dialog for com.android.traceur
+S-ui-FLOG 12-22 03:06:19.764 I/OneUI   ( 2169): uistop: done, stopped 1 of 9
+S-ui-FLOG 12-22 03:06:50.715 E/KernelCpuUidFreqTimeReader(  237): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+S-ui-FLOG 12-22 03:06:50.718 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:06:50.719 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:06:50.729 I/OneUI   ( 2169): uistop: service attached
+S-ui-FLOG 12-22 03:06:56.778 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:06:56.778 W/MediaProvider( 1228): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+S-ui-FLOG 12-22 03:06:56.788 I/OneUI   ( 2169): uistop: service attached
+S-ui-FLOG-LINES 60
+S-D-DONE
+S-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP S-tasks3-taskrow 96,691
+S-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-auto-FOUND ((360, 945), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+TAP S-auto-tap 360,945
+S-auto-on-TEXT  الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. شغّل شيزوكو وارجع هنا. | لو مش بيشتغل بعد الريستارت: ادّي اللانشر صلاحية «التشغيل التلقائي» من إعدادات الموبايل. | إشعار جاهزية التطبيق بعد تشغيل الهاتف | إخفاء رسائل الأخطاء (تفعيل)
+SHOT S-auto-on bytes=126081
+S-st-FOUND ((360, 945), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+S-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. ش
+S-reinstall Performing Streamed Install
+Success
+S-BOOTLOG 12-22 03:07:56.961 W/dex2oat32( 4175): Method void app.backgroundguard.ShellAudioLink.lambda$bind$6(rikka.shizuku.Shizuku$UserServiceArgs, android.content.ServiceConnection, int, rikka.shizuku.Shizuku
+S-BOOTLOG 12-22 03:07:57.244 D/ShizukuProvider( 4184): Initialize Sui: false
+S-BOOTLOG 12-22 03:07:57.272 I/OneUI   ( 4184): autostop: armed
+S-BOOTLOG 12-22 03:07:57.273 I/OneUI   ( 4184): autostop: alarm scheduled
+S-BOOTLOG 12-22 03:07:57.276 I/OneUI   ( 4184): autostop: alarm scheduled
+S-BOOTLOG 12-22 03:07:57.276 I/OneUI   ( 4184): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED
+S-BOOTLOG 12-22 03:07:57.277 I/AlMaham ( 4184): package event: android.intent.action.MY_PACKAGE_REPLACED null
+S-BOOTLOG 12-22 03:07:57.278 I/OneUI   ( 4184): autostop: boot run
+S-BOOTLOG 12-22 03:07:57.278 I/OneUI   ( 4184): autostop: alarm scheduled
+S-BOOTLOG 12-22 03:07:57.279 I/OneUI   ( 4184): autostop skipped: no shizuku
+S-BOOTLOG-LINES 10
+S-tasks4-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP S-tasks4-taskrow 96,691
+S-tasks4-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-st-FOUND ((360, 956), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+S-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. ش
+S-LOCKLOG 12-22 03:08:50.620 I/OneUI   ( 4184): autostop skipped: no shizuku
+S-tasks5-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+TAP S-tasks5-taskrow 96,691
+S-tasks5-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+S-st-FOUND ((360, 932), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+S-STATUS  السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف — محتاج شيزوكو. ش
+S-status-changed False
+S-E-DONE
+S-home-TEXT مذاكرة | ⋮ | ◢
+S-handle ((652, 90), '◢')
+TAP S-handle-tap 652,90
+S-panel-TEXT مذاكرة | ⋮ | ◢
+SHOT S-panel bytes=14492
+S-shot-btn none
+S-end-LOGBYTES full=304713 crash=0
+S-end-CRASH NO
+S-F-DONE
+S-done
 ########## DONE ##########
