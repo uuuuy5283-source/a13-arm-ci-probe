@@ -7391,13 +7391,14 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def avc1m_phase(tag="V1"):
-    """avc1m: voice-command app (com.mediavoice.cmds) offline, airplane mode, broadcast commands."""
+def avc2m_phase(tag="V2"):
+    """avc2m: voice-command app (com.mediavoice.cmds) offline, airplane mode, broadcast commands."""
     import re as _re, base64 as _b64
     MAIN = "com.mediavoice.cmds"
     TEST = "com.mediavoice.cmds.test"
     TESTCMD = "com.mediavoice.cmds.TESTCMD"
     TESTRECV = "com.mediavoice.cmds.test/com.mediavoice.cmds.TestReceiver"
+    TOKEN = "avc-test-2026"
     REFRESH = u"\u062d\u062f\u0651\u062b \u0627\u0644\u0645\u0643\u062a\u0628\u0629"
     log(tag + "-start")
 
@@ -7450,7 +7451,7 @@ def avc1m_phase(tag="V1"):
         return None
 
     def avc(label, n=60):
-        log(tag + "-" + label + "-AVC " + shell("logcat -d -s AVC | tail %d" % n).replace("\n", " ;; ")[:3000])
+        log(tag + "-" + label + "-AVC " + shell("logcat -d -s AVC | tail -n %d" % n).replace("\n", " ;; ")[:3000])
 
     def launch(pkg):
         act = shell("cmd package resolve-activity --brief %s | tail -1" % pkg).strip()
@@ -7459,13 +7460,17 @@ def avc1m_phase(tag="V1"):
         time.sleep(6)
         return act
 
-    def bc(text, label, wait=8):
+    def bc(text, label, wait=8, raw=False):
         b64 = _b64.b64encode(text.encode("utf-8")).decode()
         shell("logcat -c")
-        out = shell("am broadcast -a %s -n %s --es text64 %s" % (TESTCMD, TESTRECV, b64))
+        if raw:
+            out = shell("am broadcast -a %s -n %s --es token %s --es text \"%s\"" % (TESTCMD, TESTRECV, TOKEN, text))
+        else:
+            out = shell("am broadcast -a %s -n %s --es token %s --es text64 %s" % (TESTCMD, TESTRECV, TOKEN, b64))
         log(tag + "-" + label + "-bc " + out.replace("\n", " ; ")[:300])
         time.sleep(wait)
         avc(label, 30)
+        log(tag + "-" + label + "-grep " + shell("logcat -d | grep -iE 'AVC|test:|cmd:|reply' | tail -n 20").replace("\n", " ;; ")[:2000])
         return out
 
     # 0) decrypt the test apk (carried in ala-his.enc) and check both hashes
@@ -7543,6 +7548,26 @@ def avc1m_phase(tag="V1"):
     ok5 = bool(lc) and int(lc) >= 3
     item(5, "library scanned >= 3 items", ok5, "library: scanned " + lc + " text=" + tt2[:200])
 
+    # 6b) why no listening: engine probe + mic tap
+    log(tag + "-engine " + shell("pm list packages | grep -iE 'google|speech|tts|voice' | head -10").replace("\n", " ; ")[:400])
+    log(tag + "-engine-svc " + shell("settings get secure voice_recognition_service").strip()[:120])
+    log(tag + "-engine-svc2 " + shell("settings get secure voice_interaction_service").strip()[:120])
+    log(tag + "-tts " + shell("cmd package query-services -a android.speech.RecognitionService 2>&1 | head -6").replace("\n", " ; ")[:400])
+    micnode = None
+    for n, b, c in items(rt2):
+        if (n.get("content-desc") or "").strip() == u"\u0627\u0644\u0645\u0627\u064a\u0643" or (n.get("text") or "").strip() == u"\u0627\u0644\u0645\u0627\u064a\u0643":
+            micnode = b
+            break
+    log(tag + "-mic-node " + repr(micnode))
+    if micnode:
+        xy = center(micnode)
+        shell("logcat -c")
+        tap(xy[0], xy[1], tag + "-mic-tap")
+        time.sleep(5)
+        rm2, tm2 = texts("after-mic", save_shot=True)
+        avc("mic", 40)
+        log(tag + "-after-mic-text " + tm2[:260])
+
     # 7) broadcast commands
     cmds = [
         (u"\u0634\u063a\u0644 test song one", "play", "PLAY_ITEM"),
@@ -7559,6 +7584,11 @@ def avc1m_phase(tag="V1"):
         log(tag + "-" + lbl + "-top " + top())
         log(tag + "-" + lbl + "-text " + tl[:220])
         got = (want in out) or (want in shell("logcat -d -s AVC"))
+        if not got:
+            out2 = bc(text, lbl + "-raw", 8, raw=True)
+            rl2, tl2 = texts("c-" + lbl + "-raw", save_shot=False)
+            got = (want in out2) or (want in shell("logcat -d -s AVC"))
+            log(tag + "-" + lbl + "-retry " + want + " " + str(got) + " text=" + tl2[:160])
         results.append((want, got, tl[:120]))
         log(tag + "-" + lbl + "-RES " + want + " " + str(got))
     # close the app
@@ -14309,7 +14339,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    AVC1M_ONLY = ROUND == "avc1m"
+    AVC2M_ONLY = ROUND == "avc2m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14418,7 +14448,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if AVC1M_ONLY:
+if AVC2M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop"
     SHOTS_AT = []
@@ -14426,11 +14456,11 @@ if AVC1M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        avc1m_phase("V1")
+        avc2m_phase("V2")
     except SystemExit:
         raise
     except Exception as e:
-        log("AVC1M-EXC " + repr(e)[:400])
+        log("AVC2M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
