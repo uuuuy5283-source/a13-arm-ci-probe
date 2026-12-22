@@ -1,124 +1,32 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1139       13031          43        2054       14802
+Mem:           15941        1103       13027          44        2095       14838
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
-Error response from daemon: manifest for redroid/redroid:13.0.0 not found: manifest unknown: manifest unknown
-pull_rc=1
-Unable to find image 'redroid/redroid:13.0.0' locally
-docker: Error response from daemon: manifest for redroid/redroid:13.0.0 not found: manifest unknown: manifest unknown
-
-Run 'docker run --help' for more information
---- attempt1 run_rc=125
-    status: 
-
-Error: No such object: redroid
-  attempt1 try1 boot=''
-  attempt1 try2 boot=''
-  attempt1 try3 boot=''
-  attempt1 try4 boot=''
-  attempt1 try5 boot=''
-  attempt1 try6 boot=''
-  attempt1 try7 boot=''
-  attempt1 try8 boot=''
-  attempt1 try9 boot=''
-  attempt1 try10 boot=''
-  attempt1 try11 boot=''
-  attempt1 try12 boot=''
-  attempt1 try13 boot=''
-  attempt1 try14 boot=''
-  attempt1 try15 boot=''
-  attempt1 try16 boot=''
-  attempt1 try17 boot=''
-  attempt1 try18 boot=''
-  attempt1 try19 boot=''
-  attempt1 try20 boot=''
-  attempt1 try21 boot=''
-  attempt1 try22 boot=''
-  attempt1 try23 boot=''
-  attempt1 try24 boot=''
-  attempt1 try25 boot=''
-  attempt1 try26 boot=''
-  attempt1 try27 boot=''
-  attempt1 try28 boot=''
-  attempt1 try29 boot=''
-  attempt1 try30 boot=''
-  attempt1 try31 boot=''
-  attempt1 try32 boot=''
-  attempt1 try33 boot=''
-  attempt1 try34 boot=''
-  attempt1 try35 boot=''
-  attempt1 try36 boot=''
-  attempt1 try37 boot=''
-  attempt1 try38 boot=''
-  attempt1 try39 boot=''
-  attempt1 try40 boot=''
-  attempt1 try41 boot=''
-  attempt1 try42 boot=''
-  attempt1 try43 boot=''
-  attempt1 try44 boot=''
-  attempt1 try45 boot=''
-Unable to find image 'redroid/redroid:13.0.0' locally
-docker: Error response from daemon: manifest for redroid/redroid:13.0.0 not found: manifest unknown: manifest unknown
-
-Run 'docker run --help' for more information
---- attempt2 run_rc=125
-    status: 
-
-Error: No such object: redroid
-  attempt2 try1 boot=''
-  attempt2 try2 boot=''
-  attempt2 try3 boot=''
-  attempt2 try4 boot=''
-  attempt2 try5 boot=''
-  attempt2 try6 boot=''
-  attempt2 try7 boot=''
-  attempt2 try8 boot=''
-  attempt2 try9 boot=''
-  attempt2 try10 boot=''
-  attempt2 try11 boot=''
-  attempt2 try12 boot=''
-  attempt2 try13 boot=''
-  attempt2 try14 boot=''
-  attempt2 try15 boot=''
-  attempt2 try16 boot=''
-  attempt2 try17 boot=''
-  attempt2 try18 boot=''
-  attempt2 try19 boot=''
-  attempt2 try20 boot=''
-  attempt2 try21 boot=''
-  attempt2 try22 boot=''
-  attempt2 try23 boot=''
-  attempt2 try24 boot=''
-  attempt2 try25 boot=''
-  attempt2 try26 boot=''
-  attempt2 try27 boot=''
-  attempt2 try28 boot=''
-  attempt2 try29 boot=''
-  attempt2 try30 boot=''
-  attempt2 try31 boot=''
-  attempt2 try32 boot=''
-  attempt2 try33 boot=''
-  attempt2 try34 boot=''
-  attempt2 try35 boot=''
-  attempt2 try36 boot=''
-  attempt2 try37 boot=''
-  attempt2 try38 boot=''
-  attempt2 try39 boot=''
-  attempt2 try40 boot=''
-  attempt2 try41 boot=''
-  attempt2 try42 boot=''
-  attempt2 try43 boot=''
-  attempt2 try44 boot=''
-  attempt2 try45 boot=''
-Unable to find image 'redroid/redroid:13.0.0' locally
-docker: Error response from daemon: manifest for redroid/redroid:13.0.0 not found: manifest unknown: manifest unknown
-
-Run 'docker run --help' for more information
---- attempt3 run_rc=125
-    status: 
-
-Error: No such object: redroid
-  attempt3 try1 boot=''
+13.0.0-240527: Pulling from redroid/redroid
+4fb8aea32c9d: Pulling fs layer
+4fb8aea32c9d: Verifying Checksum
+4fb8aea32c9d: Download complete
+4fb8aea32c9d: Pull complete
+Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
+Status: Downloaded newer image for redroid/redroid:13.0.0-240527
+docker.io/redroid/redroid:13.0.0-240527
+pull_rc=0
+c3eb00389064a25512daeada9acb7d58b31f9c5c8e4ffabcf3bc45e1c93fae60
+--- attempt1 run_rc=0
+    status: Exited (129) 12 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt1
+e6500b9c121fbad18fe4e899356bc5d51d4e5a913e0671d6a6aa575f49117a3a
+--- attempt2 run_rc=0
+    status: Exited (129) 12 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt2
+905d73386dec3a6be7eab5ff96fb578a3ad92f0e0b374a47c458549038145a47
+--- attempt3 run_rc=0
+    status: Exited (129) 11 seconds ago
+exit=129 oom=false err=
+    container did not stay up on attempt3
+BOOT-FAILED: redroid did not boot after 3 container starts
