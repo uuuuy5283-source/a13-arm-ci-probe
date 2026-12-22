@@ -1,90 +1,135 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4674: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4860: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:4823: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5009: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5709: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5895: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5713: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5899: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5714: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:5900: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v29b cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
-U-start
-U-decrypt-old 
-U-new-md5 5984343ee03c4d1e1b161cab8350e16d  /tmp/apk/ala.apk
-U-old-install Performing Streamed Install
+MODE round=v29c cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+W-start
+W-decrypt-old 
+W-new-md5 5984343ee03c4d1e1b161cab8350e16d  /tmp/apk/ala.apk
+W-old-install Performing Streamed Install
 Success
-U-old-ver     versionCode=1000100077 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 00:45:55 ;       firstInstallTime=2026-12-22 00:45:55 ; 
-U-old-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-U-upd-install Performing Streamed Install
+W-old-ver     versionCode=1000100077 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 00:59:51 ;       firstInstallTime=2026-12-22 00:59:51 ; 
+W-old-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
+W-upd-install Performing Streamed Install
 Success
-U-count 1
-U-new-ver     versionCode=1000100081 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 00:45:58 ;       firstInstallTime=2026-12-22 00:45:55 ; 
-U-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
-U-A-DONE
-U-tasks-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
-TAP U-tasks-s-d0-tap 582,747
-U-tasks-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-U-tasks-taskrow ((96, 691), 'المهام')
-TAP U-tasks-taskrow-tap 96,691
-U-tasks-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-tasks-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT U-tasks bytes=52856
-U-HAS-SHZROW False
-U-HAS-FSROW False
-U-HAS-AUTOROW False
-U-B-DONE
-U-ps-before 86
-U-tasks2-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-U-tasks2-taskrow ((96, 691), 'المهام')
-TAP U-tasks2-taskrow-tap 96,691
-U-tasks2-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-tasks2-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT U-tasks2 bytes=52575
-U-fs-row none
-U-ps-after 86
-U-DIFF-button 
-U-DIFF-COUNT-button 0
-U-NEW-button 
-U-alive-protected com.android.phone com.android.settings com.android.systemui com.oneuiport.launcher
-U-C-DONE
-U-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-U-tasks3-taskrow ((96, 691), 'المهام')
-TAP U-tasks3-taskrow-tap 96,691
-U-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-tasks3-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT U-tasks3 bytes=52575
-U-auto-row none
-U-F-DONE
-U-screen-off mWakefulness=Asleep
+W-count 1
+W-new-ver     versionCode=1000100081 minSdk=22 targetSdk=22 ;     lastUpdateTime=2026-12-22 00:59:55 ;       firstInstallTime=2026-12-22 00:59:51 ; 
+W-new-sig 3a202aa8a4cf51f4d7454080bbaa0e484431e643908fc20cdfe5a05f6e03e760
+W-A-DONE
+W-tasks-s-d0-TEXT One UI Home Port 13 | This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer. | OK
+TAP W-tasks-s-d0-tap 582,747
+W-tasks-s-d1-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+W-tasks-taskrow ((96, 691), 'المهام')
+TAP W-tasks-taskrow-tap 96,691
+W-tasks-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-tasks-TOP 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT W-tasks bytes=52007
+W-shz-view0 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-shz-view1 تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة
+W-shz-view2 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز
+W-shz-view3 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية)
+W-shz-FOUND ((360, 1044), 'شيزوكو واقف — دوس هنا وشغّله')
+TAP W-shz-tap 360,1044
+W-shz-dlg-TEXT شيزوكو واقف | شيزوكو مش شغال دلوقت، ومن غيره الخدمات والإيقاف الجبري مش هيشتغلوا.
+
+دوس «افتح شيزوكو» وشغّله، وبعدين ارجع هنا وادوس تاني. | إلغاء | افتح شيزوكو
+SHOT W-shz-dlg bytes=99857
+W-shz-open-btn ((360, 612), 'شيزوكو مش شغال دلوقت، ومن غيره الخدمات والإيقاف الجبري مش هيشتغلوا.\n\nدوس «افتح شيزوكو» وشغّله، وبعدين ارجع هنا وادوس تاني.')
+W-B-DONE
+W-ps-before 86
+W-tasks2-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+W-tasks2-taskrow ((96, 691), 'المهام')
+TAP W-tasks2-taskrow-tap 96,691
+W-tasks2-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-tasks2-TOP 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT W-tasks2 bytes=52002
+W-fs-view0 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-fs-view1 تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة
+W-fs-view2 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز
+W-fs-view3 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية)
+W-fs-FOUND ((360, 1140), 'الإيقاف الجبري للتطبيقات (توفير البطارية)')
+TAP W-fs-tap 360,1140
+W-fs-dlg-TEXT الإيقاف الجبري للتطبيقات | هيقفل التطبيقات اللي شغالة في الخلفية مرة واحدة، عشان البطارية ترتاح.
+
+مش هيقفل: شريط الحالة (SystemUI)، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+SHOT W-fs-dlg bytes=99229
+W-fs-confirm-btn ((360, 434), 'الإيقاف الجبري للتطبيقات')
+TAP W-fs-confirm-tap 360,434
+W-fs-result-TEXT الإيقاف الجبري للتطبيقات | هيقفل التطبيقات اللي شغالة في الخلفية مرة واحدة، عشان البطارية ترتاح.
+
+مش هيقفل: شريط الحالة (SystemUI)، التليفون، الإعدادات، اللانشر، شيزوكو.
+
+تحب أكمل؟ | إلغاء | أوقف
+SHOT W-fs-result bytes=99700
+W-ps-after 86
+W-DIFF-button 
+W-DIFF-COUNT-button 0
+W-alive-protected com.android.phone com.android.settings com.android.systemui com.oneuiport.launcher
+W-C-DONE
+W-tasks3-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+W-tasks3-taskrow ((96, 691), 'المهام')
+TAP W-tasks3-taskrow-tap 96,691
+W-tasks3-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-tasks3-TOP 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT W-tasks3 bytes=52496
+W-auto-view0 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-auto-view1 تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة
+W-auto-view2 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام
+W-auto-view3 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)
+W-auto-FOUND ((360, 1127), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+TAP W-auto-tap 360,1127
+W-tasks4-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | شغال. آخر مرة: 1:02 AM — من غير شيزوكو: بعتّ طلب إيقاف لـ ٩٨ تطبيق.
+SHOT W-tasks4 bytes=101748
+W-switch-node ((360, 1127), 'android.widget.Switch')
+TAP W-switch-tap 360,1127
+W-tasks5-TEXT تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته: هيقفل الخلفية لوحده مع كل ريستارت، ومع قفل الشاشة، وكل ربع ساعة.
+SHOT W-tasks5 bytes=99569
+W-F-DONE
+W-screen-off mWakefulness=Asleep
 Failed to write while dumping service po
-U-screen-on mWakefulness=Awake
+W-screen-on mWakefulness=Awake
 Failed to write while dumping service pow
-U-tasks6-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-U-tasks6-taskrow ((96, 691), 'المهام')
-TAP U-tasks6-taskrow-tap 96,691
-U-tasks6-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-tasks6-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT U-tasks6 bytes=52982
-U-after-screenoff-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-G-DONE
-U-reinstall Performing Streamed Install
+W-tasks6-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+W-tasks6-taskrow ((96, 691), 'المهام')
+TAP W-tasks6-taskrow-tap 96,691
+W-tasks6-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-tasks6-TOP 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT W-tasks6 bytes=52623
+W-auto2-view0 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-auto2-view1 تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل
+W-auto2-view2 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله
+W-auto2-view3 أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته: هيقفل الخ
+W-auto2-FOUND ((360, 1047), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+W-G-DONE
+W-reinstall Performing Streamed Install
 Success
-U-bootlog 12-22 00:45:44.750 I/ActivityManager(  232): Start proc 1272:com.android.documentsui/u0a22 for broadcast {com.android.documentsui/com.android.documentsui.PreBootReceiver} ; 12-22 00:45:45.012 W/PreBootReceiver( 1272): Can't get valid overlay info ; 12-22 00:45:46.997 I/BootReceiver(  232): Copying audit failures to DropBox ; 12-22 00:45:46.997 I/BootReceiver(  232): Checking for fsck errors ; 12-22 00:45:47.120 I/ActivityManager(  232): Start proc 1610:com.android.contacts/u0a46 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver} ; 12-22 00:45:47.814 I/BootReceiver(  232): Copying /data/tombstones/tombstone_02 to DropBox (SYSTEM_TOMBSTONE) ; 12-22 0
-U-tasks7-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
-U-tasks7-taskrow ((96, 691), 'المهام')
-TAP U-tasks7-taskrow-tap 96,691
-U-tasks7-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-tasks7-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-SHOT U-tasks7 bytes=52982
-U-after-reinstall-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
-U-H-DONE
-U-end-LOGBYTES full=2044351 crash=61414
-U-end-IGNORED foreign crash (not ours)
-U-end-CRASH NO
-U-done
+W-bootlog 12-22 01:04:10.595 W/dex2oat32( 3849): Method void com.almaham.app.AutoRecents.endSwap() failed lock verification and will run slower. ; 12-22 01:04:10.783 I/ActivityManager(  227): Start proc 3862:com.oneuiport.launcher/u0a77 for broadcast {com.oneuiport.launcher/com.almaham.app.PackageWatch} ; 12-22 01:04:10.857 I/AlMaham ( 3862): package event: android.intent.action.PACKAGE_REMOVED package:com.oneuiport.launcher ; 12-22 01:04:10.857 I/AlMaham ( 3862): launcher model reloaded ; 12-22 01:04:10.859 I/AlMaham ( 3862): package event: android.intent.action.PACKAGE_REPLACED package:com.oneuiport.launcher ; 12-22 01:04:10.859 I/AlMaham ( 3862): launcher model reloaded ; 12-22 01:04:10.860 I/OneUI   ( 3862): navbar: boot receiver action=android.intent.action.MY_PACKAGE_REPLACED ; 12-22 01:04:10.
+W-tasks7-s-d0-TEXT Navigate up | Home screen settings | Darker | تعتيم الشاشة بعد تفعيل خدمته بنفسك | عارض PDF | فتح ملف PDF وحفظ نسخة منه داخل اللانشر | تفعيل الخدمات | يشغّل خدمات تسهيل الاستخدام ع
+W-tasks7-taskrow ((96, 691), 'المهام')
+TAP W-tasks7-taskrow-tap 96,691
+W-tasks7-t-d0-TEXT 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-tasks7-TOP 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+SHOT W-tasks7 bytes=52333
+W-auto3-view0 00:00 | بدء التسجيل | مجلد التسجيل: «Al-Maham» (افتراضي) | /storage/emulated/0/Download/Al-Maham | تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات)
+W-auto3-view1 تحديد قائمة التسجيل | تسجيلاتي جوه التطبيق | (مفيش تسجيلات) | تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة
+W-auto3-view2 تحديد الكل | انقلهم للمجلد | أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام
+W-auto3-view3 أدوات | منع النظام من إغلاق التطبيق أثناء التسجيل | إطفاء الشاشة | إيقاف التشغيل | إدارة البطارية وتقييد الخلفية | إدارة تطبيقات الخلفية | إلغاء صلاحية مسؤول الجهاز | السماح بإشعار اختصارات المهام | شيزوكو واقف — دوس هنا وشغّله | الإيقاف الجبري للتطبيقات (توفير البطارية) | الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق) | واقف. لو شغّلته: هيقفل الخ
+W-auto3-FOUND ((360, 1019), 'الإيقاف التلقائي للتطبيقات في الخلفية (بيوفر بطارية — بس الإشعارات مش هتوصل غير لما تفتح التطبيق)')
+W-H-DONE
+W-end-LOGBYTES full=2470892 crash=67374
+W-end-IGNORED foreign crash (not ours)
+W-end-CRASH NO
+W-done
 ########## DONE ##########
