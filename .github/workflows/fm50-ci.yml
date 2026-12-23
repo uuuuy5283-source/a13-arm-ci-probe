@@ -50,6 +50,7 @@ jobs:
           lsmod | grep -E 'binder|ashmem'
           ls -l /dev/binder* 2>&1 | head -10
       - name: boot matrix
+        id: boot
         timeout-minutes: 22
         run: |
           set +e
@@ -202,12 +203,11 @@ jobs:
           done
           exit 0
       - name: redispatch after a boot failure
-        if: failure()
+        if: failure() && steps.boot.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
-          if [ -f out/boot_choice.txt ]; then echo "boot was fine, not a boot failure"; exit 0; fi
           n=$(cat out/boot_fails.txt 2>/dev/null || echo 0)
           case "$n" in ''|*[!0-9]*) n=0 ;; esac
           n=$((n+1))
