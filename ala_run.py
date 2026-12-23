@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v89m_phase(tag="T10"):
-    """v89m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v89n_phase(tag="T10"):
+    """v89n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7407,6 +7407,8 @@ def v89m_phase(tag="T10"):
     TASKS = u"\u0627\u0644\u0645\u0647\u0627\u0645"
     COUNTER = u"\u0633\u062a\u0648\u0642\u0641"
     log(tag + "-start")
+    log(tag + "-stayon " + shell("svc power stayon true 2>&1").strip()[:80])
+    log(tag + "-screen-timeout " + shell("settings get system screen_off_timeout").strip()[:20])
     log(tag + "-logbuf-before " + shell("logcat -g 2>&1 | head -6").replace("\n", " ; ")[:400])
     shell("logcat -G 16M")
     shell("logcat -b all -G 32M")
@@ -7541,6 +7543,12 @@ def v89m_phase(tag="T10"):
             if COUNTER in part:
                 return part.strip()
         return ""
+
+    def display_state(label):
+        p = shell("dumpsys power | grep -E 'mWakefulness=|Display Power|mScreenOn' | head -6").replace("\n", " ; ")[:400]
+        w = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -4").replace("\n", " ; ")[:400]
+        log(tag + "-DISPLAY-" + label + " " + p)
+        log(tag + "-FOCUS-" + label + " " + w)
 
     def notif_count():
         out = shell("dumpsys notification --noredact | grep -A8 -i '%s' | head -14" % COUNTER).replace("\n", " ;; ")
@@ -7700,6 +7708,8 @@ def v89m_phase(tag="T10"):
         shell("cmd statusbar collapse")
         time.sleep(1)
 
+        display_state("START")
+
         # 4) press go
         shell("logcat -c")
         tap_exact_click(rb, GO, "go", 4)
@@ -7755,6 +7765,8 @@ def v89m_phase(tag="T10"):
                 rm, tm = texts("w%d" % i, save_shot=True)
                 mids.append(notif_count())
                 log(tag + "-counter-mid%d %s screen=%s" % (i, notif_count(), counter_of(tm)))
+            if i == 19:
+                display_state("60")
             if i == 29:
                 log(tag + "-STOP-AT-90 " + shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()[:8] + " steps=" + shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8] + " confirms=" + shell("logcat -d -s OneUI | grep -c 'killall: confirm ok '").strip()[:8])
                 log(tag + "-NOTIFDUMP90 " + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -26").replace("\n", " ;; ")[:1600])
@@ -7941,6 +7953,7 @@ def v89m_phase(tag="T10"):
         log(tag + "-NOTIF-LINES " + repr([l[-120:] for l in notifs[:6]]))
         log(tag + "-CANCEL-LINES " + repr([l[-120:] for l in cancels[:4]]))
         log(tag + "-OVERLAY-LINES " + repr([l[-140:] for l in ovl[:8]]))
+        display_state("END")
         log(tag + "-STOP-COUNT " + str(len(stops)) + " STEP-COUNT " + str(len(steps)) + " PKG-COUNT " + str(len(pk)))
         _nfin = ""
         for l in awl:
@@ -14739,7 +14752,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V89M_ONLY = ROUND == "v89m"
+    V89N_ONLY = ROUND == "v89n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14848,7 +14861,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V89M_ONLY:
+if V89N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14856,11 +14869,11 @@ if V89M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v89m_phase("T10")
+        v89n_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V89M-EXC " + repr(e)[:400])
+        log("V89N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
