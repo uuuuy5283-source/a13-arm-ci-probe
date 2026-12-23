@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v67q_phase(tag="T9"):
-    """v67q: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v68m_phase(tag="T10"):
+    """v68m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7400,9 +7400,10 @@ def v67q_phase(tag="T9"):
     ROW = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
     TAL = u"\u0637\u0644\u0628\u0627\u062a\u064a"
     BGKILL = u"\u0625\u064a\u0642\u0627\u0641 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
-    GO = u"\u0628\u062f\u0621 \u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0625\u062c\u0628\u0627\u0631\u064a \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627"
+    GO = u"\u0625\u064a\u0642\u0627\u0641 \u0643\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
+    BLOCK = u"\u0628\u064a\u0648\u0642\u0641 \u0643\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632"
     ENABLEA11Y = u"\u062a\u0641\u0639\u064a\u0644 \u062e\u062f\u0645\u0629 \u062a\u0633\u0647\u064a\u0644 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645"
-    CANCEL = u"\u0625\u064a\u0642\u0627\u0641 \u0645\u0624\u0642\u062a"
+    CANCEL = u"\u0625\u0644\u063a\u0627\u0621"
     COUNTER = u"\u0633\u062a\u0648\u0642\u0641"
     log(tag + "-start")
 
@@ -7518,7 +7519,7 @@ def v67q_phase(tag="T9"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100119", "1000100119" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100120", "1000100120" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7574,7 +7575,7 @@ def v67q_phase(tag="T9"):
     hasbtn = "killall: button added" in kl
     c0 = counter_of(tb)
     log(tag + "-counter0 " + c0)
-    item(3, "kill-all screen shows the button and the counter", hasbtn and bool(c0), "button_added=" + str(hasbtn) + " counter=" + c0 + " text=" + tb[:200])
+    item(3, "kill-all screen shows the button and the counter", hasbtn and (GO in tb) and (BLOCK in tb) and bool(c0), "button_added=" + str(hasbtn) + " counter=" + c0 + " text=" + tb[:200])
 
     # 4) press go
     shell("logcat -c")
@@ -7599,7 +7600,7 @@ def v67q_phase(tag="T9"):
     seen = []
     tops = []
     mids = []
-    for i in range(15):
+    for i in range(20):
         time.sleep(3)
         p = toppkg()
         tops.append(p)
@@ -7607,7 +7608,7 @@ def v67q_phase(tag="T9"):
             if p not in seen:
                 seen.append(p)
         log(tag + "-w%d t=%ds top=%s" % (i, (i + 1) * 3, p))
-        if i in (4, 9):
+        if i in (4, 9, 14):
             rm, tm = texts("w%d" % i, save_shot=True)
             mids.append(counter_of(tm))
             log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
@@ -14389,7 +14390,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V67Q_ONLY = ROUND == "v67q"
+    V68M_ONLY = ROUND == "v68m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14498,7 +14499,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V67Q_ONLY:
+if V68M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14506,11 +14507,11 @@ if V67Q_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v67q_phase("T9")
+        v68m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V67Q-EXC " + repr(e)[:400])
+        log("V68M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
