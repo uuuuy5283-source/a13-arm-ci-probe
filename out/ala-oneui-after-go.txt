@@ -1,70 +1,84 @@
 --------- beginning of main
-12-23 09:13:40.874  2226  2226 I OneUI   : killall: go pressed
-12-23 09:13:40.875  2226  2934 I OneUI   : killall: service ok local.battery.batch.BatteryService
-12-23 09:13:40.876  2226  2934 I OneUI   : killall: flags interactive=112
-12-23 09:13:40.877  2226  2934 I OneUI   : killall: wakelock on
-12-23 09:13:40.879  2226  2934 I OneUI   : killall: skip com.oneuiport.launcher self
-12-23 09:13:40.879  2226  2934 I OneUI   : killall: skip com.android.nfc disabled
-12-23 09:13:40.879  2226  2934 I OneUI   : killall: start total=101
-12-23 09:13:40.879  2226  2934 I OneUI   : killall: notif on
-12-23 09:13:40.880  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:40.881  2226  2934 I OneUI   : killall: step 1/101 com.android.cts.priv.ctsshim
-12-23 09:13:40.881  2226  2934 I OneUI   : killall: notif 1/101
-12-23 09:13:40.882  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:41.026  2226  2226 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=2048 err=false text=
-12-23 09:13:41.156  2226  2934 I OneUI   : killall: root-main com.android.cts.priv.ctsshim pkg=com.oneuiport.launcher nodes=15
-12-23 09:13:41.220  2226  2934 I OneUI   : killall: win com.android.cts.priv.ctsshim n=3 pkgs=com.android.systemui,com.android.systemui,com.oneuiport.launcher active=com.oneuiport.launcher
-12-23 09:13:41.220  2226  2934 I OneUI   : killall: t com.android.cts.priv.ctsshim open=255 wait=83
-12-23 09:13:41.220  2226  2934 I OneUI   : killall: skipstep com.android.cts.priv.ctsshim disabled screen=com.oneuiport.launcher/الإيقاف_الإجباري_للتطبيقات
-12-23 09:13:41.340  2226  2934 I OneUI   : killall: step 2/101 com.android.uwb.resources
-12-23 09:13:41.346  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:41.543  2226  2226 I OneUI   : shot: attempt api=33
-12-23 09:13:41.701  2226  2934 I OneUI   : killall: root-main com.android.uwb.resources pkg=com.android.settings nodes=3
-12-23 09:13:41.748  2226  2934 I OneUI   : killall: win com.android.uwb.resources n=2 pkgs=com.android.systemui,com.android.systemui active=?
-12-23 09:13:42.026  2226  2934 I OneUI   : killall: t com.android.uwb.resources open=265 wait=410
-12-23 09:13:42.026  2226  2934 I OneUI   : killall: skipstep com.android.uwb.resources disabled screen=com.oneuiport.launcher/الإيقاف_الإجباري_للتطبيقات
-12-23 09:13:42.089  2226  2226 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-12-23 09:13:42.146  2226  2934 I OneUI   : killall: step 3/101 com.android.internal.display.cutout.emulation.corner
-12-23 09:13:42.147  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:42.563  2226  2226 I OneUI   : killall: hit com.android.internal.display.cutout.emulation.corner by=text label=force stop
-12-23 09:13:42.563  2226  2934 I OneUI   : killall: root-main com.android.internal.display.cutout.emulation.corner pkg=com.android.settings nodes=22
-12-23 09:13:42.567  2226  2934 I OneUI   : killall: win com.android.internal.display.cutout.emulation.corner n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
-12-23 09:13:42.567  2226  2934 I OneUI   : killall: t com.android.internal.display.cutout.emulation.corner open=254 wait=165
-12-23 09:13:42.570  2226  2934 I OneUI   : killall: stop com.android.internal.display.cutout.emulation.corner
-12-23 09:13:43.015  2226  2226 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-12-23 09:13:43.022  2226  2934 I OneUI   : killall: confirm ok com.android.internal.display.cutout.emulation.corner
-12-23 09:13:43.208  2226  2934 I OneUI   : killall: step 4/101 com.android.adservices.api
-12-23 09:13:43.209  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:43.616  2226  2934 I OneUI   : killall: root-main com.android.adservices.api pkg=com.android.settings nodes=22
-12-23 09:13:43.618  2226  2934 I OneUI   : killall: win com.android.adservices.api n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
-12-23 09:13:44.394  2226  2934 I OneUI   : killall: tree com.android.adservices.api App_info|Android_AdServices|Notifications|About_0_notifications_per_week|Permissions|Storage_&_cache|61.44_kB_used_in_internal_stor|Mobile_data_&_Wi‑Fi|No_data_used|App_battery_usage|No_battery_use_since_last_full
-12-23 09:13:44.394  2226  2934 I OneUI   : killall: t com.android.adservices.api open=280 wait=904
-12-23 09:13:44.394  2226  2934 I OneUI   : killall: skipstep com.android.adservices.api no-button screen=com.android.settings/App_info
-12-23 09:13:44.515  2226  2934 I OneUI   : killall: step 5/101 com.android.internal.display.cutout.emulation.double
-12-23 09:13:44.516  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:44.786  2226  2226 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-12-23 09:13:45.155  2226  2934 I OneUI   : killall: root-main com.android.internal.display.cutout.emulation.double pkg=com.android.settings nodes=22
-12-23 09:13:45.156  2226  2226 I OneUI   : killall: hit com.android.internal.display.cutout.emulation.double by=text label=force stop
-12-23 09:13:45.156  2226  2226 I OneUI   : shot: attempt api=33
-12-23 09:13:45.169  2226  2934 I OneUI   : killall: win com.android.internal.display.cutout.emulation.double n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
-12-23 09:13:45.169  2226  2934 I OneUI   : killall: t com.android.internal.display.cutout.emulation.double open=254 wait=399
-12-23 09:13:45.171  2226  2934 I OneUI   : killall: stop com.android.internal.display.cutout.emulation.double
-12-23 09:13:45.412  2226  2934 I OneUI   : killall: confirm ok com.android.internal.display.cutout.emulation.double
-12-23 09:13:45.609  2226  2934 I OneUI   : killall: step 6/101 com.android.providers.telephony
-12-23 09:13:45.612  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:45.952  2226  2226 I OneUI   : killall: hit com.android.providers.telephony by=text label=force stop
-12-23 09:13:45.953  2226  2226 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text= App info
-12-23 09:13:45.954  2226  2934 I OneUI   : killall: root-main com.android.providers.telephony pkg=com.android.settings nodes=22
-12-23 09:13:46.017  2226  2934 I OneUI   : killall: win com.android.providers.telephony n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
-12-23 09:13:46.017  2226  2934 I OneUI   : killall: t com.android.providers.telephony open=264 wait=140
-12-23 09:13:46.019  2226  2934 I OneUI   : killall: stop com.android.providers.telephony
-12-23 09:13:46.433  2226  2934 I OneUI   : killall: confirm ok com.android.providers.telephony
-12-23 09:13:46.609  2226  2934 I OneUI   : killall: step 7/101 com.android.dynsystem
-12-23 09:13:46.611  2226  2934 I OneUI   : killall: notif actions=1
-12-23 09:13:46.953  2226  2226 I OneUI   : killall: hit com.android.dynsystem by=text label=force stop
-12-23 09:13:46.954  2226  2934 I OneUI   : killall: root-main com.android.dynsystem pkg=com.android.settings nodes=22
-12-23 09:13:46.989  2226  2226 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-12-23 09:13:47.018  2226  2934 I OneUI   : killall: win com.android.dynsystem n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
-12-23 09:13:47.018  2226  2934 I OneUI   : killall: t com.android.dynsystem open=267 wait=140
-12-23 09:13:47.020  2226  2934 I OneUI   : killall: stop com.android.dynsystem
-12-23 09:13:47.692  2226  2226 I OneUI   : uistop: service attached
+12-23 09:27:42.173  2323  2323 I OneUI   : killall: go pressed
+12-23 09:27:42.174  2323  2946 I OneUI   : killall: service ok local.battery.batch.BatteryService
+12-23 09:27:42.175  2323  2946 I OneUI   : killall: flags interactive=112
+12-23 09:27:42.177  2323  2946 I OneUI   : killall: wakelock on
+12-23 09:27:42.178  2323  2946 I OneUI   : killall: defer com.android.providers.telephony
+12-23 09:27:42.178  2323  2946 I OneUI   : killall: defer com.android.providers.calendar
+12-23 09:27:42.178  2323  2946 I OneUI   : killall: defer com.android.providers.media
+12-23 09:27:42.178  2323  2946 I OneUI   : killall: skip-self com.oneuiport.launcher
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: skip com.android.nfc disabled
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.launcher3
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.se
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.server.telecom
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.packageinstaller
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.inputmethod.latin
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.settings
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.phone
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.shell
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.systemui
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: defer com.android.providers.contacts
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: protected-count 13
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: start total=101
+12-23 09:27:42.179  2323  2946 I OneUI   : killall: notif on
+12-23 09:27:42.180  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:42.181  2323  2946 I OneUI   : killall: step 1/101 com.android.cts.priv.ctsshim
+12-23 09:27:42.181  2323  2946 I OneUI   : killall: notif 1/101
+12-23 09:27:42.182  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:42.334  2323  2323 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=2048 err=false text=
+12-23 09:27:42.452  2323  2946 I OneUI   : killall: root-main com.android.cts.priv.ctsshim pkg=com.oneuiport.launcher nodes=15
+12-23 09:27:42.520  2323  2946 I OneUI   : killall: win com.android.cts.priv.ctsshim n=3 pkgs=com.android.systemui,com.android.systemui,com.oneuiport.launcher active=com.oneuiport.launcher
+12-23 09:27:42.520  2323  2946 I OneUI   : killall: t com.android.cts.priv.ctsshim open=256 wait=82
+12-23 09:27:42.520  2323  2946 I OneUI   : killall: skipstep com.android.cts.priv.ctsshim disabled screen=com.oneuiport.launcher/الإيقاف_الإجباري_للتطبيقات
+12-23 09:27:42.650  2323  2946 I OneUI   : killall: step 2/101 com.android.uwb.resources
+12-23 09:27:42.653  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:42.843  2323  2323 I OneUI   : shot: attempt api=33
+12-23 09:27:43.022  2323  2946 I OneUI   : killall: root-main com.android.uwb.resources pkg=com.android.settings nodes=12
+12-23 09:27:43.048  2323  2946 I OneUI   : killall: win com.android.uwb.resources n=2 pkgs=com.android.systemui,com.android.systemui active=?
+12-23 09:27:43.323  2323  2946 I OneUI   : killall: t com.android.uwb.resources open=265 wait=404
+12-23 09:27:43.323  2323  2946 I OneUI   : killall: skipstep com.android.uwb.resources disabled screen=com.oneuiport.launcher/الإيقاف_الإجباري_للتطبيقات
+12-23 09:27:43.396  2323  2323 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+12-23 09:27:43.443  2323  2946 I OneUI   : killall: step 3/101 com.android.internal.display.cutout.emulation.corner
+12-23 09:27:43.446  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:43.864  2323  2323 I OneUI   : killall: hit com.android.internal.display.cutout.emulation.corner by=text label=force stop
+12-23 09:27:43.870  2323  2946 I OneUI   : killall: root-main com.android.internal.display.cutout.emulation.corner pkg=com.android.settings nodes=22
+12-23 09:27:43.872  2323  2946 I OneUI   : killall: win com.android.internal.display.cutout.emulation.corner n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
+12-23 09:27:43.872  2323  2946 I OneUI   : killall: t com.android.internal.display.cutout.emulation.corner open=256 wait=168
+12-23 09:27:43.874  2323  2946 I OneUI   : killall: stop com.android.internal.display.cutout.emulation.corner
+12-23 09:27:44.178  2323  2946 I OneUI   : killall: confirm ok com.android.internal.display.cutout.emulation.corner
+12-23 09:27:44.318  2323  2323 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+12-23 09:27:44.374  2323  2946 I OneUI   : killall: step 4/101 com.android.adservices.api
+12-23 09:27:44.376  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:44.721  2323  2946 I OneUI   : killall: root-main com.android.adservices.api pkg=com.android.settings nodes=22
+12-23 09:27:44.783  2323  2946 I OneUI   : killall: win com.android.adservices.api n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
+12-23 09:27:45.562  2323  2946 I OneUI   : killall: tree com.android.adservices.api App_info|Android_AdServices|Notifications|About_0_notifications_per_week|Permissions|Storage_&_cache|61.44_kB_used_in_internal_stor|Mobile_data_&_Wi‑Fi|No_data_used|App_battery_usage|No_battery_use_since_last_full
+12-23 09:27:45.562  2323  2946 I OneUI   : killall: t com.android.adservices.api open=279 wait=906
+12-23 09:27:45.562  2323  2946 I OneUI   : killall: skipstep com.android.adservices.api no-button screen=com.android.settings/App_info
+12-23 09:27:45.683  2323  2946 I OneUI   : killall: step 5/101 com.android.internal.display.cutout.emulation.double
+12-23 09:27:45.683  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:45.742  2323  2323 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=2048 err=false text=
+12-23 09:27:46.042  2323  2323 I OneUI   : killall: hit com.android.internal.display.cutout.emulation.double by=text label=force stop
+12-23 09:27:46.042  2323  2323 I OneUI   : shot: attempt api=33
+12-23 09:27:46.058  2323  2946 I OneUI   : killall: root-main com.android.internal.display.cutout.emulation.double pkg=com.android.settings nodes=22
+12-23 09:27:46.179  2323  2946 I OneUI   : killall: win com.android.internal.display.cutout.emulation.double n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
+12-23 09:27:46.180  2323  2946 I OneUI   : killall: t com.android.internal.display.cutout.emulation.double open=254 wait=241
+12-23 09:27:46.250  2323  2946 I OneUI   : killall: stop com.android.internal.display.cutout.emulation.double
+12-23 09:27:46.511  2323  2946 I OneUI   : killall: confirm ok com.android.internal.display.cutout.emulation.double
+12-23 09:27:46.707  2323  2946 I OneUI   : killall: step 6/101 com.android.dynsystem
+12-23 09:27:46.708  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:46.949  2323  2323 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+12-23 09:27:47.052  2323  2323 I OneUI   : killall: hit com.android.dynsystem by=text label=force stop
+12-23 09:27:47.055  2323  2946 I OneUI   : killall: root-main com.android.dynsystem pkg=com.android.settings nodes=22
+12-23 09:27:47.117  2323  2946 I OneUI   : killall: win com.android.dynsystem n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
+12-23 09:27:47.117  2323  2946 I OneUI   : killall: t com.android.dynsystem open=265 wait=141
+12-23 09:27:47.119  2323  2946 I OneUI   : killall: stop com.android.dynsystem
+12-23 09:27:47.538  2323  2946 I OneUI   : killall: confirm ok com.android.dynsystem
+12-23 09:27:47.710  2323  2946 I OneUI   : killall: step 7/101 com.android.internal.systemui.navbar.gestural_wide_back
+12-23 09:27:47.711  2323  2946 I OneUI   : killall: notif actions=1
+12-23 09:27:48.051  2323  2323 I OneUI   : killall: hit com.android.internal.systemui.navbar.gestural_wide_back by=text label=force stop
+12-23 09:27:48.052  2323  2323 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=App info
+12-23 09:27:48.054  2323  2946 I OneUI   : killall: root-main com.android.internal.systemui.navbar.gestural_wide_back pkg=com.android.settings nodes=22
+12-23 09:27:48.116  2323  2946 I OneUI   : killall: win com.android.internal.systemui.navbar.gestural_wide_back n=3 pkgs=com.android.systemui,com.android.systemui,com.android.settings active=com.android.settings
+12-23 09:27:48.116  2323  2946 I OneUI   : killall: t com.android.internal.systemui.navbar.gestural_wide_back open=263 wait=140
+12-23 09:27:48.118  2323  2946 I OneUI   : killall: stop com.android.internal.systemui.navbar.gestural_wide_back
+12-23 09:27:50.056  2323  2323 I OneUI   : uistop: service attached
