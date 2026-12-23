@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v88m_phase(tag="T10"):
-    """v88m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v89m_phase(tag="T10"):
+    """v89m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7543,8 +7543,8 @@ def v88m_phase(tag="T10"):
         return ""
 
     def notif_count():
-        l = shell("dumpsys notification --noredact | grep 'android.text=String' | grep -m1 '%s'" % COUNTER).strip()
-        m = _re.search(r"(\d+)\s*/\s*(\d+)", l)
+        out = shell("dumpsys notification --noredact | grep -A8 -i '%s' | head -14" % COUNTER).replace("\n", " ;; ")
+        m = _re.search(r"(\d+)\s*/\s*(\d+)", out)
         return (m.group(1) + "/" + m.group(2)) if m else ""
 
     log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
@@ -7919,6 +7919,18 @@ def v88m_phase(tag="T10"):
         log(tag + "-TIME-APP-wait " + _s2("wait", _ov["wait"]))
         for l in _tr[:10]:
             log(tag + "-TREE-LINE " + l.strip()[:400])
+        _fl = [l for l in awl if "killall: flags interactive=" in l]
+        _wn = [l for l in awl if "killall: win " in l]
+        _ro = [l for l in awl if "killall: reopen" in l]
+        log(tag + "-FLAGS-COUNT " + str(len(_fl)) + " first=" + (_fl[0].strip()[:200] if _fl else "none"))
+        for l in _fl[:3]:
+            log(tag + "-FLAGS-LINE " + l.strip()[:300])
+        log(tag + "-WIN-COUNT " + str(len(_wn)))
+        for l in _wn[:10]:
+            log(tag + "-WIN-LINE " + l.strip()[:400])
+        log(tag + "-REOPEN-COUNT " + str(len(_ro)))
+        for l in _ro[:6]:
+            log(tag + "-REOPEN-LINE " + l.strip()[:300])
         _ht = [l for l in awl if "killall: hit " in l]
         _nr = [l for l in awl if "null-root" in l]
         log(tag + "-HIT-COUNT " + str(len(_ht)) + " NULLROOT-COUNT " + str(len(_nr)))
@@ -14727,7 +14739,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V88M_ONLY = ROUND == "v88m"
+    V89M_ONLY = ROUND == "v89m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14836,7 +14848,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V88M_ONLY:
+if V89M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14844,11 +14856,11 @@ if V88M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v88m_phase("T10")
+        v89m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V88M-EXC " + repr(e)[:400])
+        log("V89M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
