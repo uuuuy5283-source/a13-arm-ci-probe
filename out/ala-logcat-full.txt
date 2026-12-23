@@ -1,24 +1,988 @@
 --------- beginning of main
-12-23 03:10:39.233 E/TcpSocketTracker(  761): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
-12-23 03:10:39.233 E/TcpSocketTracker(  761): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
-12-23 03:10:39.784 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:40.130 D/hwcomposer(   89): VSYNC event status:0
-12-23 03:10:41.787 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:42.130 D/hwcomposer(   89): VSYNC event status:0
-12-23 03:10:43.789 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:44.130 D/hwcomposer(   89): VSYNC event status:0
-12-23 03:10:44.520 I/ProvidersCache( 1236): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-23 03:10:45.791 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:46.130 D/hwcomposer(   89): VSYNC event status:0
-12-23 03:10:46.646 I/ProvidersCache( 1236): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
-12-23 03:10:47.792 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:48.130 D/hwcomposer(   89): VSYNC event status:0
-12-23 03:10:48.745 E/Netd    (  177): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
-12-23 03:10:48.745 E/TcpSocketMonitor(  177): Failed to poll TCP socket info: No such file or directory
-12-23 03:10:49.795 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:50.130 D/hwcomposer(   89): VSYNC event status:0
+12-23 03:19:51.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc248f0
+12-23 03:19:51.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc248f0
+12-23 03:19:51.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc248f0
 --------- beginning of system
-12-23 03:10:50.878 D/OomAdjuster(  230): Not killing cached processes
-12-23 03:10:50.879 D/hwcomposer(   89): VSYNC event status:1
-12-23 03:10:50.880 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-23 03:10:50.883 D/BatterySaverPolicy(  230): accessibility changed to false, updating policy.
+12-23 03:19:51.682 D/CompatibilityChangeReporter(  230): Compat change id reported: 161252188; UID 10077; state: DISABLED
+12-23 03:19:51.682 I/ActivityTaskManager(  230): START u0 {flg=0x10000000 cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} from uid 2000
+12-23 03:19:51.683 W/ActivityTaskManager(  230): Permission Denial: starting Intent { flg=0x10000000 cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity } from null (pid=2474, uid=2000) not exported from uid 10077
+12-23 03:19:51.711 I/ActivityManager(  230): Process com.android.bluetooth (pid 2380) has died: psvc PER 
+12-23 03:19:51.711 D/BluetoothManagerService(  230): BluetoothServiceConnection, disconnected: com.android.bluetooth.btservice.AdapterService
+12-23 03:19:51.711 I/Zygote  (  154): Process 2380 exited due to signal 6 (Aborted); core dumped
+12-23 03:19:51.711 W/ActivityManager(  230): Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 9000000ms for connection
+12-23 03:19:51.712 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:19:52.145 E/BluetoothManagerService(  230): getState()
+12-23 03:19:52.145 E/BluetoothManagerService(  230): java.util.concurrent.TimeoutException
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1862)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:1997)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.bluetooth.x.com.android.modules.utils.SynchronousResultReceiver.awaitResultNoInterrupt(SynchronousResultReceiver.java:210)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.synchronousGetState(BluetoothManagerService.java:893)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.waitForState(BluetoothManagerService.java:2908)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.waitForState(BluetoothManagerService.java:2895)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.-$$Nest$mwaitForState(Unknown Source:0)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService$BluetoothHandler.handleMessage(BluetoothManagerService.java:2370)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): waitForState [12] time out
+12-23 03:19:52.145 D/BluetoothManagerService(  230): Sending off request.
+12-23 03:19:52.145 E/BluetoothManagerService(  230): Unable to call disable()
+12-23 03:19:52.145 E/BluetoothManagerService(  230): android.os.DeadObjectException
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.bluetooth.IBluetooth$Stub$Proxy.disable(IBluetooth.java:1563)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.synchronousDisable(BluetoothManagerService.java:856)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.handleDisable(BluetoothManagerService.java:2713)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.-$$Nest$mhandleDisable(Unknown Source:0)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService$BluetoothHandler.handleMessage(BluetoothManagerService.java:2371)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): getState()
+12-23 03:19:52.145 E/BluetoothManagerService(  230): android.os.DeadObjectException
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.bluetooth.IBluetooth$Stub$Proxy.getState(IBluetooth.java:1536)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.synchronousGetState(BluetoothManagerService.java:892)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.waitForState(BluetoothManagerService.java:2908)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.waitForState(BluetoothManagerService.java:2895)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.-$$Nest$mwaitForState(Unknown Source:0)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService$BluetoothHandler.handleMessage(BluetoothManagerService.java:2372)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): waitForState [16, 10, 11, 13, 14, 15] time out
+12-23 03:19:52.145 D/BluetoothManagerService(  230): MESSAGE_GET_NAME_AND_ADDRESS
+12-23 03:19:52.145 E/BluetoothManagerService(  230): Unable to grab names
+12-23 03:19:52.145 E/BluetoothManagerService(  230): android.os.DeadObjectException
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.bluetooth.IBluetooth$Stub$Proxy.getName(IBluetooth.java:1646)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.synchronousGetName(BluetoothManagerService.java:883)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.-$$Nest$msynchronousGetName(Unknown Source:0)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService$BluetoothHandler.handleMessage(BluetoothManagerService.java:2050)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:19:52.145 D/BluetoothManagerService(  230): MESSAGE_BLUETOOTH_STATE_CHANGE: OFF > BLE_TURNING_ON
+12-23 03:19:52.145 D/BluetoothManagerService(  230): Sending BLE State Change: OFF > BLE_TURNING_ON
+12-23 03:19:52.145 D/BluetoothManagerService(  230): MESSAGE_RESTART_BLUETOOTH_SERVICE: retry count=5
+12-23 03:19:52.145 E/BluetoothManagerService(  230): Unable to call enable()
+12-23 03:19:52.145 E/BluetoothManagerService(  230): android.os.DeadObjectException
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.bluetooth.IBluetooth$Stub$Proxy.enable(IBluetooth.java:1550)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.synchronousEnable(BluetoothManagerService.java:865)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.handleEnable(BluetoothManagerService.java:2683)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService.-$$Nest$mhandleEnable(Unknown Source:0)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at com.android.server.bluetooth.BluetoothManagerService$BluetoothHandler.handleMessage(BluetoothManagerService.java:2489)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:19:52.145 E/BluetoothManagerService(  230): MESSAGE_BLUETOOTH_SERVICE_DISCONNECTED(1)
+12-23 03:19:52.145 D/BluetoothManagerService(  230): Broadcasting onBluetoothServiceDown() to 3 receivers.
+12-23 03:19:52.146 D/BluetoothAdapter(  230): onBluetoothServiceDown
+12-23 03:19:52.146 D/BluetoothAdapter(  820): onBluetoothServiceDown
+12-23 03:19:52.146 D/BluetoothAdapter(  541): onBluetoothServiceDown
+12-23 03:19:52.146 E/BluetoothAdapter(  230): java.lang.RuntimeException: android.os.DeadObjectException
+12-23 03:19:52.146 E/BluetoothAdapter(  230): java.lang.Throwable
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.bluetooth.BluetoothAdapter.getStateInternal(BluetoothAdapter.java:1320)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.bluetooth.BluetoothAdapter.getLeState(BluetoothAdapter.java:1378)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.bluetooth.BluetoothAdapter.isLeEnabled(BluetoothAdapter.java:1157)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.server.companion.presence.BleCompanionDeviceScanner.checkBleState(BleCompanionDeviceScanner.java:157)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.server.companion.presence.BleCompanionDeviceScanner.-$$Nest$mcheckBleState(Unknown Source:0)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.server.companion.presence.BleCompanionDeviceScanner$1.onReceive(BleCompanionDeviceScanner.java:312)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.server.SystemServer.run(SystemServer.java:962)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.server.SystemServer.main(SystemServer.java:647)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-23 03:19:52.146 E/BluetoothAdapter(  230): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:914)
+12-23 03:19:52.146 D/BluetoothAdapter(  230): isLeEnabled(): OFF
+12-23 03:19:52.854 I/OneUI   ( 2205): recents guard: alive pkg=com.android.launcher3 type=2048 err=false text=
+12-23 03:19:54.548 D/BluetoothManagerService(  230): MESSAGE_RESTART_BLUETOOTH_SERVICE: retry count=6
+12-23 03:19:54.548 E/BluetoothManagerService(  230): Reach maximum retry to restart Bluetooth!
+12-23 03:19:55.433 E/Netd    (  163): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-23 03:19:55.433 E/TcpSocketMonitor(  163): Failed to poll TCP socket info: No such file or directory
+12-23 03:19:57.756 I/ActivityTaskManager(  230): START u0 {flg=0x10000000 cmp=com.oneuiport.launcher/.activities.SettingsLauncherActivity} from uid 2000
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 265464455; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 265452344; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 266124927; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 265451093; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 265456536; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 255940284; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 236283604; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 263959004; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 264304459; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 264301586; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 254631730; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 273509367; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 263259275; UID 10077; state: DISABLED
+12-23 03:19:57.757 D/CompatibilityChangeReporter(  230): Compat change id reported: 194480991; UID 10077; state: ENABLED
+12-23 03:19:57.758 D/CompatibilityChangeReporter(  230): Compat change id reported: 174042980; UID 10077; state: DISABLED
+12-23 03:19:57.758 E/CellBroadcastUtils(  230): getDefaultCellBroadcastReceiverPackageName: no package found
+12-23 03:19:57.758 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:19:57.759 D/CompatibilityChangeReporter(  230): Compat change id reported: 184838306; UID 10077; state: DISABLED
+12-23 03:19:57.759 D/CompatibilityChangeReporter(  230): Compat change id reported: 185004937; UID 10077; state: DISABLED
+12-23 03:19:57.759 D/CompatibilityChangeReporter(  230): Compat change id reported: 181136395; UID 10077; state: DISABLED
+12-23 03:19:57.759 D/CompatibilityChangeReporter(  230): Compat change id reported: 174042936; UID 10077; state: DISABLED
+12-23 03:19:57.759 V/SplashScreenExceptionList(  230): SplashScreen checking exception for package com.oneuiport.launcher (target sdk:22) -> false
+12-23 03:19:57.759 D/CompatibilityChangeReporter(  230): Compat change id reported: 205907456; UID 10077; state: DISABLED
+12-23 03:19:57.763 W/Parcel  (  541): Expecting binder but got null!
+12-23 03:19:57.767 D/CoreBackPreview(  230): Window{9617dd8 u0 Splash Screen com.oneuiport.launcher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3d4c197, mPriority=0}
+12-23 03:19:57.767 D/libEGL  ( 2205): dlopen (libGLESv2_angle.so) success at 0xfb4fdd089828
+12-23 03:19:57.771 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:19:57.775 D/CompatibilityChangeReporter(  230): Compat change id reported: 210923482; UID 1000; state: ENABLED
+12-23 03:19:57.775 D/CompatibilityChangeReporter(  230): Compat change id reported: 171228096; UID 1000; state: ENABLED
+12-23 03:19:57.777 W/ActivityTaskManager(  230): Showing SDK deprecation warning for package com.oneuiport.launcher
+12-23 03:19:57.780 D/SplashScreenView(  541): Build android.window.SplashScreenView{6f619ed V.E...... ......ID 0,0-0,0}
+12-23 03:19:57.780 D/SplashScreenView(  541): Icon: view: android.widget.ImageView{cfd7022 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@c5f4ab3 size: 320
+12-23 03:19:57.780 D/SplashScreenView(  541): Branding: view: android.view.View{6c78870 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-23 03:19:57.782 W/Parcel  (  230): Expecting binder but got null!
+12-23 03:19:57.784 D/CoreBackPreview(  230): Window{894c34c u0 DeprecatedTargetSdkVersionDialog}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@27fe576, mPriority=0}
+12-23 03:19:57.785 D/CompatibilityChangeReporter( 2205): Compat change id reported: 210923482; UID 10077; state: DISABLED
+12-23 03:19:57.785 D/CompatibilityChangeReporter( 2205): Compat change id reported: 37756858; UID 10077; state: DISABLED
+12-23 03:19:57.790 E/ComponentHelper( 2205): com.samsung.android.app.spage is not installed 
+12-23 03:19:57.790 E/ComponentHelper( 2205): com.ss.android.sdk.minusscreen.samsung is not installed 
+12-23 03:19:57.791 E/ComponentHelper( 2205): de.axelspringer.yana.zeropage is not installed 
+12-23 03:19:57.791 E/ComponentHelper( 2205): com.mobilesrepublic.sohu.launcher is not installed 
+12-23 03:19:57.791 E/ComponentHelper( 2205): flipboard.boxer.app is not installed 
+12-23 03:19:57.791 D/SeslPreferenceFragmentC( 2205):  sub header color = -16777216
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): Fail to get class
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): java.lang.ClassNotFoundException: com.samsung.android.os.SemPerfManager
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at java.lang.Class.classForName(Native Method)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at java.lang.Class.forName(Class.java:454)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at java.lang.Class.forName(Class.java:379)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.SeslBaseReflector.getClass(SeslBaseReflector.java:24)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.SeslBaseReflector.getMethod(SeslBaseReflector.java:33)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.os.SeslPerfManagerReflector$PerfManagerApi21Impl.onSmoothScrollEvent(SeslPerfManagerReflector.java:28)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.os.SeslPerfManagerReflector.onSmoothScrollEvent(SeslPerfManagerReflector.java:60)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.SeslOverScroller.<init>(SeslOverScroller.java:80)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.SeslOverScroller.<init>(SeslOverScroller.java:62)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.RecyclerView$ViewFlinger.<init>(RecyclerView.java:6757)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.RecyclerView.<init>(RecyclerView.java:541)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.RecyclerView.<init>(RecyclerView.java:1007)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.createView(LayoutInflater.java:858)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1010)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:965)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:663)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.preference.PreferenceFragmentCompat.onCreateRecyclerView(PreferenceFragmentCompat.java:681)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.preference.PreferenceFragmentCompat.onCreateView(PreferenceFragmentCompat.java:342)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at com.android.launcher3.settings.view.LauncherSettingsFragment.onCreateView(LauncherSettingsFragment.java:72)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.Fragment.performCreateView(Fragment.java:2261)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentManagerImpl.ensureInflatedFragmentView(FragmentManager.java:1655)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentManagerImpl.moveToState(FragmentManager.java:1390)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentManagerImpl.moveToState(FragmentManager.java:1650)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentManagerImpl.addFragment(FragmentManager.java:1907)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentManagerImpl.onCreateView(FragmentManager.java:3717)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentController.onCreateView(FragmentController.java:111)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentActivity.dispatchFragmentsOnCreateView(FragmentActivity.java:350)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.BaseFragmentActivityApi14.onCreateView(BaseFragmentActivityApi14.java:39)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v4.app.FragmentActivity.onCreateView(FragmentActivity.java:67)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.tryCreateView(LayoutInflater.java:1073)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1001)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:965)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1127)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1088)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:686)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.app.AppCompatDelegateImplV9.setContentView(AppCompatDelegateImplV9.java:303)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.support.v7.app.AppCompatActivity.setContentView(AppCompatActivity.java:139)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at com.android.launcher3.infra.activity.SettingsActivity.onCreate(SettingsActivity.java:77)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.Activity.performCreate(Activity.java:8342)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.Activity.performCreate(Activity.java:8321)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): Caused by: java.lang.ClassNotFoundException: com.samsung.android.os.SemPerfManager
+12-23 03:19:57.794 E/SeslBaseReflector( 2205): 	... 59 more
+12-23 03:19:57.794 E/SeslOverScroller( 2205): does NOT support Smoothscroll booster thus Smoothscroll's disabled
+12-23 03:19:57.795 D/SeslRoundedCorner( 2205): initRoundedCorner, rounded corner with stroke = false, dark theme = true, mutate false
+12-23 03:19:57.796 D/SeslRoundedCorner( 2205): initRoundedCorner, rounded corner with stroke = false, dark theme = true, mutate false
+12-23 03:19:57.796 D/SeslRoundedCorner( 2205): initRoundedCorner, rounded corner with stroke = false, dark theme = true, mutate false
+12-23 03:19:57.797 D/SeslRoundedCorner( 2205): initRoundedCorner, rounded corner with stroke = false, dark theme = true, mutate true
+12-23 03:19:57.797 D/SeslRoundedCorner( 2205): initRoundedCorner, rounded corner with stroke = false, dark theme = true, mutate false
+12-23 03:19:57.797 I/OneUI   ( 2205): settingsrow: attached above the page
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): Fail to get class
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): java.lang.ClassNotFoundException: com.samsung.android.widget.SemHoverPopupWindow
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at java.lang.Class.classForName(Native Method)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at java.lang.Class.forName(Class.java:454)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at java.lang.Class.forName(Class.java:379)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v4.SeslBaseReflector.getClass(SeslBaseReflector.java:24)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v4.SeslBaseReflector.getField(SeslBaseReflector.java:109)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v4.widget.SeslHoverPopupWindowReflector$HoverPopupWindowApi21Impl.getField_TYPE_NONE(SeslHoverPopupWindowReflector.java:37)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v4.widget.SeslHoverPopupWindowReflector.getField_TYPE_NONE(SeslHoverPopupWindowReflector.java:162)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.Toolbar.setNavigationContentDescription(Toolbar.java:1005)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.Toolbar.setNavigationContentDescription(Toolbar.java:986)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.ToolbarWidgetWrapper.updateHomeAccessibility(ToolbarWidgetWrapper.java:631)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.ToolbarWidgetWrapper.setDisplayOptions(ToolbarWidgetWrapper.java:390)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v7.app.ToolbarActionBar.setDisplayOptions(ToolbarActionBar.java:259)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.support.v7.app.ToolbarActionBar.setDisplayHomeAsUpEnabled(ToolbarActionBar.java:274)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at com.android.launcher3.infra.activity.SettingsActivity.onCreate(SettingsActivity.java:83)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.Activity.performCreate(Activity.java:8342)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.Activity.performCreate(Activity.java:8321)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): Caused by: java.lang.ClassNotFoundException: com.samsung.android.widget.SemHoverPopupWindow
+12-23 03:19:57.799 E/SeslBaseReflector( 2205): 	... 30 more
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): semSetHoverPopupType NoSuchMethodException
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): java.lang.NoSuchMethodException: android.view.View.semSetHoverPopupType [int]
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at java.lang.Class.getMethod(Class.java:2103)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at java.lang.Class.getMethod(Class.java:1724)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v4.SeslBaseReflector.getMethod(SeslBaseReflector.java:51)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v4.view.SeslViewReflector$ViewApi24Impl.semSetHoverPopupType(SeslViewReflector.java:281)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v4.view.SeslViewReflector.semSetHoverPopupType(SeslViewReflector.java:453)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.Toolbar.setNavigationContentDescription(Toolbar.java:1007)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.Toolbar.setNavigationContentDescription(Toolbar.java:986)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.ToolbarWidgetWrapper.updateHomeAccessibility(ToolbarWidgetWrapper.java:631)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v7.widget.ToolbarWidgetWrapper.setDisplayOptions(ToolbarWidgetWrapper.java:390)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v7.app.ToolbarActionBar.setDisplayOptions(ToolbarActionBar.java:259)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.support.v7.app.ToolbarActionBar.setDisplayHomeAsUpEnabled(ToolbarActionBar.java:274)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at com.android.launcher3.infra.activity.SettingsActivity.onCreate(SettingsActivity.java:83)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.Activity.performCreate(Activity.java:8342)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.Activity.performCreate(Activity.java:8321)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1417)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3625)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3781)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:138)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2306)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at android.app.ActivityThread.main(ActivityThread.java:7918)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-23 03:19:57.800 E/SeslBaseReflector( 2205): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-23 03:19:57.801 D/Launcher.Utilities( 2205): updateSpayHandler false currentDefaultPage : false
+12-23 03:19:57.805 D/CompatibilityChangeReporter( 2205): Compat change id reported: 237531167; UID 10077; state: DISABLED
+12-23 03:19:57.807 W/Parcel  ( 2205): Expecting binder but got null!
+12-23 03:19:57.808 D/CoreBackPreview(  230): Window{c217805 u0 com.oneuiport.launcher/com.oneuiport.launcher.activities.SettingsLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cf3528b, mPriority=0}
+12-23 03:19:57.825 E/GraphicBufferAllocator(  541): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.825 E/AHardwareBuffer(  541): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.825 E/GraphicBufferAllocator(  541): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.825 E/AHardwareBuffer(  541): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.825 D/Sesl_AppBarLayout( 2205): onMeasure: context:com.android.launcher3.infra.activity.SettingsActivity@501f289, orientation:1 density:320 ,sw:360 screenHeightDp:568 activity:com.android.launcher3.infra.activity.SettingsActivity@501f289
+12-23 03:19:57.825 D/Sesl_AppBarLayout( 2205): onMeasure: LayoutParams :android.support.design.widget.CoordinatorLayout$LayoutParams@4486e6f ,lp.height :469
+12-23 03:19:57.826 D/libEGL  (  230): dlopen (libGLESv2_angle.so) success at 0x527875a83e269e35
+12-23 03:19:57.826 E/GraphicBufferAllocator(  541): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.826 E/AHardwareBuffer(  541): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.826 E/GraphicBufferAllocator(  541): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.826 E/AHardwareBuffer(  541): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.826 W/libEGL  (  230): ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+12-23 03:19:57.828 I/ANGLE   (  230): Version (2.1.1 git hash: b93a9f24aa3f), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+12-23 03:19:57.828 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.828 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.828 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.828 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.829 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.829 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.829 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.829 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.829 W/OpenGLRenderer(  230): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 03:19:57.831 E/HWComposer(  108): getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-23 03:19:57.831 W/ServiceManager(  108): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10077 pid=0
+12-23 03:19:57.831 D/PermissionCache(  108): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10077 => denied (148 us)
+12-23 03:19:57.831 W/ServiceManager(  108): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10077 pid=0
+12-23 03:19:57.831 D/PermissionCache(  108): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10077 => denied (90 us)
+12-23 03:19:57.831 W/ServiceManager(  108): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10077 pid=2205
+12-23 03:19:57.831 D/PermissionCache(  108): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10077 => denied (88 us)
+12-23 03:19:57.831 W/ServiceManager(  108): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10077 pid=0
+12-23 03:19:57.831 W/ServiceManager(  108): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10077 pid=2205
+12-23 03:19:57.831 D/PermissionCache(  108): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10077 => denied (161 us)
+12-23 03:19:57.831 D/PermissionCache(  108): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10077 => denied (92 us)
+12-23 03:19:57.831 E/OpenGLRenderer(  541): Unable to match the desired swap behavior.
+12-23 03:19:57.832 D/Sesl_AppBarLayout( 2205): onMeasure: context:com.android.launcher3.infra.activity.SettingsActivity@501f289, orientation:1 density:320 ,sw:360 screenHeightDp:568 activity:com.android.launcher3.infra.activity.SettingsActivity@501f289
+12-23 03:19:57.832 D/Sesl_AppBarLayout( 2205): onMeasure: LayoutParams :android.support.design.widget.CoordinatorLayout$LayoutParams@4486e6f ,lp.height :469
+12-23 03:19:57.832 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.832 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.832 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.832 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.833 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.833 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.833 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.833 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.833 E/HWComposer(  108): getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-23 03:19:57.834 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.834 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.835 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.835 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.835 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:57.835 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.835 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:57.835 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:57.836 E/OpenGLRenderer(  230): Unable to match the desired swap behavior.
+12-23 03:19:57.840 E/OpenGLRenderer( 2205): Unable to match the desired swap behavior.
+12-23 03:19:57.840 D/Preference( 2205): set Summary Color : -16777216
+12-23 03:19:57.841 D/Preference( 2205): set Summary Color : -16777216
+12-23 03:19:57.888 I/BpBinder(  108): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-23 03:19:58.026 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:19:58.026 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:19:58.028 W/Looper  (  230): Slow dispatch took 207ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@b34f26b m=0
+12-23 03:19:58.028 W/Looper  (  230): Slow delivery took 244ms android.ui h=com.android.server.wm.DisplayPolicy$PolicyHandler c=com.android.server.wm.DisplayPolicy$$ExternalSyntheticLambda13@3b92186 m=0
+12-23 03:19:58.093 W/Looper  (  230): Drained
+12-23 03:19:58.108 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:19:58.108 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:19:58.114 I/ActivityTaskManager(  230): Displayed com.oneuiport.launcher/.activities.SettingsLauncherActivity: +356ms
+12-23 03:19:58.153 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:19:58.154 D/Sesl_AppBarLayout( 2205): onMeasure: context:com.android.launcher3.infra.activity.SettingsActivity@501f289, orientation:1 density:320 ,sw:360 screenHeightDp:568 activity:com.android.launcher3.infra.activity.SettingsActivity@501f289
+12-23 03:19:58.155 D/Sesl_AppBarLayout( 2205): onMeasure: LayoutParams :android.support.design.widget.CoordinatorLayout$LayoutParams@4486e6f ,lp.height :469
+12-23 03:19:58.221 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.222 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc15c50
+12-23 03:19:58.222 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc17f90
+12-23 03:19:58.288 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.326 W/AccessibilityManagerService(  230):  wait for adding window timeout: 8
+12-23 03:19:58.355 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.356 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18bf0
+12-23 03:19:58.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc183b0
+12-23 03:19:58.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc29d50
+12-23 03:19:58.421 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.488 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.560 D/CoreBackPreview(  230): Window{9617dd8 u0 Splash Screen com.oneuiport.launcher EXITING}: Setting back callback null
+12-23 03:19:58.560 W/InputManager-JNI(  230): Input channel object '9617dd8 Splash Screen com.oneuiport.launcher (client)' was disposed without first being removed with the input manager!
+12-23 03:19:58.609 W/FrameTracker(  541): Missing HWUI jank callback for vsyncId: 3845, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-23 03:19:58.610 V/PerfettoTrigger(  541): Not triggering com.android.telemetry.interaction-jank-monitor-39 - not enough time since last trigger
+12-23 03:19:58.621 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.688 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.754 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.821 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.887 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc24530
+12-23 03:19:58.889 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:58.954 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.015 I/keystore2(   38): keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 03:19:59.021 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.322 I/OneUI   ( 2205): settingsrow: startActivity pkg=com.oneuiport.launcher comp=ComponentInfo{com.oneuiport.launcher/com.almaham.app.ToolsActivity} t=178054
+12-23 03:19:59.323 I/ActivityTaskManager(  230): START u0 {cmp=com.oneuiport.launcher/com.almaham.app.ToolsActivity} from uid 10077
+12-23 03:19:59.324 E/CellBroadcastUtils(  230): getDefaultCellBroadcastReceiverPackageName: no package found
+12-23 03:19:59.326 I/OneUI   ( 2205): settingsrow: opened com.almaham.app.ToolsActivity
+12-23 03:19:59.326 I/OneUI   ( 2205): settingsrow: selfclick -> true
+12-23 03:19:59.326 I/OneUI   ( 2205): uistop: settingsrow selfclick -> true
+12-23 03:19:59.326 W/ActivityTaskManager(  230): Tried to set launchTime (0) < mLastActivityLaunchTime (176496)
+12-23 03:19:59.328 D/CoreBackPreview(  230): Window{894c34c u0 DeprecatedTargetSdkVersionDialog}: Setting back callback null
+12-23 03:19:59.328 D/libEGL  ( 2205): dlopen (libGLESv2_angle.so) success at 0xfb4fdd089828
+12-23 03:19:59.330 W/InputManager-JNI(  230): Input channel object '894c34c DeprecatedTargetSdkVersionDialog (client)' was disposed without first being removed with the input manager!
+12-23 03:19:59.330 D/CompatibilityChangeReporter( 2205): Compat change id reported: 171228096; UID 10077; state: ENABLED
+12-23 03:19:59.334 W/ActivityTaskManager(  230): Showing SDK deprecation warning for package com.oneuiport.launcher
+12-23 03:19:59.338 W/Parcel  (  230): Expecting binder but got null!
+12-23 03:19:59.340 D/CoreBackPreview(  230): Window{c1ab40f u0 DeprecatedTargetSdkVersionDialog}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@faec446, mPriority=0}
+12-23 03:19:59.348 D/CompatibilityChangeReporter(  230): Compat change id reported: 171306433; UID 10077; state: DISABLED
+12-23 03:19:59.354 I/OneUI   ( 2205): tools: notification permission ok, no settings jump
+12-23 03:19:59.354 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18050
+12-23 03:19:59.354 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc19490
+12-23 03:19:59.354 I/OneUI   ( 2205): bgrow: added to tools screen
+12-23 03:19:59.355 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.355 V/WindowManager(  230): Unknown focus tokens, dropping reportFocusChanged
+12-23 03:19:59.358 D/libEGL  (  230): dlopen (libGLESv2_angle.so) success at 0x527875a83e269e35
+12-23 03:19:59.358 W/libEGL  (  230): ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+12-23 03:19:59.359 I/OneUI   ( 2205): toolsrow: added (resume=false)
+12-23 03:19:59.359 I/OneUI   ( 2205): talabati: row added
+12-23 03:19:59.360 I/ANGLE   (  230): Version (2.1.1 git hash: b93a9f24aa3f), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+12-23 03:19:59.361 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.361 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.361 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.361 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.362 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.362 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.362 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.362 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.362 W/OpenGLRenderer(  230): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 03:19:59.364 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.364 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.364 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.364 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.365 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.365 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.365 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.365 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.367 W/Parcel  ( 2205): Expecting binder but got null!
+12-23 03:19:59.368 E/OpenGLRenderer(  230): Unable to match the desired swap behavior.
+12-23 03:19:59.369 D/CoreBackPreview(  230): Window{52a720b u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bd57b01, mPriority=0}
+12-23 03:19:59.378 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.378 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.378 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.378 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.378 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.378 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.378 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.378 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.383 E/OpenGLRenderer( 2205): Unable to match the desired swap behavior.
+12-23 03:19:59.421 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.477 I/ActivityTaskManager(  230): Displayed com.oneuiport.launcher/com.almaham.app.ToolsActivity: +153ms
+12-23 03:19:59.488 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.555 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#119] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.562 W/Looper  (  230): Slow dispatch took 208ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@b34f26b m=0
+12-23 03:19:59.562 W/Parcel  (  230): Expecting binder but got null!
+12-23 03:19:59.562 W/Parcel  (  230): Expecting binder but got null!
+12-23 03:19:59.563 W/Looper  (  230): Slow delivery took 223ms android.ui h=com.android.server.wm.DisplayPolicy$PolicyHandler c=com.android.server.wm.DisplayPolicy$$ExternalSyntheticLambda13@5e151c4 m=0
+12-23 03:19:59.563 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.563 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.563 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.563 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.564 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.564 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.564 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.564 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.566 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.566 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.566 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.566 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.566 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:19:59.566 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.566 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:19:59.566 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc1df90
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18650
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc1df90
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc1cd30
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc16550
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc16550
+12-23 03:19:59.621 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18650
+12-23 03:19:59.688 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc15ef0
+12-23 03:19:59.688 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc32750
+12-23 03:19:59.689 W/Looper  (  230): Drained
+12-23 03:19:59.821 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.888 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:19:59.955 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.021 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc2ac50
+12-23 03:20:00.021 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc2b1f0
+12-23 03:20:00.021 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.088 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.155 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.221 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.287 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc1b8f0
+12-23 03:20:00.288 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.354 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:00.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:01.088 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:01.154 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:01.221 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:01.288 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:01.354 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:01.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:02.300 W/System  (  820): A resource failed to call AbstractCursor.close. 
+12-23 03:20:02.300 W/System  (  820): A resource failed to call AbstractCursor.close. 
+12-23 03:20:02.482 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:02.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:02.821 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:03.484 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:03.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:03.820 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:04.485 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:04.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:04.820 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:05.206 D/AndroidRuntime( 2537): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 03:20:05.210 I/AndroidRuntime( 2537): Using default boot image
+12-23 03:20:05.210 I/AndroidRuntime( 2537): Leaving lock profiling enabled
+12-23 03:20:05.212 W/app_process( 2537): ART APEX data files are untrusted.
+12-23 03:20:05.212 I/app_process( 2537): Core platform API reporting enabled, enforcing=false
+12-23 03:20:05.275 D/app_process( 2537): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:20:05.275 D/app_process( 2537): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-23 03:20:05.281 W/app_process( 2537): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-23 03:20:05.294 D/AndroidRuntime( 2537): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:20:05.300 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:05.300 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:20:05.302 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:05.303 V/UiAutomation( 2537): Init UiAutomation@2f3a604[id=4, flags=0]
+12-23 03:20:05.304 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:05.354 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:05.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc19af0
+12-23 03:20:05.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc16850
+12-23 03:20:05.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc184d0
+12-23 03:20:05.421 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:05.621 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:05.686 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:05.940 E/TcpSocketTracker(  787): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-23 03:20:05.940 E/TcpSocketTracker(  787): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-23 03:20:06.306 D/CompatibilityChangeReporter( 1234): Compat change id reported: 183155436; UID 10073; state: ENABLED
+12-23 03:20:06.307 D/CompatibilityChangeReporter(  230): Compat change id reported: 149924527; UID 2000; state: ENABLED
+12-23 03:20:06.307 D/CompatibilityChangeReporter(  230): Compat change id reported: 132649864; UID 2000; state: DISABLED
+12-23 03:20:06.309 W/MediaProvider( 1234): isAppCloneUserPair for user 0: false
+12-23 03:20:06.310 V/MediaProvider( 1234): Inserted id:1000000018 less than next row id backup:1000001000.
+12-23 03:20:06.311 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:06.311 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:06.311 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:06.311 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:06.312 W/AccessibilityNodeInfoDumper( 2537): Fetch time: 6ms
+12-23 03:20:06.312 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:06.312 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:06.312 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:06.312 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:06.313 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:06.317 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:06.318 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:06.318 D/AndroidRuntime( 2537): Shutting down VM
+12-23 03:20:06.318 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:06.321 I/OneUI   ( 2205): uistop: service attached
+12-23 03:20:06.321 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:06.354 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:06.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18470
+12-23 03:20:06.421 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:06.621 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:06.687 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:07.182 D/AutofillManager(  230): Fill dialog is enabled:false, hints=[]
+12-23 03:20:07.363 D/CoreBackPreview(  230): Window{c1ab40f u0 DeprecatedTargetSdkVersionDialog}: Setting back callback null
+12-23 03:20:07.366 D/OpenGLRenderer(  230): endAllActiveAnimators on 0xb400fb4e39844c50 (RippleDrawable) with handle 0xb400fb4d498b4240
+12-23 03:20:07.366 W/InputManager-JNI(  230): Input channel object 'c1ab40f DeprecatedTargetSdkVersionDialog (client)' was disposed without first being removed with the input manager!
+12-23 03:20:07.421 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:07.421 V/WindowManager(  230): Unknown focus tokens, dropping reportFocusChanged
+12-23 03:20:07.488 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:07.489 D/CompatibilityChangeReporter(  230): Compat change id reported: 214016041; UID 10077; state: DISABLED
+12-23 03:20:07.554 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18fb0
+12-23 03:20:07.554 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:07.621 E/CompositionEngine(  108): [Dim Layer for - WindowedMagnification:0:31#147] Invalid device requested composition type change: SolidColor (3) --> Device (2)
+12-23 03:20:07.754 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc285b0
+12-23 03:20:07.754 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc21950
+12-23 03:20:09.559 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:09.917 E/TrafficController(  230): create PF_KEY socket failed: Address family not supported by protocol
+12-23 03:20:09.917 E/TrafficController(  230): map swap synchronize_rcu() ended with failure: Address family not supported by protocol
+12-23 03:20:09.917 D/TrafficControllerJni(  230): native_swapActiveStatsMap failed, error code = 97
+12-23 03:20:09.917 E/NetworkStats(  230): problem reading network stats
+12-23 03:20:09.917 E/NetworkStats(  230): java.lang.IllegalStateException: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.readNetworkStatsUidDetail(NetworkStatsService.java:2763)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.getNetworkStatsUidDetail(NetworkStatsService.java:2777)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.recordSnapshotLocked(NetworkStatsService.java:2204)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.performPollLocked(NetworkStatsService.java:2293)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.performPoll(NetworkStatsService.java:2266)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.-$$Nest$mperformPoll(Unknown Source:0)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService$3.onReceive(NetworkStatsService.java:1940)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:09.917 E/NetworkStats(  230): Caused by: java.io.IOException: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsFactory.requestSwapActiveStatsMapLocked(NetworkStatsFactory.java:310)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsFactory.readNetworkStatsDetail(NetworkStatsFactory.java:337)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsService.readNetworkStatsUidDetail(NetworkStatsService.java:2761)
+12-23 03:20:09.917 E/NetworkStats(  230): 	... 13 more
+12-23 03:20:09.917 E/NetworkStats(  230): Caused by: android.os.ServiceSpecificException: Unable to swap active stats map: Address family not supported by protocol (code 97)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.BpfNetMaps.maybeThrow(BpfNetMaps.java:71)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.BpfNetMaps.swapActiveStatsMap(BpfNetMaps.java:226)
+12-23 03:20:09.917 E/NetworkStats(  230): 	at com.android.server.net.NetworkStatsFactory.requestSwapActiveStatsMapLocked(NetworkStatsFactory.java:308)
+12-23 03:20:09.917 E/NetworkStats(  230): 	... 15 more
+12-23 03:20:09.918 E/BandwidthController(  163): Updating quota globalAlert failed (Status[code: 2, msg: "[No such file or directory] : fopen("/proc/net/xt_quota/globalAlert", "we") failed"])
+12-23 03:20:09.953 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:10.375 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:20:10.561 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:10.953 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:11.565 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:11.953 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:12.567 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:12.953 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:13.203 I/MediaProvider( 1234): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-23 03:20:13.268 D/AndroidRuntime( 2566): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 03:20:13.272 I/AndroidRuntime( 2566): Using default boot image
+12-23 03:20:13.272 I/AndroidRuntime( 2566): Leaving lock profiling enabled
+12-23 03:20:13.273 W/app_process( 2566): ART APEX data files are untrusted.
+12-23 03:20:13.273 I/app_process( 2566): Core platform API reporting enabled, enforcing=false
+12-23 03:20:13.338 D/app_process( 2566): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:20:13.338 D/app_process( 2566): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-23 03:20:13.344 W/app_process( 2566): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-23 03:20:13.357 D/AndroidRuntime( 2566): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:20:13.362 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:13.363 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:13.365 V/UiAutomation( 2566): Init UiAutomation@808794c[id=8, flags=0]
+12-23 03:20:13.365 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:13.487 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18410
+12-23 03:20:13.487 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc184d0
+12-23 03:20:13.753 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:14.368 W/MediaProvider( 1234): isAppCloneUserPair for user 0: false
+12-23 03:20:14.368 V/MediaProvider( 1234): Inserted id:1000000018 less than next row id backup:1000001000.
+12-23 03:20:14.370 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:14.370 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:14.370 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:14.370 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:14.371 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:14.371 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:14.371 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:14.371 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@209b8; boundsInParent: Rect(0, 0 - 632, 75); boundsInScreen: Rect(44, 1196 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: تسجيل صوتي يدوي — النسخة 1.5; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20d79; boundsInParent: Rect(0, 0 - 632, 86); boundsInScreen: Rect(44, 1271 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: جاهز للتسجيل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2113a; boundsInParent: Rect(0, 0 - 632, 129); boundsInScreen: Rect(44, 1357 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: 00:00:00; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@214fb; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 1486 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: بدء التسجيل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@218bc; boundsInParent: Rect(0, 0 - 632, 151); boundsInScreen: Rect(44, 1602 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: إجمالي التسجيلات المحفوظة: 0
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): تسجيلات هذا الشهر: 0
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): آخر ملف: لا يوجد; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@21c7d; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 1753 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: تسجيلاتي — تشغيل ومشاركة وحفظ; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2203e; boundsInParent: Rect(0, 0 - 632, 89); boundsInScreen: Rect(44, 1869 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: مكان حفظ التسجيلات; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@223ff; boundsInParent: Rect(0, 0 - 632, 108); boundsInScreen: Rect(44, 1958 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: 
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): ; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@227c0; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 2066 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: تحديد قائمة التسجيل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@22b81; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 2182 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: بدون مجلد إضافي — الحفظ داخل التطبيق وMusic; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.373 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@22f42; boundsInParent: Rect(0, 0 - 632, 202); boundsInScreen: Rect(44, 2298 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: التسجيل يُحفظ دائمًا داخل التطبيق حتى لو فشل اختيار المجلد أو بطاقة SD. بعد الإيقاف افتح «تسجيلاتي» للتشغيل أو المشاركة. النسخ العامة تذهب إلى Music/Al-Mahamm أو Downloads/Al-Mahamm. إذا أقفل منتقي الملفات برسالة خطأ، تجاوزه؛ الحفظ الداخلي لا يحتاجه.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23303; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 2500 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: السماح بإشعار اختصارات المهام; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@236c4; boundsInParent: Rect(0, 0 - 632, 54); boundsInScreen: Rect(44, 2616 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Switch; text: إشعار جاهزية التطبيق بعد تشغيل الهاتف; error: null; maxTextLength: -1; stateDescription: ON; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: true; checked: true; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23a85; boundsInParent: Rect(0, 0 - 632, 54); boundsInScreen: Rect(44, 2670 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Switch; text: قفل الشاشة بالنقر مرتين; error: null; maxTextLength: -1; stateDescription: ON; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: true; checked: true; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23e46; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 2724 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: منع النظام من إغلاق التطبيق أثناء التسجيل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@24207; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 2840 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: إطفاء الشاشة; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@245c8; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 2956 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: إيقاف التشغيل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@24989; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 3072 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: إدارة البطارية وتقييد الخلفية; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@24d4a; boundsInParent: Rect(0, 0 - 632, 96); boundsInScreen: Rect(44, 3188 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: قفل بيانات الخلفية — تحديد الكل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2510b; boundsInParent: Rect(0, 0 - 632, 96); boundsInScreen: Rect(44, 3284 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: التسجيل الموسّع — Shizuku; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@254cc; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 3380 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: إدارة تطبيقات الخلفية; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2588d; boundsInParent: Rect(0, 0 - 632, 116); boundsInScreen: Rect(44, 3496 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: إلغاء صلاحية مسؤول الجهاز; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@25c4e; boundsInParent: Rect(0, 0 - 632, 96); boundsInScreen: Rect(44, 3612 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: إخفاء رسائل الأخطاء (تفعيل); error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2600f; boundsInParent: Rect(0, 0 - 632, 136); boundsInScreen: Rect(44, 3708 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: وسّع إشعار المهام: بدء التسجيل، إيقاف التشغيل، وإطفاء الشاشة. إيقاف التشغيل يفتح قائمة الطاقة لتأكيد الإغلاق. إدارة البطارية متاحة من الزر المخصص داخل التطبيق.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.374 I/AccessibilityNodeInfoDumper( 2566): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@263d0; boundsInParent: Rect(0, 0 - 632, 136); boundsInScreen: Rect(44, 3844 - 676, 1184); packageName: com.oneuiport.launcher; className: android.widget.TextView; text: الميكروفون يعمل فقط بعد ضغطك على بدء التسجيل. سجّل ثانيتين على الأقل ثم أوقف من الزر أو من إشعار التسجيل. لا يبدأ تسجيل تلقائي بعد إعادة تشغيل الهاتف.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:14.375 W/AccessibilityNodeInfoDumper( 2566): Fetch time: 8ms
+12-23 03:20:14.376 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:14.380 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:14.381 D/AndroidRuntime( 2566): Shutting down VM
+12-23 03:20:14.381 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:14.381 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:14.383 I/OneUI   ( 2205): uistop: service attached
+12-23 03:20:14.384 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:14.487 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc285b0
+12-23 03:20:14.753 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:15.258 I/ActivityTaskManager(  230): START u0 {cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} from uid 10077
+12-23 03:20:15.258 E/CellBroadcastUtils(  230): getDefaultCellBroadcastReceiverPackageName: no package found
+12-23 03:20:15.261 I/OneUI   ( 2205): bgrow: opened com.almaham.app.BackgroundAppsActivity
+12-23 03:20:15.262 W/ActivityTaskManager(  230): Tried to set launchTime (0) < mLastActivityLaunchTime (178058)
+12-23 03:20:15.264 D/libEGL  ( 2205): dlopen (libGLESv2_angle.so) success at 0xfb4fdd089828
+12-23 03:20:15.267 I/OneUI   ( 2205): killall: onCreate call
+12-23 03:20:15.267 I/OneUI   ( 2205): killall: add start
+12-23 03:20:15.269 W/Parcel  ( 2205): Expecting binder but got null!
+12-23 03:20:15.270 D/CoreBackPreview(  230): Window{43e0562 u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c8d3fb0, mPriority=0}
+12-23 03:20:15.293 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.293 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.293 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.293 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.293 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.293 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.293 E/GraphicBufferAllocator( 2205): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.293 E/AHardwareBuffer( 2205): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.298 E/OpenGLRenderer( 2205): Unable to match the desired swap behavior.
+12-23 03:20:15.376 I/ActivityTaskManager(  230): Displayed com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity: +117ms
+12-23 03:20:15.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc2ac50
+12-23 03:20:15.421 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc25850
+12-23 03:20:15.426 W/Parcel  (  230): Expecting binder but got null!
+12-23 03:20:15.427 D/libEGL  (  230): dlopen (libGLESv2_angle.so) success at 0x527875a83e269e35
+12-23 03:20:15.427 W/libEGL  (  230): ANGLE Warn:vulkan_icd.cpp:311 (ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+12-23 03:20:15.429 I/ANGLE   (  230): Version (2.1.1 git hash: b93a9f24aa3f), Renderer (Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)))
+12-23 03:20:15.431 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.431 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.431 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.431 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.433 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.433 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.434 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.434 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.434 W/OpenGLRenderer(  230): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 03:20:15.436 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.436 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.436 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.436 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.436 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.436 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.436 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.436 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.496 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:20:15.514 W/Parcel  (  230): Expecting binder but got null!
+12-23 03:20:15.515 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.515 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.515 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.515 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.515 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-23 03:20:15.515 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:15.515 E/GraphicBufferAllocator(  230): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 3
+12-23 03:20:15.515 E/AHardwareBuffer(  230): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-23 03:20:16.154 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18770
+12-23 03:20:17.366 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:17.367 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:17.367 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:17.367 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:17.367 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:17.367 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:17.368 I/DropBoxManagerService(  230): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 03:20:19.273 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:19.620 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:21.274 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:21.286 D/hwcomposer(   92): hw_composer sent 108 syncs in 61s
+12-23 03:20:21.620 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:21.686 W/doh::connection(  163): Connection driver returns some Err: Closed
+12-23 03:20:23.239 I/ProvidersCache( 1273): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-23 03:20:23.277 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:23.620 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:24.389 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:20:24.390 I/PermissionControllerServiceImpl(  544): Updating user sensitive for user 0
+12-23 03:20:25.281 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:25.433 E/Netd    (  163): Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-23 03:20:25.433 E/TcpSocketMonitor(  163): Failed to poll TCP socket info: No such file or directory
+12-23 03:20:25.620 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:25.956 E/TcpSocketTracker(  787): Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-23 03:20:25.956 E/TcpSocketTracker(  787): Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
+12-23 03:20:26.283 I/MediaProvider( 1234): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-23 03:20:26.349 D/AndroidRuntime( 2611): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 03:20:26.352 I/AndroidRuntime( 2611): Using default boot image
+12-23 03:20:26.352 I/AndroidRuntime( 2611): Leaving lock profiling enabled
+12-23 03:20:26.354 W/app_process( 2611): ART APEX data files are untrusted.
+12-23 03:20:26.354 I/app_process( 2611): Core platform API reporting enabled, enforcing=false
+12-23 03:20:26.417 D/app_process( 2611): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:20:26.418 D/app_process( 2611): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-23 03:20:26.423 W/app_process( 2611): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-23 03:20:26.436 D/AndroidRuntime( 2611): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:20:26.441 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:26.443 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:26.444 V/UiAutomation( 2611): Init UiAutomation@a4a50a1[id=12, flags=0]
+12-23 03:20:26.444 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:26.554 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc184d0
+12-23 03:20:26.554 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18410
+12-23 03:20:26.554 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc2e2b0
+12-23 03:20:26.654 W/BatteryExternalStatsWorker(  230): error reading Bluetooth stats: 9
+12-23 03:20:26.820 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:27.282 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:27.447 W/MediaProvider( 1234): isAppCloneUserPair for user 0: false
+12-23 03:20:27.447 V/MediaProvider( 1234): Inserted id:1000000018 less than next row id backup:1000001000.
+12-23 03:20:27.449 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:27.449 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:27.449 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:27.449 I/AccessibilityNodeInfoDumper( 2611): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a3a2; boundsInParent: Rect(0, 0 - 664, 96); boundsInScreen: Rect(28, 1245 - 692, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: تقرير الإيقاف الإجباري; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:27.449 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:27.449 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:27.449 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:27.449 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:27.450 W/AccessibilityNodeInfoDumper( 2611): Fetch time: 4ms
+12-23 03:20:27.454 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:27.455 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:27.456 D/AndroidRuntime( 2611): Shutting down VM
+12-23 03:20:27.456 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:27.458 I/OneUI   ( 2205): uistop: service attached
+12-23 03:20:27.458 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:27.554 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc32750
+12-23 03:20:27.620 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:28.402 I/MediaProvider( 1234): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-23 03:20:28.466 D/AndroidRuntime( 2633): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 03:20:28.469 I/AndroidRuntime( 2633): Using default boot image
+12-23 03:20:28.469 I/AndroidRuntime( 2633): Leaving lock profiling enabled
+12-23 03:20:28.471 W/app_process( 2633): ART APEX data files are untrusted.
+12-23 03:20:28.471 I/app_process( 2633): Core platform API reporting enabled, enforcing=false
+12-23 03:20:28.535 D/app_process( 2633): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:20:28.535 D/app_process( 2633): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-23 03:20:28.541 W/app_process( 2633): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-23 03:20:28.554 D/AndroidRuntime( 2633): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:20:28.559 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:28.561 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:28.561 V/UiAutomation( 2633): Init UiAutomation@f8f8573[id=16, flags=0]
+12-23 03:20:28.562 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:28.687 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc1f2b0
+12-23 03:20:28.687 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc2b9d0
+12-23 03:20:28.687 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc25850
+12-23 03:20:28.953 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:29.565 W/MediaProvider( 1234): isAppCloneUserPair for user 0: false
+12-23 03:20:29.565 V/MediaProvider( 1234): Inserted id:1000000018 less than next row id backup:1000001000.
+12-23 03:20:29.566 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:29.566 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:29.566 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:29.566 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:29.567 I/AccessibilityNodeInfoDumper( 2633): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a3a2; boundsInParent: Rect(0, 0 - 664, 96); boundsInScreen: Rect(28, 1245 - 692, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: تقرير الإيقاف الإجباري; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:29.567 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:29.567 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:29.567 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:29.567 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:29.567 W/AccessibilityNodeInfoDumper( 2633): Fetch time: 4ms
+12-23 03:20:29.570 D/OomAdjuster(  230): Not killing cached processes
+12-23 03:20:29.572 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:29.573 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:29.573 D/AndroidRuntime( 2633): Shutting down VM
+12-23 03:20:29.573 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:29.576 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:29.576 I/OneUI   ( 2205): uistop: service attached
+12-23 03:20:29.687 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc18590
+12-23 03:20:30.479 W/ProcessState( 2657): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-23 03:20:30.480 W/ServiceManager(  108): Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=2657
+12-23 03:20:30.480 D/PermissionCache(  108): checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (200 us)
+12-23 03:20:30.489 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:20:30.489 I/Gralloc4( 2657): mapper 4.x is not supported
+12-23 03:20:30.489 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:20:30.489 W/Gralloc3( 2657): mapper 3.x is not supported
+12-23 03:20:30.594 I/MediaProvider( 1234): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-23 03:20:30.658 D/AndroidRuntime( 2668): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 03:20:30.662 I/AndroidRuntime( 2668): Using default boot image
+12-23 03:20:30.662 I/AndroidRuntime( 2668): Leaving lock profiling enabled
+12-23 03:20:30.663 W/app_process( 2668): ART APEX data files are untrusted.
+12-23 03:20:30.663 I/app_process( 2668): Core platform API reporting enabled, enforcing=false
+12-23 03:20:30.727 D/app_process( 2668): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:20:30.727 D/app_process( 2668): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-23 03:20:30.732 W/app_process( 2668): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-23 03:20:30.745 D/AndroidRuntime( 2668): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:20:30.750 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:30.752 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:30.753 V/UiAutomation( 2668): Init UiAutomation@4d4ba45[id=20, flags=0]
+12-23 03:20:30.754 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:30.821 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc175d0
+12-23 03:20:30.821 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc16310
+12-23 03:20:31.086 D/hwcomposer(   92): VSYNC event status:0
+12-23 03:20:31.757 W/MediaProvider( 1234): isAppCloneUserPair for user 0: false
+12-23 03:20:31.758 V/MediaProvider( 1234): Inserted id:1000000018 less than next row id backup:1000001000.
+12-23 03:20:31.759 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:31.759 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:31.759 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.lambda$onFileCreatedForFuse$17(MediaProvider.java:1723)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda7.run(Unknown Source:4)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:31.759 I/AccessibilityNodeInfoDumper( 2668): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a3a2; boundsInParent: Rect(0, 0 - 664, 96); boundsInScreen: Rect(28, 1245 - 692, 1184); packageName: com.oneuiport.launcher; className: android.widget.Button; text: تقرير الإيقاف الإجباري; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 03:20:31.759 E/StorageManager( 1234): Failed to set extended attributes for /storage/emulated/0/ui.xml to set project id.: Operation not supported on transport endpoint
+12-23 03:20:31.759 W/MediaProvider( 1234): Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:31.759 W/MediaProvider( 1234): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui.xml
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2618)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:716)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:690)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(Unknown Source:0)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.lambda$onInsert$0(MediaProvider.java:743)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4.$r8$lambda$DnIEye5Sx8fODP4Bt_qvKpm3U-Q(Unknown Source:0)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at com.android.providers.media.MediaProvider$4$$ExternalSyntheticLambda0.run(Unknown Source:6)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.Looper.loop(Looper.java:288)
+12-23 03:20:31.759 W/MediaProvider( 1234): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 03:20:31.760 W/AccessibilityNodeInfoDumper( 2668): Fetch time: 4ms
+12-23 03:20:31.765 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:31.766 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:31.766 D/AndroidRuntime( 2668): Shutting down VM
+12-23 03:20:31.766 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:31.768 I/OneUI   ( 2205): uistop: service attached
+12-23 03:20:31.768 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:31.887 W/TransactionTracing(  108): Could not find layer handle 0xb400e042bbc31490
+12-23 03:20:32.676 W/ProcessState( 2691): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-23 03:20:32.688 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:20:32.688 I/Gralloc4( 2691): mapper 4.x is not supported
+12-23 03:20:32.688 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:20:32.688 W/Gralloc3( 2691): mapper 3.x is not supported
+12-23 03:20:32.860 W/ProcessState( 2705): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-23 03:20:32.871 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:20:32.871 I/Gralloc4( 2705): mapper 4.x is not supported
+12-23 03:20:32.871 I/hwservicemanager(   21): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-23 03:20:32.871 W/Gralloc3( 2705): mapper 3.x is not supported
+12-23 03:20:33.072 D/hwcomposer(   92): VSYNC event status:1
+12-23 03:20:33.075 W/WindowMagnificationMgr(  230): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:20:33.079 D/BatterySaverPolicy(  230): accessibility changed to false, updating policy.
