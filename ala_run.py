@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v68n_phase(tag="T10"):
-    """v68n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v69m_phase(tag="T10"):
+    """v69m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v68n_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100120", "1000100120" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100121", "1000100121" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7602,9 +7602,42 @@ def v68n_phase(tag="T10"):
     log(tag + "-bg-top " + top())
     kl = killlog("bg", 20)
     hasbtn = "killall: button added" in kl
+    mi = _re.search(r"killall: button added index=(\d+) of (\d+)", kl)
+    log(tag + "-button-added index=" + (mi.group(1) if mi else "") + " of=" + (mi.group(2) if mi else ""))
     c0 = counter_of(tb)
     log(tag + "-counter0 " + c0)
-    item(3, "kill-all screen shows the kill-all block", hasbtn and any(t == GO for t, d, cl, b in (nodeslist or []) ) and (BLOCK in tb), "button_added=" + str(hasbtn) + " counter=" + c0 + " text=" + tb[:200])
+    item(3, "kill-all screen shows the button (index=N of M)", hasbtn and any(t == GO for t, d, cl, b in (nodeslist or [])), "button_added=" + str(hasbtn) + " index=" + (mi.group(1) if mi else "?") + " of=" + (mi.group(2) if mi else "?") + " text=" + tb[:160])
+
+    # 4) critical visual check: top of screen, full title, no overlap
+    TITLE = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0625\u062c\u0628\u0627\u0631\u064a \u0644\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
+
+    def rect(b):
+        m = _re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b or "")
+        return tuple(map(int, m.groups())) if m else None
+
+    def ov(a, b):
+        if not a or not b:
+            return -1
+        w = min(a[2], b[2]) - max(a[0], b[0])
+        h = min(a[3], b[3]) - max(a[1], b[1])
+        return max(0, w) * max(0, h)
+
+    vis = []
+    for n, b, c in items(rb):
+        t = (n.get("text") or "").strip()
+        if not t:
+            continue
+        if (TITLE in t) or (t == GO) or (BLOCK in t) or (t == ENABLEA11Y) or (t == CANCEL) or (COUNTER in t):
+            vis.append((t[:44], b))
+    log(tag + "-VIS " + repr(vis)[:1600])
+    tr = next((rect(b) for t, b in vis if TITLE in t), None)
+    gr = next((rect(b) for t, b in vis if t == GO), None)
+    title_full = any(t == TITLE for t, b in vis)
+    overlap = ov(tr, gr)
+    order_ok = bool(tr and gr and tr[3] <= gr[1] + 4)
+    shot(tag + "-bg-topscreen")
+    log(tag + "-VIS-overlap title=%r go=%r overlap_px=%s title_full=%s order_ok=%s" % (tr, gr, overlap, title_full, order_ok))
+    item(4, "visual: full title above, then the button, no overlap", title_full and overlap == 0 and order_ok, "title=%r go=%r overlap=%s order_ok=%s" % (tr, gr, overlap, order_ok))
 
     # 4) press go
     shell("logcat -c")
@@ -7624,7 +7657,7 @@ def v68n_phase(tag="T10"):
         total = m.group(1)
     skipped = _re.findall(r"killall: skip ([a-zA-Z0-9_\.]+)", kl2)
     log(tag + "-go total=" + total + " skip=" + repr(skipped[:6]))
-    item(4, "go pressed and the walk started", ("killall: go pressed" in kl2) and bool(total), "total=" + total + " skip=" + repr(skipped[:5]) + " log=" + kl2[:240])
+    item(5, "go pressed and the walk started", ("killall: go pressed" in kl2) and bool(total), "total=" + total + " skip=" + repr(skipped[:5]) + " log=" + kl2[:240])
 
     # 5) watch the walk: top activity every 3s, counter at start/mid/end
     seen = []
@@ -7645,7 +7678,7 @@ def v68n_phase(tag="T10"):
     shot(tag + "-mid-walk")
     log(tag + "-walk-seen " + repr(seen[:12]) + " distinct=" + str(len(seen)))
     ok5 = len(seen) >= 2
-    item(5, "the walk really moves through app-info screens", ok5, "distinct=" + str(len(seen)) + " first=" + repr(seen[:4]))
+    item(6, "the walk really moves through app-info screens", ok5, "distinct=" + str(len(seen)) + " first=" + repr(seen[:4]))
 
     # 6) counter values
     rmid, tmid = texts("mid", save_shot=True)
@@ -7654,7 +7687,7 @@ def v68n_phase(tag="T10"):
     vals = [c0, cmid] + mids
     changed = len(set([v for v in vals if v])) >= 2
     log(tag + "-counter-vals " + repr(vals))
-    item(6, "the counter advances", changed, "values=" + repr(vals[:4]))
+    item(7, "the counter advances", changed, "values=" + repr(vals[:4]))
 
     # 7) cancel mid-walk
     rc, tc = texts("cancel-before", save_shot=False)
@@ -7670,13 +7703,13 @@ def v68n_phase(tag="T10"):
         log(tag + "-c%d top=%s" % (i, after[-1]))
     still = len(set(after)) > 1
     log(tag + "-cancel before=" + before_top + " after=" + repr(after))
-    item(7, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
+    item(8, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
 
     # 8) no force-stop anywhere
     fs = shell("logcat -d | grep -icE 'force-stop|killall: stop '").strip()
     fs2 = shell("logcat -d -s OneUI | grep -iE 'force-stop|killall: stop ' | tail -n 8").replace("\n", " ;; ")[:600]
     log(tag + "-forcestop-count " + fs + " lines=" + fs2)
-    item(8, "no force-stop calls, everything by clicking", fs in ("", "0"), "count=" + fs + " lines=" + fs2[:200])
+    item(9, "no force-stop calls, everything by clicking", fs in ("", "0"), "count=" + fs + " lines=" + fs2[:200])
 
     # 9) crash + full log, then restore accessibility
     log(tag + "-final-oneui " + shell("logcat -d -s OneUI | tail -n 150").replace("\n", " ;; ")[:4000])
@@ -14420,7 +14453,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V68N_ONLY = ROUND == "v68n"
+    V69M_ONLY = ROUND == "v69m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14529,7 +14562,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V68N_ONLY:
+if V69M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14537,11 +14570,11 @@ if V68N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v68n_phase("T10")
+        v69m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V68N-EXC " + repr(e)[:400])
+        log("V69M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
