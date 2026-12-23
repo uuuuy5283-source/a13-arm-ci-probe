@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v92n_phase(tag="T10"):
-    """v92n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v93m_phase(tag="T10"):
+    """v93m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7746,6 +7746,23 @@ def v92n_phase(tag="T10"):
         item(5, "go pressed and the walk started", ("killall: go pressed" in kl2) and bool(total), "total=" + total + " skip=" + repr(skipped[:5]) + " log=" + kl2[:240])
 
         # 5) watch the walk: top activity every 3s, counter at start/mid/end
+        class _SkipCancel(Exception):
+            pass
+
+        def root_ratio():
+            st = shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:6]
+            rm = shell("logcat -d -s OneUI | grep -c 'killall: root-main '").strip()[:6]
+            try:
+                s = int(st)
+                r = int(rm)
+            except Exception:
+                return -1.0, rm, st
+            return ((r / float(s)) if s else -1.0), rm, st
+
+        t_go = time.time()
+        cancel_done = [False]
+        stop90_done = [False]
+        early_stop = [False]
         seen = []
         tops = []
         mids = []
@@ -7773,11 +7790,24 @@ def v92n_phase(tag="T10"):
             if i == 19:
                 display_state("60")
                 log(tag + "-A11Y-MID " + shell("settings get secure enabled_accessibility_services").strip()[:200])
-            if i == 29:
+            if (not stop90_done[0]) and (time.time() - t_go) >= 90:
+                stop90_done[0] = True
                 log(tag + "-STOP-AT-90 " + shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()[:8] + " steps=" + shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8] + " confirms=" + shell("logcat -d -s OneUI | grep -c 'killall: confirm ok '").strip()[:8])
                 log(tag + "-NOTIFDUMP90 " + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -26").replace("\n", " ;; ")[:1600])
-            if i == 9:
+                _rr9, _rm9, _st9 = root_ratio()
+                log(tag + "-root-ratio90 " + "%.2f" % _rr9 + " root=" + _rm9 + " step=" + _st9)
+                if _rr9 >= 0.8:
+                    log(tag + "-EARLY-STOP the tree works (ratio=" + "%.2f" % _rr9 + "), stopping the walk at 90s for the measurement")
+                    early_stop[0] = True
+                    break
+            if (not cancel_done[0]) and (time.time() - t_go) >= 60:
+              cancel_done[0] = True
+              _rr0, _rm0, _st0 = root_ratio()
+              log(tag + "-root-ratio60 " + "%.2f" % _rr0 + " root=" + _rm0 + " step=" + _st0)
               try:
+                if _rr0 >= 0.8:
+                    log(tag + "-CANCEL-SKIPPED the tree works (ratio=" + "%.2f" % _rr0 + "), keeping the walk for STOP-AT-90")
+                    raise _SkipCancel()
                 log(tag + "-NOTIF-ACTIONS-DUMP " + shell("dumpsys notification --noredact | grep -E 'actions=' | head -4").replace("\n", " ;; ")[:700])
                 log(tag + "-NOTIF-ACTIONS-FULL " + shell("dumpsys notification --noredact | grep -A16 'actions={' | head -22").replace("\n", " ;; ")[:2600])
                 rc0, tc0 = texts("notif-cancel-pre", save_shot=False)
@@ -7833,8 +7863,18 @@ def v92n_phase(tag="T10"):
                 log(tag + "-NOTIF-STOP-CHECK tapped=" + str(tapped) + " steps_at_tap=" + steps_tap + " steps_after=" + steps_after + " cancel_lines=" + _nc + " notif_off=" + _ncoff)
                 _oknc = bool(_nc.strip()) and steps_tap == steps_after and steps_after not in ("", "0")
                 item(10, "cancel from the notification stops the walk", _oknc, "tapped=" + str(tapped) + " steps=" + steps_tap + "->" + steps_after + " lines=" + _nc[:300])
+              except _SkipCancel:
+                log(tag + "-notif-cancel-skipped")
               except Exception as _e9:
                 log(tag + "-notif-cancel-EXC " + repr(_e9)[:200])
+        if early_stop[0]:
+            try:
+                _rx, _tx = texts("post90-cancel", save_shot=False)
+                tap_pat(_rx, [CANCEL], "post90-cancel", 4)
+                time.sleep(3)
+                log(tag + "-post90-cancel-killlog " + killlog("post90-cancel", 12)[:400])
+            except Exception as _ex:
+                log(tag + "-post90-cancel-EXC " + repr(_ex)[:200])
         afterwalk = shell("logcat -d -s OneUI")
         save("ala-oneui-after-walk.txt", afterwalk)
         awl = [l for l in (afterwalk or "").split("\n") if l.strip()]
@@ -7970,6 +8010,10 @@ def v92n_phase(tag="T10"):
         log(tag + "-WIN-ALL-COUNT " + str(len(_wa)))
         for l in _wa[:40]:
             log(tag + "-WIN-ALL " + l.strip()[:300])
+        _br = [l for l in awl if "killall: broke" in l]
+        log(tag + "-BROKE-COUNT " + str(len(_br)))
+        for l in _br[:10]:
+            log(tag + "-BROKE-LINE " + l.strip()[:300])
         _pc = [l for l in awl if "killall: protected-count" in l]
         _ss = [l for l in awl if "killall: skip-self" in l]
         _rc = [l for l in awl if "killall: recover" in l]
@@ -14822,7 +14866,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V92N_ONLY = ROUND == "v92n"
+    V93M_ONLY = ROUND == "v93m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14931,7 +14975,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V92N_ONLY:
+if V93M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14939,11 +14983,11 @@ if V92N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v92n_phase("T10")
+        v93m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V92N-EXC " + repr(e)[:400])
+        log("V93M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
