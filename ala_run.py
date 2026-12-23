@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v76m_phase(tag="T10"):
-    """v76m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v77m_phase(tag="T10"):
+    """v77m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v76m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100128", "1000100128" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100129", "1000100129" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7603,7 +7603,7 @@ def v76m_phase(tag="T10"):
     full = shell("logcat -d -s OneUI")
     save("ala-oneui-screen.txt", full)
     flines = [l for l in (full or "").split("\n") if l.strip()]
-    klines = [l for l in flines if "killall:" in l]
+    klines = [l for l in flines if ("killall:" in l or "fc:" in l)]
     log(tag + "-ONEUI-COUNT total=" + str(len(flines)) + " killall=" + str(len(klines)))
     for l in flines[-150:]:
         log(tag + "-ONEUI " + l[:300])
@@ -7614,7 +7614,7 @@ def v76m_phase(tag="T10"):
     log(tag + "-counter0 " + c0)
     for l in klines:
         log(tag + "-KILLALL-LINE " + l.strip()[:500])
-    seq = " -> ".join([l.split("killall:", 1)[1].strip()[:60] for l in klines if "killall:" in l])
+    seq = " -> ".join([(l.split("killall:", 1)[1] if "killall:" in l else l.split("fc:", 1)[1]).strip()[:60] for l in klines])
     log(tag + "-KILLALL-SEQ " + seq[:900])
     log(tag + "-KILLALL-ABORT " + repr([l[-160:] for l in klines if ("abort" in l or "failed" in l)])[:600])
     item(3, "screen opens and the killall diagnostics are in the log", any("button added" in l for l in klines), "killall_lines=" + str(len(klines)) + " total=" + str(len(flines)) + " seq=" + seq[:300])
@@ -7655,6 +7655,20 @@ def v76m_phase(tag="T10"):
         for n, nm in [(5, "go pressed and the walk started"), (6, "the walk really moves through app-info screens"), (7, "the counter advances"), (8, "cancel stops the walk")]:
             item(n, nm, False, "the kill-all button is not on the screen, nothing to press")
     else:
+        # clean state: leave and re-open the screen so no old engine is running
+        shell("input keyevent 4")
+        time.sleep(2)
+        log(tag + "-reopen-top " + top())
+        if "BackgroundAppsActivity" not in top():
+            rr0, tr0 = texts("reopen-tools", save_shot=False)
+            tap_pat(rr0, [BGKILL], "reopen-kill", 8)
+            kill_compat("reopen-compat")
+        rb2, tb2 = texts("bg2", save_shot=True)
+        allnodes(rb2, "bg2")
+        if rb2 is not None:
+            rb = rb2
+        log(tag + "-reopen-top2 " + top())
+
         # 4) press go
         shell("logcat -c")
         tap_exact_click(rb, GO, "go", 4)
@@ -7679,7 +7693,7 @@ def v76m_phase(tag="T10"):
         seen = []
         tops = []
         mids = []
-        for i in range(20):
+        for i in range(30):
             time.sleep(3)
             p = toppkg()
             tops.append(p)
@@ -7687,7 +7701,7 @@ def v76m_phase(tag="T10"):
                 if p not in seen:
                     seen.append(p)
             log(tag + "-w%d t=%ds top=%s" % (i, (i + 1) * 3, p))
-            if i in (4, 9, 14):
+            if i in (9, 19, 29):
                 rm, tm = texts("w%d" % i, save_shot=True)
                 mids.append(counter_of(tm))
                 log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
@@ -14469,7 +14483,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V76M_ONLY = ROUND == "v76m"
+    V77M_ONLY = ROUND == "v77m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14578,7 +14592,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V76M_ONLY:
+if V77M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14586,11 +14600,11 @@ if V76M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v76m_phase("T10")
+        v77m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V76M-EXC " + repr(e)[:400])
+        log("V77M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
