@@ -69,7 +69,7 @@ jobs:
           combos2="redroid/redroid:13.0.0-240527|guest redroid/redroid:12.0.0-240527|guest"
           for pass in 1 2; do
             if [ "$ok" = "1" ]; then break; fi
-            if [ "$pass" = "1" ]; then combos="$combos1"; tries=20; else combos="$combos2"; tries=20; fi
+            if [ "$pass" = "1" ]; then combos="$combos1"; tries=30; else combos="$combos2"; tries=30; fi
             echo "########## PASS $pass tries=$tries"
             for combo in $combos; do
               img="${combo%%|*}"
@@ -102,8 +102,16 @@ jobs:
               adb start-server >/dev/null 2>&1
               for k in $(seq 1 $tries); do
                 adb connect localhost:5555 >/dev/null 2>&1
+                state=$(adb -s localhost:5555 get-state 2>/dev/null | tr -d '\r')
+                if [ "$state" = "offline" ]; then adb reconnect offline >/dev/null 2>&1; fi
+                if [ $((k % 4)) -eq 0 ]; then
+                  adb kill-server >/dev/null 2>&1
+                  adb start-server >/dev/null 2>&1
+                  adb connect localhost:5555 >/dev/null 2>&1
+                  state=$(adb -s localhost:5555 get-state 2>/dev/null | tr -d '\r')
+                fi
                 st2=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-                echo "  $img try$k boot='$st2'"
+                echo "  $img try$k state='$state' boot='$st2'"
                 if [ $((k % 5)) -eq 0 ]; then adb devices 2>&1 | tail -3; fi
                 if [ "$st2" = "1" ]; then
                   abis=$(adb -s localhost:5555 shell getprop ro.product.cpu.abilist 2>/dev/null | tr -d '\r')
