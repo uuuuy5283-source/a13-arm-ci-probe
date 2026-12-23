@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v70m_phase(tag="T10"):
-    """v70m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v71m_phase(tag="T10"):
+    """v71m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v70m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100122", "1000100122" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100123", "1000100123" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7612,7 +7612,10 @@ def v70m_phase(tag="T10"):
     log(tag + "-button-added index=" + (mi.group(1) if mi else "") + " of=" + (mi.group(2) if mi else ""))
     c0 = counter_of(tb)
     log(tag + "-counter0 " + c0)
-    item(3, "screen opens and the killall diagnostics are in the log", bool(klines), "killall_lines=" + str(len(klines)) + " total=" + str(len(flines)) + " first=" + (klines[0][:120] if klines else "none"))
+    seq = " -> ".join([l.split("killall:", 1)[1].strip()[:60] for l in klines if "killall:" in l])
+    log(tag + "-KILLALL-SEQ " + seq[:900])
+    log(tag + "-KILLALL-ABORT " + repr([l[-160:] for l in klines if ("abort" in l or "failed" in l)])[:600])
+    item(3, "screen opens and the killall diagnostics are in the log", any("button added" in l for l in klines), "killall_lines=" + str(len(klines)) + " total=" + str(len(flines)) + " seq=" + seq[:300])
 
     # 4) critical visual check: top of screen, full title, no overlap
     TITLE = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0625\u062c\u0628\u0627\u0631\u064a \u0644\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
@@ -14464,7 +14467,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V70M_ONLY = ROUND == "v70m"
+    V71M_ONLY = ROUND == "v71m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14573,7 +14576,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V70M_ONLY:
+if V71M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14581,11 +14584,11 @@ if V70M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v70m_phase("T10")
+        v71m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V70M-EXC " + repr(e)[:400])
+        log("V71M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
