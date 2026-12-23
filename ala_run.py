@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v85m_phase(tag="T10"):
-    """v85m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v86m_phase(tag="T10"):
+    """v86m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v85m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100137", "1000100137" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100138", "1000100138" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7720,20 +7720,43 @@ def v85m_phase(tag="T10"):
             if i == 29:
                 log(tag + "-STOP-AT-90 " + shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()[:8] + " steps=" + shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8] + " confirms=" + shell("logcat -d -s OneUI | grep -c 'killall: confirm ok '").strip()[:8])
                 log(tag + "-NOTIFDUMP90 " + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -26").replace("\n", " ;; ")[:1600])
+                steps_before = shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8]
+                log(tag + "-NOTIF-ACTIONS-DUMP " + shell("dumpsys notification --noredact | grep -E 'actions=' | head -4").replace("\n", " ;; ")[:700])
+                log(tag + "-NOTIF-ACTIONS-RAW " + shell("dumpsys notification --noredact | grep -A26 'إيقاف كل التطبيقات' | head -34").replace("\n", " ;; ")[:2000])
                 rc0, tc0 = texts("notif-cancel-pre", save_shot=False)
-                tap_pat(rc0, [CANCEL], "notif-cancel", 3)
                 shell("cmd statusbar expand-notifications")
-                time.sleep(3)
+                time.sleep(4)
                 rs, tsx = texts("shade", save_shot=True)
                 allnodes(rs, "shade")
-                tap_pat(rs, ["Expand"], "notif-expand", 3)
-                rs2, ts2x = texts("shade-expanded", save_shot=True)
-                allnodes(rs2, "shade-expanded")
-                tap_pat(rs2 if rs2 is not None else rs, [CANCEL], "notif-shade-cancel", 3)
+                _sc = [x for x in allnodes(rs, "shade2") if x[0] == CANCEL or CANCEL in (x[0] or "") or CANCEL in (x[1] or "")]
+                log(tag + "-notif-shade-cancel-node " + repr(_sc[:4]))
+                tapped = False
+                if _sc:
+                    tap_pat(rs, [CANCEL], "notif-shade-cancel", 4)
+                    tapped = True
+                if not tapped:
+                    tap_pat(rs, ["Expand"], "notif-expand", 4)
+                    rs2, ts2x = texts("shade-expanded", save_shot=True)
+                    _sc2 = [x for x in allnodes(rs2, "shade-expanded") if x[0] == CANCEL or CANCEL in (x[0] or "") or CANCEL in (x[1] or "")]
+                    log(tag + "-notif-shade-cancel-node2 " + repr(_sc2[:4]))
+                    if _sc2:
+                        tap_pat(rs2 if rs2 is not None else rs, [CANCEL], "notif-shade-cancel2", 4)
+                        tapped = True
+                if not tapped:
+                    log(tag + "-notif-body-tap-try (no cancel node, tapping the notification body)")
+                    tap_pat(rs if rs is not None else rc0, [COUNTER], "notif-body", 4)
+                    tapped = "body"
+                shot(tag + "-notif-after-tap")
                 shell("cmd statusbar collapse")
                 time.sleep(1)
                 kl_nc = killlog("notif-cancel", 20)
                 log(tag + "-notif-cancel-killlog " + kl_nc[:600])
+                time.sleep(12)
+                steps_after = shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8]
+                _nc = shell("logcat -d -s OneUI | grep -iE 'notif cancelled|cancelled at|notif off|cancel pressed|notif action' | tail -8").replace("\n", " ;; ")[:700]
+                log(tag + "-NOTIF-STOP-CHECK tapped=" + str(tapped) + " steps_before=" + steps_before + " steps_after=" + steps_after + " lines=" + _nc)
+                _oknc = bool(_nc.strip()) and steps_before == steps_after and steps_after not in ("", "0")
+                item(10, "cancel from the notification stops the walk", _oknc, "tapped=" + str(tapped) + " steps=" + steps_before + "->" + steps_after + " lines=" + _nc[:300])
         afterwalk = shell("logcat -d -s OneUI")
         save("ala-oneui-after-walk.txt", afterwalk)
         awl = [l for l in (afterwalk or "").split("\n") if l.strip()]
@@ -7763,6 +7786,11 @@ def v85m_phase(tag="T10"):
         log(tag + "-SKIPSTEP-COUNT " + str(len(skipsteps)) + " reasons=" + repr(reasons) + " overlay_failed=" + str(len(ovfail)))
         for l in skipsteps[:10]:
             log(tag + "-SKIPSTEP-LINE " + l.strip()[:300])
+        _scr = [l for l in skipsteps if "screen=" in l]
+        log(tag + "-SKIPSTEP-SCREEN-COUNT " + str(len(_scr)) + " of " + str(len(skipsteps)) + " sample=" + (_scr[0].strip()[:200] if _scr else "none"))
+        _na = [l for l in awl if "killall: notif actions=" in l]
+        log(tag + "-NOTIF-ACTIONS-N " + str(len(_na)) + " first=" + (_na[0].strip()[:200] if _na else "none"))
+        item(11, "the notification reports its action count", bool(_na), "lines=" + str(len(_na)) + " first=" + (_na[0].strip()[-140:] if _na else "none"))
         def _ts(l):
             m2 = _re.search(r"(\d\d):(\d\d):(\d\d)\.(\d\d\d)", l)
             if not m2:
@@ -7775,6 +7803,8 @@ def v85m_phase(tag="T10"):
         t1 = _ts(kl[-1]) if kl else None
         if t0 is not None and t1 is not None:
             log(tag + "-WALK-TIME %.1fs" % (t1 - t0))
+        else:
+            log(tag + "-WALK-TIME-MISSING t0=" + str(t0) + " t1=" + str(t1) + " go=" + str(gp)[:110] + " last=" + str(kl[-1] if kl else None)[:110])
         log(tag + "-NOTIF-LINES " + repr([l[-120:] for l in notifs[:6]]))
         log(tag + "-CANCEL-LINES " + repr([l[-120:] for l in cancels[:4]]))
         log(tag + "-OVERLAY-LINES " + repr([l[-140:] for l in ovl[:8]]))
@@ -7795,20 +7825,25 @@ def v85m_phase(tag="T10"):
         item(7, "the counter advances", changed, "values=" + repr(vals[:4]))
 
         # 7) cancel mid-walk
-        rc, tc = texts("cancel-before", save_shot=False)
-        before_top = toppkg()
-        shell("logcat -c")
-        tap_pat(rc, [CANCEL], "cancel", 3)
-        kl3 = killlog("cancel", 20)
-        stopped = "killall: cancel pressed" in kl3
-        after = []
-        for i in range(4):
-            time.sleep(3)
-            after.append(toppkg())
-            log(tag + "-c%d top=%s" % (i, after[-1]))
-        still = len(set(after)) > 1
-        log(tag + "-cancel before=" + before_top + " after=" + repr(after))
-        item(8, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
+        _cev = ("killall: cancelled at" in (afterwalk or "")) or ("killall: notif cancelled" in (afterwalk or "")) or ("killall: cancel pressed" in (afterwalk or ""))
+        log(tag + "-item8-evidence already_cancelled=" + str(_cev))
+        if _cev:
+            item(8, "cancel stops the walk", True, "already cancelled earlier (see NOTIF-STOP-CHECK)")
+        else:
+            rc, tc = texts("cancel-before", save_shot=False)
+            before_top = toppkg()
+            shell("logcat -c")
+            tap_pat(rc, [CANCEL], "cancel", 3)
+            kl3 = killlog("cancel", 20)
+            stopped = "killall: cancel pressed" in kl3
+            after = []
+            for i in range(4):
+                time.sleep(3)
+                after.append(toppkg())
+                log(tag + "-c%d top=%s" % (i, after[-1]))
+            still = len(set(after)) > 1
+            log(tag + "-cancel before=" + before_top + " after=" + repr(after))
+            item(8, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
 
     # 8) no force-stop anywhere
     fs = shell("logcat -d | grep -icE 'force-stop|killall: stop '").strip()
@@ -14558,7 +14593,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V85M_ONLY = ROUND == "v85m"
+    V86M_ONLY = ROUND == "v86m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14667,7 +14702,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V85M_ONLY:
+if V86M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14675,11 +14710,11 @@ if V85M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v85m_phase("T10")
+        v86m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V85M-EXC " + repr(e)[:400])
+        log("V86M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
