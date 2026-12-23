@@ -1,7 +1,7 @@
 Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:           15941        1211       12884          44        2131       14729
+Mem:           15941        1184       12873          44        2169       14756
 Swap:           3071           0        3071
 binder_linux          249856  0
 28.0.4
@@ -12,6 +12,55 @@ Total reclaimed space: 2.636GB
 ===== pass1 redroid/redroid:13.0.0-240527 mode=guest
 13.0.0-240527: Pulling from redroid/redroid
 4fb8aea32c9d: Pulling fs layer
+4fb8aea32c9d: Download complete
+4fb8aea32c9d: Pull complete
+Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
+Status: Downloaded newer image for redroid/redroid:13.0.0-240527
+docker.io/redroid/redroid:13.0.0-240527
+pull_rc=0
+c93a4ec3b2cd1779879f65af2cb6c3d3b8e351d5c3a326f701ab5aaab37a89d5
+run_rc=0
+status: Exited (129) 9 seconds ago
+exit=129 oom=false
+container did not stay up on redroid/redroid:13.0.0-240527
+[   92.912971] docker0: port 1(vethc2485f0) entered disabled state
+[   92.913475] veth2f137cc: renamed from eth0
+[   92.933896] docker0: port 1(vethc2485f0) entered disabled state
+[   92.934361] vethc2485f0 (unregistering): left allmulticast mode
+[   92.934364] vethc2485f0 (unregistering): left promiscuous mode
+[   92.934366] docker0: port 1(vethc2485f0) entered disabled state
+===== pass1 redroid/redroid:12.0.0-240527 mode=guest
+12.0.0-240527: Pulling from redroid/redroid
+fe7545716e43: Pulling fs layer
+fe7545716e43: Verifying Checksum
+fe7545716e43: Download complete
+fe7545716e43: Pull complete
+Digest: sha256:52332b2d74f337982d5ac281a8020ec297fb1ea05cbdcdaaa9c19a2065ae1adc
+Status: Downloaded newer image for redroid/redroid:12.0.0-240527
+docker.io/redroid/redroid:12.0.0-240527
+pull_rc=0
+7e929e2c92b4c0aae8b85b6d2b4b6986f6c0eb99b02c5b28af76821a1a231063
+run_rc=0
+status: Up 12 seconds
+exit=0 oom=false
+  redroid/redroid:12.0.0-240527 try1 state='' boot=''
+  redroid/redroid:12.0.0-240527 try2 state='' boot=''
+  redroid/redroid:12.0.0-240527 try3 state='' boot=''
+  redroid/redroid:12.0.0-240527 try4 state='' boot=''
+  redroid/redroid:12.0.0-240527 try5 state='' boot=''
+emulator-5554	offline
+localhost:5555	offline
+
+  redroid/redroid:12.0.0-240527 try6 state='' boot=''
+  redroid/redroid:12.0.0-240527 try7 state='' boot=''
+  redroid/redroid:12.0.0-240527 try8 state='' boot=''
+no boot on redroid/redroid:12.0.0-240527
+pass1 failed, cleaning and retrying
+Total reclaimed space: 3.316GB
+########## PASS 2 tries=8
+===== pass2 redroid/redroid:13.0.0-240527 mode=guest
+13.0.0-240527: Pulling from redroid/redroid
+4fb8aea32c9d: Pulling fs layer
 4fb8aea32c9d: Verifying Checksum
 4fb8aea32c9d: Download complete
 4fb8aea32c9d: Pull complete
@@ -19,10 +68,44 @@ Digest: sha256:41e5f0c1ff27a4a474c474e5595168cedf6c40fc5dd102c5617f48c80f511e9e
 Status: Downloaded newer image for redroid/redroid:13.0.0-240527
 docker.io/redroid/redroid:13.0.0-240527
 pull_rc=0
-f100cba63327b8fafc0ca976293d27cf590f4f5e51179f9e1fec9929352ac1be
+0387311d56bc9ad141fe9f38538d6d8b9ab4911349c1c6d26c8d9c1e4db59391
+run_rc=0
+status: Exited (129) 9 seconds ago
+exit=129 oom=false
+container did not stay up on redroid/redroid:13.0.0-240527
+[  255.757712] docker0: port 1(veth77f543a) entered disabled state
+[  255.757833] vethcc6368a: renamed from eth0
+[  255.794007] docker0: port 1(veth77f543a) entered disabled state
+[  255.794623] veth77f543a (unregistering): left allmulticast mode
+[  255.794626] veth77f543a (unregistering): left promiscuous mode
+[  255.794628] docker0: port 1(veth77f543a) entered disabled state
+===== pass2 redroid/redroid:12.0.0-240527 mode=guest
+12.0.0-240527: Pulling from redroid/redroid
+fe7545716e43: Pulling fs layer
+fe7545716e43: Verifying Checksum
+fe7545716e43: Download complete
+fe7545716e43: Pull complete
+Digest: sha256:52332b2d74f337982d5ac281a8020ec297fb1ea05cbdcdaaa9c19a2065ae1adc
+Status: Downloaded newer image for redroid/redroid:12.0.0-240527
+docker.io/redroid/redroid:12.0.0-240527
+pull_rc=0
+fa70282c35fa8c8e27034c317d0ac394859d5bae1eb9887069404f1294b33d26
 run_rc=0
 status: Up 12 seconds
 exit=0 oom=false
-  redroid/redroid:13.0.0-240527 try1 state='device' boot='1'
-  abilist=arm64-v8a,armeabi-v7a,armeabi
-BOOT-OK redroid/redroid:13.0.0-240527 pass1
+  redroid/redroid:12.0.0-240527 try1 state='' boot=''
+  redroid/redroid:12.0.0-240527 try2 state='' boot=''
+  redroid/redroid:12.0.0-240527 try3 state='' boot=''
+  redroid/redroid:12.0.0-240527 try4 state='' boot=''
+  redroid/redroid:12.0.0-240527 try5 state='' boot=''
+emulator-5554	offline
+localhost:5555	offline
+
+  redroid/redroid:12.0.0-240527 try6 state='' boot=''
+  redroid/redroid:12.0.0-240527 try7 state='' boot=''
+  redroid/redroid:12.0.0-240527 try8 state='' boot=''
+no boot on redroid/redroid:12.0.0-240527
+BOOT-FAILED: no redroid image booted
+REPOSITORY        TAG             IMAGE ID       CREATED       SIZE
+redroid/redroid   13.0.0-240527   08f666061275   2 years ago   1.69GB
+redroid/redroid   12.0.0-240527   8f35359fe357   2 years ago   1.63GB
