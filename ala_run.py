@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v89n_phase(tag="T10"):
-    """v89n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v90m_phase(tag="T10"):
+    """v90m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7931,6 +7931,18 @@ def v89n_phase(tag="T10"):
         log(tag + "-TIME-APP-wait " + _s2("wait", _ov["wait"]))
         for l in _tr[:10]:
             log(tag + "-TREE-LINE " + l.strip()[:400])
+        _wl = [l for l in awl if "killall: wakelock" in l]
+        log(tag + "-WAKELOCK-COUNT " + str(len(_wl)) + " first=" + (_wl[0].strip()[:200] if _wl else "none"))
+        for l in _wl[:4]:
+            log(tag + "-WAKELOCK-LINE " + l.strip()[:300])
+        _scl = [l for l in awl if "killall: screen " in l]
+        log(tag + "-SCREEN-COUNT " + str(len(_scl)))
+        for l in _scl[:5]:
+            log(tag + "-SCREEN-LINE " + l.strip()[:300])
+        _hr = [l for l in awl if "home-reset" in l]
+        log(tag + "-HOMERESET-COUNT " + str(len(_hr)))
+        for l in _hr[:5]:
+            log(tag + "-HOMERESET-LINE " + l.strip()[:300])
         _fl = [l for l in awl if "killall: flags interactive=" in l]
         _wn = [l for l in awl if "killall: win " in l]
         _ro = [l for l in awl if "killall: reopen" in l]
@@ -14752,7 +14764,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V89N_ONLY = ROUND == "v89n"
+    V90M_ONLY = ROUND == "v90m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14861,7 +14873,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V89N_ONLY:
+if V90M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14869,11 +14881,11 @@ if V89N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v89n_phase("T10")
+        v90m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V89N-EXC " + repr(e)[:400])
+        log("V90M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
