@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v91m_phase(tag="T10"):
-    """v91m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v91n_phase(tag="T10"):
+    """v91n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7767,6 +7767,7 @@ def v91m_phase(tag="T10"):
                 log(tag + "-counter-mid%d %s screen=%s" % (i, notif_count(), counter_of(tm)))
             if i == 19:
                 display_state("60")
+                log(tag + "-A11Y-MID " + shell("settings get secure enabled_accessibility_services").strip()[:200])
             if i == 29:
                 log(tag + "-STOP-AT-90 " + shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()[:8] + " steps=" + shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8] + " confirms=" + shell("logcat -d -s OneUI | grep -c 'killall: confirm ok '").strip()[:8])
                 log(tag + "-NOTIFDUMP90 " + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -26").replace("\n", " ;; ")[:1600])
@@ -7931,6 +7932,36 @@ def v91m_phase(tag="T10"):
         log(tag + "-TIME-APP-wait " + _s2("wait", _ov["wait"]))
         for l in _tr[:10]:
             log(tag + "-TREE-LINE " + l.strip()[:400])
+        _seq = []
+        for l in awl:
+            _ms = _re.search(r"killall: step \d+/\d+ ([a-zA-Z0-9_\.]+)", l)
+            if _ms and _ms.group(1) not in _seq:
+                _seq.append(_ms.group(1))
+        _roots = set(_re.findall(r"killall: root-main ([a-zA-Z0-9_\.]+)", "\n".join(awl)))
+        _nulls = set(_re.findall(r"killall: tree ([a-zA-Z0-9_\.]+) <null-root>", "\n".join(awl)))
+        _hits = set(_re.findall(r"killall: hit ([a-zA-Z0-9_\.]+)", "\n".join(awl)))
+        for _i, _p in enumerate(_seq[:15]):
+            _mk = []
+            if _p in _roots:
+                _mk.append("root")
+            if _p in _nulls:
+                _mk.append("null")
+            if _p in _hits:
+                _mk.append("hit")
+            log(tag + "-STEP-SEQUENCE %d/%d %s marks=%s" % (_i + 1, len(_seq), _p, ",".join(_mk) if _mk else "none"))
+        _lastroot = max([i for i, l in enumerate(awl) if "killall: root-main" in l] or [-1])
+        _lasthit = max([i for i, l in enumerate(awl) if "killall: hit " in l] or [-1])
+        _cut = max(_lastroot, _lasthit)
+        log(tag + "-BREAK-ORDER last_root_idx=" + str(_lastroot) + " last_hit_idx=" + str(_lasthit) + " cut=" + str(_cut))
+        if _cut >= 0:
+            for l in awl[_cut:_cut + 6]:
+                log(tag + "-BREAK-ORDER " + l.strip()[:300])
+        else:
+            log(tag + "-BREAK-ORDER none (no root-main and no hit in the retained log)")
+        _wa = [l for l in awl if "killall: win " in l]
+        log(tag + "-WIN-ALL-COUNT " + str(len(_wa)))
+        for l in _wa[:40]:
+            log(tag + "-WIN-ALL " + l.strip()[:300])
         _rm = [l for l in awl if "killall: root-main" in l]
         log(tag + "-ROOTMAIN-COUNT " + str(len(_rm)) + (" none" if not _rm else ""))
         for l in _rm[:10]:
@@ -8030,6 +8061,10 @@ def v91m_phase(tag="T10"):
     log(tag + "-final-oneui " + shell("logcat -d -s OneUI | tail -n 150").replace("\n", " ;; ")[:4000])
     c = shell("logcat -d -v time | grep -E 'FATAL EXCEPTION|Process: %s' | tail -3" % PKG)
     log(tag + "-end-CRASH " + ("YES " + c.replace("\n", " ; ")[:300] if c.strip() else "NO"))
+    log(tag + "-A11Y-SERVICES " + shell("settings get secure enabled_accessibility_services").strip()[:300])
+    log(tag + "-A11Y-BOUND " + shell("dumpsys accessibility | grep -A3 'Bound services' | head -8").replace("\n", " ; ")[:600])
+    _now = shell("settings get secure enabled_accessibility_services").strip()
+    log(tag + "-A11Y-CHANGED " + str(_now != (orig or "").strip()) + " start=" + (orig or "")[:160] + " end=" + _now[:160])
     if orig and orig != "null":
         shell("settings put secure enabled_accessibility_services '%s'" % orig)
     else:
@@ -14768,7 +14803,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V91M_ONLY = ROUND == "v91m"
+    V91N_ONLY = ROUND == "v91n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14877,7 +14912,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V91M_ONLY:
+if V91N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14885,11 +14920,11 @@ if V91M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v91m_phase("T10")
+        v91n_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V91M-EXC " + repr(e)[:400])
+        log("V91N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
