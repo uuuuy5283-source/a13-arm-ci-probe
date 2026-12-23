@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v67m_phase(tag="T9"):
-    """v67m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v67n_phase(tag="T9"):
+    """v67n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7526,12 +7526,25 @@ def v67m_phase(tag="T9"):
     log(tag + "-a11y-set " + en[:300] + " ;; count=" + cnt + " has_ours=" + str(has))
     item(2, "accessibility enabled for the launcher", has and cnt not in ("", "0"), "count=" + cnt + " services=" + en[:200])
 
-    # 3) open the kill-all screen
+    # 3) open the kill-all screen through the app's own navigation
     shell("logcat -c")
-    shell("am start -W -n %s" % BG)
-    time.sleep(8)
+    log(tag + "-bg-decl " + shell("dumpsys package %s | grep -iE 'BackgroundApps|BackgroundGuard' | head -6" % PKG).replace("\n", " ;; ")[:600])
+    log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'oneuiport|mlhg|battery.batch|backgroundguard' | head -6").replace("\n", " ;; ")[:600])
+    amout = shell("am start -W -n %s" % BG)
+    log(tag + "-bg-amstart " + amout.replace("\n", " ; ")[:400])
+    time.sleep(6)
+    if "launcher" not in toppkg() or PKG not in toppkg():
+        log(tag + "-bg-amstart-failed, going through the tools screen")
+        shell("am start -W -n %s" % SETT)
+        time.sleep(7)
+        rs2, ts2 = texts("bg-sett", save_shot=False)
+        tap_pat(rs2, [ROW], "bg-row", 9)
+        rt2, tt2 = texts("bg-tools", save_shot=False)
+        allnodes(rt2, "bg-tools")
+        tap_pat(rt2, [BGKILL], "bg-kill", 9)
     rb, tb = texts("bg")
     allnodes(rb, "bg")
+    log(tag + "-bg-top " + top())
     kl = killlog("bg", 20)
     hasbtn = "killall: button added" in kl
     c0 = counter_of(tb)
@@ -14344,7 +14357,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V67M_ONLY = ROUND == "v67m"
+    V67N_ONLY = ROUND == "v67n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14453,7 +14466,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V67M_ONLY:
+if V67N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14461,11 +14474,11 @@ if V67M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v67m_phase("T9")
+        v67n_phase("T9")
     except SystemExit:
         raise
     except Exception as e:
-        log("V67M-EXC " + repr(e)[:400])
+        log("V67N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
