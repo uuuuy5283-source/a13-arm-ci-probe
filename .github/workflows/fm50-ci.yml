@@ -21,7 +21,7 @@ jobs:
           mkdir -p /tmp/apk out
           exec > >(tee out/fetch.txt) 2>&1
           ls -l ala-current.enc ala-current.md5 codec.enc identity.enc
-          cat "f97a (2)" f97b "f97c (2)" "f97d (2)" f97e > ala-current.enc
+          cat f98a f98b f98c f98d f98e > ala-current.enc
           cat g97a g97b g97c g97d g97e > ala-his.enc
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-current.enc -out /tmp/apk/ala.apk -pass env:APK_PASS
           echo "ala_rc=$?"
@@ -185,6 +185,7 @@ jobs:
       - name: run ala tests
         env:
           CUE_KEY: ${{ secrets.CUE_KEY }}
+          APK_PASS: ${{ secrets.APK_PASS }}
         run: |
           set +e
           mkdir -p out
