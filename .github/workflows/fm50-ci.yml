@@ -21,7 +21,7 @@ jobs:
           mkdir -p /tmp/apk out
           exec > >(tee out/fetch.txt) 2>&1
           ls -l ala-current.enc ala-current.md5 codec.enc identity.enc
-          cat acp.00 acp.01 acp.02 acp.03 acp.04 > ala-current.enc
+          cat bcp.00 bcp.01 bcp.02 bcp.03 bcp.04 > ala-current.enc
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-current.enc -out /tmp/apk/ala.apk -pass env:APK_PASS
           echo "ala_rc=$?"
           md5sum /tmp/apk/ala.apk
