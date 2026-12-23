@@ -1,16 +1,10 @@
--rw-r--r-- 1 runner runner 5348496 Dec 23 07:24 ala-current.enc
--rw-r--r-- 1 runner runner      33 Dec 23 07:24 ala-current.md5
--rw-r--r-- 1 runner runner    8608 Dec 23 07:24 codec.enc
--rw-r--r-- 1 runner runner 2967024 Dec 23 07:24 identity.enc
-ala_rc=0
-3decbf75b9f4d930906038000efc3f30  /tmp/apk/ala.apk
-WANT=3decbf75b9f4d930906038000efc3f30 GOT=3decbf75b9f4d930906038000efc3f30
-ALA OK 3decbf75b9f4d930906038000efc3f30
-codec_rc=0
-d6cd587378e480ae1a964a56d7bcdddf  /tmp/apk/codec-probe.apk
-identity_rc=0
-98b98b0a8bccf67789359da2db68f82e  /tmp/apk/identity-probe.apk
-total 8136
--rw-r--r-- 1 runner runner 5348476 Dec 23 07:24 ala.apk
--rw-r--r-- 1 runner runner    8585 Dec 23 07:24 codec-probe.apk
--rw-r--r-- 1 runner runner 2967004 Dec 23 07:24 identity-probe.apk
+-rw-r--r-- 1 runner runner 5348496 Dec 23 07:39 ala-current.enc
+-rw-r--r-- 1 runner runner      33 Dec 23 07:39 ala-current.md5
+-rw-r--r-- 1 runner runner    8608 Dec 23 07:39 codec.enc
+-rw-r--r-- 1 runner runner 2967024 Dec 23 07:39 identity.enc
+bad decrypt
+20C005E3B9FF0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:124:
+ala_rc=1
+cb35e6d29dd96ab9e5c99b5bbd7b66ac  /tmp/apk/ala.apk
+WANT=b480dbe69dfac224b9552a4382173807 GOT=cb35e6d29dd96ab9e5c99b5bbd7b66ac
+ALA MISMATCH: expected b480dbe69dfac224b9552a4382173807 got cb35e6d29dd96ab9e5c99b5bbd7b66ac
