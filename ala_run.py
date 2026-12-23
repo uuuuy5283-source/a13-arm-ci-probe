@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v80m_phase(tag="T10"):
-    """v80m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v81m_phase(tag="T10"):
+    """v81m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v80m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100132", "1000100132" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100133", "1000100133" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7703,7 +7703,7 @@ def v80m_phase(tag="T10"):
         seen = []
         tops = []
         mids = []
-        for i in range(60):
+        for i in range(45):
             time.sleep(3)
             p = toppkg()
             tops.append(p)
@@ -7711,10 +7711,15 @@ def v80m_phase(tag="T10"):
                 if p not in seen:
                     seen.append(p)
             log(tag + "-w%d t=%ds top=%s" % (i, (i + 1) * 3, p))
-            if i in (19, 39, 59):
+            if i in (6, 19, 29, 34, 39):
                 rm, tm = texts("w%d" % i, save_shot=True)
                 mids.append(counter_of(tm))
                 log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
+            if i == 29:
+                rc0, tc0 = texts("notif-cancel-pre", save_shot=False)
+                tap_pat(rc0, [CANCEL], "notif-cancel", 3)
+                kl_nc = killlog("notif-cancel", 20)
+                log(tag + "-notif-cancel-killlog " + kl_nc[:600])
         afterwalk = shell("logcat -d -s OneUI")
         save("ala-oneui-after-walk.txt", afterwalk)
         awl = [l for l in (afterwalk or "").split("\n") if l.strip()]
@@ -7730,6 +7735,13 @@ def v80m_phase(tag="T10"):
             if mm and mm.group(2) not in pk:
                 pk.append(mm.group(2))
         log(tag + "-CONFIRM-COUNT-FINAL " + str(len(confs)))
+        notifs = [l for l in awl if "killall: notif" in l]
+        cancels = [l for l in awl if "killall: cancelled at" in l]
+        ovl = [l for l in awl if "killall: overlay" in l]
+        log(tag + "-NOTIF-COUNT " + str(len(notifs)) + " CANCELLED " + str(len(cancels)) + " OVERLAY " + str(len(ovl)))
+        log(tag + "-NOTIF-LINES " + repr([l[-120:] for l in notifs[:6]]))
+        log(tag + "-CANCEL-LINES " + repr([l[-120:] for l in cancels[:4]]))
+        log(tag + "-OVERLAY-LINES " + repr([l[-140:] for l in ovl[:8]]))
         log(tag + "-STOP-COUNT " + str(len(stops)) + " STEP-COUNT " + str(len(steps)) + " PKG-COUNT " + str(len(pk)))
         log(tag + "-PKGS " + repr(pk[:40]))
         shot(tag + "-mid-walk")
@@ -14510,7 +14522,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V80M_ONLY = ROUND == "v80m"
+    V81M_ONLY = ROUND == "v81m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14619,7 +14631,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V80M_ONLY:
+if V81M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14627,11 +14639,11 @@ if V80M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v80m_phase("T10")
+        v81m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V80M-EXC " + repr(e)[:400])
+        log("V81M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
