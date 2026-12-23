@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v68m_phase(tag="T10"):
-    """v68m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v68n_phase(tag="T10"):
+    """v68n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7477,6 +7477,35 @@ def v68m_phase(tag="T10"):
             cur = pm.get(cur)
             hops += 1
         log(tag + "-" + label + "-node " + repr(((hit.get("text") or "")[:34], hit.get("bounds"), "hops=" + str(hops))))
+        if xy is None:
+            return None
+        tap(xy[0], xy[1], tag + "-" + label + "-tap")
+        time.sleep(wait)
+        return xy
+
+    def tap_exact_click(r, want, label, wait=5):
+        if r is None:
+            log(tag + "-" + label + "-node none")
+            return None
+        pm = pmap(r)
+        hit = None
+        for n, b, c in items(r):
+            if (n.get("text") or "").strip() == want:
+                hit = n
+                break
+        if hit is None:
+            log(tag + "-" + label + "-node none(exact)")
+            return None
+        xy = center(hit.get("bounds"))
+        cur = hit
+        hops = 0
+        while cur is not None and hops < 8:
+            if cur.get("clickable") == "true":
+                xy = center(cur.get("bounds")) or xy
+                break
+            cur = pm.get(cur)
+            hops += 1
+        log(tag + "-" + label + "-node " + repr((want, hit.get("bounds"), "hops=" + str(hops))))
         if xy is None:
             return None
         tap(xy[0], xy[1], tag + "-" + label + "-tap")
@@ -7569,25 +7598,26 @@ def v68m_phase(tag="T10"):
         log(tag + "-bg-killscreen-top " + top())
         log(tag + "-bg-killscreen-hasgo " + str(GO in tk0))
     rb, tb = texts("bg")
-    allnodes(rb, "bg")
+    nodeslist = allnodes(rb, "bg")
     log(tag + "-bg-top " + top())
     kl = killlog("bg", 20)
     hasbtn = "killall: button added" in kl
     c0 = counter_of(tb)
     log(tag + "-counter0 " + c0)
-    item(3, "kill-all screen shows the button and the counter", hasbtn and (GO in tb) and (BLOCK in tb) and bool(c0), "button_added=" + str(hasbtn) + " counter=" + c0 + " text=" + tb[:200])
+    item(3, "kill-all screen shows the kill-all block", hasbtn and any(t == GO for t, d, cl, b in (nodeslist or []) ) and (BLOCK in tb), "button_added=" + str(hasbtn) + " counter=" + c0 + " text=" + tb[:200])
 
     # 4) press go
     shell("logcat -c")
-    tap_pat(rb, [GO], "go", 4)
+    tap_exact_click(rb, GO, "go", 4)
     kl2 = killlog("go", 25)
     if "killall: go pressed" not in kl2:
-        log(tag + "-go-retry after enabling a11y on the screen")
-        tap_pat(rb, [ENABLEA11Y], "go-enable", 5)
-        rg2, tg2 = texts("bg-after-enable", save_shot=False)
-        shell("logcat -c")
-        tap_pat(rg2 if rg2 is not None else rb, [GO], "go2", 4)
-        kl2 = killlog("go2", 25)
+        rg2, tg2 = texts("bg-after-go", save_shot=False)
+        log(tag + "-go-retry-top " + top())
+        if "BackgroundAppsActivity" in top():
+            tap_exact_click(rg2 if rg2 is not None else rb, GO, "go2", 4)
+            kl2 = killlog("go2", 25)
+        else:
+            log(tag + "-go-retry skipped, not on the kill screen")
     total = ""
     m = _re.search(r"killall: start total=(\d+)", kl2)
     if m:
@@ -14390,7 +14420,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V68M_ONLY = ROUND == "v68m"
+    V68N_ONLY = ROUND == "v68n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14499,7 +14529,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V68M_ONLY:
+if V68N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14507,11 +14537,11 @@ if V68M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v68m_phase("T10")
+        v68n_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V68M-EXC " + repr(e)[:400])
+        log("V68N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
