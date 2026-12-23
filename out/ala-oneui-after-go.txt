@@ -1,21 +1,30 @@
 --------- beginning of main
-12-23 12:44:35.522  2179  2179 I OneUI   : killall: go pressed
-12-23 12:44:35.522  2179  2938 I OneUI   : killall: service ok local.battery.batch.BatteryService
-12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.oneuiport.launcher self
-12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.android.nfc disabled
-12-23 12:44:35.524  2179  2938 I OneUI   : killall: start total=101
-12-23 12:44:35.525  2179  2938 I OneUI   : killall: notif on
-12-23 12:44:35.526  2179  2938 I OneUI   : killall: step 1/101 com.android.cts.priv.ctsshim
-12-23 12:44:35.526  2179  2938 I OneUI   : killall: notif 1/101
-12-23 12:44:36.290  2179  2179 I OneUI   : shot: attempt api=33
-12-23 12:44:36.339  2179  2938 I OneUI   : killall: stop com.android.cts.priv.ctsshim
-12-23 12:44:36.492  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-12-23 12:44:36.863  2179  2938 I OneUI   : killall: confirm ok com.android.cts.priv.ctsshim
-12-23 12:44:37.414  2179  2938 I OneUI   : killall: step 2/101 com.android.uwb.resources
-12-23 12:44:37.414  2179  2938 I OneUI   : killall: notif 2/101
-12-23 12:44:37.701  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-12-23 12:44:40.757  2179  2938 I OneUI   : killall: skipstep com.android.uwb.resources no-button screen=App_info
-12-23 12:44:41.007  2179  2938 I OneUI   : killall: step 3/101 com.android.internal.display.cutout.emulation.corner
-12-23 12:44:41.007  2179  2938 I OneUI   : killall: notif 3/101
-12-23 12:44:41.290  2179  2179 I OneUI   : shot: attempt api=33
-12-23 12:44:41.361  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed
+12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button
+12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started
+12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off
+12-23 13:10:59.596  2228  3009 I OneUI   : force stop: targets recent=0 rest=10 kept=9
+12-23 13:10:59.597  2228  3009 I OneUI   : uistop: start with 9
+12-23 13:10:59.604  2228  3009 I OneUI   : force stop via system: ok=9 fail=0 perm=true ui=true
+12-23 13:10:59.604  2228  3009 I OneUI   : autostop ran: بيفتح كل تطبيق ويقفله واحد واحد (من غير شيزوكو).
+12-23 13:10:59.733  2228  2228 I OneUI   : uistop: overlay up type=2003 target=22
+12-23 13:11:00.261  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+12-23 13:11:00.267  2228  2228 I OneUI   : uistop: open com.android.calendar label=Calendar (1/9)
+12-23 13:11:00.468  2228  2228 I OneUI   : uistop: top=? phase=confirm try=0
+12-23 13:11:00.938  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Calendar after 200ms
+12-23 13:11:00.938  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+12-23 13:11:00.939  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.android.settings:id/entity_header_title, com.android.settings:id/collapsing_toolbar]
+12-23 13:11:00.939  2228  2228 I OneUI   : shot: attempt api=33
+12-23 13:11:01.140  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+12-23 13:11:01.152  2228  2228 I OneUI   : uistop: pressed force stop on com.android.calendar after 891ms
+12-23 13:11:01.215  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+12-23 13:11:01.397  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+12-23 13:11:01.597  2228  2228 I OneUI   : uistop: confirm dialog: ok
+12-23 13:11:01.597  2228  2228 I OneUI   : uistop: confirmed com.android.calendar (1)
+12-23 13:11:01.859  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+12-23 13:11:01.997  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+12-23 13:11:01.998  2228  2228 I OneUI   : uistop: bg-stop com.android.calendar via battery-screen -> ?
+12-23 13:11:02.258  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+12-23 13:11:03.215  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+12-23 13:11:03.864  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.calendar buttons=[FORCE STOP, DISABLE, OPEN]
+12-23 13:11:05.619  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)

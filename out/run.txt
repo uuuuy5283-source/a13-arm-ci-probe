@@ -1,68 +1,73 @@
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:11329: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12198: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:11783: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12652: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12136: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13005: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12429: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13298: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12443: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13312: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-on " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12548: SyntaxWarning: invalid escape sequence '\{'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13417: SyntaxWarning: invalid escape sequence '\{'
   out = shell("dumpsys activity processes | grep -E 'ProcessRecord\{|curAdj|setAdj' | head -60")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:12824: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13693: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-off " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13050: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13919: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13272: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:14141: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:13554: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:14423: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:5])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:15247: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:16116: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y " + shell("dumpsys accessibility | grep -c 'Service\['").strip()[:6])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:15396: SyntaxWarning: invalid escape sequence '\['
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:16265: SyntaxWarning: invalid escape sequence '\['
   log(tag + "-a11y-bound " + shell("dumpsys accessibility | grep -iE 'Service\[|oneuiport|battery|guard|mlhg' | head -12").replace("\n", " ; ")[:600])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:16282: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:17151: SyntaxWarning: invalid escape sequence '\|'
   al = shell("dumpsys alarm | grep -i -n 'oneuiport\|almaham' | head -20")
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:16286: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:17155: SyntaxWarning: invalid escape sequence '\|'
   log(tag + "-ALARM-BLOCK " + shell("dumpsys alarm | grep -i -B3 -A8 'oneuiport\|almaham' | head -30").replace("\n", " ; ")[:900])
-/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:16287: SyntaxWarning: invalid escape sequence '\|'
+/home/runner/work/a13-arm-ci-probe/a13-arm-ci-probe/ala_run.py:17156: SyntaxWarning: invalid escape sequence '\|'
   jb = shell("dumpsys jobscheduler | grep -i -n 'oneuiport\|almaham' | head -10")
 ########## ALA-ONLY RUN ##########
 adb devices: /system/bin/sh: adb: inaccessible or not found
 boot_completed='1'
 13 sdk=33
-MODE round=v97m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
+MODE round=v98m cue_on=False cue_only=False devbox_only=False stress=False splits=False media=False
 T10-start
 T10-stayon 
 T10-screen-timeout 2147483647
-T10-logbuf-before main: ring buffer is 256 KiB (204 KiB consumed, 680 KiB readable), max entry is 5120 B, max payload is 4068 B ; system: ring buffer is 256 KiB (179 KiB consumed, 658 KiB readable), max entry is 5120 B, max payload is 4068 B ; crash: ring buffer is 256 KiB (64 KiB consumed, 33 KiB readable), max entry is 5120 B, max payload is 4068 B ; kernel: ring buffer is 256 KiB (64 KiB consumed, 59 KiB readabl
-T10-logbuf-after main: ring buffer is 32 MiB (204 KiB consumed, 680 KiB readable), max entry is 5120 B, max payload is 4068 B ; system: ring buffer is 32 MiB (179 KiB consumed, 658 KiB readable), max entry is 5120 B, max payload is 4068 B ; crash: ring buffer is 32 MiB (64 KiB consumed, 33 KiB readable), max entry is 5120 B, max payload is 4068 B ; kernel: ring buffer is 32 MiB (64 KiB consumed, 59 KiB readable), 
-T10-decrypt-old No environment variable APK_PASS
-Error getting password
-T10-old-install adb: failed to stat /tmp/apk/old.apk: No such file or directory
-Performing Streamed Install
-T10-old-ver 
+T10-logbuf-before main: ring buffer is 256 KiB (203 KiB consumed, 684 KiB readable), max entry is 5120 B, max payload is 4068 B ; system: ring buffer is 256 KiB (180 KiB consumed, 666 KiB readable), max entry is 5120 B, max payload is 4068 B ; crash: ring buffer is 256 KiB (64 KiB consumed, 33 KiB readable), max entry is 5120 B, max payload is 4068 B ; kernel: ring buffer is 256 KiB (64 KiB consumed, 60 KiB readabl
+T10-logbuf-after main: ring buffer is 32 MiB (203 KiB consumed, 684 KiB readable), max entry is 5120 B, max payload is 4068 B ; system: ring buffer is 32 MiB (180 KiB consumed, 666 KiB readable), max entry is 5120 B, max payload is 4068 B ; crash: ring buffer is 32 MiB (64 KiB consumed, 33 KiB readable), max entry is 5120 B, max payload is 4068 B ; kernel: ring buffer is 32 MiB (64 KiB consumed, 60 KiB readable), 
+T10-decrypt-old 
+T10-old-install Performing Streamed Install
+Success
+T10-old-ver     versionCode=1000100148 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-23 13:06:39 ; 
 T10-new-install Performing Streamed Install
 Success
-T10-new-ver     versionCode=1000100149 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-23 12:40:18 ; 
-T10-new-sig signatures=PackageSignatures{52343f1 version:3, signatures:[41882e26], 
+T10-new-ver     versionCode=1000100150 minSdk=22 targetSdk=22 ;       firstInstallTime=2026-12-23 13:06:39 ; 
+T10-new-sig signatures=PackageSignatures{52f7d95 version:3, signatures:[41882e26], 
 
-T10-ver-check old= new=versionCode=1000100149 fold= fnew=firstInstallTime=2026-12-23 12:40:18
-T10-ITEM1 version went up, same install, same signer => FAIL :: old= new=versionCode=1000100149 firstInstallTime=firstInstallTime=2026-12-23 12:40:18
+T10-ver-check old=versionCode=1000100148
+Failed to write while dumping service package: Broken pipe new=versionCode=1000100150
+Failed to write while dumping service package: Broken pipe fold=firstInstallTime=2026-12-23 13:06:39 fnew=firstInstallTime=2026-12-23 13:06:39
+Failed to write while dumping service package: Broken pipe
+T10-ITEM1 version went up, same install, same signer => FAIL :: old=versionCode=1000100148
+Failed to write while dumping service package: Broken pipe new=versionCode=1000100150
+Failed to write while dumping service package: Broken pipe firstInstallTime=firstInstallTime=2026-12-23 13:06:39
+Failed to write while dumping service package: Broken pipe
 T10-a11y-orig null
-T10-a11y-pkg Service Resolver Table: ;;       android.intent.action.QUICKSTEP_SERVICE: ;;         63df8ef com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService filter 215fffc permission android.permission.STATUS_BAR_SERVICE ;;           Action: "android.intent.action.QUICKSTEP_SERVICE" ;;       android.service.quicksettings.action.QS_TILE: ;;         490713d com.oneuiport.launcher/com.mlhg.services.ToggleTileService filter 62efd32 permission android.permission.BIND_QUICK_SETTINGS_TILE ;;           Action: "android.service.quicksettings.action.QS_TILE" ;;           Action: "android.service.quicksettings.action.QS_TILE" ;;           Action: "android.service.quicksettings.action.QS_TILE" ;;         9d33a83 com.oneuiport.launcher/com.mlhg.services.TaskerService filter f160400 ;;       android.service.notification.NotificationListenerService: ;;         44f685 com.oneuiport.launcher/com.android.launcher3.framework.device.notification.NotificationListener filter 57acda permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE ;;           Action: "android.service.notification.NotificationListenerService" ;;       android.accessibilityservice.AccessibilityService: ;;   
+T10-a11y-pkg Service Resolver Table: ;;       android.intent.action.QUICKSTEP_SERVICE: ;;         792820f com.oneuiport.launcher/com.android.launcher3.quickstep.TouchInteractionService filter 39c229c permission android.permission.STATUS_BAR_SERVICE ;;           Action: "android.intent.action.QUICKSTEP_SERVICE" ;;       android.service.quicksettings.action.QS_TILE: ;;         4a7935d com.oneuiport.launcher/com.mlhg.services.ToggleTileService filter 12e44d2 permission android.permission.BIND_QUICK_SETTINGS_TILE ;;           Action: "android.service.quicksettings.action.QS_TILE" ;;           Action: "android.service.quicksettings.action.QS_TILE" ;;           Action: "android.service.quicksettings.action.QS_TILE" ;;         61779a3 com.oneuiport.launcher/com.mlhg.services.TaskerService filter 620a4a0 ;;       android.service.notification.NotificationListenerService: ;;         cae74a5 com.oneuiport.launcher/com.android.launcher3.framework.device.notification.NotificationListener filter a70207a permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE ;;           Action: "android.service.notification.NotificationListenerService" ;;       android.accessibilityservice.AccessibilityService: ;; 
 T10-a11y-set com.oneuiport.launcher/local.battery.batch.BatteryService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService ;; count=3 has_ours=True
 T10-ITEM2 accessibility enabled for the launcher => PASS :: count=3 services=com.oneuiport.launcher/local.battery.batch.BatteryService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService
-T10-autostop-idle-start minutes=3 pid=2179
-T10-autostop-idle t=60s stop=0 autostop=0 pid=2179 top=topResumedActivity=ActivityRecord{da7800f u0 com.android.launcher3/.ui
-T10-autostop-idle t=120s stop=0 autostop=0 pid=2179 top=topResumedActivity=ActivityRecord{da7800f u0 com.android.launcher3/.ui
-T10-autostop-idle t=180s stop=0 autostop=0 pid=2179 top=topResumedActivity=ActivityRecord{da7800f u0 com.android.launcher3/.ui
+T10-autostop-idle-start minutes=3 pid=2228
+T10-autostop-idle t=60s stop=0 autostop=0 pid=2228 top=topResumedActivity=ActivityRecord{ddd06b1 u0 com.android.launcher3/.ui
+T10-autostop-idle t=120s stop=0 autostop=0 pid=2228 top=topResumedActivity=ActivityRecord{ddd06b1 u0 com.android.launcher3/.ui
+T10-autostop-idle t=180s stop=0 autostop=0 pid=2228 top=topResumedActivity=ActivityRecord{ddd06b1 u0 com.android.launcher3/.ui
 T10-AUTOSTOP-IDLE minutes=3 result=none count=0 first=none
 T10-ITEM12 no AutoStop kill during the idle window => PASS :: minutes=3 stop_lines=0
-T10-bg-decl         84fbdf com.oneuiport.launcher/com.oneuiport.compat.BackgroundAppsTile filter ad7602c permission android.permission.BIND_QUICK_SETTINGS_TILE ;;         e637601 com.oneuiport.launcher/app.backgroundguard.GuardService filter 413bca6 permission android.permission.BIND_ACCESSIBILITY_SERVICE ;; 
-T10-a11y-bound      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/local.battery.batch.BatteryService}, {com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService}} ;; [com.android.inputmethod.latin][com.oneuiport.launcher][com.android.provision][com.android.launcher3]}] ;; 
-T10-bg-amstart Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity } from null (pid=2506, uid=2000) not exported from uid 10077 ; 	at com.android.server.wm.ActivityTaskSupervisor.che
+T10-bg-decl         71e0cff com.oneuiport.launcher/com.oneuiport.compat.BackgroundAppsTile filter bfb6acc permission android.permission.BIND_QUICK_SETTINGS_TILE ;;         bb6b621 com.oneuiport.launcher/app.backgroundguard.GuardService filter 6cfca46 permission android.permission.BIND_ACCESSIBILITY_SERVICE ;; 
+T10-a11y-bound      Enabled services:{{com.oneuiport.launcher/app.backgroundguard.GuardService}, {com.oneuiport.launcher/local.battery.batch.BatteryService}, {com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService}} ;; [com.oneuiport.launcher][com.android.launcher3][com.android.provision][com.android.inputmethod.latin]}] ;; 
+T10-bg-amstart Starting: Intent { cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity } ;  ; Exception occurred while executing 'start': ; java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity } from null (pid=2579, uid=2000) not exported from uid 10077 ; 	at com.android.server.wm.ActivityTaskSupervisor.che
 T10-bg-amstart-failed, going through the tools screen
 TAP T10-bg-compat-ok 582,747
 T10-bg-compat-compat-dismissed
@@ -74,134 +79,151 @@ TAP T10-bg-kill-tap 360,1015
 T10-bg-killscreen-TEXT الإيقاف الإجباري للتطبيقات | يحاول إيقاف كل التطبيقات، بما فيها النظام والخدمات وبلا أيقونة. يتخطى تلقائيًا عند غياب زر إيقاف إجباري أو تعطيله، ويكتب السبب في التقرير. المتوقف بالفعل لا يتم تشغيله.
 
 «كمّل المهام» يستكمل من آخر مكان محفوظ، وإذا انتهت القائمة يعيد محاولة التطبيقات المتخطاة فقط. أثناء التشغيل يعيد فتح التطبيق الحالي إذا تعطل التنقل. يمكنك الإيقاف المؤقت والعودة لاحقًا. يترك Al-Maham نفسه للنهاية؛ إيقافه سينهي الخدمة. قد تتوقف الإشعارات وبعض وظائف الهاتف مؤقتًا. | جاهز. ابدأ قائمة جديدة أو اضغط كمّل المهام لقائمة محفوظة. | إيقاف كل التطبيقات | بيوقف كل التطبيقات على الجهاز — من غير تأكيد | تفعيل خدمة تسهيل الاستخدام | بدء الإيقاف الإجباري تلقائيًا | إيقاف مؤقت | إعادة إيقاف التطبيقات التي عادت للنشاط
-SHOT T10-bg-killscreen bytes=166453
+SHOT T10-bg-killscreen bytes=165099
 T10-bg-killscreen-NODES [('الإيقاف الإجباري للتطبيقات', '', 'false', '[28,88][692,155]'), ('يحاول إيقاف كل التطبيقات، بما فيها', '', 'false', '[28,155][692,578]'), ('جاهز. ابدأ قائمة جديدة أو اضغط كمّ', '', 'false', '[28,578][692,669]'), ('إيقاف كل التطبيقات', '', 'true', '[28,669][692,765]'), ('بيوقف كل التطبيقات على الجهاز — من', '', 'false', '[28,765][692,808]'), ('تفعيل خدمة تسهيل الاستخدام', '', 'true', '[28,808][692,904]'), ('بدء الإيقاف الإجباري تلقائيًا', '', 'true', '[28,904][692,1000]'), ('إيقاف مؤقت', '', 'true', '[28,1000][692,1096]'), ('إعادة إيقاف التطبيقات التي عادت لل', '', 'true', '[28,1096][692,1184]')]
-T10-bg-killscreen-top topResumedActivity=ActivityRecord{dd13efd u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8}
+T10-bg-killscreen-top topResumedActivity=ActivityRecord{d6f623c u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8}
 T10-bg-killscreen-hasgo True
 T10-bg-TEXT الإيقاف الإجباري للتطبيقات | يحاول إيقاف كل التطبيقات، بما فيها النظام والخدمات وبلا أيقونة. يتخطى تلقائيًا عند غياب زر إيقاف إجباري أو تعطيله، ويكتب السبب في التقرير. المتوقف بالفعل لا يتم تشغيله.
 
 «كمّل المهام» يستكمل من آخر مكان محفوظ، وإذا انتهت القائمة يعيد محاولة التطبيقات المتخطاة فقط. أثناء التشغيل يعيد فتح التطبيق الحالي إذا تعطل التنقل. يمكنك الإيقاف المؤقت والعودة لاحقًا. يترك Al-Maham نفسه للنهاية؛ إيقافه سينهي الخدمة. قد تتوقف الإشعارات وبعض وظائف الهاتف مؤقتًا. | جاهز. ابدأ قائمة جديدة أو اضغط كمّل المهام لقائمة محفوظة. | إيقاف كل التطبيقات | بيوقف كل التطبيقات على الجهاز — من غير تأكيد | تفعيل خدمة تسهيل الاستخدام | بدء الإيقاف الإجباري تلقائيًا | إيقاف مؤقت | إعادة إيقاف التطبيقات التي عادت للنشاط
-SHOT T10-bg bytes=166453
+SHOT T10-bg bytes=165099
 T10-bg-NODES [('الإيقاف الإجباري للتطبيقات', '', 'false', '[28,88][692,155]'), ('يحاول إيقاف كل التطبيقات، بما فيها', '', 'false', '[28,155][692,578]'), ('جاهز. ابدأ قائمة جديدة أو اضغط كمّ', '', 'false', '[28,578][692,669]'), ('إيقاف كل التطبيقات', '', 'true', '[28,669][692,765]'), ('بيوقف كل التطبيقات على الجهاز — من', '', 'false', '[28,765][692,808]'), ('تفعيل خدمة تسهيل الاستخدام', '', 'true', '[28,808][692,904]'), ('بدء الإيقاف الإجباري تلقائيًا', '', 'true', '[28,904][692,1000]'), ('إيقاف مؤقت', '', 'true', '[28,1000][692,1096]'), ('إعادة إيقاف التطبيقات التي عادت لل', '', 'true', '[28,1096][692,1184]')]
-T10-bg-top topResumedActivity=ActivityRecord{dd13efd u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8}
+T10-bg-top topResumedActivity=ActivityRecord{d6f623c u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8}
 T10-ONEUI-COUNT total=30 killall=13
 T10-ONEUI --------- beginning of main
-T10-ONEUI 12-23 12:43:36.938  2179  2179 I OneUI   : settingsrow: attached above the page
-T10-ONEUI 12-23 12:43:38.488  2179  2179 I OneUI   : settingsrow: startActivity pkg=com.oneuiport.launcher comp=ComponentInfo{com.oneuiport.launcher/com.almaham.app.ToolsActivity} t=366518
-T10-ONEUI 12-23 12:43:38.492  2179  2179 I OneUI   : settingsrow: opened com.almaham.app.ToolsActivity
-T10-ONEUI 12-23 12:43:38.492  2179  2179 I OneUI   : settingsrow: selfclick -> true
-T10-ONEUI 12-23 12:43:38.492  2179  2179 I OneUI   : uistop: settingsrow selfclick -> true
-T10-ONEUI 12-23 12:43:38.518  2179  2179 I OneUI   : tools: notification permission ok, no settings jump
-T10-ONEUI 12-23 12:43:38.518  2179  2179 I OneUI   : bgrow: added to tools screen
-T10-ONEUI 12-23 12:43:38.519  2179  2179 I OneUI   : toolsrow: added (resume=false)
-T10-ONEUI 12-23 12:43:38.520  2179  2179 I OneUI   : talabati: row added
-T10-ONEUI 12-23 12:43:45.468  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:43:45.468  2179  2179 I OneUI   : uistop: service attached
-T10-ONEUI 12-23 12:43:45.468  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:43:53.514  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:43:53.514  2179  2179 I OneUI   : uistop: service attached
-T10-ONEUI 12-23 12:43:53.514  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:43:54.374  2179  2179 I OneUI   : bgrow: opened com.almaham.app.BackgroundAppsActivity
-T10-ONEUI 12-23 12:43:54.380  2179  2179 I OneUI   : killall: add start
-T10-ONEUI 12-23 12:43:54.380  2179  2179 I OneUI   : killall: column=android.widget.LinearLayout children=10
-T10-ONEUI 12-23 12:43:54.380  2179  2179 I OneUI   : killall: button added index=3 of 13
-T10-ONEUI 12-23 12:43:54.823  2179  2179 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=32 err=false text=One UI Home Port 13
-T10-ONEUI 12-23 12:44:06.562  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:44:06.562  2179  2179 I OneUI   : uistop: service attached
-T10-ONEUI 12-23 12:44:06.563  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:44:08.572  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:44:08.572  2179  2179 I OneUI   : uistop: service attached
-T10-ONEUI 12-23 12:44:08.573  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:44:10.754  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-ONEUI 12-23 12:44:10.754  2179  2179 I OneUI   : uistop: service attached
-T10-ONEUI 12-23 12:44:10.754  2179  2179 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:01.209  2228  2228 I OneUI   : settingsrow: attached above the page
+T10-ONEUI 12-23 13:10:02.759  2228  2228 I OneUI   : settingsrow: startActivity pkg=com.oneuiport.launcher comp=ComponentInfo{com.oneuiport.launcher/com.almaham.app.ToolsActivity} t=839362
+T10-ONEUI 12-23 13:10:02.762  2228  2228 I OneUI   : settingsrow: opened com.almaham.app.ToolsActivity
+T10-ONEUI 12-23 13:10:02.762  2228  2228 I OneUI   : settingsrow: selfclick -> true
+T10-ONEUI 12-23 13:10:02.762  2228  2228 I OneUI   : uistop: settingsrow selfclick -> true
+T10-ONEUI 12-23 13:10:02.783  2228  2228 I OneUI   : tools: notification permission ok, no settings jump
+T10-ONEUI 12-23 13:10:02.783  2228  2228 I OneUI   : bgrow: added to tools screen
+T10-ONEUI 12-23 13:10:02.784  2228  2228 I OneUI   : toolsrow: added (resume=false)
+T10-ONEUI 12-23 13:10:02.784  2228  2228 I OneUI   : talabati: row added
+T10-ONEUI 12-23 13:10:02.893  2228  2228 I OneUI   : recents guard: alive pkg=android type=2048 err=false text=
+T10-ONEUI 12-23 13:10:09.722  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:09.722  2228  2228 I OneUI   : uistop: service attached
+T10-ONEUI 12-23 13:10:09.722  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:17.755  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:17.755  2228  2228 I OneUI   : uistop: service attached
+T10-ONEUI 12-23 13:10:17.755  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:18.612  2228  2228 I OneUI   : bgrow: opened com.almaham.app.BackgroundAppsActivity
+T10-ONEUI 12-23 13:10:18.617  2228  2228 I OneUI   : killall: add start
+T10-ONEUI 12-23 13:10:18.617  2228  2228 I OneUI   : killall: column=android.widget.LinearLayout children=10
+T10-ONEUI 12-23 13:10:18.618  2228  2228 I OneUI   : killall: button added index=3 of 13
+T10-ONEUI 12-23 13:10:30.785  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:30.785  2228  2228 I OneUI   : uistop: service attached
+T10-ONEUI 12-23 13:10:30.786  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:32.785  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:32.785  2228  2228 I OneUI   : uistop: service attached
+T10-ONEUI 12-23 13:10:32.786  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:34.940  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-ONEUI 12-23 13:10:34.940  2228  2228 I OneUI   : uistop: service attached
+T10-ONEUI 12-23 13:10:34.941  2228  2228 I OneUI   : killall: autostop disabled arm
 T10-button-added index=3 of=13
 T10-counter0 
-T10-KILLALL-LINE 12-23 12:43:45.468  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:43:45.468  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:43:53.514  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:43:53.514  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:43:54.380  2179  2179 I OneUI   : killall: add start
-T10-KILLALL-LINE 12-23 12:43:54.380  2179  2179 I OneUI   : killall: column=android.widget.LinearLayout children=10
-T10-KILLALL-LINE 12-23 12:43:54.380  2179  2179 I OneUI   : killall: button added index=3 of 13
-T10-KILLALL-LINE 12-23 12:44:06.562  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:44:06.563  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:44:08.572  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:44:08.573  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:44:10.754  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-KILLALL-LINE 12-23 12:44:10.754  2179  2179 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:09.722  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:09.722  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:17.755  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:17.755  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:18.617  2228  2228 I OneUI   : killall: add start
+T10-KILLALL-LINE 12-23 13:10:18.617  2228  2228 I OneUI   : killall: column=android.widget.LinearLayout children=10
+T10-KILLALL-LINE 12-23 13:10:18.618  2228  2228 I OneUI   : killall: button added index=3 of 13
+T10-KILLALL-LINE 12-23 13:10:30.785  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:30.786  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:32.785  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:32.786  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:34.940  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-KILLALL-LINE 12-23 13:10:34.941  2228  2228 I OneUI   : killall: autostop disabled arm
 T10-KILLALL-SEQ autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> add start -> column=android.widget.LinearLayout children=10 -> button added index=3 of 13 -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm
 T10-KILLALL-ABORT []
 T10-ITEM3 screen opens and the killall diagnostics are in the log => PASS :: killall_lines=13 total=30 seq=autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> add start -> column=android.widget.LinearLayout children=10 -> button added index=3 of 13 -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autostop disabled arm -> autosto
 T10-VIS [('الإيقاف الإجباري للتطبيقات', '[28,88][692,155]'), ('إيقاف كل التطبيقات', '[28,669][692,765]'), ('بيوقف كل التطبيقات على الجهاز — من غير تأكيد', '[28,765][692,808]'), ('تفعيل خدمة تسهيل الاستخدام', '[28,808][692,904]')]
-SHOT T10-bg-topscreen bytes=166453
+SHOT T10-bg-topscreen bytes=165099
 T10-VIS-overlap title=(28, 88, 692, 155) go=(28, 669, 692, 765) overlap_px=0 title_full=True order_ok=True
 T10-ITEM4 visual: full title above, then the button, no overlap => PASS :: title=(28, 88, 692, 155) go=(28, 669, 692, 765) overlap=0 order_ok=True
-T10-reopen-top topResumedActivity=ActivityRecord{52dc677 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
+T10-reopen-top topResumedActivity=ActivityRecord{6dbced0 u0 com.oneuiport.launcher/com.almaham.app.ToolsActivity} t8}
 T10-reopen-tools-TEXT طلباتي | كل طلباتك المفتوحة وحالتها | عداد سرعة النت | بيظهر فوق الشاشة (KB/s) — محتاج خدمة الإتاحة شغالة | تقرير مشكلة | لوج الإيقاف + شجرة الشاشة + معلومات الجهاز، وبيتفتح شير عشان تبعته | نسخ التقرير | نفس التقرير على الحافظة | لقطة شاشة | بتتاخد من خدمة الإتاحة ومتحفوظة في Pictures/Screenshots | إيقاف تطبيقات الخلفية | بيفتح كل تطبيق ويقفله — ويكمّل من مكانه | المهام | Al-Maham
 T10-reopen-kill-node ('إيقاف تطبيقات الخلفية', '[96,970][624,1016]', 'hops=1')
 TAP T10-reopen-kill-tap 360,1015
 T10-bg2-TEXT الإيقاف الإجباري للتطبيقات | يحاول إيقاف كل التطبيقات، بما فيها النظام والخدمات وبلا أيقونة. يتخطى تلقائيًا عند غياب زر إيقاف إجباري أو تعطيله، ويكتب السبب في التقرير. المتوقف بالفعل لا يتم تشغيله.
 
 «كمّل المهام» يستكمل من آخر مكان محفوظ، وإذا انتهت القائمة يعيد محاولة التطبيقات المتخطاة فقط. أثناء التشغيل يعيد فتح التطبيق الحالي إذا تعطل التنقل. يمكنك الإيقاف المؤقت والعودة لاحقًا. يترك Al-Maham نفسه للنهاية؛ إيقافه سينهي الخدمة. قد تتوقف الإشعارات وبعض وظائف الهاتف مؤقتًا. | جاهز. ابدأ قائمة جديدة أو اضغط كمّل المهام لقائمة محفوظة. | إيقاف كل التطبيقات | بيوقف كل التطبيقات على الجهاز — من غير تأكيد | تفعيل خدمة تسهيل الاستخدام | بدء الإيقاف الإجباري تلقائيًا | إيقاف مؤقت | إعادة إيقاف التطبيقات التي عادت للنشاط
-SHOT T10-bg2 bytes=166453
+SHOT T10-bg2 bytes=165099
 T10-bg2-NODES [('الإيقاف الإجباري للتطبيقات', '', 'false', '[28,88][692,155]'), ('يحاول إيقاف كل التطبيقات، بما فيها', '', 'false', '[28,155][692,578]'), ('جاهز. ابدأ قائمة جديدة أو اضغط كمّ', '', 'false', '[28,578][692,669]'), ('إيقاف كل التطبيقات', '', 'true', '[28,669][692,765]'), ('بيوقف كل التطبيقات على الجهاز — من', '', 'false', '[28,765][692,808]'), ('تفعيل خدمة تسهيل الاستخدام', '', 'true', '[28,808][692,904]'), ('بدء الإيقاف الإجباري تلقائيًا', '', 'true', '[28,904][692,1000]'), ('إيقاف مؤقت', '', 'true', '[28,1000][692,1096]'), ('إعادة إيقاف التطبيقات التي عادت لل', '', 'true', '[28,1096][692,1184]')]
-T10-reopen-top2 topResumedActivity=ActivityRecord{4ba673a u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8}
-T10-pre-go-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | بدء
+T10-reopen-top2 topResumedActivity=ActivityRecord{d413544 u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8}
+T10-pre-go-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | One UI Home Port 13 | • | 4 minutes ago | Collapse | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء
 التسجيل | إيقاف
 التشغيل | الصوت | لقطة
 شاشة | الأخيرة | تسهيل
-الاستخدام | Silent | Clear all silent notifications | خدمة الإتاحة مقفولة | • | 4 minutes ago | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | Expand | Manage | Clear all | 12:44 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
-SHOT T10-pre-go-shade bytes=76934
-T10-pre-go-shade-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,432][688,528]'), ('بدء\nالتسجيل', 'بدء التسجيل', 'true', '[583,432][684,528]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', 'true', '[474,432][575,528]'), ('الصوت', 'الصوت (وسائط، من', 'true', '[365,432][466,528]'), ('لقطة\nشاشة', 'لقطة شاشة', 'true', '[256,432][357,528]'), ('الأخيرة', 'التطبيقات الأخير', 'true', '[146,432][248,528]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل ال', 'true', '[36,432][138,528]'), ('Silent', '', 'true', '[40,564][159,660]'), ('', 'Clear all silent', 'true', '[584,564][680,660]'), ('', '', 'true', '[32,664][688,840]'), ('', '', 'true', '[32,664][136,840]'), ('خدمة الإتاحة مقفولة', '', 'false', '[136,709][342,747]'), ('•', '', 'false', '[350,713][358,746]'), ('4 minutes ago', '', 'false', '[366,713][400,746]'), ('زرار الأخيرة مش هيشتغل — دوس لتفعي', '', 'false', '[136,756][576,796]'), ('', 'Expand', 'true', '[576,664][688,840]'), ('Manage', 'Manage', 'true', '[64,868][245,964]'), ('Clear all', 'Clear all notifi', 'true', '[475,868][656,964]'), ('12:44', '12:44 PM', 'false', '[32,0][109,96]'), ('Wed, Dec 23', '', 'false', '[125,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
-T10-pre-go-expand [('', 'Expand', 'true', '[576,664][688,840]')]
-T10-pre-go-text Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | بدء | التسجيل | إيقاف | التشغيل | الصوت | لقطة | شاشة | الأخيرة | تسهيل | الاستخدام | Silent | Clear all silent notifications | خدمة الإتاحة مقفولة | • | 4 minutes ago | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | Expand | Manage | Clear all | 12:44 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
-T10-DISPLAY-START   mWakefulness=Awake ; Display Power: com.android.server.power.PowerManagerService$1@6908527 ; 
-T10-FOCUS-START   mCurrentFocus=Window{9efbbe1 u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} ;   mFocusedApp=ActivityRecord{4ba673a u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8} ; 
+الاستخدام | Manage | Clear all | 1:10 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
+SHOT T10-pre-go-shade bytes=79971
+T10-pre-go-shade-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,432][688,710]'), ('One UI Home Port 13', '', 'false', '[136,471][363,504]'), ('•', '', 'false', '[371,471][379,504]'), ('4 minutes ago', '', 'false', '[387,471][421,504]'), ('', '', 'true', '[32,432][136,544]'), ('', 'Collapse', 'true', '[576,432][688,544]'), ('المهام', '', 'false', '[136,532][656,575]'), ('التطبيق جاهز بعد تشغيل الهاتف — اض', '', 'false', '[136,587][656,670]'), ('', '', 'true', '[32,714][688,810]'), ('بدء\nالتسجيل', 'بدء التسجيل', 'true', '[583,714][684,810]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', 'true', '[474,714][575,810]'), ('الصوت', 'الصوت (وسائط، من', 'true', '[365,714][466,810]'), ('لقطة\nشاشة', 'لقطة شاشة', 'true', '[256,714][357,810]'), ('الأخيرة', 'التطبيقات الأخير', 'true', '[146,714][248,810]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل ال', 'true', '[36,714][138,810]'), ('Manage', 'Manage', 'true', '[64,838][245,934]'), ('Clear all', 'Clear all notifi', 'true', '[475,838][656,934]'), ('1:10', '1:10 PM', 'false', '[32,0][93,96]'), ('Wed, Dec 23', '', 'false', '[109,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
+T10-pre-go-expand []
+T10-pre-go-text Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | One UI Home Port 13 | • | 4 minutes ago | Collapse | المهام | التطبيق جاهز بعد تشغيل الهاتف — اضغط لفتحه. لا يوجد تسجيل تلقائي. | بدء | التسجيل | إيقاف | التشغيل | الصوت | لقطة | شاشة | الأخيرة | تسهيل | الاستخدام | Manage | Clear all | 1:10 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
+T10-DISPLAY-START   mWakefulness=Awake ; Display Power: com.android.server.power.PowerManagerService$1@757e453 ; 
+T10-FOCUS-START   mCurrentFocus=Window{b70c0f3 u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} ;   mFocusedApp=ActivityRecord{d413544 u0 com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity} t8} ; 
 T10-go-node ('إيقاف كل التطبيقات', '[28,669][692,765]', 'hops=0')
 TAP T10-go-tap 360,717
-T10-go-KILLLOG 12-23 12:44:35.522  2179  2179 I OneUI   : killall: go pressed ;; 12-23 12:44:35.522  2179  2938 I OneUI   : killall: service ok local.battery.batch.BatteryService ;; 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.oneuiport.launcher self ;; 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.android.nfc disabled ;; 12-23 12:44:35.524  2179  2938 I OneUI   : killall: start total=101 ;; 12-23 12:44:35.525  2179  2938 I OneUI   : killall: notif on ;; 12-23 12:44:35.526  2179  2938 I OneUI   : killall: step 1/101 com.android.cts.priv.ctsshim ;; 12-23 12:44:35.526  2179  2938 I OneUI   : killall: notif 1/101 ;; 12-23 12:44:36.339  2179  2938 I OneUI   : killall: stop com.android.cts.priv.ctsshim ;; 12-23 12:44:36.863  2179  2938 I OneUI   : killall: confirm ok com.android.cts.priv.ctsshim ;; 12-23 12:44:37.414  2179  2938 I OneUI   : killall: step 2/101 com.android.uwb.resources ;; 12-23 12:44:37.414  2179  2938 I OneUI   : killall: notif 2/101 ;; 12-23 12:44:40.757  2179  2938 I OneUI   : killall: skipstep com.android.uwb.resources no-button screen=App_info ;; 12-23 12:44:41.007  2179  2938 I OneUI   : killall: step 3/101 com.android.internal.display.cutout.emulation.corner ;; 12-23 12:44:41.007  2179  2938 I OneUI   : killall: notif 3/101 ;; 
-T10-AFTERGO-COUNT total=21
+T10-go-KILLLOG 12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed ;; 12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off ;; 
+T10-AFTERGO-COUNT total=30
 T10-AFTERGO --------- beginning of main
-T10-AFTERGO 12-23 12:44:35.522  2179  2179 I OneUI   : killall: go pressed
-T10-AFTERGO 12-23 12:44:35.522  2179  2938 I OneUI   : killall: service ok local.battery.batch.BatteryService
-T10-AFTERGO 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.oneuiport.launcher self
-T10-AFTERGO 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.android.nfc disabled
-T10-AFTERGO 12-23 12:44:35.524  2179  2938 I OneUI   : killall: start total=101
-T10-AFTERGO 12-23 12:44:35.525  2179  2938 I OneUI   : killall: notif on
-T10-AFTERGO 12-23 12:44:35.526  2179  2938 I OneUI   : killall: step 1/101 com.android.cts.priv.ctsshim
-T10-AFTERGO 12-23 12:44:35.526  2179  2938 I OneUI   : killall: notif 1/101
-T10-AFTERGO 12-23 12:44:36.290  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERGO 12-23 12:44:36.339  2179  2938 I OneUI   : killall: stop com.android.cts.priv.ctsshim
-T10-AFTERGO 12-23 12:44:36.492  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERGO 12-23 12:44:36.863  2179  2938 I OneUI   : killall: confirm ok com.android.cts.priv.ctsshim
-T10-AFTERGO 12-23 12:44:37.414  2179  2938 I OneUI   : killall: step 2/101 com.android.uwb.resources
-T10-AFTERGO 12-23 12:44:37.414  2179  2938 I OneUI   : killall: notif 2/101
-T10-AFTERGO 12-23 12:44:37.701  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERGO 12-23 12:44:40.757  2179  2938 I OneUI   : killall: skipstep com.android.uwb.resources no-button screen=App_info
-T10-AFTERGO 12-23 12:44:41.007  2179  2938 I OneUI   : killall: step 3/101 com.android.internal.display.cutout.emulation.corner
-T10-AFTERGO 12-23 12:44:41.007  2179  2938 I OneUI   : killall: notif 3/101
-T10-AFTERGO 12-23 12:44:41.290  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERGO 12-23 12:44:41.361  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-CONFIRM-COUNT 1 fc_lines=0
-T10-go total=101 skip=['com.oneuiport.launcher', 'com.android.nfc', 'com.oneuiport.launcher', 'com.android.nfc']
-T10-ITEM5 go pressed and the walk started => PASS :: total=101 skip=['com.oneuiport.launcher', 'com.android.nfc', 'com.oneuiport.launcher', 'com.android.nfc'] log=12-23 12:44:35.522  2179  2179 I OneUI   : killall: go pressed ;; 12-23 12:44:35.522  2179  2938 I OneUI   : killall: service ok local.battery.batch.BatteryService ;; 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.oneuiport.la
+T10-AFTERGO 12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed
+T10-AFTERGO 12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button
+T10-AFTERGO 12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started
+T10-AFTERGO 12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off
+T10-AFTERGO 12-23 13:10:59.596  2228  3009 I OneUI   : force stop: targets recent=0 rest=10 kept=9
+T10-AFTERGO 12-23 13:10:59.597  2228  3009 I OneUI   : uistop: start with 9
+T10-AFTERGO 12-23 13:10:59.604  2228  3009 I OneUI   : force stop via system: ok=9 fail=0 perm=true ui=true
+T10-AFTERGO 12-23 13:10:59.604  2228  3009 I OneUI   : autostop ran: بيفتح كل تطبيق ويقفله واحد واحد (من غير شيزوكو).
+T10-AFTERGO 12-23 13:10:59.733  2228  2228 I OneUI   : uistop: overlay up type=2003 target=22
+T10-AFTERGO 12-23 13:11:00.261  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERGO 12-23 13:11:00.267  2228  2228 I OneUI   : uistop: open com.android.calendar label=Calendar (1/9)
+T10-AFTERGO 12-23 13:11:00.468  2228  2228 I OneUI   : uistop: top=? phase=confirm try=0
+T10-AFTERGO 12-23 13:11:00.938  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Calendar after 200ms
+T10-AFTERGO 12-23 13:11:00.938  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERGO 12-23 13:11:00.939  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERGO 12-23 13:11:00.939  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERGO 12-23 13:11:01.140  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERGO 12-23 13:11:01.152  2228  2228 I OneUI   : uistop: pressed force stop on com.android.calendar after 891ms
+T10-AFTERGO 12-23 13:11:01.215  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERGO 12-23 13:11:01.397  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERGO 12-23 13:11:01.597  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERGO 12-23 13:11:01.597  2228  2228 I OneUI   : uistop: confirmed com.android.calendar (1)
+T10-AFTERGO 12-23 13:11:01.859  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERGO 12-23 13:11:01.997  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERGO 12-23 13:11:01.998  2228  2228 I OneUI   : uistop: bg-stop com.android.calendar via battery-screen -> ?
+T10-AFTERGO 12-23 13:11:02.258  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERGO 12-23 13:11:03.215  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERGO 12-23 13:11:03.864  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.calendar buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERGO 12-23 13:11:05.619  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-CONFIRM-COUNT 0 fc_lines=0
+T10-go total= skip=[]
+T10-ITEM5 go pressed and the walk started => FAIL :: total= skip=[] log=12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed ;; 12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started ;; 12-23 13:10:59.5
 T10-w0 t=3s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w1 t=6s top=com.android.settings/.applications.InstalledAppDetails
+T10-dlg4-TEXT App info | Navigate up | Contacts | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Contacts and Phone | Storage & cache | 40.96 kB used in internal storage
+SHOT T10-dlg4 bytes=56792
+T10-DIALOG-4 hits=[] text=App info | Navigate up | Contacts | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | Contacts and Phone | Storage & cache | 40.96 kB used in internal storage
 T10-w2 t=9s top=com.android.settings/.applications.InstalledAppDetails
 T10-w3 t=12s top=com.android.settings/.applications.InstalledAppDetails
+T10-dlg12-TEXT App info | Navigate up | Clock | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions granted | Storage & cache | 77.82 kB used in internal storage
+SHOT T10-dlg12 bytes=163630
+T10-DIALOG-12 hits=[] text=App info | Navigate up | Clock | OPEN | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions granted | Storage & cache | 77.82 kB used in internal storage
 T10-w4 t=15s top=com.android.settings/.applications.InstalledAppDetails
-T10-w5 t=18s top=com.android.documentsui/.LauncherActivity
+T10-w5 t=18s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
-T10-w6 t=21s top=com.android.settings/.applications.InstalledAppDetails
-T10-NOTIFDUMP6                 android.title=String (إيقاف كل التطبيقات) ;;                 android.reduced.images=Boolean (true) ;;                 android.template=String (android.app.Notification$BigTextStyle) ;;                 android.text=String (ستوقف 101 / 13 — com.android.htmlviewer) ;;                 android.appInfo=ApplicationInfo (ApplicationInfo{652dfe4 com.oneuiport.launcher}) ;;                 android.showWhen=Boolean (false) ;;                 android.bigText=String (ستوقف 101 / 13 — com.android.htmlviewer) ;; 
-T10-w6-TEXT Force stop? | If you force stop an app, it may misbehave. | CANCEL | OK
-SHOT T10-w6 bytes=63086
-T10-counter-mid6 101/13 screen=
-T10-w7 t=24s top=com.android.settings/.applications.InstalledAppDetails
+T10-w6 t=21s top=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity
+T10-NOTIFDUMP6 
+T10-w6-TEXT الإيقاف الإجباري للتطبيقات | يحاول إيقاف كل التطبيقات، بما فيها النظام والخدمات وبلا أيقونة. يتخطى تلقائيًا عند غياب زر إيقاف إجباري أو تعطيله، ويكتب السبب في التقرير. المتوقف بالفعل لا يتم تشغيله.
+
+«كمّل المهام» يستكمل من آخر مكان محفوظ، وإذا انتهت القائمة يعيد محاولة التطبيقات المتخطاة فقط. أثناء التشغيل يعيد فتح التطبيق الحالي إذا تعطل التنقل. يمكنك الإيقاف المؤقت والعودة لاحقًا. يترك Al-Maham نفسه للنهاية؛ إيقافه سينهي الخدمة. قد تتوقف الإشعارات وبعض وظائف الهاتف مؤقتًا. | جاهز. ابدأ قائمة جديدة أو اضغط كمّل المهام لقائمة محفوظة. | إيقاف كل التطبيقات | بدأ الإيقاف — شوف شاشة الإيقاف الجبري | تفعيل خدمة تسهيل الاستخدام | بدء الإيقاف الإجباري تلقائيًا | إيقاف مؤقت | إعادة إيقاف التطبيقات التي عادت للنشاط
+SHOT T10-w6 bytes=77812
+T10-counter-mid6  screen=
+T10-w7 t=24s top=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity
 T10-w8 t=27s top=com.android.settings/.applications.InstalledAppDetails
-T10-w9 t=30s top=com.android.settings/.applications.InstalledAppDetails
+T10-w9 t=30s top=com.oneuiport.launcher/com.almaham.app.BackgroundAppsActivity
 T10-w10 t=33s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w11 t=36s top=com.android.settings/.applications.InstalledAppDetails
@@ -212,55 +234,42 @@ T10-w15 t=48s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w16 t=51s top=com.android.settings/.applications.InstalledAppDetails
 T10-w17 t=54s top=com.android.settings/.applications.InstalledAppDetails
-T10-w18 t=57s top=com.android.settings/.applications.InstalledAppDetails
-T10-root-ratio60 0.00 root=0 step=25
-T10-notif-cancel-pre-TEXT App info | Navigate up | Punch Hole cutout | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions requested | Storage & cache | 36.86 kB used in internal storage
-T10-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | بدء
-التسجيل | إيقاف
-التشغيل | الصوت | لقطة
-شاشة | الأخيرة | تسهيل
-الاستخدام | Silent | One UI Home Port 13 | Expand | 2 | خدمة الإتاحة مقفولة | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | إيقاف كل التطبيقات | ستوقف 101 / 25 — com.android.internal.display.cutout.emulation.tall | Manage | 12:45 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
-SHOT T10-shade bytes=87682
-T10-shade-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,432][688,528]'), ('بدء\nالتسجيل', 'بدء التسجيل', 'true', '[583,432][684,528]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', 'true', '[474,432][575,528]'), ('الصوت', 'الصوت (وسائط، من', 'true', '[365,432][466,528]'), ('لقطة\nشاشة', 'لقطة شاشة', 'true', '[256,432][357,528]'), ('الأخيرة', 'التطبيقات الأخير', 'true', '[146,432][248,528]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل ال', 'true', '[36,432][138,528]'), ('Silent', '', 'true', '[40,564][159,660]'), ('', '', 'true', '[32,664][688,884]'), ('One UI Home Port 13', '', 'false', '[136,703][363,736]'), ('', '', 'true', '[32,664][136,776]'), ('', 'Expand', 'true', '[547,664][688,776]'), ('2', '', 'false', '[579,696][608,744]'), ('خدمة الإتاحة مقفولة', '', 'false', '[136,760][350,798]'), ('زرار الأخيرة مش هيشتغل — دوس لتفعي', '', 'false', '[350,760][664,798]'), ('إيقاف كل التطبيقات', '', 'false', '[136,814][345,852]'), ('ستوقف 101 / 25 — com.android.inter', '', 'false', '[345,814][664,852]'), ('Manage', 'Manage', 'true', '[64,912][245,1008]'), ('12:45', '12:45 PM', 'false', '[32,0][109,96]'), ('Wed, Dec 23', '', 'false', '[125,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
-T10-shade2-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | بدء
-التسجيل | إيقاف
-التشغيل | الصوت | لقطة
-شاشة | الأخيرة | تسهيل
-الاستخدام | Silent | One UI Home Port 13 | Expand | 2 | خدمة الإتاحة مقفولة | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | إيقاف كل التطبيقات | ستوقف 101 / 26 — com.android.modulemetadata | Manage | 12:45 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
-SHOT T10-shade2 bytes=87740
-T10-shade2-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,432][688,528]'), ('بدء\nالتسجيل', 'بدء التسجيل', 'true', '[583,432][684,528]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', 'true', '[474,432][575,528]'), ('الصوت', 'الصوت (وسائط، من', 'true', '[365,432][466,528]'), ('لقطة\nشاشة', 'لقطة شاشة', 'true', '[256,432][357,528]'), ('الأخيرة', 'التطبيقات الأخير', 'true', '[146,432][248,528]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل ال', 'true', '[36,432][138,528]'), ('Silent', '', 'true', '[40,564][159,660]'), ('', '', 'true', '[32,664][688,884]'), ('One UI Home Port 13', '', 'false', '[136,703][363,736]'), ('', '', 'true', '[32,664][136,776]'), ('', 'Expand', 'true', '[547,664][688,776]'), ('2', '', 'false', '[579,696][608,744]'), ('خدمة الإتاحة مقفولة', '', 'false', '[136,760][350,798]'), ('زرار الأخيرة مش هيشتغل — دوس لتفعي', '', 'false', '[350,760][664,798]'), ('إيقاف كل التطبيقات', '', 'false', '[136,814][345,852]'), ('ستوقف 101 / 26 — com.android.modul', '', 'false', '[345,814][664,852]'), ('Manage', 'Manage', 'true', '[64,912][245,1008]'), ('12:45', '12:45 PM', 'false', '[32,0][109,96]'), ('Wed, Dec 23', '', 'false', '[125,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
-T10-shade2-text Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | بدء | التسجيل | إيقاف | التشغيل | الصوت | لقطة | شاشة | الأخيرة | تسهيل | الاستخدام | Silent | One UI Home Port 13 | Expand | 2 | خدمة الإتاحة مقفولة | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | إيقاف كل التطبيقات | ستوقف 101 / 26 — com.android.modulemetadata | Manage | 12:45 | Wed, Dec 23 | Ethernet. |
-T10-expand-nodes [('', 'Expand', 'true', '[547,664][688,776]')]
-TAP T10-notif-expand-kill 617,720
-T10-shade-kill-expanded-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | بدء
-التسجيل | إيقاف
-التشغيل | الصوت | لقطة
-شاشة | الأخيرة | تسهيل
-الاستخدام | Silent | One UI Home Port 13 | Collapse | خدمة الإتاحة مقفولة | • | 5 minutes ago | زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» | Expand | إيقاف كل التطبيقات | ستوقف 101 / 28 — com.android.internal.systemui.navbar.threebutton | Expand | 12:45 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
-SHOT T10-shade-kill-expanded bytes=94276
-T10-shade-kill-expanded-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,432][688,528]'), ('بدء\nالتسجيل', 'بدء التسجيل', 'true', '[583,432][684,528]'), ('إيقاف\nالتشغيل', 'إيقاف التشغيل', 'true', '[474,432][575,528]'), ('الصوت', 'الصوت (وسائط، من', 'true', '[365,432][466,528]'), ('لقطة\nشاشة', 'لقطة شاشة', 'true', '[256,432][357,528]'), ('الأخيرة', 'التطبيقات الأخير', 'true', '[146,432][248,528]'), ('تسهيل\nالاستخدام', 'إعدادات تسهيل ال', 'true', '[36,432][138,528]'), ('Silent', '', 'true', '[40,564][159,660]'), ('', '', 'true', '[32,664][688,1130]'), ('One UI Home Port 13', '', 'false', '[136,703][363,736]'), ('', '', 'true', '[32,664][136,776]'), ('', 'Collapse', 'true', '[576,664][688,776]'), ('', '', 'true', '[32,777][688,953]'), ('', '', 'true', '[32,777][136,953]'), ('خدمة الإتاحة مقفولة', '', 'false', '[136,822][342,860]'), ('•', '', 'false', '[350,826][358,859]'), ('5 minutes ago', '', 'false', '[366,826][400,859]'), ('زرار الأخيرة مش هيشتغل — دوس لتفعي', '', 'false', '[136,869][576,909]'), ('', 'Expand', 'true', '[576,777][688,953]'), ('', '', 'true', '[32,954][136,1120]'), ('إيقاف كل التطبيقات', '', 'false', '[136,999][337,1037]'), ('ستوقف 101 / 28 — com.android.inter', '', 'false', '[136,1046][576,1086]'), ('', 'Expand', 'true', '[576,954][688,1120]'), ('12:45', '12:45 PM', 'false', '[32,0][109,96]'), ('Wed, Dec 23', '', 'false', '[125,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
+T10-root-ratio60 -1.00 root=0 step=0
+T10-notif-cancel-pre-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
+T10-shade-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | NO NOTIFICATIONS | 1:12 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
+SHOT T10-shade bytes=38678
+T10-shade-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,728][688,856]'), ('NO NOTIFICATIONS', '', 'false', '[32,728][688,856]'), ('1:12', '1:12 PM', 'false', '[32,0][93,96]'), ('Wed, Dec 23', '', 'false', '[109,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
+T10-shade2-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | NO NOTIFICATIONS | 1:12 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
+SHOT T10-shade2 bytes=38678
+T10-shade2-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,728][688,856]'), ('NO NOTIFICATIONS', '', 'false', '[32,728][688,856]'), ('1:12', '1:12 PM', 'false', '[32,0][93,96]'), ('Wed, Dec 23', '', 'false', '[109,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
+T10-shade2-text Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | NO NOTIFICATIONS | 1:12 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
+T10-expand-nodes []
+T10-shade-kill-expanded-TEXT Internet | Off | Bluetooth | Off | Do Not Disturb | Alarm, No alarm set | Alarm | NO NOTIFICATIONS | 1:12 | Wed, Dec 23 | Ethernet. | Battery percentage unknown.
+SHOT T10-shade-kill-expanded bytes=38678
+T10-shade-kill-expanded-NODES [('', '', 'true', '[0,0][720,1280]'), ('', '', 'true', '[32,96][352,216]'), ('Internet', '', 'false', '[124,137][268,175]'), ('Off', 'Bluetooth.', 'true', '[368,96][688,216]'), ('Bluetooth', '', 'false', '[460,137][644,175]'), ('Off', 'Do Not Disturb.', 'true', '[32,232][352,352]'), ('Do Not Disturb', '', 'false', '[124,273][308,311]'), ('', 'Alarm, No alarm ', 'true', '[368,232][688,352]'), ('Alarm', '', 'false', '[460,273][604,311]'), ('', '', 'true', '[32,728][688,856]'), ('NO NOTIFICATIONS', '', 'false', '[32,728][688,856]'), ('1:12', '1:12 PM', 'false', '[32,0][93,96]'), ('Wed, Dec 23', '', 'false', '[109,24][614,72]'), ('', 'Ethernet.', 'false', '[614,26][652,70]'), ('', 'Battery percenta', 'false', '[664,24][680,72]')]
 T10-notif-shade-cancel-node []
 T10-notif-shade-cancel-node-collapsed []
 T10-CANCEL-NO-NODE no exact cancel node on screen, NOT tapping the notification body (v95m rule)
-SHOT T10-notif-after-tap bytes=94276
-T10-NOTIF-ACTIONS-DUMP     NotificationRecord(0x0105487c: pkg=com.oneuiport.launcher user=UserHandle{0} id=4711 tag=null importance=2 key=0|com.oneuiport.launcher|4711|null|10077: Notification(channel=killall shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0x00000000 actions=1 vis=PRIVATE)) ;;             actions={ ;;     NotificationRecord(0x0587778b: pkg=com.oneuiport.launcher user=UserHandle{0} id=4711 tag=null importance=2 key=0|com.oneuiport.launcher|4711|null|10077: Notification(channel=killall shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0x00000000 actions=1 vis=PRIVATE)) ;;             actions={ ;; 
-T10-NOTIF-ACTIONS-FULL             actions={ ;;                 [0] "إلغاء" -> PendingIntent{73dd505: PendingIntentRecord{8216aec com.oneuiport.launcher broadcastIntent (allowlist: 67e7d10:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}} ;;               } ;;             extras={ ;;                 android.title=String (إيقاف كل التطبيقات) ;;                 android.reduced.images=Boolean (true) ;;                 android.template=String (android.app.Notification$BigTextStyle) ;;                 android.text=String (ستوقف 101 / 28 — com.android.internal.systemui.navbar.threebutton) ;;                 android.appInfo=ApplicationInfo (ApplicationInfo{319695a com.oneuiport.launcher}) ;;                 android.showWhen=Boolean (false) ;;                 android.bigText=String (ستوقف 101 / 28 — com.android.internal.systemui.navbar.threebutton) ;;             } ;;       publicNotification= ;;             None ;;       stats=SingleNotificationStats{posttimeElapsedMs=423758, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=491889, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true} ;;       mContactAffinity=0.0 ;;       mRecentlyIntrusive=false ;; -- ;;             actions={ ;;                 [0] "إلغاء" -> PendingIntent{19c7068: PendingIntentRecord{8216aec com.oneuiport.launcher broadcastIntent (allowlist: 67e7d10:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}} ;;               } ;;             extras={ ;; Failed to write while dumping service notification: Broken pipe ;; 
-T10-notif-cancel-KILLLOG 12-23 12:45:44.956  2179  2938 I OneUI   : killall: step 26/101 com.android.internal.display.cutout.emulation.tall ;; 12-23 12:45:44.956  2179  2938 I OneUI   : killall: notif 26/101 ;; 12-23 12:45:47.558  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:47.559  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:48.220  2179  2938 I OneUI   : killall: skipstep com.android.internal.display.cutout.emulation.tall no-button ;; 12-23 12:45:48.470  2179  2938 I OneUI   : killall: step 27/101 com.android.modulemetadata ;; 12-23 12:45:48.470  2179  2938 I OneUI   : killall: notif 27/101 ;; 12-23 12:45:50.722  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:50.723  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:51.743  2179  2938 I OneUI   : killall: skipstep com.android.modulemetadata no-button ;; 12-23 12:45:51.993  2179  2938 I OneUI   : killall: step 28/101 com.android.certinstaller ;; 12-23 12:45:51.993  2179  2938 I OneUI   : killall: notif 28/101 ;; 12-23 12:45:55.261  2179  2938 I OneUI   : killall: skipstep com.android.certinstaller no-button ;; 12-23 12:45:55.511  2179  2938 I OneUI   : killall: step 29/101 com.android.internal.systemui.navbar.threebutton ;; 12-23 12:45:55.511  2179  2938 I OneUI   : killall: notif 29/101 ;; 12-23 12:45:57.950  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:57.950  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:58.775  2179  2938 I OneUI   : killall: skipstep com.android.internal.systemui.navbar.threebutton no-button ;; 12-23 12:45:59.026  2179  2938 I OneUI   : killall: step 30/101 com.android.wifi.dialog ;; 12-23 12:45:59.026  2179  2938 I OneUI   : killall: notif 30/101 ;; 
-T10-notif-cancel-killlog 12-23 12:45:44.956  2179  2938 I OneUI   : killall: step 26/101 com.android.internal.display.cutout.emulation.tall ;; 12-23 12:45:44.956  2179  2938 I OneUI   : killall: notif 26/101 ;; 12-23 12:45:47.558  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:47.559  2179  2179 I OneUI   : killall: autostop disabled arm ;; 12-23 12:45:48.220  2179  2938 I OneUI   : killall: skipstep com.android.internal.display.cutout.emulation.tall no-button ;; 12-23 12:45:48.470  2179  2938 I OneUI   : killall: step 27/101 com.android.modulemetadata ;; 12-23 12:45:48.470  2179  2938 I OneUI   
-T10-NOTIF-STOP-CHECK tapped=none steps_at_tap=29 steps_after=33 cancel_lines= notif_off=
-T10-ITEM10 cancel from the notification stops the walk => FAIL :: tapped=none steps=29->33 lines=
+SHOT T10-notif-after-tap bytes=38678
+T10-NOTIF-ACTIONS-DUMP 
+T10-NOTIF-ACTIONS-FULL 
+T10-notif-cancel-KILLLOG 12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed ;; 12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off ;; 12-23 13:11:12.874  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:12.874  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:21.038  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:21.038  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:32.463  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:32.464  2228  2228 I OneUI   : killall: autostop disabled arm ;; 
+T10-notif-cancel-killlog 12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed ;; 12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started ;; 12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off ;; 12-23 13:11:12.874  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:12.874  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:21.038  2228  2228 I OneUI   : killall: autostop disabled arm ;; 12-23 13:11:21.038  2228  2228 I OneUI   : killall: autostop disabled arm ;; 
+T10-NOTIF-STOP-CHECK tapped=none steps_at_tap=0 steps_after=0 cancel_lines= notif_off=
+T10-ITEM10 cancel from the notification stops the walk => FAIL :: tapped=none steps=0->0 lines=
+T10-w18 t=57s top=com.android.settings/.applications.InstalledAppDetails
 T10-w19 t=60s top=com.android.settings/.applications.InstalledAppDetails
-T10-NOTIFDUMP19                 android.title=String (إيقاف كل التطبيقات) ;;                 android.reduced.images=Boolean (true) ;;                 android.template=String (android.app.Notification$BigTextStyle) ;;                 android.text=String (ستوقف 101 / 33 — com.android.egg) ;;                 android.appInfo=ApplicationInfo (ApplicationInfo{3dd1509 com.oneuiport.launcher}) ;;                 android.showWhen=Boolean (false) ;;                 android.bigText=String (ستوقف 101 / 33 — com.android.egg) ;; 
-T10-w19-TEXT App info | Navigate up | Android S Easter Egg | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Notifications | Storage & cache | 36.86 kB used in internal storage
-SHOT T10-w19 bytes=63170
-T10-counter-mid19 101/34 screen=
-T10-DISPLAY-60   mWakefulness=Awake ; Display Power: com.android.server.power.PowerManagerService$1@6908527 ; 
-T10-FOCUS-60   mCurrentFocus=Window{22352fb u0 com.android.settings/com.android.settings.applications.InstalledAppDetails} ;   mFocusedApp=ActivityRecord{c5f006e u0 com.android.settings/.applications.InstalledAppDetails} t23} ; 
-T10-A11Y-MID com.oneuiport.launcher/local.battery.batch.BatteryService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService
-T10-STOP-90 12 baseline_v84=24 verdict=close
-T10-STOP-AT-90 12 steps=35 confirms=11
-T10-NOTIFDUMP90                 android.title=String (إيقاف كل التطبيقات) ;;                 android.reduced.images=Boolean (true) ;;                 android.template=String (android.app.Notification$BigTextStyle) ;;                 android.text=String (ستوقف 101 / 34 — com.android.mtp) ;;                 android.appInfo=ApplicationInfo (ApplicationInfo{8eefa42 com.oneuiport.launcher}) ;;                 android.showWhen=Boolean (false) ;;                 android.bigText=String (ستوقف 101 / 34 — com.android.mtp) ;; 
-T10-root-ratio90 0.00 root=0 step=35
+T10-NOTIFDUMP19 
+T10-w19-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
+SHOT T10-w19 bytes=64195
+T10-counter-mid19  screen=
+T10-DISPLAY-60   mWakefulness=Awake ; Display Power: com.android.server.power.PowerManagerService$1@757e453 ; 
+T10-FOCUS-60   mCurrentFocus=Window{fd9f7e u0 com.android.settings/com.android.settings.applications.InstalledAppDetails} ;   mFocusedApp=ActivityRecord{aed880f u0 com.android.settings/.applications.InstalledAppDetails} t17} ; 
+T10-A11Y-MID null
+T10-STOP-90 0 baseline_v84=24 verdict=still-broken
+T10-STOP-AT-90 0 steps=0 confirms=0
+T10-NOTIFDUMP90 
+T10-root-ratio90 -1.00 root=0 step=0
 T10-w20 t=63s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w21 t=66s top=com.android.settings/.applications.InstalledAppDetails
@@ -273,381 +282,241 @@ T10-w26 t=81s top=com.android.settings/.applications.InstalledAppDetails
 T10-w27 t=84s top=com.android.settings/.applications.InstalledAppDetails
 T10-w28 t=87s top=com.android.settings/.applications.InstalledAppDetails
 T10-w29 t=90s top=com.android.settings/.applications.InstalledAppDetails
-T10-w29-TEXT App info | Navigate up | com.android.sharedstoragebackup | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions requested | Storage & cache | 36.86 kB used in internal storage
-SHOT T10-w29 bytes=63327
-T10-counter-mid29 101/43 screen=
+T10-w29-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
+SHOT T10-w29 bytes=64335
+T10-counter-mid29  screen=
 T10-w30 t=93s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w31 t=96s top=com.android.settings/.applications.InstalledAppDetails
 T10-w32 t=99s top=com.android.settings/.applications.InstalledAppDetails
 T10-w33 t=102s top=com.android.settings/.applications.InstalledAppDetails
 T10-w34 t=105s top=com.android.settings/.applications.InstalledAppDetails
-T10-w34-TEXT App info | Navigate up | Input Devices | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | No permissions requested | Storage & cache | 49.15 kB used in internal storage
-SHOT T10-w34 bytes=64680
-T10-counter-mid34 101/48 screen=
+T10-w34-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
+SHOT T10-w34 bytes=64335
+T10-counter-mid34  screen=
 T10-w35 t=108s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w36 t=111s top=com.android.settings/.applications.InstalledAppDetails
 T10-w37 t=114s top=com.android.settings/.applications.InstalledAppDetails
 T10-w38 t=117s top=com.android.settings/.applications.InstalledAppDetails
 T10-w39 t=120s top=com.android.settings/.applications.InstalledAppDetails
-T10-w39-TEXT App info | Navigate up | Phone Calls | DISABLE | FORCE STOP | Notifications | About 0 notifications per week | Permissions | Call logs, Contacts, Notifications, and SMS | Storage & cache | 57.34 kB used in internal storage
-SHOT T10-w39 bytes=66576
-T10-counter-mid39 101/53 screen=
+T10-w39-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
+SHOT T10-w39 bytes=64335
+T10-counter-mid39  screen=
 T10-w40 t=123s top=com.android.settings/.applications.InstalledAppDetails
 T10-crash-watch%d 0
 T10-w41 t=126s top=com.android.settings/.applications.InstalledAppDetails
 T10-w42 t=129s top=com.android.settings/.applications.InstalledAppDetails
 T10-w43 t=132s top=com.android.settings/.applications.InstalledAppDetails
 T10-w44 t=135s top=com.android.settings/.applications.InstalledAppDetails
-T10-AFTERWALK-COUNT total=328
+T10-AFTERWALK-COUNT total=198
 T10-AFTERWALK --------- beginning of main
-T10-AFTERWALK 12-23 12:44:35.522  2179  2179 I OneUI   : killall: go pressed
-T10-AFTERWALK 12-23 12:44:35.522  2179  2938 I OneUI   : killall: service ok local.battery.batch.BatteryService
-T10-AFTERWALK 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.oneuiport.launcher self
-T10-AFTERWALK 12-23 12:44:35.524  2179  2938 I OneUI   : killall: skip com.android.nfc disabled
-T10-AFTERWALK 12-23 12:44:35.524  2179  2938 I OneUI   : killall: start total=101
-T10-AFTERWALK 12-23 12:44:35.525  2179  2938 I OneUI   : killall: notif on
-T10-AFTERWALK 12-23 12:44:35.526  2179  2938 I OneUI   : killall: step 1/101 com.android.cts.priv.ctsshim
-T10-AFTERWALK 12-23 12:44:35.526  2179  2938 I OneUI   : killall: notif 1/101
-T10-AFTERWALK 12-23 12:44:36.290  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:36.339  2179  2938 I OneUI   : killall: stop com.android.cts.priv.ctsshim
-T10-AFTERWALK 12-23 12:44:36.492  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:36.863  2179  2938 I OneUI   : killall: confirm ok com.android.cts.priv.ctsshim
-T10-AFTERWALK 12-23 12:44:37.414  2179  2938 I OneUI   : killall: step 2/101 com.android.uwb.resources
-T10-AFTERWALK 12-23 12:44:37.414  2179  2938 I OneUI   : killall: notif 2/101
-T10-AFTERWALK 12-23 12:44:37.701  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:40.757  2179  2938 I OneUI   : killall: skipstep com.android.uwb.resources no-button screen=App_info
-T10-AFTERWALK 12-23 12:44:41.007  2179  2938 I OneUI   : killall: step 3/101 com.android.internal.display.cutout.emulation.corner
-T10-AFTERWALK 12-23 12:44:41.007  2179  2938 I OneUI   : killall: notif 3/101
-T10-AFTERWALK 12-23 12:44:41.290  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:41.361  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:41.718  2179  2938 I OneUI   : killall: stop com.android.internal.display.cutout.emulation.corner
-T10-AFTERWALK 12-23 12:44:42.261  2179  2938 I OneUI   : killall: confirm ok com.android.internal.display.cutout.emulation.corner
-T10-AFTERWALK 12-23 12:44:42.812  2179  2938 I OneUI   : killall: step 4/101 com.android.adservices.api
-T10-AFTERWALK 12-23 12:44:42.812  2179  2938 I OneUI   : killall: notif 4/101
-T10-AFTERWALK 12-23 12:44:42.864  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:46.157  2179  2938 I OneUI   : killall: skipstep com.android.adservices.api no-button screen=App_info
-T10-AFTERWALK 12-23 12:44:46.407  2179  2938 I OneUI   : killall: step 5/101 com.android.internal.display.cutout.emulation.double
-T10-AFTERWALK 12-23 12:44:46.407  2179  2938 I OneUI   : killall: notif 5/101
-T10-AFTERWALK 12-23 12:44:46.508  2179  2179 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:46.689  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:47.117  2179  2938 I OneUI   : killall: stop com.android.internal.display.cutout.emulation.double
-T10-AFTERWALK 12-23 12:44:47.660  2179  2938 I OneUI   : killall: confirm ok com.android.internal.display.cutout.emulation.double
-T10-AFTERWALK 12-23 12:44:47.824  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:48.211  2179  2938 I OneUI   : killall: step 6/101 com.android.providers.telephony
-T10-AFTERWALK 12-23 12:44:48.211  2179  2938 I OneUI   : killall: notif 6/101
-T10-AFTERWALK 12-23 12:44:48.922  2179  2938 I OneUI   : killall: stop com.android.providers.telephony
-T10-AFTERWALK 12-23 12:44:49.162  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Application icon
-T10-AFTERWALK 12-23 12:44:49.288  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:49.461  2179  2938 I OneUI   : killall: confirm ok com.android.providers.telephony
-T10-AFTERWALK 12-23 12:44:50.012  2179  2938 I OneUI   : killall: step 7/101 com.android.dynsystem
-T10-AFTERWALK 12-23 12:44:50.012  2179  2938 I OneUI   : killall: notif 7/101
-T10-AFTERWALK 12-23 12:44:50.434  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:50.724  2179  2938 I OneUI   : killall: stop com.android.dynsystem
-T10-AFTERWALK 12-23 12:44:51.261  2179  2938 I OneUI   : killall: confirm ok com.android.dynsystem
-T10-AFTERWALK 12-23 12:44:51.811  2179  2938 I OneUI   : killall: step 8/101 com.android.providers.calendar
-T10-AFTERWALK 12-23 12:44:51.811  2179  2938 I OneUI   : killall: notif 8/101
-T10-AFTERWALK 12-23 12:44:51.888  2179  2179 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=32 err=false text=One UI Home Port 13
-T10-AFTERWALK 12-23 12:44:52.159  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:52.523  2179  2938 I OneUI   : killall: stop com.android.providers.calendar
-T10-AFTERWALK 12-23 12:44:52.998  2179  2938 I OneUI   : killall: confirm ok com.android.providers.calendar
-T10-AFTERWALK 12-23 12:44:53.224  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:53.549  2179  2938 I OneUI   : killall: step 9/101 com.android.providers.media
-T10-AFTERWALK 12-23 12:44:53.549  2179  2938 I OneUI   : killall: notif 9/101
-T10-AFTERWALK 12-23 12:44:54.259  2179  2938 I OneUI   : killall: stop com.android.providers.media
-T10-AFTERWALK 12-23 12:44:54.622  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Force stop? If you force stop an app, it may misbehave. CANCEL OK
-T10-AFTERWALK 12-23 12:44:54.661  2179  2938 I OneUI   : killall: confirm ok com.android.providers.media
-T10-AFTERWALK 12-23 12:44:55.022  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:55.212  2179  2938 I OneUI   : killall: step 10/101 com.android.internal.systemui.navbar.gestural_wide_back
-T10-AFTERWALK 12-23 12:44:55.212  2179  2938 I OneUI   : killall: notif 10/101
-T10-AFTERWALK 12-23 12:44:55.866  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:55.924  2179  2938 I OneUI   : killall: stop com.android.internal.systemui.navbar.gestural_wide_back
-T10-AFTERWALK 12-23 12:44:56.460  2179  2938 I OneUI   : killall: confirm ok com.android.internal.systemui.navbar.gestural_wide_back
-T10-AFTERWALK 12-23 12:44:57.011  2179  2938 I OneUI   : killall: step 11/101 com.android.wallpapercropper
-T10-AFTERWALK 12-23 12:44:57.011  2179  2938 I OneUI   : killall: notif 11/101
-T10-AFTERWALK 12-23 12:44:57.299  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:57.664  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:44:57.725  2179  2938 I OneUI   : killall: stop com.android.wallpapercropper
-T10-AFTERWALK 12-23 12:44:58.263  2179  2938 I OneUI   : killall: confirm ok com.android.wallpapercropper
-T10-AFTERWALK 12-23 12:44:58.758  2179  2179 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=2048 err=false text=
-T10-AFTERWALK 12-23 12:44:58.813  2179  2938 I OneUI   : killall: step 12/101 com.android.documentsui
-T10-AFTERWALK 12-23 12:44:58.813  2179  2938 I OneUI   : killall: notif 12/101
-T10-AFTERWALK 12-23 12:44:59.525  2179  2938 I OneUI   : killall: stop com.android.documentsui
-T10-AFTERWALK 12-23 12:44:59.605  2179  2938 I OneUI   : killall: confirm ok com.android.documentsui
-T10-AFTERWALK 12-23 12:45:00.103  2179  2179 I OneUI   : recents guard: alive pkg=com.android.systemui type=2048 err=false text= 12:44 PM
-T10-AFTERWALK 12-23 12:45:00.155  2179  2938 I OneUI   : killall: step 13/101 com.android.externalstorage
-T10-AFTERWALK 12-23 12:45:00.156  2179  2938 I OneUI   : killall: notif 13/101
-T10-AFTERWALK 12-23 12:45:00.197  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:00.326  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:00.327  2179  2179 W OneUI   : shot: fail code=3
-T10-AFTERWALK 12-23 12:45:00.556  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:00.882  2179  2938 I OneUI   : killall: stop com.android.externalstorage
-T10-AFTERWALK 12-23 12:45:01.222  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Force stop? If you force stop an app, it may misbehave. CANCEL OK
-T10-AFTERWALK 12-23 12:45:01.394  2179  2938 I OneUI   : killall: confirm ok com.android.externalstorage
-T10-AFTERWALK 12-23 12:45:01.944  2179  2938 I OneUI   : killall: step 14/101 com.android.htmlviewer
-T10-AFTERWALK 12-23 12:45:01.944  2179  2938 I OneUI   : killall: notif 14/101
-T10-AFTERWALK 12-23 12:45:02.532  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:02.656  2179  2938 I OneUI   : killall: stop com.android.htmlviewer
-T10-AFTERWALK 12-23 12:45:04.236  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:04.236  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:45:04.237  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:05.733  2179  2938 W OneUI   : killall: confirm missing com.android.htmlviewer
-T10-AFTERWALK 12-23 12:45:06.283  2179  2938 I OneUI   : killall: step 15/101 com.android.companiondevicemanager
-T10-AFTERWALK 12-23 12:45:06.283  2179  2938 I OneUI   : killall: notif 15/101
-T10-AFTERWALK 12-23 12:45:06.624  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:09.554  2179  2938 I OneUI   : killall: skipstep com.android.companiondevicemanager no-button
-T10-AFTERWALK 12-23 12:45:09.805  2179  2938 I OneUI   : killall: step 16/101 com.android.quicksearchbox
-T10-AFTERWALK 12-23 12:45:09.805  2179  2938 I OneUI   : killall: notif 16/101
-T10-AFTERWALK 12-23 12:45:10.032  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:10.155  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:13.068  2179  2938 I OneUI   : killall: skipstep com.android.quicksearchbox no-button
-T10-AFTERWALK 12-23 12:45:13.318  2179  2938 I OneUI   : killall: step 17/101 com.android.mms.service
-T10-AFTERWALK 12-23 12:45:13.318  2179  2938 I OneUI   : killall: notif 17/101
-T10-AFTERWALK 12-23 12:45:13.689  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:14.292  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Application icon
-T10-AFTERWALK 12-23 12:45:16.583  2179  2938 I OneUI   : killall: skipstep com.android.mms.service no-button
-T10-AFTERWALK 12-23 12:45:16.833  2179  2938 I OneUI   : killall: step 18/101 com.android.providers.downloads
-T10-AFTERWALK 12-23 12:45:16.833  2179  2938 I OneUI   : killall: notif 18/101
-T10-AFTERWALK 12-23 12:45:17.157  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:20.099  2179  2938 I OneUI   : killall: skipstep com.android.providers.downloads no-button
-T10-AFTERWALK 12-23 12:45:20.349  2179  2938 I OneUI   : killall: step 19/101 com.android.safetycenter.resources
-T10-AFTERWALK 12-23 12:45:20.349  2179  2938 I OneUI   : killall: notif 19/101
-T10-AFTERWALK 12-23 12:45:20.689  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=App info
-T10-AFTERWALK 12-23 12:45:20.689  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:23.614  2179  2938 I OneUI   : killall: skipstep com.android.safetycenter.resources no-button
-T10-AFTERWALK 12-23 12:45:23.865  2179  2938 I OneUI   : killall: step 20/101 com.android.providers.downloads.ui
-T10-AFTERWALK 12-23 12:45:23.865  2179  2938 I OneUI   : killall: notif 20/101
-T10-AFTERWALK 12-23 12:45:24.222  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:25.028  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:27.129  2179  2938 I OneUI   : killall: skipstep com.android.providers.downloads.ui no-button
-T10-AFTERWALK 12-23 12:45:27.380  2179  2938 I OneUI   : killall: step 21/101 com.android.pacprocessor
-T10-AFTERWALK 12-23 12:45:27.380  2179  2938 I OneUI   : killall: notif 21/101
-T10-AFTERWALK 12-23 12:45:27.755  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:30.644  2179  2938 I OneUI   : killall: skipstep com.android.pacprocessor no-button
-T10-AFTERWALK 12-23 12:45:30.895  2179  2938 I OneUI   : killall: step 22/101 com.android.simappdialog
-T10-AFTERWALK 12-23 12:45:30.895  2179  2938 I OneUI   : killall: notif 22/101
-T10-AFTERWALK 12-23 12:45:31.222  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:31.238  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:34.160  2179  2938 I OneUI   : killall: skipstep com.android.simappdialog no-button
-T10-AFTERWALK 12-23 12:45:34.410  2179  2938 I OneUI   : killall: step 23/101 com.android.networkstack
-T10-AFTERWALK 12-23 12:45:34.410  2179  2938 I OneUI   : killall: notif 23/101
-T10-AFTERWALK 12-23 12:45:34.755  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:35.723  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:37.675  2179  2938 I OneUI   : killall: skipstep com.android.networkstack no-button
-T10-AFTERWALK 12-23 12:45:37.925  2179  2938 I OneUI   : killall: step 24/101 com.android.connectivity.resources
-T10-AFTERWALK 12-23 12:45:37.925  2179  2938 I OneUI   : killall: notif 24/101
-T10-AFTERWALK 12-23 12:45:38.289  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:41.190  2179  2938 I OneUI   : killall: skipstep com.android.connectivity.resources no-button
-T10-AFTERWALK 12-23 12:45:41.440  2179  2938 I OneUI   : killall: step 25/101 com.android.internal.display.cutout.emulation.hole
-T10-AFTERWALK 12-23 12:45:41.440  2179  2938 I OneUI   : killall: notif 25/101
-T10-AFTERWALK 12-23 12:45:41.757  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:42.474  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:42.474  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:45:42.475  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:42.622  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:43.958  2179  2179 I OneUI   : recents guard: launcher error text=Notification shade. Internet Ethernet. Bluetooth Off Do Not Disturb Off Alarm No alarm set بدء
-T10-AFTERWALK 12-23 12:45:43.958  2179  2179 I OneUI   : التسجيل إيقاف
-T10-AFTERWALK 12-23 12:45:43.958  2179  2179 I OneUI   : التشغيل الصوت لقطة
-T10-AFTERWALK 12-23 12:45:43.958  2179  2179 I OneUI   : شاشة الأخيرة تسهيل
-T10-AFTERWALK 12-23 12:45:43.958  2179  2179 I OneUI   : الاستخدام Silent One UI Home Port 13 2 خدمة الإتاحة مقفولة زرار الأخيرة مش هيشتغل — دوس لتفعيل «المهام (اللانشر)» إيقاف كل التطبيقات ستوقف 101 / 24 — com.android.internal.display.cutout.emulation.hole Manage Clear all 12:45 Wed, Dec 23 Ethernet. pkg=com.android.systemui
-T10-AFTERWALK 12-23 12:45:43.958  2179  2179 I OneUI   : recents guard: crash dialog seen (nothing to do, we never call it)
-T10-AFTERWALK 12-23 12:45:44.705  2179  2938 I OneUI   : killall: skipstep com.android.internal.display.cutout.emulation.hole no-button
-T10-AFTERWALK 12-23 12:45:44.956  2179  2938 I OneUI   : killall: step 26/101 com.android.internal.display.cutout.emulation.tall
-T10-AFTERWALK 12-23 12:45:44.956  2179  2938 I OneUI   : killall: notif 26/101
-T10-AFTERWALK 12-23 12:45:45.455  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:45.666  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:47.558  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:47.558  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:45:47.559  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:48.220  2179  2938 I OneUI   : killall: skipstep com.android.internal.display.cutout.emulation.tall no-button
-T10-AFTERWALK 12-23 12:45:48.470  2179  2938 I OneUI   : killall: step 27/101 com.android.modulemetadata
-T10-AFTERWALK 12-23 12:45:48.470  2179  2938 I OneUI   : killall: notif 27/101
-T10-AFTERWALK 12-23 12:45:50.722  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:50.722  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:45:50.723  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:51.743  2179  2938 I OneUI   : killall: skipstep com.android.modulemetadata no-button
-T10-AFTERWALK 12-23 12:45:51.993  2179  2938 I OneUI   : killall: step 28/101 com.android.certinstaller
-T10-AFTERWALK 12-23 12:45:51.993  2179  2938 I OneUI   : killall: notif 28/101
-T10-AFTERWALK 12-23 12:45:52.289  2179  2179 I OneUI   : recents guard: alive pkg=com.android.systemui type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:52.734  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:55.261  2179  2938 I OneUI   : killall: skipstep com.android.certinstaller no-button
-T10-AFTERWALK 12-23 12:45:55.511  2179  2938 I OneUI   : killall: step 29/101 com.android.internal.systemui.navbar.threebutton
-T10-AFTERWALK 12-23 12:45:55.511  2179  2938 I OneUI   : killall: notif 29/101
-T10-AFTERWALK 12-23 12:45:55.922  2179  2179 I OneUI   : recents guard: alive pkg=com.android.systemui type=2048 err=false text=
-T10-AFTERWALK 12-23 12:45:56.197  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:57.950  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:57.950  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:45:57.950  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:45:58.775  2179  2938 I OneUI   : killall: skipstep com.android.internal.systemui.navbar.threebutton no-button
-T10-AFTERWALK 12-23 12:45:59.026  2179  2938 I OneUI   : killall: step 30/101 com.android.wifi.dialog
-T10-AFTERWALK 12-23 12:45:59.026  2179  2938 I OneUI   : killall: notif 30/101
-T10-AFTERWALK 12-23 12:45:59.422  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:45:59.729  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Application icon
-T10-AFTERWALK 12-23 12:46:02.308  2179  2938 I OneUI   : killall: skipstep com.android.wifi.dialog no-button
-T10-AFTERWALK 12-23 12:46:02.558  2179  2938 I OneUI   : killall: step 31/101 android
-T10-AFTERWALK 12-23 12:46:02.558  2179  2938 I OneUI   : killall: notif 31/101
-T10-AFTERWALK 12-23 12:46:02.889  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:03.491  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Application icon
-T10-AFTERWALK 12-23 12:46:05.824  2179  2938 I OneUI   : killall: skipstep android no-button
-T10-AFTERWALK 12-23 12:46:06.074  2179  2938 I OneUI   : killall: step 32/101 com.android.contacts
-T10-AFTERWALK 12-23 12:46:06.074  2179  2938 I OneUI   : killall: notif 32/101
-T10-AFTERWALK 12-23 12:46:06.422  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:09.341  2179  2938 I OneUI   : killall: skipstep com.android.contacts no-button
-T10-AFTERWALK 12-23 12:46:09.591  2179  2938 I OneUI   : killall: step 33/101 com.android.camera2
-T10-AFTERWALK 12-23 12:46:09.591  2179  2938 I OneUI   : killall: notif 33/101
-T10-AFTERWALK 12-23 12:46:09.959  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=App info
-T10-AFTERWALK 12-23 12:46:09.959  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:12.856  2179  2938 I OneUI   : killall: skipstep com.android.camera2 no-button
-T10-AFTERWALK 12-23 12:46:13.106  2179  2938 I OneUI   : killall: step 34/101 com.android.egg
-T10-AFTERWALK 12-23 12:46:13.106  2179  2938 I OneUI   : killall: notif 34/101
-T10-AFTERWALK 12-23 12:46:13.425  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:14.289  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:16.370  2179  2938 I OneUI   : killall: skipstep com.android.egg no-button
-T10-AFTERWALK 12-23 12:46:16.555  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:46:16.555  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:46:16.555  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:46:16.621  2179  2938 I OneUI   : killall: step 35/101 com.android.mtp
-T10-AFTERWALK 12-23 12:46:16.621  2179  2938 I OneUI   : killall: notif 35/101
-T10-AFTERWALK 12-23 12:46:16.956  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:19.886  2179  2938 I OneUI   : killall: skipstep com.android.mtp no-button
-T10-AFTERWALK 12-23 12:46:20.136  2179  2938 I OneUI   : killall: step 36/101 com.android.launcher3
-T10-AFTERWALK 12-23 12:46:20.136  2179  2938 I OneUI   : killall: notif 36/101
-T10-AFTERWALK 12-23 12:46:20.489  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:20.514  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:23.403  2179  2938 I OneUI   : killall: skipstep com.android.launcher3 no-button
-T10-AFTERWALK 12-23 12:46:23.653  2179  2938 I OneUI   : killall: step 37/101 com.android.backupconfirm
-T10-AFTERWALK 12-23 12:46:23.653  2179  2938 I OneUI   : killall: notif 37/101
-T10-AFTERWALK 12-23 12:46:24.022  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:24.922  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:26.919  2179  2938 I OneUI   : killall: skipstep com.android.backupconfirm no-button
-T10-AFTERWALK 12-23 12:46:27.169  2179  2938 I OneUI   : killall: step 38/101 com.android.provision
-T10-AFTERWALK 12-23 12:46:27.169  2179  2938 I OneUI   : killall: notif 38/101
-T10-AFTERWALK 12-23 12:46:27.489  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:30.434  2179  2938 I OneUI   : killall: skipstep com.android.provision no-button
-T10-AFTERWALK 12-23 12:46:30.684  2179  2938 I OneUI   : killall: step 39/101 com.android.statementservice
-T10-AFTERWALK 12-23 12:46:30.684  2179  2938 I OneUI   : killall: notif 39/101
-T10-AFTERWALK 12-23 12:46:31.025  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:31.191  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:33.950  2179  2938 I OneUI   : killall: skipstep com.android.statementservice no-button
-T10-AFTERWALK 12-23 12:46:34.200  2179  2938 I OneUI   : killall: step 40/101 com.android.settings.intelligence
-T10-AFTERWALK 12-23 12:46:34.200  2179  2938 I OneUI   : killall: notif 40/101
-T10-AFTERWALK 12-23 12:46:34.555  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:35.667  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:37.465  2179  2938 I OneUI   : killall: skipstep com.android.settings.intelligence no-button
-T10-AFTERWALK 12-23 12:46:37.715  2179  2938 I OneUI   : killall: step 41/101 com.android.calendar
-T10-AFTERWALK 12-23 12:46:37.715  2179  2938 I OneUI   : killall: notif 41/101
-T10-AFTERWALK 12-23 12:46:38.091  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:40.980  2179  2938 I OneUI   : killall: skipstep com.android.calendar no-button
-T10-AFTERWALK 12-23 12:46:41.230  2179  2938 I OneUI   : killall: step 42/101 com.android.internal.systemui.navbar.gestural_extra_wide_back
-T10-AFTERWALK 12-23 12:46:41.230  2179  2938 I OneUI   : killall: notif 42/101
-T10-AFTERWALK 12-23 12:46:41.555  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:41.733  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:44.496  2179  2938 I OneUI   : killall: skipstep com.android.internal.systemui.navbar.gestural_extra_wide_back no-button
-T10-AFTERWALK 12-23 12:46:44.746  2179  2938 I OneUI   : killall: step 43/101 com.android.providers.settings
-T10-AFTERWALK 12-23 12:46:44.746  2179  2938 I OneUI   : killall: notif 43/101
-T10-AFTERWALK 12-23 12:46:45.089  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:46.354  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:46:48.011  2179  2938 I OneUI   : killall: skipstep com.android.providers.settings no-button
-T10-AFTERWALK 12-23 12:46:48.261  2179  2938 I OneUI   : killall: step 44/101 com.android.sharedstoragebackup
-T10-AFTERWALK 12-23 12:46:48.261  2179  2938 I OneUI   : killall: notif 44/101
-T10-AFTERWALK 12-23 12:46:50.438  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:46:50.438  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:46:50.439  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:46:51.528  2179  2938 I OneUI   : killall: skipstep com.android.sharedstoragebackup no-button
-T10-AFTERWALK 12-23 12:46:51.778  2179  2938 I OneUI   : killall: step 45/101 com.android.printspooler
-T10-AFTERWALK 12-23 12:46:51.778  2179  2938 I OneUI   : killall: notif 45/101
-T10-AFTERWALK 12-23 12:46:52.155  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:55.043  2179  2938 I OneUI   : killall: skipstep com.android.printspooler no-button
-T10-AFTERWALK 12-23 12:46:55.293  2179  2938 I OneUI   : killall: step 46/101 com.android.dreams.basic
-T10-AFTERWALK 12-23 12:46:55.293  2179  2938 I OneUI   : killall: notif 46/101
-T10-AFTERWALK 12-23 12:46:55.622  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:46:55.924  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Application icon
-T10-AFTERWALK 12-23 12:46:58.558  2179  2938 I OneUI   : killall: skipstep com.android.dreams.basic no-button
-T10-AFTERWALK 12-23 12:46:58.808  2179  2938 I OneUI   : killall: step 47/101 com.android.webview
-T10-AFTERWALK 12-23 12:46:58.808  2179  2938 I OneUI   : killall: notif 47/101
-T10-AFTERWALK 12-23 12:46:59.162  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:00.322  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:02.072  2179  2938 I OneUI   : killall: skipstep com.android.webview no-button
-T10-AFTERWALK 12-23 12:47:02.322  2179  2938 I OneUI   : killall: step 48/101 com.android.se
-T10-AFTERWALK 12-23 12:47:02.322  2179  2938 I OneUI   : killall: notif 48/101
-T10-AFTERWALK 12-23 12:47:02.688  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:05.586  2179  2938 I OneUI   : killall: skipstep com.android.se no-button
-T10-AFTERWALK 12-23 12:47:05.837  2179  2938 I OneUI   : killall: step 49/101 com.android.inputdevices
-T10-AFTERWALK 12-23 12:47:05.837  2179  2938 I OneUI   : killall: notif 49/101
-T10-AFTERWALK 12-23 12:47:06.157  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:06.332  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:08.037  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:47:08.037  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:47:08.038  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:47:09.101  2179  2938 I OneUI   : killall: skipstep com.android.inputdevices no-button
-T10-AFTERWALK 12-23 12:47:09.351  2179  2938 I OneUI   : killall: step 50/101 com.android.bips
-T10-AFTERWALK 12-23 12:47:09.351  2179  2938 I OneUI   : killall: notif 50/101
-T10-AFTERWALK 12-23 12:47:09.689  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:12.616  2179  2938 I OneUI   : killall: skipstep com.android.bips no-button
-T10-AFTERWALK 12-23 12:47:12.866  2179  2938 I OneUI   : killall: step 51/101 com.android.musicfx
-T10-AFTERWALK 12-23 12:47:12.866  2179  2938 I OneUI   : killall: notif 51/101
-T10-AFTERWALK 12-23 12:47:13.223  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:13.239  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:16.131  2179  2938 I OneUI   : killall: skipstep com.android.musicfx no-button
-T10-AFTERWALK 12-23 12:47:16.381  2179  2938 I OneUI   : killall: step 52/101 android.ext.shared
-T10-AFTERWALK 12-23 12:47:16.381  2179  2938 I OneUI   : killall: notif 52/101
-T10-AFTERWALK 12-23 12:47:16.755  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:17.656  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:19.647  2179  2938 I OneUI   : killall: skipstep android.ext.shared no-button
-T10-AFTERWALK 12-23 12:47:19.897  2179  2938 I OneUI   : killall: step 53/101 com.android.onetimeinitializer
-T10-AFTERWALK 12-23 12:47:19.897  2179  2938 I OneUI   : killall: notif 53/101
-T10-AFTERWALK 12-23 12:47:20.222  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:23.161  2179  2938 I OneUI   : killall: skipstep com.android.onetimeinitializer no-button
-T10-AFTERWALK 12-23 12:47:23.411  2179  2938 I OneUI   : killall: step 54/101 com.android.server.telecom
-T10-AFTERWALK 12-23 12:47:23.411  2179  2938 I OneUI   : killall: notif 54/101
-T10-AFTERWALK 12-23 12:47:23.756  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:23.922  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:25.638  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:47:25.638  2179  2179 I OneUI   : uistop: service attached
-T10-AFTERWALK 12-23 12:47:25.638  2179  2179 I OneUI   : killall: autostop disabled arm
-T10-AFTERWALK 12-23 12:47:26.677  2179  2938 I OneUI   : killall: skipstep com.android.server.telecom no-button
-T10-AFTERWALK 12-23 12:47:26.927  2179  2938 I OneUI   : killall: step 55/101 com.android.keychain
-T10-AFTERWALK 12-23 12:47:26.927  2179  2938 I OneUI   : killall: notif 55/101
-T10-AFTERWALK 12-23 12:47:27.289  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:30.194  2179  2938 I OneUI   : killall: skipstep com.android.keychain no-button
-T10-AFTERWALK 12-23 12:47:30.444  2179  2938 I OneUI   : killall: step 56/101 com.android.printservice.recommendation
-T10-AFTERWALK 12-23 12:47:30.444  2179  2938 I OneUI   : killall: notif 56/101
-T10-AFTERWALK 12-23 12:47:30.761  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:30.822  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:33.709  2179  2938 I OneUI   : killall: skipstep com.android.printservice.recommendation no-button
-T10-AFTERWALK 12-23 12:47:33.959  2179  2938 I OneUI   : killall: step 57/101 com.android.gallery3d
-T10-AFTERWALK 12-23 12:47:33.959  2179  2938 I OneUI   : killall: notif 57/101
-T10-AFTERWALK 12-23 12:47:34.289  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:35.155  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
-T10-AFTERWALK 12-23 12:47:37.224  2179  2938 I OneUI   : killall: skipstep com.android.gallery3d no-button
-T10-AFTERWALK 12-23 12:47:37.474  2179  2938 I OneUI   : killall: step 58/101 android.ext.services
-T10-AFTERWALK 12-23 12:47:37.474  2179  2938 I OneUI   : killall: notif 58/101
-T10-AFTERWALK 12-23 12:47:37.823  2179  2179 I OneUI   : shot: attempt api=33
-T10-AFTERWALK 12-23 12:47:40.740  2179  2938 I OneUI   : killall: skipstep android.ext.services no-button
-T10-AFTERWALK 12-23 12:47:40.991  2179  2938 I OneUI   : killall: step 59/101 com.android.wifi.resources
-T10-AFTERWALK 12-23 12:47:40.991  2179  2938 I OneUI   : killall: notif 59/101
-T10-AFTERWALK 12-23 12:47:41.358  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=App info
-T10-AFTERWALK 12-23 12:47:41.358  2179  2179 I OneUI   : shot: attempt api=33
-T10-CONFIRM-COUNT-FINAL 11
-T10-NOTIF-COUNT 60 CANCELLED 0 OVERLAY 0
-T10-SKIPSTEP-COUNT 46 reasons={'no-button': 46} overlay_failed=0
-T10-SKIPSTEP-LINE 12-23 12:44:40.757  2179  2938 I OneUI   : killall: skipstep com.android.uwb.resources no-button screen=App_info
-T10-SKIPSTEP-LINE 12-23 12:44:46.157  2179  2938 I OneUI   : killall: skipstep com.android.adservices.api no-button screen=App_info
-T10-SKIPSTEP-LINE 12-23 12:45:09.554  2179  2938 I OneUI   : killall: skipstep com.android.companiondevicemanager no-button
-T10-SKIPSTEP-LINE 12-23 12:45:13.068  2179  2938 I OneUI   : killall: skipstep com.android.quicksearchbox no-button
-T10-SKIPSTEP-LINE 12-23 12:45:16.583  2179  2938 I OneUI   : killall: skipstep com.android.mms.service no-button
-T10-SKIPSTEP-LINE 12-23 12:45:20.099  2179  2938 I OneUI   : killall: skipstep com.android.providers.downloads no-button
-T10-SKIPSTEP-LINE 12-23 12:45:23.614  2179  2938 I OneUI   : killall: skipstep com.android.safetycenter.resources no-button
-T10-SKIPSTEP-LINE 12-23 12:45:27.129  2179  2938 I OneUI   : killall: skipstep com.android.providers.downloads.ui no-button
-T10-SKIPSTEP-LINE 12-23 12:45:30.644  2179  2938 I OneUI   : killall: skipstep com.android.pacprocessor no-button
-T10-SKIPSTEP-LINE 12-23 12:45:34.160  2179  2938 I OneUI   : killall: skipstep com.android.simappdialog no-button
-T10-SKIPSTEP-SCREEN-COUNT 2 of 46 sample=12-23 12:44:40.757  2179  2938 I OneUI   : killall: skipstep com.android.uwb.resources no-button screen=App_info
+T10-AFTERWALK 12-23 13:10:59.592  2228  2228 I OneUI   : killall: go pressed
+T10-AFTERWALK 12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button
+T10-AFTERWALK 12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started
+T10-AFTERWALK 12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off
+T10-AFTERWALK 12-23 13:10:59.596  2228  3009 I OneUI   : force stop: targets recent=0 rest=10 kept=9
+T10-AFTERWALK 12-23 13:10:59.597  2228  3009 I OneUI   : uistop: start with 9
+T10-AFTERWALK 12-23 13:10:59.604  2228  3009 I OneUI   : force stop via system: ok=9 fail=0 perm=true ui=true
+T10-AFTERWALK 12-23 13:10:59.604  2228  3009 I OneUI   : autostop ran: بيفتح كل تطبيق ويقفله واحد واحد (من غير شيزوكو).
+T10-AFTERWALK 12-23 13:10:59.733  2228  2228 I OneUI   : uistop: overlay up type=2003 target=22
+T10-AFTERWALK 12-23 13:11:00.261  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:00.267  2228  2228 I OneUI   : uistop: open com.android.calendar label=Calendar (1/9)
+T10-AFTERWALK 12-23 13:11:00.468  2228  2228 I OneUI   : uistop: top=? phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:00.938  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Calendar after 200ms
+T10-AFTERWALK 12-23 13:11:00.938  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:00.939  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:00.939  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:01.140  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:01.152  2228  2228 I OneUI   : uistop: pressed force stop on com.android.calendar after 891ms
+T10-AFTERWALK 12-23 13:11:01.215  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:01.397  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:01.597  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:01.597  2228  2228 I OneUI   : uistop: confirmed com.android.calendar (1)
+T10-AFTERWALK 12-23 13:11:01.859  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:01.997  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:01.998  2228  2228 I OneUI   : uistop: bg-stop com.android.calendar via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:02.258  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:03.215  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:03.864  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.calendar buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:05.619  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:05.624  2228  2228 I OneUI   : uistop: open com.android.camera2 label=Camera (2/9)
+T10-AFTERWALK 12-23 13:11:05.862  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:05.940  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Camera after 0ms
+T10-AFTERWALK 12-23 13:11:05.940  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:05.941  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:05.941  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=App info
+T10-AFTERWALK 12-23 13:11:05.941  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:06.142  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:06.155  2228  2228 I OneUI   : uistop: pressed force stop on com.android.camera2 after 536ms
+T10-AFTERWALK 12-23 13:11:06.395  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:06.530  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:06.530  2228  2228 I OneUI   : uistop: confirmed com.android.camera2 (2)
+T10-AFTERWALK 12-23 13:11:06.795  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:06.930  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:06.931  2228  2228 I OneUI   : uistop: bg-stop com.android.camera2 via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:07.133  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:07.193  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:08.269  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:08.931  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.camera2 buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:10.686  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:10.690  2228  2228 I OneUI   : uistop: open com.android.contacts label=Contacts (3/9)
+T10-AFTERWALK 12-23 13:11:10.927  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:11.005  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Contacts after 0ms
+T10-AFTERWALK 12-23 13:11:11.006  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:11.006  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:11.006  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:11.208  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:11.219  2228  2228 I OneUI   : uistop: pressed force stop on com.android.contacts after 533ms
+T10-AFTERWALK 12-23 13:11:11.463  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:11.598  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:11.598  2228  2228 I OneUI   : uistop: confirmed com.android.contacts (3)
+T10-AFTERWALK 12-23 13:11:11.862  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:12.131  2228  2228 W OneUI   : uistop: focus not appinfo pkg=? class=androidx.recyclerview.widget.RecyclerView (1) app=com.android.contacts
+T10-AFTERWALK 12-23 13:11:12.331  2228  2228 I OneUI   : uistop: top=? phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:12.532  2228  2228 I OneUI   : uistop: top=? phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:12.732  2228  2228 I OneUI   : uistop: top=? phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:12.874  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-AFTERWALK 12-23 13:11:12.874  2228  2228 I OneUI   : uistop: service attached
+T10-AFTERWALK 12-23 13:11:12.874  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-AFTERWALK 12-23 13:11:12.933  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:12.936  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:12.937  2228  2228 I OneUI   : uistop: bg-stop com.android.contacts via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:13.138  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:14.202  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:14.615  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.contacts buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:15.227  2228  2228 I OneUI   : recents guard: alive pkg=com.oneuiport.launcher type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:16.370  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:16.373  2228  2228 I OneUI   : uistop: open com.android.deskclock label=Clock (4/9)
+T10-AFTERWALK 12-23 13:11:16.594  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:16.671  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Clock after 0ms
+T10-AFTERWALK 12-23 13:11:16.671  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:16.672  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:16.672  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:16.872  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:16.882  2228  2228 I OneUI   : uistop: pressed force stop on com.android.deskclock after 512ms
+T10-AFTERWALK 12-23 13:11:17.129  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:17.263  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:17.263  2228  2228 I OneUI   : uistop: confirmed com.android.deskclock (4)
+T10-AFTERWALK 12-23 13:11:17.536  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:17.663  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:17.664  2228  2228 I OneUI   : uistop: bg-stop com.android.deskclock via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:17.693  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:17.865  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:19.001  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:19.729  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.deskclock buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:21.038  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-AFTERWALK 12-23 13:11:21.038  2228  2228 I OneUI   : uistop: service attached
+T10-AFTERWALK 12-23 13:11:21.038  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-AFTERWALK 12-23 13:11:21.484  2228  2228 I OneUI   : uistop: back 1 top=com.android.settings
+T10-AFTERWALK 12-23 13:11:21.835  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=1)
+T10-AFTERWALK 12-23 13:11:21.838  2228  2228 I OneUI   : uistop: open com.android.gallery3d label=Gallery (5/9)
+T10-AFTERWALK 12-23 13:11:22.065  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:22.142  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Gallery after 0ms
+T10-AFTERWALK 12-23 13:11:22.142  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:22.143  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:22.143  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:22.344  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:22.354  2228  2228 I OneUI   : uistop: pressed force stop on com.android.gallery3d after 519ms
+T10-AFTERWALK 12-23 13:11:22.595  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:22.731  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:22.731  2228  2228 I OneUI   : uistop: confirmed com.android.gallery3d (5)
+T10-AFTERWALK 12-23 13:11:22.794  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:23.003  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:23.130  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:23.132  2228  2228 I OneUI   : uistop: bg-stop com.android.gallery3d via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:23.332  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:24.402  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:24.995  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.gallery3d buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:26.749  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:26.753  2228  2228 I OneUI   : uistop: open com.android.documentsui label=Files (6/9)
+T10-AFTERWALK 12-23 13:11:26.994  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:27.071  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Files after 0ms
+T10-AFTERWALK 12-23 13:11:27.071  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:27.072  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:27.072  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:27.267  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:27.272  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:27.282  2228  2228 I OneUI   : uistop: pressed force stop on com.android.documentsui after 533ms
+T10-AFTERWALK 12-23 13:11:27.529  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:27.665  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:27.665  2228  2228 I OneUI   : uistop: confirmed com.android.documentsui (6)
+T10-AFTERWALK 12-23 13:11:27.927  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:28.063  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:28.065  2228  2228 I OneUI   : uistop: bg-stop com.android.documentsui via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:28.265  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:29.402  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:30.065  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.documentsui buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:31.818  2228  2228 I OneUI   : uistop: back 1 top=?
+T10-AFTERWALK 12-23 13:11:32.169  2228  2228 I OneUI   : uistop: back 2 top=?
+T10-AFTERWALK 12-23 13:11:32.463  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-AFTERWALK 12-23 13:11:32.463  2228  2228 I OneUI   : uistop: service attached
+T10-AFTERWALK 12-23 13:11:32.464  2228  2228 I OneUI   : killall: autostop disabled arm
+T10-AFTERWALK 12-23 13:11:32.527  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=2)
+T10-AFTERWALK 12-23 13:11:32.531  2228  2228 I OneUI   : uistop: open com.android.quicksearchbox label=Search (7/9)
+T10-AFTERWALK 12-23 13:11:32.693  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:32.792  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:32.808  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=Search after 0ms
+T10-AFTERWALK 12-23 13:11:32.808  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:32.809  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:32.809  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:33.010  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:33.020  2228  2228 I OneUI   : uistop: pressed force stop on com.android.quicksearchbox after 493ms
+T10-AFTERWALK 12-23 13:11:33.264  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:33.401  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:33.401  2228  2228 I OneUI   : uistop: confirmed com.android.quicksearchbox (7)
+T10-AFTERWALK 12-23 13:11:33.670  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:33.796  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:33.797  2228  2228 I OneUI   : uistop: bg-stop com.android.quicksearchbox via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:33.862  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:33.999  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:35.134  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:35.863  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) com.android.quicksearchbox buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:37.617  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:37.621  2228  2228 I OneUI   : uistop: open org.chromium.webview_shell label=WebView Shell (8/9)
+T10-AFTERWALK 12-23 13:11:37.863  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:37.938  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=WebView Shell after 0ms
+T10-AFTERWALK 12-23 13:11:37.938  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:37.939  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:37.939  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:38.139  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:38.149  2228  2228 I OneUI   : uistop: pressed force stop on org.chromium.webview_shell after 532ms
+T10-AFTERWALK 12-23 13:11:38.396  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:38.531  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:38.531  2228  2228 I OneUI   : uistop: confirmed org.chromium.webview_shell (8)
+T10-AFTERWALK 12-23 13:11:38.533  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=32 err=false text=Force stop? If you force stop an app, it may misbehave. CANCEL OK
+T10-AFTERWALK 12-23 13:11:38.796  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:38.930  2228  2228 I OneUI   : uistop: matched by id com.android.systemui:id/battery
+T10-AFTERWALK 12-23 13:11:38.931  2228  2228 I OneUI   : uistop: bg-stop org.chromium.webview_shell via battery-screen -> ?
+T10-AFTERWALK 12-23 13:11:39.131  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:40.268  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:40.931  2228  2228 I OneUI   : uistop: skip background-stop (no restrict row) org.chromium.webview_shell buttons=[FORCE STOP, DISABLE, OPEN]
+T10-AFTERWALK 12-23 13:11:42.332  2228  2228 I OneUI   : uistop: saving result before self-stop
+T10-AFTERWALK 12-23 13:11:42.332  2228  2228 I OneUI   : uistop: summary saved (stopped 9, skipped 0, total 9)
+T10-AFTERWALK 12-23 13:11:42.332  2228  2228 I OneUI   : uistop: background-stop pressed 0, skipped 8, background-data off 0
+T10-AFTERWALK 12-23 13:11:42.332  2228  2228 I OneUI   : uistop: last_result اتقفل ٩ / اتخطى ٠ (مفيش زرار أو مقفول) / الإجمالي ٩
+T10-AFTERWALK 12-23 13:11:42.685  2228  2228 I OneUI   : uistop: back ok top=com.oneuiport.launcher (backs=0)
+T10-AFTERWALK 12-23 13:11:42.689  2228  2228 I OneUI   : uistop: open com.oneuiport.launcher label=One UI Home Port 13 (9/9)
+T10-AFTERWALK 12-23 13:11:42.928  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:43.005  2228  2228 I OneUI   : uistop: settled top=com.android.settings label=One UI Home Port 13 after 0ms
+T10-AFTERWALK 12-23 13:11:43.006  2228  2228 I OneUI   : uistop: appinfo buttons=[FORCE STOP, UNINSTALL, OPEN]
+T10-AFTERWALK 12-23 13:11:43.006  2228  2228 I OneUI   : uistop: appinfo ids=[com.android.settings:id/content_parent, com.android.settings:id/recycler_view, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, android:id/summary, android:id/title, com.android.settings:id/button3, com.android.settings:id/button2, com.android.settings:id/button1, com.an
+T10-AFTERWALK 12-23 13:11:43.006  2228  2228 I OneUI   : shot: attempt api=33
+T10-AFTERWALK 12-23 13:11:43.201  2228  2228 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text=
+T10-AFTERWALK 12-23 13:11:43.206  2228  2228 I OneUI   : uistop: top=com.android.settings phase=stop try=0
+T10-AFTERWALK 12-23 13:11:43.215  2228  2228 I OneUI   : uistop: pressed force stop on com.oneuiport.launcher after 530ms
+T10-AFTERWALK 12-23 13:11:43.462  2228  2228 I OneUI   : uistop: top=com.android.settings phase=confirm try=0
+T10-AFTERWALK 12-23 13:11:43.597  2228  2228 I OneUI   : uistop: confirm dialog: ok
+T10-AFTERWALK 12-23 13:11:43.597  2228  2228 I OneUI   : uistop: confirmed com.oneuiport.launcher (9)
+T10-CONFIRM-COUNT-FINAL 0
+T10-NOTIF-COUNT 0 CANCELLED 0 OVERLAY 0
+T10-SKIPSTEP-COUNT 0 reasons={} overlay_failed=0
+T10-SKIPSTEP-SCREEN-COUNT 0 of 0 sample=none
 T10-NOTIF-ACTIONS-N 0 first=none
 T10-ITEM11 the notification reports its action count => FAIL :: lines=0 first=none
-T10-go-ts 45875.522
-T10-WALK-TIME 185.5s
-T10-BREAK-TIME n/a step1=45875.526 last_root=None
+T10-go-ts 47459.592
+T10-WALK-TIME 32.9s
+T10-BREAK-TIME n/a step1=None last_root=None
 T10-BREAK-COUNT 0
 T10-BREAK-STEP  first_broke=none
 T10-BROKE-CALLS none ok_reads=none
@@ -658,30 +527,19 @@ T10-FLAGS-REAPPLIED count=0 first=none last=none
 T10-SVC-CONNECTED total=0 before=none after=none
 T10-NODES-COUNT 0
 T10-NODES-DIFF none
-T10-STOP-COUNT 12 over7=True last=12-23 12:45:02.656  2179  2938 I OneUI   : killall: stop com.android.htmlviewer
+T10-AUTOSTOP-RUN count=2 first=12-23 13:10:59.592  2228  3008 I OneUI   : killall: autostop-run source=button last=12-23 13:10:59.593  2228  3008 I OneUI   : killall: autostop-run started
+T10-AUTOSTOP-RUN-SOURCES ['button']
+T10-AUTOSTOP-LINES count=1
+T10-AUTOSTOP-LINE 12-23 13:10:59.604  2228  3009 I OneUI   : autostop ran: بيفتح كل تطبيق ويقفله واحد واحد (من غير شيزوكو).
+T10-STOP-COUNT 0 over7=False last=none
 T10-A11Y-CALLS none lines=0
 T10-ROOT-INTERVALS []
-T10-TIME-FALLBACK-openAppInfo openAppInfo n=12 avg=1.24s med=1.09s min=0.63s max=3.63s
-T10-TIME-FALLBACK-awaitStop awaitStop n=12 avg=0.72s med=0.71s min=0.71s max=0.81s
-T10-TIME-FALLBACK-skip_no-button skip_no-button n=46 avg=3.27s med=3.26s min=3.26s max=3.35s
+T10-TIME-FALLBACK-openAppInfo openAppInfo n=0
+T10-TIME-FALLBACK-awaitStop awaitStop n=0
+T10-TIME-FALLBACK-skip_no-button skip_no-button n=0
 T10-TIME-LOG-COUNT 0 TREE-COUNT 0
 T10-TIME-APP-open open n=0
 T10-TIME-APP-wait wait n=0
-T10-STEP-SEQUENCE 1/59 com.android.cts.priv.ctsshim marks=none
-T10-STEP-SEQUENCE 2/59 com.android.uwb.resources marks=none
-T10-STEP-SEQUENCE 3/59 com.android.internal.display.cutout.emulation.corner marks=none
-T10-STEP-SEQUENCE 4/59 com.android.adservices.api marks=none
-T10-STEP-SEQUENCE 5/59 com.android.internal.display.cutout.emulation.double marks=none
-T10-STEP-SEQUENCE 6/59 com.android.providers.telephony marks=none
-T10-STEP-SEQUENCE 7/59 com.android.dynsystem marks=none
-T10-STEP-SEQUENCE 8/59 com.android.providers.calendar marks=none
-T10-STEP-SEQUENCE 9/59 com.android.providers.media marks=none
-T10-STEP-SEQUENCE 10/59 com.android.internal.systemui.navbar.gestural_wide_back marks=none
-T10-STEP-SEQUENCE 11/59 com.android.wallpapercropper marks=none
-T10-STEP-SEQUENCE 12/59 com.android.documentsui marks=none
-T10-STEP-SEQUENCE 13/59 com.android.externalstorage marks=none
-T10-STEP-SEQUENCE 14/59 com.android.htmlviewer marks=none
-T10-STEP-SEQUENCE 15/59 com.android.companiondevicemanager marks=none
 T10-BREAK-ORDER last_root_idx=-1 last_hit_idx=-1 cut=-1
 T10-BREAK-ORDER none (no root-main and no hit in the retained log)
 T10-WIN-ALL-COUNT 0
@@ -690,32 +548,33 @@ T10-PROTECTED-COUNT 0 first=none
 T10-SKIPSELF-COUNT 0 first=none
 T10-RECOVER-COUNT 0 DEAD-COUNT 0
 T10-ROOTMAIN-COUNT 0 none
-T10-WAKELOCK-COUNT 0 first=none
+T10-WAKELOCK-COUNT 1 first=12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off
+T10-WAKELOCK-LINE 12-23 13:10:59.593  2228  3008 I OneUI   : killall: wakelock off
 T10-SCREEN-COUNT 0
 T10-HOMERESET-COUNT 0
 T10-FLAGS-COUNT 0 first=none
 T10-WIN-COUNT 0
 T10-REOPEN-COUNT 0
 T10-HIT-COUNT 0 NULLROOT-COUNT 0
-T10-NOTIF-LINES ['12-23 12:44:35.525  2179  2938 I OneUI   : killall: notif on', '12-23 12:44:35.526  2179  2938 I OneUI   : killall: notif 1/101', '12-23 12:44:37.414  2179  2938 I OneUI   : killall: notif 2/101', '12-23 12:44:41.007  2179  2938 I OneUI   : killall: notif 3/101', '12-23 12:44:42.812  2179  2938 I OneUI   : killall: notif 4/101', '12-23 12:44:46.407  2179  2938 I OneUI   : killall: notif 5/101']
+T10-NOTIF-LINES []
 T10-CANCEL-LINES []
 T10-OVERLAY-LINES []
-T10-DISPLAY-END   mWakefulness=Awake ; Display Power: com.android.server.power.PowerManagerService$1@6908527 ; 
-T10-FOCUS-END   mCurrentFocus=Window{61c9331 u0 com.android.settings/com.android.settings.applications.InstalledAppDetails} ;   mFocusedApp=ActivityRecord{c63be1d u0 com.android.settings/.applications.InstalledAppDetails} t23} ; 
-T10-STOP-COUNT 12 STEP-COUNT 59 PKG-COUNT 59
-T10-NOTIF-FINAL 59/101 dumpsys=101/58
-T10-STOPS-REAL stop_lines=12 notif_final=59/101 dumpsys=101/58 skipstep=46 confirms=11
-T10-PKGS ['com.android.cts.priv.ctsshim', 'com.android.uwb.resources', 'com.android.internal.display.cutout.emulation.corner', 'com.android.adservices.api', 'com.android.internal.display.cutout.emulation.double', 'com.android.providers.telephony', 'com.android.dynsystem', 'com.android.providers.calendar', 'com.android.providers.media', 'com.android.internal.systemui.navbar.gestural_wide_back', 'com.android.wallpapercropper', 'com.android.documentsui', 'com.android.externalstorage', 'com.android.htmlviewer', 'com.android.companiondevicemanager', 'com.android.quicksearchbox', 'com.android.mms.service', 'com.android.providers.downloads', 'com.android.safetycenter.resources', 'com.android.providers.downloads.ui', 'com.android.pacprocessor', 'com.android.simappdialog', 'com.android.networkstack', 'com.android.connectivity.resources', 'com.android.internal.display.cutout.emulation.hole', 'com.android.internal.display.cutout.emulation.tall', 'com.android.modulemetadata', 'com.android.certinstaller', 'com.android.internal.systemui.navbar.threebutton', 'com.android.wifi.dialog', 'android', 'com.android.contacts', 'com.android.camera2', 'com.android.egg', 'com.android.mtp', 'com.android.launcher3', 'com.android.backupconfirm', 'com.android.provision', 'com.android.statementservice', 'com.android.settings.intelligence']
-SHOT T10-mid-walk bytes=69648
+T10-DISPLAY-END   mWakefulness=Awake ; Display Power: com.android.server.power.PowerManagerService$1@757e453 ; 
+T10-FOCUS-END   mCurrentFocus=Window{fd9f7e u0 com.android.settings/com.android.settings.applications.InstalledAppDetails} ;   mFocusedApp=ActivityRecord{aed880f u0 com.android.settings/.applications.InstalledAppDetails} t17} ; 
+T10-STOP-COUNT 0 STEP-COUNT 0 PKG-COUNT 0
+T10-NOTIF-FINAL 
+T10-STOPS-REAL stop_lines=0 notif_final= skipstep=0 confirms=0
+T10-PKGS []
+SHOT T10-mid-walk bytes=64020
 T10-walk-seen ['com.android.settings/.applications.InstalledAppDetails'] distinct=1
-T10-ITEM6 the walk really moves through app-info screens => PASS :: distinct=1 first=['com.android.settings/.applications.InstalledAppDetails']
-T10-mid-TEXT App info | Navigate up | System Wi-Fi Resources | Notifications | Off | Permissions | No permissions requested | Storage & cache | 36.86 kB used in internal storage | Mobile data & Wi‑Fi | No data used
-SHOT T10-mid bytes=69637
-T10-counter-mid 101/58 screen_counter=
-T10-counter-vals ['101/58', '101/13', '101/34', '101/43', '101/48', '101/53'] uniq=['101/13', '101/34', '101/43', '101/48', '101/53', '101/58']
-T10-ITEM7 the notification counter advances => PASS :: values=['101/58', '101/13', '101/34', '101/43', '101/48'] uniq=['101/13', '101/34', '101/43', '101/48']
+T10-ITEM6 the walk really moves through app-info screens => FAIL :: distinct=1 first=['com.android.settings/.applications.InstalledAppDetails']
+T10-mid-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
+SHOT T10-mid bytes=64020
+T10-counter-mid  screen_counter=
+T10-counter-vals ['', '', '', '', '', ''] uniq=[]
+T10-ITEM7 the notification counter advances => FAIL :: values=['', '', '', '', ''] uniq=[]
 T10-item8-evidence already_cancelled=False
-T10-cancel-before-TEXT App info | Navigate up | CameraExtensionsProxy | DISABLE | FORCE STOP | Notifications | Off | Permissions | No permissions requested | Storage & cache | 36.86 kB used in internal storage
+T10-cancel-before-TEXT App info | Navigate up | One UI Home Port 13 | OPEN | UNINSTALL | FORCE STOP | Notifications | About 1 notification per day | Permissions | Contacts, Files, Microphone, Music and audio, Notifications, and Photos and videos | Storage & cache | 16.36 MB used in internal storage
 T10-cancel-node none
 T10-cancel-KILLLOG 
 T10-c0 top=com.android.settings/.applications.InstalledAppDetails
@@ -726,11 +585,11 @@ T10-cancel before=com.android.settings/.applications.InstalledAppDetails after=[
 T10-ITEM8 cancel stops the walk => FAIL :: cancel_line=False after=['com.android.settings/.applications.InstalledAppDetails', 'com.android.settings/.applications.InstalledAppDetails', 'com.android.settings/.applications.InstalledAppDetails', 'com.android.settings/.applications.InstalledAppDetails']
 T10-forcestop-count 0 killall_stop_lines=0 lines=
 T10-ITEM9 no force-stop calls, everything by clicking => PASS :: force_stop_count=0 killall_stop_lines=0 lines=
-T10-final-oneui --------- beginning of main ;; 12-23 12:47:47.771  2179  2938 I OneUI   : killall: skipstep com.android.cameraextensions no-button ;; 12-23 12:47:48.022  2179  2938 I OneUI   : killall: step 61/101 com.android.localtransport ;; 12-23 12:47:48.022  2179  2938 I OneUI   : killall: notif 61/101 ;; 12-23 12:47:48.356  2179  2179 I OneUI   : shot: attempt api=33 ;; 12-23 12:47:49.621  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text= ;; 12-23 12:47:51.287  2179  2938 I OneUI   : killall: skipstep com.android.localtransport no-button ;; 12-23 12:47:51.537  2179  2938 I OneUI   : killall: step 62/101 com.android.packageinstaller ;; 12-23 12:47:51.537  2179  2938 I OneUI   : killall: notif 62/101 ;; 12-23 12:47:51.889  2179  2179 I OneUI   : shot: attempt api=33 ;; 12-23 12:47:54.801  2179  2938 I OneUI   : killall: skipstep com.android.packageinstaller no-button ;; 12-23 12:47:55.051  2179  2938 I OneUI   : killall: step 63/101 com.android.theme.font.notoserifsource ;; 12-23 12:47:55.051  2179  2938 I OneUI   : killall: notif 63/101 ;; 12-23 12:47:55.423  2179  2179 I OneUI   : shot: attempt api=33 ;; 12-23 12:47:55.660  2179  2179 I OneUI   : recents guard: alive pkg=com.android.settings type=2048 err=false text= ;; 12-23 12:47:58.315  2179  2938 I OneUI   : killall: skipstep com.android.theme.font.notoserifsource no-button ;; 12-23 12:47:58.565  2179  2938 I OneUI   : killall: step 64/101 com.android.proxyhandler ;; 12-23 12:47:58.565  2179  2938 I OneUI   : killall: notif 64/101 ;; 12-23 12:47:58.889  2179  2179 I OneUI   : shot: attempt api=33 ;; 
+T10-final-oneui 
 T10-end-CRASH NO
-T10-A11Y-SERVICES com.oneuiport.launcher/local.battery.batch.BatteryService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.OverlayAccessibilityService
-T10-A11Y-BOUND      Bound services:{Service[label=المهام (اللانشر) — الطاقة والبطارية وقفل البيانات, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=[TYPE_VIEW_CLICKED, TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=100, requestA11yBtn=false],  ;                      Service[label=المهام (اللانشر) — قفل بيانات الخلفية, feedbackType[FEEDBACK_GENERIC], capabilities=41, eventTypes=[TYPE_VIEW_CLICKED, TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=400, requestA11yBtn=false],  ;                      Service[label=Darker — أدوات الهاتف, feedb
-T10-A11Y-CHANGED True start=null end=com.oneuiport.launcher/local.battery.batch.BatteryService:com.oneuiport.launcher/app.backgroundguard.GuardService:com.oneuiport.launcher/com.mlhg.services.Overl
+T10-A11Y-SERVICES null
+T10-A11Y-BOUND      Bound services:{} ;      Enabled services:{} ;      Binding services:{} ;      Crashed services:{} ; 
+T10-A11Y-CHANGED False start=null end=null
 T10-a11y-restored null
 T10-done
 ########## DONE ##########
