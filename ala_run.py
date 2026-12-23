@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v67p_phase(tag="T9"):
-    """v67p: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v67q_phase(tag="T9"):
+    """v67q: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7400,8 +7400,9 @@ def v67p_phase(tag="T9"):
     ROW = u"\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645"
     TAL = u"\u0637\u0644\u0628\u0627\u062a\u064a"
     BGKILL = u"\u0625\u064a\u0642\u0627\u0641 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u062e\u0644\u0641\u064a\u0629"
-    GO = u"\u0625\u064a\u0642\u0627\u0641 \u0643\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
-    CANCEL = u"\u0625\u0644\u063a\u0627\u0621"
+    GO = u"\u0628\u062f\u0621 \u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0625\u062c\u0628\u0627\u0631\u064a \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627"
+    ENABLEA11Y = u"\u062a\u0641\u0639\u064a\u0644 \u062e\u062f\u0645\u0629 \u062a\u0633\u0647\u064a\u0644 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645"
+    CANCEL = u"\u0625\u064a\u0642\u0627\u0641 \u0645\u0624\u0642\u062a"
     COUNTER = u"\u0633\u062a\u0648\u0642\u0641"
     log(tag + "-start")
 
@@ -7579,6 +7580,13 @@ def v67p_phase(tag="T9"):
     shell("logcat -c")
     tap_pat(rb, [GO], "go", 4)
     kl2 = killlog("go", 25)
+    if "killall: go pressed" not in kl2:
+        log(tag + "-go-retry after enabling a11y on the screen")
+        tap_pat(rb, [ENABLEA11Y], "go-enable", 5)
+        rg2, tg2 = texts("bg-after-enable", save_shot=False)
+        shell("logcat -c")
+        tap_pat(rg2 if rg2 is not None else rb, [GO], "go2", 4)
+        kl2 = killlog("go2", 25)
     total = ""
     m = _re.search(r"killall: start total=(\d+)", kl2)
     if m:
@@ -14381,7 +14389,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V67P_ONLY = ROUND == "v67p"
+    V67Q_ONLY = ROUND == "v67q"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14490,7 +14498,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V67P_ONLY:
+if V67Q_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14498,11 +14506,11 @@ if V67P_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v67p_phase("T9")
+        v67q_phase("T9")
     except SystemExit:
         raise
     except Exception as e:
-        log("V67P-EXC " + repr(e)[:400])
+        log("V67Q-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
