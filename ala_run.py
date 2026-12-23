@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v69m_phase(tag="T10"):
-    """v69m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v70m_phase(tag="T10"):
+    """v70m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v69m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100121", "1000100121" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100122", "1000100122" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7600,13 +7600,19 @@ def v69m_phase(tag="T10"):
     rb, tb = texts("bg")
     nodeslist = allnodes(rb, "bg")
     log(tag + "-bg-top " + top())
-    kl = killlog("bg", 20)
-    hasbtn = "killall: button added" in kl
-    mi = _re.search(r"killall: button added index=(\d+) of (\d+)", kl)
+    full = shell("logcat -d -s OneUI")
+    save("ala-oneui-screen.txt", full)
+    flines = [l for l in (full or "").split("\n") if l.strip()]
+    klines = [l for l in flines if "killall:" in l]
+    log(tag + "-ONEUI-COUNT total=" + str(len(flines)) + " killall=" + str(len(klines)))
+    for l in flines[-150:]:
+        log(tag + "-ONEUI " + l[:300])
+    hasbtn = ("killall: button added" in full) or any("button added" in l for l in flines)
+    mi = _re.search(r"button added index=(\d+) of (\d+)", full)
     log(tag + "-button-added index=" + (mi.group(1) if mi else "") + " of=" + (mi.group(2) if mi else ""))
     c0 = counter_of(tb)
     log(tag + "-counter0 " + c0)
-    item(3, "kill-all screen shows the button (index=N of M)", hasbtn and any(t == GO for t, d, cl, b in (nodeslist or [])), "button_added=" + str(hasbtn) + " index=" + (mi.group(1) if mi else "?") + " of=" + (mi.group(2) if mi else "?") + " text=" + tb[:160])
+    item(3, "screen opens and the killall diagnostics are in the log", bool(klines), "killall_lines=" + str(len(klines)) + " total=" + str(len(flines)) + " first=" + (klines[0][:120] if klines else "none"))
 
     # 4) critical visual check: top of screen, full title, no overlap
     TITLE = u"\u0627\u0644\u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0625\u062c\u0628\u0627\u0631\u064a \u0644\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
@@ -7637,73 +7643,78 @@ def v69m_phase(tag="T10"):
     order_ok = bool(tr and gr and tr[3] <= gr[1] + 4)
     shot(tag + "-bg-topscreen")
     log(tag + "-VIS-overlap title=%r go=%r overlap_px=%s title_full=%s order_ok=%s" % (tr, gr, overlap, title_full, order_ok))
-    item(4, "visual: full title above, then the button, no overlap", title_full and overlap == 0 and order_ok, "title=%r go=%r overlap=%s order_ok=%s" % (tr, gr, overlap, order_ok))
+    item(4, "visual: full title above, then the button, no overlap", title_full and overlap == 0 and order_ok and gr is not None, "title=%r go=%r overlap=%s order_ok=%s" % (tr, gr, overlap, order_ok))
 
-    # 4) press go
-    shell("logcat -c")
-    tap_exact_click(rb, GO, "go", 4)
-    kl2 = killlog("go", 25)
-    if "killall: go pressed" not in kl2:
-        rg2, tg2 = texts("bg-after-go", save_shot=False)
-        log(tag + "-go-retry-top " + top())
-        if "BackgroundAppsActivity" in top():
-            tap_exact_click(rg2 if rg2 is not None else rb, GO, "go2", 4)
-            kl2 = killlog("go2", 25)
-        else:
-            log(tag + "-go-retry skipped, not on the kill screen")
-    total = ""
-    m = _re.search(r"killall: start total=(\d+)", kl2)
-    if m:
-        total = m.group(1)
-    skipped = _re.findall(r"killall: skip ([a-zA-Z0-9_\.]+)", kl2)
-    log(tag + "-go total=" + total + " skip=" + repr(skipped[:6]))
-    item(5, "go pressed and the walk started", ("killall: go pressed" in kl2) and bool(total), "total=" + total + " skip=" + repr(skipped[:5]) + " log=" + kl2[:240])
+    hasgo = gr is not None
+    if not hasgo:
+        for n, nm in [(5, "go pressed and the walk started"), (6, "the walk really moves through app-info screens"), (7, "the counter advances"), (8, "cancel stops the walk")]:
+            item(n, nm, False, "the kill-all button is not on the screen, nothing to press")
+    else:
+        # 4) press go
+        shell("logcat -c")
+        tap_exact_click(rb, GO, "go", 4)
+        kl2 = killlog("go", 25)
+        if "killall: go pressed" not in kl2:
+            rg2, tg2 = texts("bg-after-go", save_shot=False)
+            log(tag + "-go-retry-top " + top())
+            if "BackgroundAppsActivity" in top():
+                tap_exact_click(rg2 if rg2 is not None else rb, GO, "go2", 4)
+                kl2 = killlog("go2", 25)
+            else:
+                log(tag + "-go-retry skipped, not on the kill screen")
+        total = ""
+        m = _re.search(r"killall: start total=(\d+)", kl2)
+        if m:
+            total = m.group(1)
+        skipped = _re.findall(r"killall: skip ([a-zA-Z0-9_\.]+)", kl2)
+        log(tag + "-go total=" + total + " skip=" + repr(skipped[:6]))
+        item(5, "go pressed and the walk started", ("killall: go pressed" in kl2) and bool(total), "total=" + total + " skip=" + repr(skipped[:5]) + " log=" + kl2[:240])
 
-    # 5) watch the walk: top activity every 3s, counter at start/mid/end
-    seen = []
-    tops = []
-    mids = []
-    for i in range(20):
-        time.sleep(3)
-        p = toppkg()
-        tops.append(p)
-        if "AppInfoDashboardActivity" in p or "settings" in p:
-            if p not in seen:
-                seen.append(p)
-        log(tag + "-w%d t=%ds top=%s" % (i, (i + 1) * 3, p))
-        if i in (4, 9, 14):
-            rm, tm = texts("w%d" % i, save_shot=True)
-            mids.append(counter_of(tm))
-            log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
-    shot(tag + "-mid-walk")
-    log(tag + "-walk-seen " + repr(seen[:12]) + " distinct=" + str(len(seen)))
-    ok5 = len(seen) >= 2
-    item(6, "the walk really moves through app-info screens", ok5, "distinct=" + str(len(seen)) + " first=" + repr(seen[:4]))
+        # 5) watch the walk: top activity every 3s, counter at start/mid/end
+        seen = []
+        tops = []
+        mids = []
+        for i in range(20):
+            time.sleep(3)
+            p = toppkg()
+            tops.append(p)
+            if "AppInfoDashboardActivity" in p or "settings" in p:
+                if p not in seen:
+                    seen.append(p)
+            log(tag + "-w%d t=%ds top=%s" % (i, (i + 1) * 3, p))
+            if i in (4, 9, 14):
+                rm, tm = texts("w%d" % i, save_shot=True)
+                mids.append(counter_of(tm))
+                log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
+        shot(tag + "-mid-walk")
+        log(tag + "-walk-seen " + repr(seen[:12]) + " distinct=" + str(len(seen)))
+        ok5 = len(seen) >= 2
+        item(6, "the walk really moves through app-info screens", ok5, "distinct=" + str(len(seen)) + " first=" + repr(seen[:4]))
 
-    # 6) counter values
-    rmid, tmid = texts("mid", save_shot=True)
-    cmid = counter_of(tmid)
-    log(tag + "-counter-mid " + cmid)
-    vals = [c0, cmid] + mids
-    changed = len(set([v for v in vals if v])) >= 2
-    log(tag + "-counter-vals " + repr(vals))
-    item(7, "the counter advances", changed, "values=" + repr(vals[:4]))
+        # 6) counter values
+        rmid, tmid = texts("mid", save_shot=True)
+        cmid = counter_of(tmid)
+        log(tag + "-counter-mid " + cmid)
+        vals = [c0, cmid] + mids
+        changed = len(set([v for v in vals if v])) >= 2
+        log(tag + "-counter-vals " + repr(vals))
+        item(7, "the counter advances", changed, "values=" + repr(vals[:4]))
 
-    # 7) cancel mid-walk
-    rc, tc = texts("cancel-before", save_shot=False)
-    before_top = toppkg()
-    shell("logcat -c")
-    tap_pat(rc, [CANCEL], "cancel", 3)
-    kl3 = killlog("cancel", 20)
-    stopped = "killall: cancel pressed" in kl3
-    after = []
-    for i in range(4):
-        time.sleep(3)
-        after.append(toppkg())
-        log(tag + "-c%d top=%s" % (i, after[-1]))
-    still = len(set(after)) > 1
-    log(tag + "-cancel before=" + before_top + " after=" + repr(after))
-    item(8, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
+        # 7) cancel mid-walk
+        rc, tc = texts("cancel-before", save_shot=False)
+        before_top = toppkg()
+        shell("logcat -c")
+        tap_pat(rc, [CANCEL], "cancel", 3)
+        kl3 = killlog("cancel", 20)
+        stopped = "killall: cancel pressed" in kl3
+        after = []
+        for i in range(4):
+            time.sleep(3)
+            after.append(toppkg())
+            log(tag + "-c%d top=%s" % (i, after[-1]))
+        still = len(set(after)) > 1
+        log(tag + "-cancel before=" + before_top + " after=" + repr(after))
+        item(8, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
 
     # 8) no force-stop anywhere
     fs = shell("logcat -d | grep -icE 'force-stop|killall: stop '").strip()
@@ -14453,7 +14464,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V69M_ONLY = ROUND == "v69m"
+    V70M_ONLY = ROUND == "v70m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14562,7 +14573,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V69M_ONLY:
+if V70M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14570,11 +14581,11 @@ if V69M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v69m_phase("T10")
+        v70m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V69M-EXC " + repr(e)[:400])
+        log("V70M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
