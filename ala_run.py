@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v84m_phase(tag="T10"):
-    """v84m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v85m_phase(tag="T10"):
+    """v85m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v84m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100136", "1000100136" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100137", "1000100137" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7726,7 +7726,10 @@ def v84m_phase(tag="T10"):
                 time.sleep(3)
                 rs, tsx = texts("shade", save_shot=True)
                 allnodes(rs, "shade")
-                tap_pat(rs, [CANCEL], "notif-shade-cancel", 3)
+                tap_pat(rs, ["Expand"], "notif-expand", 3)
+                rs2, ts2x = texts("shade-expanded", save_shot=True)
+                allnodes(rs2, "shade-expanded")
+                tap_pat(rs2 if rs2 is not None else rs, [CANCEL], "notif-shade-cancel", 3)
                 shell("cmd statusbar collapse")
                 time.sleep(1)
                 kl_nc = killlog("notif-cancel", 20)
@@ -7758,6 +7761,20 @@ def v84m_phase(tag="T10"):
                 reasons[mm.group(1)] = reasons.get(mm.group(1), 0) + 1
         ovfail = [l for l in awl if "overlay failed" in l]
         log(tag + "-SKIPSTEP-COUNT " + str(len(skipsteps)) + " reasons=" + repr(reasons) + " overlay_failed=" + str(len(ovfail)))
+        for l in skipsteps[:10]:
+            log(tag + "-SKIPSTEP-LINE " + l.strip()[:300])
+        def _ts(l):
+            m2 = _re.search(r"(\d\d):(\d\d):(\d\d)\.(\d\d\d)", l)
+            if not m2:
+                return None
+            h, mi, se, ms = map(int, m2.groups())
+            return h * 3600 + mi * 60 + se + ms / 1000.0
+        gp = next((l for l in awl if "killall: go pressed" in l), None)
+        kl = [l for l in awl if "killall:" in l]
+        t0 = _ts(gp) if gp else None
+        t1 = _ts(kl[-1]) if kl else None
+        if t0 is not None and t1 is not None:
+            log(tag + "-WALK-TIME %.1fs" % (t1 - t0))
         log(tag + "-NOTIF-LINES " + repr([l[-120:] for l in notifs[:6]]))
         log(tag + "-CANCEL-LINES " + repr([l[-120:] for l in cancels[:4]]))
         log(tag + "-OVERLAY-LINES " + repr([l[-140:] for l in ovl[:8]]))
@@ -14541,7 +14558,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V84M_ONLY = ROUND == "v84m"
+    V85M_ONLY = ROUND == "v85m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14650,7 +14667,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V84M_ONLY:
+if V85M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14658,11 +14675,11 @@ if V84M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v84m_phase("T10")
+        v85m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V84M-EXC " + repr(e)[:400])
+        log("V85M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
