@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v77m_phase(tag="T10"):
-    """v77m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v78m_phase(tag="T10"):
+    """v78m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v77m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100129", "1000100129" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100130", "1000100130" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7707,7 +7707,7 @@ def v77m_phase(tag="T10"):
                 log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
         shot(tag + "-mid-walk")
         log(tag + "-walk-seen " + repr(seen[:12]) + " distinct=" + str(len(seen)))
-        ok5 = len(seen) >= 2
+        ok5 = len(seen) >= 4
         item(6, "the walk really moves through app-info screens", ok5, "distinct=" + str(len(seen)) + " first=" + repr(seen[:4]))
 
         # 6) counter values
@@ -14483,7 +14483,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V77M_ONLY = ROUND == "v77m"
+    V78M_ONLY = ROUND == "v78m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14592,7 +14592,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V77M_ONLY:
+if V78M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14600,11 +14600,11 @@ if V77M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v77m_phase("T10")
+        v78m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V77M-EXC " + repr(e)[:400])
+        log("V78M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
