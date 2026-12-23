@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v67o_phase(tag="T9"):
-    """v67o: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v67p_phase(tag="T9"):
+    """v67p: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7554,15 +7554,18 @@ def v67o_phase(tag="T9"):
         kill_compat("bg-compat")
         rs2, ts2 = texts("bg-sett", save_shot=False)
         allnodes(rs2, "bg-sett")
-        if BGKILL in ts2:
-            log(tag + "-bg-direct")
-        else:
+        if BGKILL not in ts2:
             tap_pat(rs2, [ROW], "bg-row", 9)
             kill_compat("bg-compat2")
-            rt2, tt2 = texts("bg-tools", save_shot=False)
-            allnodes(rt2, "bg-tools")
-            tap_pat(rt2, [BGKILL], "bg-kill", 9)
-            kill_compat("bg-compat3")
+            rs2, ts2 = texts("bg-tools", save_shot=False)
+            allnodes(rs2, "bg-tools")
+        log(tag + "-bg-taprow " + str(BGKILL in ts2))
+        tap_pat(rs2, [BGKILL], "bg-kill", 9)
+        kill_compat("bg-compat3")
+        rk0, tk0 = texts("bg-killscreen", save_shot=True)
+        allnodes(rk0, "bg-killscreen")
+        log(tag + "-bg-killscreen-top " + top())
+        log(tag + "-bg-killscreen-hasgo " + str(GO in tk0))
     rb, tb = texts("bg")
     allnodes(rb, "bg")
     log(tag + "-bg-top " + top())
@@ -14378,7 +14381,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V67O_ONLY = ROUND == "v67o"
+    V67P_ONLY = ROUND == "v67p"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14487,7 +14490,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V67O_ONLY:
+if V67P_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14495,11 +14498,11 @@ if V67O_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v67o_phase("T9")
+        v67p_phase("T9")
     except SystemExit:
         raise
     except Exception as e:
-        log("V67O-EXC " + repr(e)[:400])
+        log("V67P-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
