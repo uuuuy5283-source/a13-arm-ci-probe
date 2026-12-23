@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v92m_phase(tag="T10"):
-    """v92m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v92n_phase(tag="T10"):
+    """v92n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7435,6 +7435,9 @@ def v92m_phase(tag="T10"):
 
     def allnodes(r, label, limit=40):
         out = []
+        if r is None:
+            log(tag + "-" + label + "-NODES none (dump failed)")
+            return out
         for n, b, c in items(r):
             t = (n.get("text") or "").strip()
             d = (n.get("content-desc") or "").strip()
@@ -7452,6 +7455,8 @@ def v92m_phase(tag="T10"):
 
     def pmap(root):
         pm = {}
+        if root is None:
+            return pm
         for p in root.iter():
             for ch in p:
                 pm[ch] = p
@@ -7772,6 +7777,7 @@ def v92m_phase(tag="T10"):
                 log(tag + "-STOP-AT-90 " + shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()[:8] + " steps=" + shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8] + " confirms=" + shell("logcat -d -s OneUI | grep -c 'killall: confirm ok '").strip()[:8])
                 log(tag + "-NOTIFDUMP90 " + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -26").replace("\n", " ;; ")[:1600])
             if i == 9:
+              try:
                 log(tag + "-NOTIF-ACTIONS-DUMP " + shell("dumpsys notification --noredact | grep -E 'actions=' | head -4").replace("\n", " ;; ")[:700])
                 log(tag + "-NOTIF-ACTIONS-FULL " + shell("dumpsys notification --noredact | grep -A16 'actions={' | head -22").replace("\n", " ;; ")[:2600])
                 rc0, tc0 = texts("notif-cancel-pre", save_shot=False)
@@ -7827,6 +7833,8 @@ def v92m_phase(tag="T10"):
                 log(tag + "-NOTIF-STOP-CHECK tapped=" + str(tapped) + " steps_at_tap=" + steps_tap + " steps_after=" + steps_after + " cancel_lines=" + _nc + " notif_off=" + _ncoff)
                 _oknc = bool(_nc.strip()) and steps_tap == steps_after and steps_after not in ("", "0")
                 item(10, "cancel from the notification stops the walk", _oknc, "tapped=" + str(tapped) + " steps=" + steps_tap + "->" + steps_after + " lines=" + _nc[:300])
+              except Exception as _e9:
+                log(tag + "-notif-cancel-EXC " + repr(_e9)[:200])
         afterwalk = shell("logcat -d -s OneUI")
         save("ala-oneui-after-walk.txt", afterwalk)
         awl = [l for l in (afterwalk or "").split("\n") if l.strip()]
@@ -14814,7 +14822,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V92M_ONLY = ROUND == "v92m"
+    V92N_ONLY = ROUND == "v92n"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14923,7 +14931,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V92M_ONLY:
+if V92N_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14931,11 +14939,11 @@ if V92M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v92m_phase("T10")
+        v92n_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V92M-EXC " + repr(e)[:400])
+        log("V92N-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
