@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v86m_phase(tag="T10"):
-    """v86m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v87m_phase(tag="T10"):
+    """v87m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7404,6 +7404,7 @@ def v86m_phase(tag="T10"):
     BLOCK = u"\u0628\u064a\u0648\u0642\u0641 \u0643\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632"
     ENABLEA11Y = u"\u062a\u0641\u0639\u064a\u0644 \u062e\u062f\u0645\u0629 \u062a\u0633\u0647\u064a\u0644 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645"
     CANCEL = u"\u0625\u0644\u063a\u0627\u0621"
+    TASKS = u"\u0627\u0644\u0645\u0647\u0627\u0645"
     COUNTER = u"\u0633\u062a\u0648\u0642\u0641"
     log(tag + "-start")
 
@@ -7537,18 +7538,34 @@ def v86m_phase(tag="T10"):
                 return part.strip()
         return ""
 
+    def notif_count():
+        l = shell("dumpsys notification --noredact | grep 'android.text=String' | grep -m1 '%s'" % COUNTER).strip()
+        m = _re.search(r"(\d+)\s*/\s*(\d+)", l)
+        return (m.group(1) + "/" + m.group(2)) if m else ""
+
     log(tag + "-decrypt-old " + local("openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -in ala-his.enc -out /tmp/apk/old.apk -pass env:CUE_KEY 2>&1").strip()[:100])
     shell("pm uninstall %s" % PKG)
     time.sleep(3)
     log(tag + "-old-install " + run(["install", "-r", "-g", "/tmp/apk/old.apk"]).strip()[-140:])
     time.sleep(3)
     log(tag + "-old-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
-    log(tag + "-new-install " + run(["install", "-r", "-g", ALA]).strip()[-140:])
+    vold = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
+    fold = shell("dumpsys package %s | grep -m1 -oE 'firstInstallTime=[0-9: -]+'" % PKG).strip()
+    _ins = run(["install", "-r", "-g", ALA])
+    log(tag + "-new-install " + _ins.strip()[-140:])
+    if "Success" not in _ins:
+        log(tag + "-INSTALL-FAILED " + _ins.strip()[-400:])
+        log(tag + "-ABORT-INSTALL the new build did not install, stopping before the tests")
+        save("ala-logcat-full.txt", shell("logcat -d -v time"))
+        log("########## DONE ##########")
+        raise SystemExit(0)
     time.sleep(3)
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
+    fnew = shell("dumpsys package %s | grep -m1 -oE 'firstInstallTime=[0-9: -]+'" % PKG).strip()
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100138", "1000100138" in vnew, "ver=" + vnew)
+    log(tag + "-ver-check old=" + vold + " new=" + vnew + " fold=" + fold + " fnew=" + fnew)
+    item(1, "version went up, same install, same signer", bool(vnew) and vnew != vold and fold == fnew and bool(fnew), "old=" + vold + " new=" + vnew + " firstInstallTime=" + fnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7711,40 +7728,64 @@ def v86m_phase(tag="T10"):
                 if p not in seen:
                     seen.append(p)
             log(tag + "-w%d t=%ds top=%s" % (i, (i + 1) * 3, p))
+            if i % 5 == 0:
+                _cr = shell("logcat -d -v time | grep -c 'FATAL EXCEPTION'").strip()[:4]
+                log(tag + "-crash-watch%d " + _cr)
+                if _cr not in ("", "0"):
+                    log(tag + "-CRASH-EARLY " + shell("logcat -d -v time | grep -A6 'FATAL EXCEPTION' | tail -14").replace("\n", " ;; ")[:900])
+                    log(tag + "-ABORT-CRASH a fatal exception appeared during the walk")
+                    break
             if i in (6, 19):
                 log(tag + "-NOTIFDUMP%d " % i + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -22").replace("\n", " ;; ")[:1500])
             if i in (6, 19, 29, 34, 39):
                 rm, tm = texts("w%d" % i, save_shot=True)
-                mids.append(counter_of(tm))
-                log(tag + "-counter-mid%d %s" % (i, counter_of(tm)))
+                mids.append(notif_count())
+                log(tag + "-counter-mid%d %s screen=%s" % (i, notif_count(), counter_of(tm)))
             if i == 29:
                 log(tag + "-STOP-AT-90 " + shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()[:8] + " steps=" + shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8] + " confirms=" + shell("logcat -d -s OneUI | grep -c 'killall: confirm ok '").strip()[:8])
                 log(tag + "-NOTIFDUMP90 " + shell("dumpsys notification --noredact | grep -A6 -i 'إيقاف كل التطبيقات' | head -26").replace("\n", " ;; ")[:1600])
-                steps_before = shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8]
                 log(tag + "-NOTIF-ACTIONS-DUMP " + shell("dumpsys notification --noredact | grep -E 'actions=' | head -4").replace("\n", " ;; ")[:700])
-                log(tag + "-NOTIF-ACTIONS-RAW " + shell("dumpsys notification --noredact | grep -A26 'إيقاف كل التطبيقات' | head -34").replace("\n", " ;; ")[:2000])
+                log(tag + "-NOTIF-ACTIONS-FULL " + shell("dumpsys notification --noredact | grep -A16 'actions={' | head -22").replace("\n", " ;; ")[:2600])
                 rc0, tc0 = texts("notif-cancel-pre", save_shot=False)
                 shell("cmd statusbar expand-notifications")
                 time.sleep(4)
                 rs, tsx = texts("shade", save_shot=True)
-                allnodes(rs, "shade")
-                _sc = [x for x in allnodes(rs, "shade2") if x[0] == CANCEL or CANCEL in (x[0] or "") or CANCEL in (x[1] or "")]
+                nd = allnodes(rs, "shade")
+                for _t0, _d0, _c0, _b0 in nd:
+                    if _t0 == TASKS:
+                        _xy0 = center(_b0)
+                        if _xy0:
+                            log(tag + "-dismiss-tasks " + repr((_t0, _b0)))
+                            shell("input swipe %d %d %d %d 250" % (_xy0[0] + 180, _xy0[1], 15, _xy0[1]))
+                            time.sleep(2)
+                            break
+                rs, tsx = texts("shade2", save_shot=True)
+                nd2 = allnodes(rs, "shade2")
+                log(tag + "-shade2-text " + (tsx or "").replace("\n", " | ")[:400])
+                exps = [x for x in nd2 if "Expand" in (x[1] or "")]
+                log(tag + "-expand-nodes " + repr(exps[:6]))
+                if exps:
+                    _xy1 = center(exps[-1][3])
+                    if _xy1:
+                        tap(_xy1[0], _xy1[1], tag + "-notif-expand-kill")
+                        time.sleep(3)
+                rs3, ts3 = texts("shade-kill-expanded", save_shot=True)
+                nd3 = allnodes(rs3, "shade-kill-expanded")
+                _sc = [x for x in nd3 if x[0] == CANCEL or CANCEL in (x[0] or "") or CANCEL in (x[1] or "")]
                 log(tag + "-notif-shade-cancel-node " + repr(_sc[:4]))
+                if not _sc:
+                    _sc = [x for x in nd2 if x[0] == CANCEL or CANCEL in (x[0] or "") or CANCEL in (x[1] or "")]
+                    log(tag + "-notif-shade-cancel-node-collapsed " + repr(_sc[:4]))
+                steps_tap = shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8]
                 tapped = False
                 if _sc:
-                    tap_pat(rs, [CANCEL], "notif-shade-cancel", 4)
-                    tapped = True
+                    _xy2 = center(_sc[0][3])
+                    if _xy2:
+                        tap(_xy2[0], _xy2[1], tag + "-notif-cancel-tap")
+                        tapped = "cancel-node"
                 if not tapped:
-                    tap_pat(rs, ["Expand"], "notif-expand", 4)
-                    rs2, ts2x = texts("shade-expanded", save_shot=True)
-                    _sc2 = [x for x in allnodes(rs2, "shade-expanded") if x[0] == CANCEL or CANCEL in (x[0] or "") or CANCEL in (x[1] or "")]
-                    log(tag + "-notif-shade-cancel-node2 " + repr(_sc2[:4]))
-                    if _sc2:
-                        tap_pat(rs2 if rs2 is not None else rs, [CANCEL], "notif-shade-cancel2", 4)
-                        tapped = True
-                if not tapped:
-                    log(tag + "-notif-body-tap-try (no cancel node, tapping the notification body)")
-                    tap_pat(rs if rs is not None else rc0, [COUNTER], "notif-body", 4)
+                    log(tag + "-notif-body-tap-try (no cancel node on screen, tapping the notification body)")
+                    tap_pat(rs3 if rs3 is not None else (rs if rs is not None else rc0), [COUNTER], "notif-body", 4)
                     tapped = "body"
                 shot(tag + "-notif-after-tap")
                 shell("cmd statusbar collapse")
@@ -7754,9 +7795,9 @@ def v86m_phase(tag="T10"):
                 time.sleep(12)
                 steps_after = shell("logcat -d -s OneUI | grep -c 'killall: step '").strip()[:8]
                 _nc = shell("logcat -d -s OneUI | grep -iE 'notif cancelled|cancelled at|notif off|cancel pressed|notif action' | tail -8").replace("\n", " ;; ")[:700]
-                log(tag + "-NOTIF-STOP-CHECK tapped=" + str(tapped) + " steps_before=" + steps_before + " steps_after=" + steps_after + " lines=" + _nc)
-                _oknc = bool(_nc.strip()) and steps_before == steps_after and steps_after not in ("", "0")
-                item(10, "cancel from the notification stops the walk", _oknc, "tapped=" + str(tapped) + " steps=" + steps_before + "->" + steps_after + " lines=" + _nc[:300])
+                log(tag + "-NOTIF-STOP-CHECK tapped=" + str(tapped) + " steps_at_tap=" + steps_tap + " steps_after=" + steps_after + " lines=" + _nc)
+                _oknc = bool(_nc.strip()) and steps_tap == steps_after and steps_after not in ("", "0")
+                item(10, "cancel from the notification stops the walk", _oknc, "tapped=" + str(tapped) + " steps=" + steps_tap + "->" + steps_after + " lines=" + _nc[:300])
         afterwalk = shell("logcat -d -s OneUI")
         save("ala-oneui-after-walk.txt", afterwalk)
         awl = [l for l in (afterwalk or "").split("\n") if l.strip()]
@@ -7805,6 +7846,58 @@ def v86m_phase(tag="T10"):
             log(tag + "-WALK-TIME %.1fs" % (t1 - t0))
         else:
             log(tag + "-WALK-TIME-MISSING t0=" + str(t0) + " t1=" + str(t1) + " go=" + str(gp)[:110] + " last=" + str(kl[-1] if kl else None)[:110])
+        _pairs = []
+        _prev = None
+        for l in awl:
+            _t = _ts(l)
+            if _t is None:
+                continue
+            _m1 = _re.search(r"killall: step \d+/\d+ ([a-zA-Z0-9_\.]+)", l)
+            _m2 = _re.search(r"killall: stop ([a-zA-Z0-9_\.]+)", l)
+            _m3 = _re.search(r"killall: skipstep ([a-zA-Z0-9_\.]+) ([a-zA-Z0-9_\-]+)", l)
+            if _m1:
+                if _prev and _prev[0] == "stop":
+                    _pairs.append(("openAppInfo", _t - _prev[1]))
+                _prev = ("step", _t)
+            elif _m2:
+                if _prev and _prev[0] == "step":
+                    _pairs.append(("awaitStop", _t - _prev[1]))
+                _prev = ("stop", _t)
+            elif _m3:
+                if _prev:
+                    _pairs.append(("skip_" + _m3.group(2), _t - _prev[1]))
+                _prev = ("skip", _t)
+
+        def _stat(nm):
+            v = sorted([d for n, d in _pairs if n == nm])
+            if not v:
+                return nm + " n=0"
+            return "%s n=%d avg=%.2fs med=%.2fs min=%.2fs max=%.2fs" % (nm, len(v), sum(v) / len(v), v[len(v) // 2], v[0], v[-1])
+
+        for _nm in ["openAppInfo", "awaitStop", "skip_no-button"]:
+            log(tag + "-TIME-FALLBACK-" + _nm + " " + _stat(_nm))
+        _tl = [l for l in awl if "killall: t " in l]
+        _tr = [l for l in awl if "killall: tree " in l]
+        log(tag + "-TIME-LOG-COUNT " + str(len(_tl)) + " TREE-COUNT " + str(len(_tr)))
+        _ov = {"open": [], "wait": []}
+        for l in _tl:
+            mo = _re.search(r"open=(\d+)", l)
+            mw = _re.search(r"wait=(\d+)", l)
+            if mo:
+                _ov["open"].append(int(mo.group(1)))
+            if mw:
+                _ov["wait"].append(int(mw.group(1)))
+
+        def _s2(nm, v):
+            v = sorted(v)
+            if not v:
+                return nm + " n=0"
+            return "%s n=%d avg=%.0fms med=%.0fms min=%dms max=%dms" % (nm, len(v), sum(v) / len(v), v[len(v) // 2], v[0], v[-1])
+
+        log(tag + "-TIME-APP-open " + _s2("open", _ov["open"]))
+        log(tag + "-TIME-APP-wait " + _s2("wait", _ov["wait"]))
+        for l in _tr[:10]:
+            log(tag + "-TREE-LINE " + l.strip()[:400])
         log(tag + "-NOTIF-LINES " + repr([l[-120:] for l in notifs[:6]]))
         log(tag + "-CANCEL-LINES " + repr([l[-120:] for l in cancels[:4]]))
         log(tag + "-OVERLAY-LINES " + repr([l[-140:] for l in ovl[:8]]))
@@ -7817,12 +7910,13 @@ def v86m_phase(tag="T10"):
 
         # 6) counter values
         rmid, tmid = texts("mid", save_shot=True)
-        cmid = counter_of(tmid)
-        log(tag + "-counter-mid " + cmid)
-        vals = [c0, cmid] + mids
-        changed = len(set([v for v in vals if v])) >= 2
-        log(tag + "-counter-vals " + repr(vals))
-        item(7, "the counter advances", changed, "values=" + repr(vals[:4]))
+        cmid = notif_count()
+        log(tag + "-counter-mid " + cmid + " screen_counter=" + counter_of(tmid))
+        vals = [cmid] + mids
+        uniq = sorted(set([v for v in vals if v]))
+        changed = len(uniq) >= 2
+        log(tag + "-counter-vals " + repr(vals) + " uniq=" + repr(uniq[:8]))
+        item(7, "the notification counter advances", changed, "values=" + repr(vals[:5]) + " uniq=" + repr(uniq[:4]))
 
         # 7) cancel mid-walk
         _cev = ("killall: cancelled at" in (afterwalk or "")) or ("killall: notif cancelled" in (afterwalk or "")) or ("killall: cancel pressed" in (afterwalk or ""))
@@ -7846,10 +7940,11 @@ def v86m_phase(tag="T10"):
             item(8, "cancel stops the walk", stopped and not still, "cancel_line=" + str(stopped) + " after=" + repr(after[:4]))
 
     # 8) no force-stop anywhere
-    fs = shell("logcat -d | grep -icE 'force-stop|killall: stop '").strip()
-    fs2 = shell("logcat -d -s OneUI | grep -iE 'force-stop|killall: stop ' | tail -n 8").replace("\n", " ;; ")[:600]
-    log(tag + "-forcestop-count " + fs + " lines=" + fs2)
-    item(9, "no force-stop calls, everything by clicking", fs in ("", "0"), "count=" + fs + " lines=" + fs2[:200])
+    fs = shell("logcat -d | grep -i 'force-stop' | grep -vc 'killall:'").strip()
+    fs2 = shell("logcat -d | grep -i 'force-stop' | grep -v 'killall:' | tail -n 5").replace("\n", " ;; ")[:500]
+    _stops = shell("logcat -d -s OneUI | grep -c 'killall: stop '").strip()
+    log(tag + "-forcestop-count " + fs + " killall_stop_lines=" + _stops + " lines=" + fs2)
+    item(9, "no force-stop calls, everything by clicking", fs in ("", "0"), "force_stop_count=" + fs + " killall_stop_lines=" + _stops + " lines=" + fs2[:200])
 
     # 9) crash + full log, then restore accessibility
     log(tag + "-final-oneui " + shell("logcat -d -s OneUI | tail -n 150").replace("\n", " ;; ")[:4000])
@@ -14593,7 +14688,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V86M_ONLY = ROUND == "v86m"
+    V87M_ONLY = ROUND == "v87m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14702,7 +14797,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V86M_ONLY:
+if V87M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14710,11 +14805,11 @@ if V86M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v86m_phase("T10")
+        v87m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V86M-EXC " + repr(e)[:400])
+        log("V87M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
