@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v91n_phase(tag="T10"):
-    """v91n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v92m_phase(tag="T10"):
+    """v92m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7962,6 +7962,17 @@ def v91n_phase(tag="T10"):
         log(tag + "-WIN-ALL-COUNT " + str(len(_wa)))
         for l in _wa[:40]:
             log(tag + "-WIN-ALL " + l.strip()[:300])
+        _pc = [l for l in awl if "killall: protected-count" in l]
+        _ss = [l for l in awl if "killall: skip-self" in l]
+        _rc = [l for l in awl if "killall: recover" in l]
+        _dd = [l for l in awl if "killall: dead" in l]
+        log(tag + "-PROTECTED-COUNT " + str(len(_pc)) + " first=" + (_pc[0].strip()[:200] if _pc else "none"))
+        log(tag + "-SKIPSELF-COUNT " + str(len(_ss)) + " first=" + (_ss[0].strip()[:200] if _ss else "none"))
+        log(tag + "-RECOVER-COUNT " + str(len(_rc)) + " DEAD-COUNT " + str(len(_dd)))
+        for l in _rc[:6]:
+            log(tag + "-RECOVER-LINE " + l.strip()[:300])
+        for l in _dd[:6]:
+            log(tag + "-DEAD-LINE " + l.strip()[:300])
         _rm = [l for l in awl if "killall: root-main" in l]
         log(tag + "-ROOTMAIN-COUNT " + str(len(_rm)) + (" none" if not _rm else ""))
         for l in _rm[:10]:
@@ -14803,7 +14814,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V91N_ONLY = ROUND == "v91n"
+    V92M_ONLY = ROUND == "v92m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14912,7 +14923,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V91N_ONLY:
+if V92M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14920,11 +14931,11 @@ if V91N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v91n_phase("T10")
+        v92m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V91N-EXC " + repr(e)[:400])
+        log("V92M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
