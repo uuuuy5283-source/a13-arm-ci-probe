@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v67n_phase(tag="T9"):
-    """v67n: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v67o_phase(tag="T9"):
+    """v67o: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7481,6 +7481,20 @@ def v67n_phase(tag="T9"):
         time.sleep(wait)
         return xy
 
+    def kill_compat(label):
+        r = dump(tag + "-" + label)
+        tx = top_text(r) or ""
+        if (u"older version of Android" in tx) or ("OK" in tx and u"\u0645\u0648\u0627\u0641\u0642" not in tx):
+            for n, b, c in items(r):
+                if (n.get("text") or "").strip() == "OK":
+                    xy = center(n.get("bounds"))
+                    if xy:
+                        tap(xy[0], xy[1], tag + "-" + label + "-ok")
+                        time.sleep(4)
+                        log(tag + "-" + label + "-compat-dismissed")
+                        return True
+        return False
+
     def killlog(label, n=25):
         out = shell("logcat -d -s OneUI | grep -iE 'killall|force-stop|am_kill|kill' | tail -n %d" % n).replace("\n", " ;; ")[:3000]
         log(tag + "-" + label + "-KILLLOG " + out)
@@ -7537,11 +7551,18 @@ def v67n_phase(tag="T9"):
         log(tag + "-bg-amstart-failed, going through the tools screen")
         shell("am start -W -n %s" % SETT)
         time.sleep(7)
+        kill_compat("bg-compat")
         rs2, ts2 = texts("bg-sett", save_shot=False)
-        tap_pat(rs2, [ROW], "bg-row", 9)
-        rt2, tt2 = texts("bg-tools", save_shot=False)
-        allnodes(rt2, "bg-tools")
-        tap_pat(rt2, [BGKILL], "bg-kill", 9)
+        allnodes(rs2, "bg-sett")
+        if BGKILL in ts2:
+            log(tag + "-bg-direct")
+        else:
+            tap_pat(rs2, [ROW], "bg-row", 9)
+            kill_compat("bg-compat2")
+            rt2, tt2 = texts("bg-tools", save_shot=False)
+            allnodes(rt2, "bg-tools")
+            tap_pat(rt2, [BGKILL], "bg-kill", 9)
+            kill_compat("bg-compat3")
     rb, tb = texts("bg")
     allnodes(rb, "bg")
     log(tag + "-bg-top " + top())
@@ -14357,7 +14378,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V67N_ONLY = ROUND == "v67n"
+    V67O_ONLY = ROUND == "v67o"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14466,7 +14487,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V67N_ONLY:
+if V67O_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14474,11 +14495,11 @@ if V67N_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v67n_phase("T9")
+        v67o_phase("T9")
     except SystemExit:
         raise
     except Exception as e:
-        log("V67N-EXC " + repr(e)[:400])
+        log("V67O-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
