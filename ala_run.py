@@ -7391,8 +7391,8 @@ def v53m_phase(tag="N"):
     log(tag + "-done")
 
 
-def v81m_phase(tag="T10"):
-    """v81m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
+def v82m_phase(tag="T10"):
+    """v82m: launcher v67 - kill-all walk driven by accessibility, counter, cancel."""
     import re as _re
     PKG = "com.oneuiport.launcher"
     SETT = PKG + "/com.oneuiport.launcher.activities.SettingsLauncherActivity"
@@ -7548,7 +7548,7 @@ def v81m_phase(tag="T10"):
     log(tag + "-new-ver " + shell("dumpsys package %s | grep -E 'versionCode=|firstInstallTime' | head -2" % PKG).replace("\n", " ; ")[:220])
     log(tag + "-new-sig " + shell("dumpsys package %s | grep -oE 'signatures=.{0,60}' | head -1" % PKG)[:120])
     vnew = shell("dumpsys package %s | grep -m1 -oE 'versionCode=[0-9]+'" % PKG).strip()
-    item(1, "update to 1000100133", "1000100133" in vnew, "ver=" + vnew)
+    item(1, "update to 1000100134", "1000100134" in vnew, "ver=" + vnew)
 
     # 2) accessibility service - capture the old value first, then enable ours
     orig = shell("settings get secure enabled_accessibility_services").strip()
@@ -7739,6 +7739,14 @@ def v81m_phase(tag="T10"):
         cancels = [l for l in awl if "killall: cancelled at" in l]
         ovl = [l for l in awl if "killall: overlay" in l]
         log(tag + "-NOTIF-COUNT " + str(len(notifs)) + " CANCELLED " + str(len(cancels)) + " OVERLAY " + str(len(ovl)))
+        skipsteps = [l for l in awl if "killall: skipstep" in l]
+        reasons = {}
+        for l in skipsteps:
+            mm = _re.search(r"skipstep [a-zA-Z0-9_\.]+ ([a-zA-Z0-9_\-]+)", l)
+            if mm:
+                reasons[mm.group(1)] = reasons.get(mm.group(1), 0) + 1
+        ovfail = [l for l in awl if "overlay failed" in l]
+        log(tag + "-SKIPSTEP-COUNT " + str(len(skipsteps)) + " reasons=" + repr(reasons) + " overlay_failed=" + str(len(ovfail)))
         log(tag + "-NOTIF-LINES " + repr([l[-120:] for l in notifs[:6]]))
         log(tag + "-CANCEL-LINES " + repr([l[-120:] for l in cancels[:4]]))
         log(tag + "-OVERLAY-LINES " + repr([l[-140:] for l in ovl[:8]]))
@@ -14522,7 +14530,7 @@ if ROUND:
     V54L_ONLY = ROUND == "v54l"
     V55M_ONLY = ROUND == "v55m"
     V56M_ONLY = ROUND == "v56m"
-    V81M_ONLY = ROUND == "v81m"
+    V82M_ONLY = ROUND == "v82m"
     V49B_ONLY = ROUND == "v49b"
     SPLITS_ONLY = ROUND == "splits"
     MEDIA_ONLY = ROUND == "media"
@@ -14631,7 +14639,7 @@ if V49R_ONLY:
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
-if V81M_ONLY:
+if V82M_ONLY:
     PASS_LIMIT = 320
     PASS_GREP = "uistop|settingsrow|tools:|killall"
     SHOTS_AT = []
@@ -14639,11 +14647,11 @@ if V81M_ONLY:
     NOTIF_DUMP = False
     POST_PASS = False
     try:
-        v81m_phase("T10")
+        v82m_phase("T10")
     except SystemExit:
         raise
     except Exception as e:
-        log("V81M-EXC " + repr(e)[:400])
+        log("V82M-EXC " + repr(e)[:400])
     save("ala-logcat-full.txt", shell("logcat -d -v time"))
     log("########## DONE ##########")
     raise SystemExit(0)
